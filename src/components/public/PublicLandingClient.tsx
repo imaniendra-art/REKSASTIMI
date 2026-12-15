@@ -1,57 +1,137 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ThemeSelector } from "@/components/theme/ThemeSelector";
 
-// Data Klaster & Mata Kuliah RPL
+type LegalDocKey = "rpl" | "prodi" | "pts";
+
+const LEGAL_DOCS: Record<
+  LegalDocKey,
+  {
+    title: string;
+    label: string;
+    issuer: string;
+    summary: string;
+    verifyLabel: string;
+    verifyUrl: string;
+  }
+> = {
+  rpl: {
+    title: "Sertifikat & Izin Penyelenggaraan RPL Tipe A",
+    label: "Sertifikat RPL",
+    issuer: "Kemendikbudristek / Sistem SIERRA RPL",
+    summary:
+      "STIMI YAPMI Makassar menyelenggarakan program Rekognisi Pembelajaran Lampau (RPL) Tipe A untuk Program Studi S1 Manajemen berdasarkan Permendikbudristek No. 41 Tahun 2021 dan terdaftar di portal resmi SIERRA.",
+    verifyLabel: "Buka Portal SIERRA RPL",
+    verifyUrl: "https://sierra.kemdiktisaintek.go.id/",
+  },
+  prodi: {
+    title: "SK Akreditasi Program Studi S1 Manajemen",
+    label: "SK Akreditasi Prodi",
+    issuer: "BAN-PT / LAMEMBA",
+    summary:
+      "Program Studi S1 Manajemen STIMI YAPMI Makassar menyandang peringkat akreditasi resmi BAN-PT \"Baik Sekali\", menjamin kesetaraan kualitas kurikulum serta keabsahan ijazah Sarjana Manajemen (S.M.) jalur RPL.",
+    verifyLabel: "Cek di Direktori BAN-PT",
+    verifyUrl: "https://www.banpt.or.id/direktori/prodi/pencarian_prodi.php",
+  },
+  pts: {
+    title: "SK Akreditasi Institusi Perguruan Tinggi (PTS)",
+    label: "SK Akreditasi PTS",
+    issuer: "Badan Akreditasi Nasional Perguruan Tinggi (BAN-PT)",
+    summary:
+      "Sekolah Tinggi Ilmu Manajemen Indonesia (STIMI) YAPMI Makassar (SK Pendirian Mendikbud No. 220 Tahun 1986) berstatus perguruan tinggi terakreditasi resmi BAN-PT dengan peringkat \"Baik Sekali\".",
+    verifyLabel: "Cek Direktori Institusi BAN-PT",
+    verifyUrl: "https://www.banpt.or.id/direktori/institusi/pencarian_institusi.php",
+  },
+};
+
+const WORKER_PROFILES = [
+  {
+    title: "Manajer Operasional & Supervisor",
+    subtitle: "Kepala Cabang, Koordinator Produksi, Team Leader",
+    image: "/images/worker-operations.jpg",
+    alt: "Manajer operasional memeriksa alur kerja dengan tablet di kantor",
+    description:
+      "Pengalaman memimpin tim, menyusun SOP operasional, kontrol mutu, dan pengelolaan logistik dapat dikonversi menjadi SKS Manajemen Operasional dan Kepemimpinan.",
+    evidence: "SK Jabatan / Penugasan, SOP Unit Kerja, Laporan Kinerja",
+  },
+  {
+    title: "Staf & Praktisi HRD / Keuangan",
+    subtitle: "HRD, Payroll, Akuntansi, Analis Anggaran, Perbankan",
+    image: "/images/worker-hr-finance.jpg",
+    alt: "Profesional HRD dan keuangan meninjau laporan di meja kerja",
+    description:
+      "Pengalaman rekrutmen, evaluasi kinerja karyawan, penyusunan laporan keuangan, anggaran, atau perpajakan diakui pada klaster Manajemen SDM dan Keuangan.",
+    evidence: "Portofolio Rekrutmen, Laporan Keuangan, Brevet / Sertifikat BNSP",
+  },
+  {
+    title: "Wirausahawan & Pemilik UMKM",
+    subtitle: "Pemilik Usaha, Pengelola Toko, Bisnis Digital",
+    image: "/images/worker-entrepreneur.jpg",
+    alt: "Pemilik usaha meninjau data pertumbuhan bisnis pada laptop",
+    description:
+      "Pengalaman membangun dan menjalankan usaha, mulai dari perencanaan bisnis, pemasaran digital, hingga pengelolaan penjualan, dapat diajukan sebagai SKS terapan.",
+    evidence: "NIB / Legalitas Usaha, Business Plan, Laporan Penjualan",
+  },
+  {
+    title: "ASN, TNI / POLRI & Lulusan Diploma",
+    subtitle: "PNS, Personel TNI/POLRI, Pegawai BUMN, Lulusan D1-D3",
+    image: "/images/worker-flexible-study.jpg",
+    alt: "Pekerja mengikuti perkuliahan daring fleksibel sepulang jam kantor",
+    description:
+      "Rekam jejak dinas, diklat teknis maupun kepemimpinan, serta transkrip kuliah D1/D2/D3 dapat diakui atau ditransfer melalui asesmen dan LMS fleksibel.",
+    evidence: "SK Pangkat / Tugas, Sertifikat Diklat, Transkrip Terdahulu",
+  },
+];
+
 const KLASTER_DATA = [
   {
     id: "sdm",
     name: "Manajemen SDM",
-    badge: "Klaster A",
+    code: "Klaster A",
     desc: "Mencakup pengelolaan tenaga kerja, rekrutmen, kompensasi, evaluasi kinerja, kepemimpinan, dan perilaku organisasi.",
     courses: [
-      { kode: "MSDM101", nama: "Manajemen Sumber Daya Manusia", sks: 3, semester: 3, evidence: "Surat tugas/jabatan HRD, SOP kepegawaian, bukti rekrutmen/evaluasi karyawan" },
-      { kode: "MSDM102", nama: "Perilaku Organisasi", sks: 3, semester: 4, evidence: "Surat rekomendasi atasan, bukti kepemimpinan tim kerja, sertifikat workshop leadership" },
-      { kode: "MSDM201", nama: "Pengembangan Karir & Pelatihan", sks: 3, semester: 5, evidence: "Sertifikat trainer/training, modul pelatihan internal kantor, sertifikat BNSP MSDM" },
-      { kode: "MSDM202", nama: "Hubungan Industrial", sks: 3, semester: 6, evidence: "Dokumen PKB/peraturan perusahaan, bukti penanganan mediasi kerja, SK serikat/tim adhoc" },
+      { kode: "MSDM101", nama: "Manajemen Sumber Daya Manusia", sks: 3, semester: 3, evidence: "Surat tugas/jabatan HRD, SOP kepegawaian, bukti rekrutmen atau evaluasi karyawan" },
+      { kode: "MSDM102", nama: "Perilaku Organisasi", sks: 3, semester: 4, evidence: "Surat rekomendasi atasan, bukti kepemimpinan tim, sertifikat pelatihan leadership" },
+      { kode: "MSDM201", nama: "Pengembangan Karir & Pelatihan", sks: 3, semester: 5, evidence: "Sertifikat trainer, modul pelatihan internal kantor, sertifikat BNSP MSDM" },
+      { kode: "MSDM202", nama: "Hubungan Industrial", sks: 3, semester: 6, evidence: "Dokumen peraturan perusahaan/PKB, catatan mediasi kerja, SK tim kerja" },
     ],
   },
   {
     id: "pemasaran",
     name: "Manajemen Pemasaran",
-    badge: "Klaster B",
-    desc: "Mencakup strategi promosi, riset pasar, perilaku konsumen, negosiasi penjualan, dan digital marketing bisnis.",
+    code: "Klaster B",
+    desc: "Mencakup strategi promosi, riset pasar, perilaku konsumen, negosiasi penjualan, dan pemasaran digital.",
     courses: [
-      { kode: "MKT101", nama: "Manajemen Pemasaran", sks: 3, semester: 3, evidence: "Rencana program marketing, portofolio kampanye produk, laporan omset/target penjualan" },
-      { kode: "MKT102", nama: "Riset Pemasaran", sks: 3, semester: 4, evidence: "Laporan analisis kompetitor, kuisioner kepuasan pelanggan, data riset potensi pasar" },
-      { kode: "MKT201", nama: "Pemasaran Digital & E-Commerce", sks: 3, semester: 5, evidence: "Dashboard ads (FB/Google/TikTok), portofolio medsos bisnis, sertifikat digital marketing" },
-      { kode: "MKT202", nama: "Manajemen Penjualan & Distribusi", sks: 3, semester: 6, evidence: "Surat penugasan supervisor sales, bukti distribusi barang, sertifikat negosiasi bisnis" },
+      { kode: "MKT101", nama: "Manajemen Pemasaran", sks: 3, semester: 3, evidence: "Rencana program pemasaran, portofolio kampanye produk, laporan target penjualan" },
+      { kode: "MKT102", nama: "Riset Pemasaran", sks: 3, semester: 4, evidence: "Laporan analisis kompetitor, survei kepuasan pelanggan, data riset pasar" },
+      { kode: "MKT201", nama: "Pemasaran Digital & E-Commerce", sks: 3, semester: 5, evidence: "Laporan kampanye iklan digital, portofolio akun bisnis, sertifikat pemasaran digital" },
+      { kode: "MKT202", nama: "Manajemen Penjualan & Distribusi", sks: 3, semester: 6, evidence: "Surat penugasan supervisor sales, catatan distribusi barang, sertifikat negosiasi" },
     ],
   },
   {
     id: "keuangan",
     name: "Manajemen Keuangan",
-    badge: "Klaster C",
+    code: "Klaster C",
     desc: "Mencakup analisis laporan keuangan, anggaran operasional, perpajakan, investasi, dan perbankan bisnis.",
     courses: [
-      { kode: "KEU101", nama: "Manajemen Keuangan Dasar", sks: 3, semester: 3, evidence: "Buku kas operasional, bukti penyusunan anggaran, surat tugas staf akuntansi/keuangan" },
-      { kode: "KEU102", nama: "Analisis Laporan Keuangan", sks: 3, semester: 4, evidence: "Laporan neraca & laba rugi tahunan yang disusun, sertifikat brevet/akuntansi" },
-      { kode: "KEU201", nama: "Perpajakan Bisnis", sks: 3, semester: 5, evidence: "Bukti lapor SPT tahunan badan/orang pribadi, sertifikat Brevet Pajak A/B" },
-      { kode: "KEU202", nama: "Manajemen Investasi & Pasar Modal", sks: 3, semester: 6, evidence: "Portofolio investasi bisnis, sertifikat WPPE/WMI, analisis kelayakan investasi" },
+      { kode: "KEU101", nama: "Manajemen Keuangan Dasar", sks: 3, semester: 3, evidence: "Buku kas operasional, dokumen penyusunan anggaran, surat tugas staf keuangan" },
+      { kode: "KEU102", nama: "Analisis Laporan Keuangan", sks: 3, semester: 4, evidence: "Laporan neraca dan laba rugi tahunan, sertifikat akuntansi atau brevet" },
+      { kode: "KEU201", nama: "Perpajakan Bisnis", sks: 3, semester: 5, evidence: "Bukti pelaporan SPT tahunan badan atau pribadi, sertifikat Brevet Pajak A/B" },
+      { kode: "KEU202", nama: "Manajemen Investasi & Pasar Modal", sks: 3, semester: 6, evidence: "Analisis kelayakan usaha/investasi, portofolio instrumen keuangan, sertifikat WPPE/WMI" },
     ],
   },
   {
     id: "bisnis",
-    name: "Kewirausahaan & Bisnis",
-    badge: "Klaster D",
-    desc: "Mencakup pendirian usaha, perizinan, model bisnis kanvas, inovasi produk, dan kepemimpinan UMKM/Korporat.",
+    name: "Kewirausahaan & Operasional",
+    code: "Klaster D",
+    desc: "Mencakup pendirian usaha, perizinan, perencanaan model bisnis, manajemen operasional, dan tata kelola UMKM.",
     courses: [
-      { kode: "WIR101", nama: "Kewirausahaan Mandiri", sks: 3, semester: 2, evidence: "NIB (Nomor Induk Berusaha), legalitas usaha/CV/PT, profil bisnis yang sedang berjalan" },
-      { kode: "WIR102", nama: "Perencanaan Bisnis (Business Plan)", sks: 3, semester: 4, evidence: "Dokumen Business Model Canvas (BMC), proposal kemitraan bisnis, investor deck" },
-      { kode: "MAN101", nama: "Pengantar Manajemen & Bisnis", sks: 3, semester: 1, evidence: "Surat keterangan masa kerja minimum 2 tahun, SK pengangkatan manajerial" },
-      { kode: "MAN201", nama: "Manajemen Operasional", sks: 3, semester: 5, evidence: "SOP alur produksi/layanan, sertifikat ISO/manajemen mutu, laporan efisiensi logistik" },
+      { kode: "WIR101", nama: "Kewirausahaan Mandiri", sks: 3, semester: 2, evidence: "NIB (Nomor Induk Berusaha), legalitas usaha CV/PT, profil usaha berjalan" },
+      { kode: "WIR102", nama: "Perencanaan Bisnis", sks: 3, semester: 4, evidence: "Dokumen Business Model Canvas, proposal kemitraan, rencana pengembangan usaha" },
+      { kode: "MAN101", nama: "Pengantar Manajemen & Bisnis", sks: 3, semester: 1, evidence: "Surat keterangan masa kerja minimal 2 tahun, SK pengangkatan jabatan" },
+      { kode: "MAN201", nama: "Manajemen Operasional", sks: 3, semester: 5, evidence: "SOP alur produksi/layanan, sertifikat manajemen mutu, laporan efisiensi kerja" },
     ],
   },
 ];
@@ -59,117 +139,145 @@ const KLASTER_DATA = [
 const FAQS = [
   {
     q: "Apakah ijazah lulusan jalur RPL berbeda dengan jalur kuliah reguler?",
-    a: "Tidak ada perbedaan sama sekali. Lulusan jalur RPL menerima Ijazah resmi Sarjana Manajemen (S.M.) dan transkrip akademik yang sama persis dengan mahasiswa reguler, terdaftar sah di PDDikti Kemendikbudristek.",
+    a: "Tidak berbeda. Lulusan jalur RPL menerima ijazah Sarjana Manajemen (S.M.) dan transkrip akademik yang sama dengan mahasiswa reguler STIMI YAPMI Makassar, serta dilaporkan resmi di PDDikti.",
   },
   {
-    q: "Berapa banyak maksimal SKS yang dapat dikonversikan?",
-    a: "Sesuai regulasi Permendikbudristek No. 41 Tahun 2021, Anda dapat mengklaim hingga maksimal 100 SKS (sekitar 70% dari total 144 SKS sarjana). Sisanya diselesaikan melalui perkuliahan terarah di STIMI YAPMI.",
+    q: "Berapa maksimal SKS yang dapat dikonversikan?",
+    a: "Berdasarkan Permendikbudristek No. 41 Tahun 2021, pengakuan pengalaman kerja atau transfer kredit dapat mencapai maksimal 100 SKS dari total 144 SKS program sarjana. Sisa mata kuliah diselesaikan secara terarah.",
   },
   {
-    q: "Bagaimana jika saya tidak memiliki sertifikat pelatihan formal atau bukti kerja lama tercecer?",
-    a: "Inilah keunggulan utama REKSA STIMI! Platform kami menyediakan modul pembelajaran mandiri singkat per klaster yang diakhiri kuis kelulusan. Setelah lulus, sistem otomatis menerbitkan Sertifikat Kelulusan Resmi STIMI yang sah diakui asesor sebagai bukti pemenuhan SKS Anda.",
+    q: "Bagaimana jika sertifikat pelatihan atau bukti kerja lama sudah hilang?",
+    a: "Di REKSA STIMI tersedia modul pembelajaran mandiri per klaster lengkap dengan video materi dan kuis evaluasi. Peserta yang lulus kuis akan memperoleh Sertifikat Kompetensi STIMI yang sah digunakan dalam pengajuan konversi SKS.",
   },
   {
-    q: "Berapa lama proses asesmen hingga SK Konversi terbit?",
-    a: "Proses asesmen di REKSA berjalan sangat efisien. Rata-rata berkas selesai dinilai asesor dalam 3–7 hari kerja sejak dokumen evaluasi diri F03 diajukan secara lengkap.",
+    q: "Berapa lama proses penilaian hingga SK Konversi terbit?",
+    a: "Setelah dokumen evaluasi diri F03 diajukan lengkap, rata-rata penilaian oleh tim asesor berlangsung 3 sampai 7 hari kerja hingga dibahas dalam rapat pleno.",
   },
   {
-    q: "Bagaimana jika saya merasa nilai konversi mata kuliah kurang sesuai?",
-    a: "REKSA STIMI menjamin transparansi dengan mekanisme SANGGAHAN RESMI. Mahasiswa berhak mengajukan sanggahan dan bukti tambahan sebelum Berita Acara Pleno dan SK Final ditetapkan.",
+    q: "Apakah mahasiswa bisa mengajukan sanggahan bila hasil konversi dirasa kurang sesuai?",
+    a: "Ya. Sebelum Berita Acara Pleno dan SK Final ditetapkan, mahasiswa memiliki hak untuk mengajukan sanggahan disertai bukti pendukung tambahan langsung melalui portal.",
   },
 ];
 
 export function PublicLandingClient() {
   const [activeKlaster, setActiveKlaster] = useState("sdm");
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocKey | null>(null);
 
   const selectedKlaster = KLASTER_DATA.find((k) => k.id === activeKlaster) || KLASTER_DATA[0];
+  const selectedLegalDoc = activeLegalDoc ? LEGAL_DOCS[activeLegalDoc] : null;
+
+  useEffect(() => {
+    if (!activeLegalDoc) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveLegalDoc(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeLegalDoc]);
 
   return (
-    <div style={{ minHeight: "100vh", backgroundColor: "var(--md-surface)", color: "var(--md-on-surface)", transition: "background-color 0.2s ease" }}>
-      {/* ─── 1. TOP NAVBAR ─── */}
+    <div
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "var(--md-surface)",
+        color: "var(--md-on-surface)",
+        transition: "background-color 0.2s ease, color 0.2s ease",
+      }}
+    >
+      {/* Top Institutional Bar (Desktop) */}
+      <div
+        className="hidden border-b text-[12px] md:block"
+        style={{
+          backgroundColor: "#062b66",
+          borderColor: "rgba(255,255,255,0.12)",
+          color: "#dbeafe",
+        }}
+      >
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between px-5 py-2">
+          <div className="flex items-center gap-4">
+            <span>Sekolah Tinggi Ilmu Manajemen Indonesia (STIMI) YAPMI Makassar</span>
+            <span aria-hidden="true" className="opacity-40">|</span>
+            <span>Jl. Perintis Kemerdekaan KM. 9, Tamalanrea</span>
+          </div>
+          <div className="flex items-center gap-4 font-semibold">
+            <span>Akreditasi BAN-PT Baik Sekali</span>
+            <span aria-hidden="true" className="opacity-40">|</span>
+            <Link href="/verify/dokumen/cek" className="text-white hover:underline">
+              Verifikasi Keaslian SK
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Header */}
       <header
         style={{
           position: "sticky",
           top: 0,
           zIndex: 50,
-          backgroundColor: "var(--sidebar-bg)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          borderBottom: "1px solid var(--sidebar-border)",
-          boxShadow: "0 4px 20px rgba(0,0,0,0.04)",
+          backgroundColor: "var(--header-bg)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+          borderBottom: "1px solid var(--md-outline-variant)",
         }}
       >
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 20px", height: 72, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
-          {/* Brand */}
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: 14, textDecoration: "none" }}>
+        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-3.5 sm:h-[74px] sm:gap-4 sm:px-5">
+          <Link href="/" className="flex min-w-0 items-center gap-2 no-underline sm:gap-3">
             <div
-              style={{
-                width: 48,
-                height: 48,
-                borderRadius: 14,
-                background: "#fff",
-                border: "1.5px solid var(--md-outline-variant)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                overflow: "hidden",
-                boxShadow: "0 4px 14px var(--theme-glow)",
-                flexShrink: 0,
-              }}
+              className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1 sm:h-11 sm:w-11"
+              style={{ border: "1px solid var(--md-outline-variant)" }}
             >
-              <img src="/icon-logo-reksa.png" alt="Logo REKSA" style={{ width: 42, height: 42, objectFit: "contain" }} />
+              <img src="/logo_stimi.png" alt="Logo STIMI YAPMI Makassar" width={40} height={40} className="h-full w-full object-contain" />
             </div>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-              <span style={{ fontSize: 25, fontWeight: 900, color: "var(--md-primary)", letterSpacing: "-0.03em" }}>
-                REKSA
-              </span>
-              <span style={{ fontSize: 25, fontWeight: 900, color: "var(--md-on-surface)", letterSpacing: "-0.03em" }}>
-                STIMI
-              </span>
+            <div
+              className="hidden h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1 sm:flex sm:h-11 sm:w-11"
+              style={{ border: "1px solid var(--md-outline-variant)" }}
+            >
+              <img src="/icon-logo-reksa.png" alt="Logo REKSA STIMI" width={40} height={40} className="h-full w-full object-contain" />
+            </div>
+            <div className="min-w-0 leading-tight">
+              <div className="flex items-baseline gap-1 text-[14.5px] font-extrabold tracking-tight whitespace-nowrap sm:gap-1.5 sm:text-[19px]">
+                <span style={{ color: "var(--md-primary)" }}>REKSA</span>
+                <span style={{ color: "var(--md-on-surface)" }}>STIMI</span>
+              </div>
+              <div className="truncate text-[9.5px] font-semibold sm:text-[11px]" style={{ color: "var(--md-on-surface-variant)" }}>
+                RPL S1 Manajemen
+              </div>
             </div>
           </Link>
 
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-6 lg:flex">
+            {[
+              { href: "#profil-pekerja", label: "Peserta RPL" },
+              { href: "#kampus-rpl", label: "Jalur Pengakuan" },
+              { href: "#alur", label: "Alur Proses" },
+              { href: "#katalog-klaster", label: "Klaster Mata Kuliah" },
+              { href: "#legalitas-faq", label: "Legalitas & FAQ" },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="py-2 text-[13.5px] font-semibold transition-colors hover:underline"
+                style={{ color: "var(--md-on-surface-variant)" }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
-
-          {/* Right Action: Theme Switcher & Auth Buttons */}
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <ThemeSelector />
 
             <Link
-              href="/verify/dokumen/cek"
-              title="Cek Keaslian SK & Sertifikat via QR Code"
-              className="hidden sm:inline-flex"
-              style={{
-                padding: "8px 14px",
-                borderRadius: 999,
-                border: "1px solid var(--md-outline)",
-                background: "var(--md-surface-1)",
-                color: "var(--md-on-surface)",
-                fontSize: 12.5,
-                fontWeight: 700,
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-              }}
-            >
-              <span>🔍</span>
-              <span>Cek SK</span>
-            </Link>
-
-            <Link
               href="/login"
+              className="inline-flex min-h-[38px] items-center rounded-lg px-2.5 text-[12px] font-bold whitespace-nowrap transition-colors sm:min-h-[40px] sm:px-4 sm:text-[13px]"
               style={{
-                padding: "8px 18px",
-                borderRadius: 999,
                 border: "1.5px solid var(--md-primary)",
-                background: "transparent",
                 color: "var(--md-primary)",
-                fontSize: 13,
-                fontWeight: 700,
-                textDecoration: "none",
-                transition: "all 0.18s ease",
+                backgroundColor: "transparent",
               }}
             >
               Masuk
@@ -177,17 +285,10 @@ export function PublicLandingClient() {
 
             <Link
               href="/register"
+              className="inline-flex min-h-[38px] items-center rounded-lg px-3 text-[12px] font-bold whitespace-nowrap transition-opacity hover:opacity-90 sm:min-h-[40px] sm:px-4 sm:text-[13px]"
               style={{
-                padding: "9px 20px",
-                borderRadius: 999,
-                border: "none",
-                background: "var(--md-primary)",
+                backgroundColor: "var(--md-primary)",
                 color: "var(--md-on-primary)",
-                fontSize: 13,
-                fontWeight: 700,
-                textDecoration: "none",
-                boxShadow: "0 4px 14px var(--theme-glow)",
-                transition: "all 0.18s ease",
               }}
             >
               Daftar RPL
@@ -196,616 +297,918 @@ export function PublicLandingClient() {
         </div>
       </header>
 
-      {/* ─── 2. HERO SECTION (FULL SCREEN / ABOVE THE FOLD) ─── */}
-      <section
-        style={{
-          minHeight: "calc(100vh - 72px)",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          padding: "clamp(60px, 8vh, 120px) 20px clamp(80px, 10vh, 140px)",
-          maxWidth: 1280,
-          margin: "0 auto",
-          textAlign: "center",
-          position: "relative",
-          boxSizing: "border-box",
-        }}
-      >
-        {/* Glow ambient background element */}
-        <div
-          style={{
-            position: "absolute",
-            top: "10%",
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: "70%",
-            height: "70%",
-            background: "radial-gradient(ellipse at center, var(--theme-glow) 0%, transparent 70%)",
-            filter: "blur(80px)",
-            pointerEvents: "none",
-            zIndex: 0,
-          }}
-        />
+      <main>
+        {/* Hero Section */}
+        <section className="mx-auto max-w-[1280px] px-4 pt-9 pb-12 sm:px-5 lg:pt-12 lg:pb-14">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+            <div className="flex flex-col justify-between lg:col-span-6">
+              <div>
+                <h1
+                  className="mb-4 font-extrabold tracking-tight"
+                  style={{
+                    fontSize: "clamp(30px, 3.8vw, 46px)",
+                    lineHeight: 1.14,
+                    color: "var(--md-on-surface)",
+                  }}
+                >
+                  Konversi Pengalaman Kerja Menjadi Gelar{" "}
+                  <span style={{ color: "var(--md-primary)" }}>Sarjana Manajemen (S1)</span>
+                </h1>
 
-        <div style={{ position: "relative", zIndex: 1, width: "100%" }}>
-          {/* Main Title */}
-          <h1
-            style={{
-              fontSize: "clamp(36px, 6vw, 64px)",
-              fontWeight: 900,
-              lineHeight: 1.15,
-              letterSpacing: "-0.03em",
-              maxWidth: 1040,
-              margin: "0 auto 24px",
-              color: "var(--md-on-surface)",
-            }}
-          >
-            Ubah Pengalaman Kerja Menjadi Gelar{" "}
-            <span style={{ color: "var(--md-primary)", textDecoration: "underline", textDecorationColor: "var(--theme-ring)", textUnderlineOffset: 10 }}>
-              Sarjana Manajemen (S1)
-            </span>
-          </h1>
+                <p
+                  className="mb-6 text-[15.5px] leading-relaxed sm:text-[16px]"
+                  style={{ color: "var(--md-on-surface-variant)" }}
+                >
+                  Program resmi <strong>S1 Manajemen Jalur RPL Tipe A</strong> di{" "}
+                  <strong>STIMI YAPMI Makassar</strong> melalui sistem <strong>REKSA STIMI</strong>. Pengalaman kerja di
+                  bidang operasional, SDM, pemasaran, keuangan, wirausaha UMKM, hingga pengabdian ASN dan TNI/POLRI dapat
+                  dinilai menjadi <strong style={{ color: "var(--md-on-surface)" }}>hingga 100 SKS sah</strong> yang
+                  terdaftar di PDDikti.
+                </p>
 
-          {/* Subtitle */}
-          <p
-            style={{
-              fontSize: "clamp(17px, 2.2vw, 21px)",
-              color: "var(--md-on-surface-variant)",
-              maxWidth: 860,
-              margin: "0 auto 44px",
-              lineHeight: 1.65,
-            }}
-          >
-            Platform <strong>REKSA STIMI</strong> (<strong>Rekognisi Evaluasi dan Konversi Akademik STIMI</strong>) membantu pekerja profesional, wirausahawan, ASN (Aparatur Sipil Negara), anggota POLRI, prajurit TNI, praktisi manajerial (supervisor, manajer operasional, kepala cabang/ruangan), hingga lulusan diploma mengonversikan jam terbang kerja, kepemimpinan tim, portofolio proyek, serta sertifikasi keahlian menjadi <strong>hingga 100 SKS resmi</strong>. Kuliah lebih cepat, hemat, dan sah diakui PDDikti.
-          </p>
+                <div className="mb-7 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <Link
+                    href="/register"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg px-3 py-2.5 text-center text-[13.5px] font-bold whitespace-nowrap transition-opacity hover:opacity-90"
+                    style={{
+                      backgroundColor: "var(--md-primary)",
+                      color: "var(--md-on-primary)",
+                    }}
+                  >
+                    Daftar Akun RPL
+                  </Link>
 
-          {/* CTAs */}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 16, flexWrap: "wrap", marginBottom: 64 }}>
-            <Link
-              href="/register"
-              style={{
-                padding: "18px 42px",
-                borderRadius: 999,
-                background: "var(--md-primary)",
-                color: "var(--md-on-primary)",
-                fontSize: 16.5,
-                fontWeight: 800,
-                textDecoration: "none",
-                boxShadow: "0 10px 30px var(--theme-glow)",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 12,
-                transition: "transform 0.15s ease",
-              }}
-            >
-              <span>Daftar Akun RPL Sekarang</span>
-              <span>→</span>
-            </Link>
+                  <a
+                    href="https://wa.me/628998701617?text=Halo%20Panitia%20RPL%20STIMI%20YAPMI,%20saya%20ingin%20konsultasi%20jalur%20RPL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-center text-[13.5px] font-bold whitespace-nowrap transition-colors"
+                    style={{
+                      backgroundColor: "var(--md-surface-1)",
+                      color: "var(--md-on-surface)",
+                      border: "1px solid var(--md-outline)",
+                    }}
+                  >
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--md-primary)" }}>
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                    <span>Konsultasi Tim PMB</span>
+                  </a>
 
-            <a
-              href="#katalog-klaster"
-              style={{
-                padding: "18px 34px",
-                borderRadius: 999,
-                border: "1.5px solid var(--md-outline)",
-                background: "var(--md-surface-1)",
-                color: "var(--md-on-surface)",
-                fontSize: 15.5,
-                fontWeight: 700,
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 10,
-                boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
-              }}
-            >
-              <span>Telusuri Mata Kuliah RPL</span>
-              <span>↓</span>
-            </a>
-          </div>
+                  <a
+                    href="#katalog-klaster"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg px-3 py-2.5 text-center text-[13.5px] font-bold whitespace-nowrap transition-colors"
+                    style={{
+                      backgroundColor: "var(--md-primary-container)",
+                      color: "var(--md-on-primary-container)",
+                      border: "1px solid var(--md-outline)",
+                    }}
+                  >
+                    Telusuri Mata Kuliah
+                  </a>
+                </div>
+              </div>
 
-          {/* Quick Metrics */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: 20,
-              maxWidth: 1040,
-              margin: "0 auto",
-            }}
-          >
-            {[
-              { val: "Maks. 100 SKS", label: "Dapat Diakui & Dikonversi", icon: "⚡" },
-              { val: "1 - 2 Tahun", label: "Masa Tempuh S1 Lulus", icon: "🎓" },
-              { val: "Hemat 70%", label: "Waktu & Biaya Kuliah", icon: "💰" },
-              { val: "100% Legal", label: "SK Resmi & Terdaftar PDDikti", icon: "📜" },
-            ].map((stat, i) => (
               <div
-                key={i}
+                className="grid grid-cols-3 gap-3 rounded-xl p-4 sm:gap-5"
                 style={{
-                  padding: "26px 20px",
-                  borderRadius: 22,
                   backgroundColor: "var(--md-surface-1)",
-                  border: "1.5px solid var(--md-outline-variant)",
-                  boxShadow: "var(--md-shadow-1)",
-                  textAlign: "center",
+                  border: "1px solid var(--md-outline-variant)",
                 }}
               >
-                <div style={{ fontSize: 30, marginBottom: 8 }}>{stat.icon}</div>
-                <div style={{ fontSize: 22, fontWeight: 900, color: "var(--md-primary)", letterSpacing: "-0.02em", marginBottom: 4 }}>{stat.val}</div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>{stat.label}</div>
+                <div>
+                  <div className="text-[20px] font-extrabold tabular-nums sm:text-[23px]" style={{ color: "var(--md-primary)" }}>
+                    100 SKS
+                  </div>
+                  <div className="text-[12px] font-medium" style={{ color: "var(--md-on-surface-variant)" }}>
+                    Batas Maksimal Konversi
+                  </div>
+                </div>
+                <div style={{ borderLeft: "1px solid var(--md-outline-variant)", paddingLeft: 14 }}>
+                  <div className="text-[20px] font-extrabold tabular-nums sm:text-[23px]" style={{ color: "var(--md-primary)" }}>
+                    1-2 Thn
+                  </div>
+                  <div className="text-[12px] font-medium" style={{ color: "var(--md-on-surface-variant)" }}>
+                    Estimasi Penyelesaian S1
+                  </div>
+                </div>
+                <div style={{ borderLeft: "1px solid var(--md-outline-variant)", paddingLeft: 14 }}>
+                  <div className="text-[20px] font-extrabold sm:text-[23px]" style={{ color: "var(--md-primary)" }}>
+                    Baik Sekali
+                  </div>
+                  <div className="text-[12px] font-medium" style={{ color: "var(--md-on-surface-variant)" }}>
+                    Akreditasi BAN-PT S1
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Clean Unobstructed Management Photo + Campus Dock */}
+            <div className="flex flex-col lg:col-span-6">
+              <div
+                className="flex h-full flex-col overflow-hidden rounded-xl"
+                style={{
+                  border: "1px solid var(--md-outline)",
+                  backgroundColor: "var(--md-surface-1)",
+                  boxShadow: "var(--md-shadow-2)",
+                }}
+              >
+                <div className="aspect-[16/10] w-full flex-1 overflow-hidden lg:aspect-auto lg:min-h-[260px]">
+                  <img
+                    src="/images/hero-management-team.jpg"
+                    alt="Tim manajemen perusahaan berdiskusi strategi kerja di kantor"
+                    width={1280}
+                    height={800}
+                    fetchPriority="high"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+                <div
+                  className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
+                  style={{ borderTop: "1px solid var(--md-outline-variant)" }}
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <img
+                      src="/images/campus-stimi-yapmi.jpg"
+                      alt="Gedung dan halaman kampus STIMI YAPMI Makassar"
+                      width={80}
+                      height={56}
+                      loading="lazy"
+                      className="h-12 w-18 shrink-0 rounded-md object-cover"
+                    />
+                    <div className="min-w-0">
+                      <div className="truncate text-[13.5px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
+                        STIMI YAPMI Makassar
+                      </div>
+                      <div className="text-[12px]" style={{ color: "var(--md-on-surface-variant)" }}>
+                        Kuliah S1 Manajemen (SDM, Pemasaran, Keuangan, Operasional) tanpa meninggalkan pekerjaan
+                      </div>
+                    </div>
+                  </div>
+                  <a
+                    href="#kampus-rpl"
+                    className="inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-lg px-3 py-1.5 text-[12px] font-bold"
+                    style={{
+                      backgroundColor: "var(--md-primary-container)",
+                      color: "var(--md-on-primary-container)",
+                    }}
+                  >
+                    Info Kampus
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Institutional Navy Band */}
+        <section
+          aria-label="Akreditasi dan Legalitas Institusi"
+          style={{
+            backgroundColor: "#062b66",
+            color: "#ffffff",
+          }}
+        >
+          <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-2 sm:px-5 lg:grid-cols-4">
+            {[
+              {
+                title: "Akreditasi BAN-PT \"Baik Sekali\"",
+                sub: "Institusi dan Program Studi S1 Manajemen",
+              },
+              {
+                title: "Berdiri Sejak 1968",
+                sub: "Resmi STIMI YAPMI via SK Mendikbud No. 220/1986",
+              },
+              {
+                title: "Permendikbudristek No. 41/2021",
+                sub: "Dasar hukum resmi penyelenggaraan RPL Tipe A",
+              },
+              {
+                title: "Terdaftar PDDikti & SIERRA",
+                sub: "Ijazah S.M. sah dan setara dengan kelas reguler",
+              },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="pl-4"
+                style={{ borderLeft: "2px solid rgba(96, 165, 250, 0.55)" }}
+              >
+                <div className="text-[14.5px] font-extrabold text-white">{item.title}</div>
+                <div className="mt-1 text-[12.5px] text-blue-100/90">{item.sub}</div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── 3. APA ITU REKSA & RPL TIPE A ─── */}
-      <section id="apa-itu-rpl" style={{ padding: "80px 20px", maxWidth: 1160, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 50 }}>
-          <h2 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 800, letterSpacing: "-0.02em" }}>
-            Apa itu REKSA & Jalur RPL Tipe A STIMI YAPMI?
-          </h2>
-          <p style={{ fontSize: "clamp(16px, 1.8vw, 18px)", color: "var(--md-on-surface-variant)", maxWidth: 880, margin: "16px auto 0", lineHeight: 1.75 }}>
-            <strong>REKSA STIMI</strong> merupakan singkatan dari <strong>Rekognisi Evaluasi dan Konversi Akademik STIMI</strong> — sistem informasi dan platform terpadu STIMI YAPMI Makassar yang memfasilitasi pengakuan capaian pembelajaran masa lampau (RPL Tipe A) menjadi perolehan Satuan Kredit Semester (SKS) resmi program Sarjana Manajemen (S1).
-          </p>
-
-        </div>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 24 }}>
-          {/* Card 1: Perolehan Pengalaman Kerja */}
-          <div style={{ padding: 32, borderRadius: 24, backgroundColor: "var(--md-surface-1)", border: "1.5px solid var(--md-outline-variant)", boxShadow: "var(--md-shadow-1)" }}>
-            <div style={{ width: 50, height: 50, borderRadius: 14, background: "var(--md-primary-container)", color: "var(--md-primary)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, marginBottom: 20 }}>
-              💼
+        {/* Worker Profiles Section */}
+        <section id="profil-pekerja" className="mx-auto max-w-[1280px] px-4 py-14 sm:px-5 lg:py-18">
+          <div className="mb-8 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div className="max-w-[660px]">
+              <h2 className="text-[26px] font-extrabold tracking-tight sm:text-[32px]" style={{ lineHeight: 1.2 }}>
+                Siapa yang Dapat Mengikuti Program RPL Manajemen?
+              </h2>
             </div>
-            <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 12, color: "var(--md-on-surface)" }}>
-              Jalur Perolehan SKS (Pengalaman Kerja)
-            </h3>
-            <p style={{ fontSize: 14.5, color: "var(--md-on-surface-variant)", lineHeight: 1.6, marginBottom: 16 }}>
-              Diperuntukkan bagi pekerja profesional, wirausahawan, ASN/PNS, anggota POLRI, prajurit TNI, serta praktisi manajerial (supervisor, manajer operasional, kepala cabang/unit) dengan jam terbang kerja minimal 2–3 tahun. Pengalaman kepemimpinan, koordinasi tugas, pengelolaan anggaran, dan administrasi diajukan untuk dinilai asesor menjadi SKS resmi Sarjana Manajemen (S1).
+            <p className="max-w-[440px] text-[14.5px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+              Pengalaman memimpin tim, mengelola usaha, administrasi instansi, dan operasional kantor dapat dinilai oleh asesor menjadi kredit akademik resmi.
             </p>
-            <ul style={{ fontSize: 13.5, color: "var(--md-on-surface)", paddingLeft: 20, lineHeight: 1.8 }}>
-              <li>SK Jabatan / Pangkat / Penugasan (ASN, POLRI, TNI, Karyawan)</li>
-              <li>Surat keterangan kerja, portofolio proyek & laporan manajerial</li>
-              <li>Sertifikasi profesi, diklat kepemimpinan, atau pelatihan teknis</li>
-              <li>Legalitas usaha (NIB/CV/PT) bagi wirausahawan & pelaku UMKM</li>
-            </ul>
           </div>
 
-          {/* Card 2: Transfer Kredit Akademik */}
-          <div style={{ padding: 32, borderRadius: 24, backgroundColor: "var(--md-surface-1)", border: "1.5px solid var(--md-outline-variant)", boxShadow: "var(--md-shadow-1)" }}>
-            <div style={{ width: 50, height: 50, borderRadius: 14, background: "var(--md-primary-container)", color: "var(--md-primary)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, marginBottom: 20 }}>
-              📜
-            </div>
-            <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 12, color: "var(--md-on-surface)" }}>
-              Jalur Transfer SKS (Kuliah Terdahulu)
-            </h3>
-            <p style={{ fontSize: 14.5, color: "var(--md-on-surface-variant)", lineHeight: 1.6, marginBottom: 16 }}>
-              Bagi lulusan D1, D2, D3, atau mahasiswa pindahan dari perguruan tinggi lain yang belum sempat menyelesaikan sarjana. Mata kuliah yang pernah diambil dapat ditransfer secara sah.
-            </p>
-            <ul style={{ fontSize: 13.5, color: "var(--md-on-surface)", paddingLeft: 20, lineHeight: 1.8 }}>
-              <li>Ijazah dan transkrip nilai resmi dari kampus asal</li>
-              <li>Silabus / deskripsi mata kuliah terdahulu</li>
-              <li>Status akreditasi program studi terdahulu</li>
-            </ul>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {WORKER_PROFILES.map((profile, idx) => (
+              <article
+                key={idx}
+                className="flex flex-col overflow-hidden rounded-xl"
+                style={{
+                  backgroundColor: "var(--md-surface-1)",
+                  border: "1px solid var(--md-outline-variant)",
+                  boxShadow: "var(--md-shadow-1)",
+                }}
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden">
+                  <img
+                    src={profile.image}
+                    alt={profile.alt}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="mb-1 text-[12px] font-semibold" style={{ color: "var(--md-primary)" }}>
+                    {profile.subtitle}
+                  </div>
+                  <h3 className="mb-2 text-[17px] font-extrabold leading-snug" style={{ color: "var(--md-on-surface)" }}>
+                    {profile.title}
+                  </h3>
+                  <p className="mb-4 text-[13.5px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+                    {profile.description}
+                  </p>
+                  <div
+                    className="mt-auto pt-3 text-[12px]"
+                    style={{ borderTop: "1px solid var(--md-outline-variant)" }}
+                  >
+                    <span className="font-bold" style={{ color: "var(--md-on-surface)" }}>
+                      Bukti umum:{" "}
+                    </span>
+                    <span style={{ color: "var(--md-on-surface-variant)" }}>{profile.evidence}</span>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── 4. ALUR REKOGNISI 5 LANGKAH ─── */}
-      <section id="alur" style={{ padding: "80px 20px", backgroundColor: "var(--md-surface-2)" }}>
-        <div style={{ maxWidth: 1160, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: 50 }}>
-            <h2 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 800, letterSpacing: "-0.02em" }}>
-              Alur 5 Langkah Menuju Sarjana RPL
+        {/* Campus Spotlight & 2 Pathways */}
+        <section
+          id="kampus-rpl"
+          className="py-14 lg:py-18"
+          style={{
+            backgroundColor: "var(--md-surface-2)",
+            borderTop: "1px solid var(--md-outline-variant)",
+            borderBottom: "1px solid var(--md-outline-variant)",
+          }}
+        >
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-5">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+              <div className="flex flex-col lg:col-span-5">
+                <div
+                  className="flex h-full flex-col overflow-hidden rounded-xl"
+                  style={{
+                    backgroundColor: "var(--md-surface-1)",
+                    border: "1px solid var(--md-outline-variant)",
+                  }}
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden">
+                    <img
+                      src="/images/campus-stimi-yapmi.jpg"
+                      alt="Kampus STIMI YAPMI Makassar dan mahasiswa berjas almamater biru"
+                      width={1280}
+                      height={720}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <h3 className="mb-2 text-[18.5px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
+                        Kampus STIMI YAPMI Makassar
+                      </h3>
+                      <p className="mb-4 text-[13.5px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+                        Berlokasi di <strong>Jl. Perintis Kemerdekaan KM. 9, Tamalanrea, Kota Makassar</strong>. Berakar dari APP (1968), STIMI YAPMI menyelenggarakan pendidikan tinggi manajemen dengan dukungan ruang kuliah ber-AC, perpustakaan digital, portal akademik SIAM, dan LMS REKSA.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {["Program S1 Manajemen (S.M.)", "Terdaftar PDDikti", "Asesor Resmi Ber-SK"].map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md px-2.5 py-1 text-[11.5px] font-semibold"
+                          style={{
+                            backgroundColor: "var(--md-surface-2)",
+                            color: "var(--md-on-surface)",
+                            border: "1px solid var(--md-outline-variant)",
+                          }}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between gap-5 lg:col-span-7">
+                <div>
+                  <h2 className="mb-3 text-[26px] font-extrabold tracking-tight sm:text-[32px]" style={{ lineHeight: 1.2 }}>
+                    Dua Jalur Pengakuan SKS di REKSA STIMI
+                  </h2>
+                  <p className="mb-5 text-[14.5px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+                    REKSA (Rekognisi Evaluasi dan Konversi Akademik) memfasilitasi penyetaraan capaian pembelajaran masa lampau sesuai latar belakang calon mahasiswa:
+                  </p>
+
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <div
+                      className="rounded-xl p-5"
+                      style={{
+                        backgroundColor: "var(--md-surface-1)",
+                        border: "1px solid var(--md-outline-variant)",
+                      }}
+                    >
+                      <h3 className="mb-2 text-[16.5px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
+                        1. Jalur Perolehan SKS (Pengalaman Kerja)
+                      </h3>
+                      <p className="mb-3 text-[13.5px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+                        Ditujukan bagi pekerja profesional, manajer, wirausahawan, ASN, POLRI, dan TNI dengan pengalaman kerja minimal 2-3 tahun.
+                      </p>
+                      <ul className="space-y-1.5 pl-4 text-[13px]" style={{ color: "var(--md-on-surface)", listStyleType: "disc" }}>
+                        <li>SK jabatan, surat keterangan kerja, dan portofolio proyek</li>
+                        <li>Sertifikat profesi, diklat, atau pelatihan teknis</li>
+                        <li>Legalitas usaha (NIB/CV/PT) bagi wirausahawan</li>
+                      </ul>
+                    </div>
+
+                    <div
+                      className="rounded-xl p-5"
+                      style={{
+                        backgroundColor: "var(--md-surface-1)",
+                        border: "1px solid var(--md-outline-variant)",
+                      }}
+                    >
+                      <h3 className="mb-2 text-[16.5px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
+                        2. Jalur Transfer SKS (Kuliah Terdahulu)
+                      </h3>
+                      <p className="mb-3 text-[13.5px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+                        Ditujukan bagi lulusan D1, D2, D3, atau mahasiswa pindahan dari perguruan tinggi lain yang ingin melanjutkan ke S1 Manajemen.
+                      </p>
+                      <ul className="space-y-1.5 pl-4 text-[13px]" style={{ color: "var(--md-on-surface)", listStyleType: "disc" }}>
+                        <li>Ijazah dan transkrip nilai resmi kampus asal</li>
+                        <li>Surat keterangan pindah atau riwayat PDDikti</li>
+                        <li>Silabus atau deskripsi mata kuliah terdahulu</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Official Accreditation & RPL Document Buttons */}
+                <div
+                  className="rounded-xl p-4"
+                  style={{
+                    backgroundColor: "var(--md-surface-1)",
+                    border: "1px solid var(--md-outline-variant)",
+                  }}
+                >
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[13px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
+                      Dokumen Legalitas &amp; Akreditasi STIMI YAPMI
+                    </span>
+                    <span className="text-[12px]" style={{ color: "var(--md-on-surface-variant)" }}>
+                      Klik untuk melihat rincian &amp; tautan verifikasi resmi
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    {(["rpl", "prodi", "pts"] as LegalDocKey[]).map((key) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setActiveLegalDoc(key)}
+                        className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-bold whitespace-nowrap transition-colors"
+                        style={{
+                          backgroundColor: "var(--md-surface-2)",
+                          color: "var(--md-primary)",
+                          border: "1px solid var(--md-outline)",
+                        }}
+                      >
+                        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                          <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                        <span>{LEGAL_DOCS[key].label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5-Step Process (Structured Ordered Steps) */}
+        <section id="alur" className="mx-auto max-w-[1280px] px-4 py-14 sm:px-5 lg:py-16">
+          <div className="mb-8 max-w-[960px]">
+            <h2 className="text-[26px] font-extrabold tracking-tight sm:text-[32px]">
+              Tahapan Pendaftaran hingga Terbit SK Konversi
             </h2>
-            <p style={{ fontSize: 16, color: "var(--md-on-surface-variant)", maxWidth: 680, margin: "14px auto 0" }}>
-              Seluruh tahapan dikawal di dalam sistem REKSA STIMI secara transparan dari awal hingga kelulusan.
+            <p className="mt-2 max-w-[740px] text-[14.5px]" style={{ color: "var(--md-on-surface-variant)" }}>
+              Seluruh proses dipantau melalui akun masing-masing pendaftar hingga penetapan hasil oleh tim asesor dan pimpinan akademik.
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
+          <ol
+            className="grid grid-cols-1 gap-0 overflow-hidden rounded-xl sm:grid-cols-2 lg:grid-cols-5"
+            style={{
+              backgroundColor: "var(--md-surface-1)",
+              border: "1px solid var(--md-outline-variant)",
+            }}
+          >
             {[
               {
                 step: "01",
-                title: "Daftar Ringan & Bayar",
-                desc: "Isi data dasar (Nama, WA, Prodi) dalam 1 menit, lalu kirimkan bukti bayar pendaftaran. Sambil menunggu verifikasi, nikmati teaser materi.",
+                title: "Daftar & Konfirmasi",
+                desc: "Buat akun pendaftar, unggah bukti biaya pendaftaran, dan akses materi pengantar.",
               },
               {
                 step: "02",
-                title: "LMS Kursus Singkat",
-                desc: "Tonton video materi ringkas per klaster dan selesaikan kuis mandiri untuk meraih Sertifikat Kelulusan Resmi STIMI sebagai pemenuh SKS.",
+                title: "Modul LMS Klaster",
+                desc: "Pelajari materi video ringkas dan kerjakan kuis untuk memperoleh sertifikat kelulusan STIMI.",
               },
               {
                 step: "03",
                 title: "Evaluasi Diri F03",
-                desc: "Klaim mata kuliah per klaster menggunakan sertifikat REKSA atau portofolio kerja. Asesor resmi ber-SK akan memeriksa bukti Anda (VATM).",
+                desc: "Ajukan klaim mata kuliah beserta bukti kerja atau sertifikat REKSA untuk dinilai asesor.",
               },
               {
                 step: "04",
-                title: "Pleno & SK Hasil Konversi",
-                desc: "Hasil asesmen diplenokan. Terbit SK Hasil RPL dan Transkrip Konversi resmi. Tersedia fitur sanggahan jika ada nilai yang belum pas.",
+                title: "Pleno & SK Konversi",
+                desc: "Hasil asesmen diplenokan menjadi SK Hasil RPL. Mahasiswa berhak mengajukan sanggahan bila perlu.",
               },
               {
                 step: "05",
                 title: "Kuliah Sisa & Wisuda",
-                desc: "Anda hanya perlu mengambil sisa mata kuliah yang belum terpenuhi, menyelesaikan skripsi/tugas akhir, dan diwisuda Sarjana Manajemen (S.M.).",
+                desc: "Selesaikan sisa mata kuliah dan tugas akhir hingga diwisuda sebagai Sarjana Manajemen (S.M.).",
               },
-            ].map((st, i) => (
-              <div
-                key={i}
+            ].map((st, index) => (
+              <li
+                key={st.step}
+                className="flex flex-col p-5"
                 style={{
-                  padding: "24px 20px",
-                  borderRadius: 20,
-                  backgroundColor: "var(--md-surface-1)",
-                  border: "1px solid var(--md-outline-variant)",
-                  boxShadow: "var(--md-shadow-1)",
-                  position: "relative",
-                  display: "flex",
-                  flexDirection: "column",
+                  borderBottom: "1px solid var(--md-outline-variant)",
+                  borderRight: index < 4 ? "1px solid var(--md-outline-variant)" : "none",
                 }}
               >
-                <div
-                  style={{
-                    fontSize: 28,
-                    fontWeight: 900,
-                    color: "var(--md-primary)",
-                    opacity: 0.8,
-                    marginBottom: 12,
-                    fontFamily: "monospace",
-                  }}
-                >
-                  {st.step}
-                </div>
-                <h3 style={{ fontSize: 16.5, fontWeight: 800, marginBottom: 8, color: "var(--md-on-surface)" }}>
+                <span className="mb-2 text-[13px] font-extrabold tabular-nums" style={{ color: "var(--md-primary)" }}>
+                  Langkah {st.step}
+                </span>
+                <h3 className="mb-1.5 text-[15.5px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
                   {st.title}
                 </h3>
-                <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)", lineHeight: 1.5, flex: 1 }}>
+                <p className="text-[13px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
                   {st.desc}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ol>
+        </section>
 
-      {/* ─── 5. KATALOG KLASTER & MATA KULIAH (FITUR UNGGULAN) ─── */}
-      <section id="katalog-klaster" style={{ padding: "80px 20px", maxWidth: 1200, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 40 }}>
-          <h2 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 800, letterSpacing: "-0.02em" }}>
-            Telusuri Mata Kuliah & Bukti yang Dibutuhkan
-          </h2>
-          <p style={{ fontSize: 16, color: "var(--md-on-surface-variant)", maxWidth: 740, margin: "14px auto 0" }}>
-            Pilih klaster peminatan di bawah ini untuk melihat contoh mata kuliah yang dapat di-RPL-kan beserta portofolio pendukung yang dapat Anda ajukan.
-          </p>
-        </div>
-
-        {/* Tab Buttons */}
-        <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap", marginBottom: 32 }}>
-          {KLASTER_DATA.map((k) => {
-            const isSelected = activeKlaster === k.id;
-            return (
-              <button
-                key={k.id}
-                onClick={() => setActiveKlaster(k.id)}
-                style={{
-                  padding: "10px 22px",
-                  borderRadius: 999,
-                  border: isSelected ? "1.5px solid var(--md-primary)" : "1.5px solid var(--md-outline-variant)",
-                  background: isSelected ? "var(--md-primary)" : "var(--md-surface-1)",
-                  color: isSelected ? "var(--md-on-primary)" : "var(--md-on-surface)",
-                  fontSize: 14,
-                  fontWeight: 700,
-                  cursor: "pointer",
-                  boxShadow: isSelected ? "0 4px 14px var(--theme-glow)" : "none",
-                  transition: "all 0.18s ease",
-                }}
-              >
-                {k.name}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Klaster Description Card */}
-        <div
+        {/* Klaster Catalog & LMS Support */}
+        <section
+          id="katalog-klaster"
+          className="py-14 lg:py-18"
           style={{
-            padding: "24px 28px",
-            borderRadius: 20,
-            background: "var(--md-surface-1)",
-            border: "1px solid var(--md-outline-variant)",
-            marginBottom: 24,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: 16,
+            backgroundColor: "var(--md-surface-2)",
+            borderTop: "1px solid var(--md-outline-variant)",
+            borderBottom: "1px solid var(--md-outline-variant)",
           }}
         >
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <span style={{ fontSize: 11, fontWeight: 800, background: "var(--md-primary-container)", color: "var(--md-on-primary-container)", padding: "2px 8px", borderRadius: 6, textTransform: "uppercase" }}>
-                {selectedKlaster.badge}
-              </span>
-              <h3 style={{ fontSize: 18, fontWeight: 800, color: "var(--md-on-surface)" }}>{selectedKlaster.name}</h3>
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-5">
+            <div className="mb-7 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+              <div>
+                <h2 className="text-[26px] font-extrabold tracking-tight sm:text-[32px]">
+                  Katalog Klaster Mata Kuliah S1 Manajemen
+                </h2>
+                <p className="mt-2 max-w-[660px] text-[14.5px]" style={{ color: "var(--md-on-surface-variant)" }}>
+                  Pilih bidang peminatan sesuai pengalaman kerja Anda untuk melihat contoh mata kuliah dan dokumen bukti yang diakui.
+                </p>
+              </div>
+              <Link
+                href="/register"
+                className="inline-flex min-h-[40px] shrink-0 items-center rounded-lg px-4 py-2 text-[13px] font-bold"
+                style={{
+                  backgroundColor: "var(--md-primary)",
+                  color: "var(--md-on-primary)",
+                }}
+              >
+                Ajukan Klaster Ini
+              </Link>
             </div>
-            <p style={{ fontSize: 14, color: "var(--md-on-surface-variant)", maxWidth: 780 }}>{selectedKlaster.desc}</p>
-          </div>
 
-          <Link
-            href="/register"
-            style={{
-              padding: "10px 22px",
-              borderRadius: 999,
-              background: "var(--md-primary-container)",
-              color: "var(--md-on-primary-container)",
-              fontSize: 13,
-              fontWeight: 700,
-              textDecoration: "none",
-            }}
-          >
-            Klaim Klaster Ini →
-          </Link>
-        </div>
+            <div role="tablist" aria-label="Pilihan klaster manajemen" className="mb-5 flex flex-wrap gap-2">
+              {KLASTER_DATA.map((k) => {
+                const isSelected = activeKlaster === k.id;
+                return (
+                  <button
+                    key={k.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveKlaster(k.id)}
+                    className="min-h-[42px] rounded-lg px-4 py-2 text-[13.5px] font-bold transition-colors"
+                    style={{
+                      border: isSelected ? "1.5px solid var(--md-primary)" : "1px solid var(--md-outline-variant)",
+                      backgroundColor: isSelected ? "var(--md-primary)" : "var(--md-surface-1)",
+                      color: isSelected ? "var(--md-on-primary)" : "var(--md-on-surface)",
+                    }}
+                  >
+                    {k.name}
+                  </button>
+                );
+              })}
+            </div>
 
-        {/* Courses Table / Cards */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 16, marginBottom: 36 }}>
-          {selectedKlaster.courses.map((c) => (
             <div
-              key={c.kode}
+              className="mb-5 rounded-xl p-5"
               style={{
-                padding: "20px 22px",
-                borderRadius: 18,
-                background: "var(--md-surface-1)",
+                backgroundColor: "var(--md-surface-1)",
                 border: "1px solid var(--md-outline-variant)",
-                boxShadow: "var(--md-shadow-1)",
-                display: "flex",
-                flexDirection: "column",
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: "var(--md-primary)", fontFamily: "monospace" }}>{c.kode}</span>
-                <span style={{ fontSize: 11, fontWeight: 700, background: "var(--md-surface-2)", padding: "2px 8px", borderRadius: 6 }}>
-                  {c.sks} SKS • Sem. {c.semester}
-                </span>
-              </div>
-              <h4 style={{ fontSize: 15.5, fontWeight: 800, color: "var(--md-on-surface)", marginBottom: 12 }}>{c.nama}</h4>
-              <div style={{ marginTop: "auto", borderTop: "1px dashed var(--md-outline-variant)", paddingTop: 10 }}>
-                <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", color: "var(--md-primary)", letterSpacing: "0.04em", marginBottom: 4 }}>
-                  Contoh Dokumen Bukti:
-                </p>
-                <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", lineHeight: 1.4 }}>
-                  {c.evidence}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* ─── BANNER PENENANG (KILLER USP BANNER) ─── */}
-        <div
-          style={{
-            padding: "28px 32px",
-            borderRadius: 24,
-            background: "linear-gradient(135deg, var(--md-primary-container) 0%, var(--md-surface-1) 100%)",
-            border: "2px solid var(--md-primary)",
-            boxShadow: "0 8px 30px var(--theme-glow)",
-            display: "flex",
-            alignItems: "center",
-            gap: 20,
-            flexWrap: "wrap",
-          }}
-        >
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: "50%",
-              background: "var(--md-primary)",
-              color: "#fff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 28,
-              flexShrink: 0,
-            }}
-          >
-            💡
-          </div>
-          <div style={{ flex: 1, minWidth: 260 }}>
-            <h4 style={{ fontSize: 18, fontWeight: 900, color: "var(--md-on-primary-container)", marginBottom: 6 }}>
-              Bukti Kerja Lama Tercecer atau Tidak Punya Sertifikat Pelatihan? Tenang!
-            </h4>
-            <p style={{ fontSize: 14, color: "var(--md-on-surface)", lineHeight: 1.6 }}>
-              Di dalam <strong>REKSA STIMI</strong>, Anda tidak perlu cemas. Kami menyediakan <strong>Pembelajaran Singkat Mandiri (LMS) per klaster</strong> yang dilengkapi video materi dan kuis evaluasi. Setelah lulus, Anda langsung menerima <strong>Sertifikat Kompetensi Resmi STIMI YAPMI</strong> yang sah dikonversi sebagai bukti SKS mata kuliah klaster ini!
-            </p>
-          </div>
-          <Link
-            href="/register"
-            style={{
-              padding: "12px 24px",
-              borderRadius: 999,
-              background: "var(--md-primary)",
-              color: "var(--md-on-primary)",
-              fontSize: 13.5,
-              fontWeight: 800,
-              textDecoration: "none",
-              boxShadow: "0 4px 14px var(--theme-glow)",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Coba Modul Mandiri →
-          </Link>
-        </div>
-      </section>
-
-      {/* ─── 6. LEGALITAS & AKREDITASI ─── */}
-      <section id="legalitas" style={{ padding: "80px 20px", backgroundColor: "var(--md-surface-2)" }}>
-        <div style={{ maxWidth: 1160, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: 50 }}>
-            <h2 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 800, letterSpacing: "-0.02em" }}>
-              Payung Hukum, Akreditasi & Keamanan Dokumen
-            </h2>
-            <p style={{ fontSize: 16, color: "var(--md-on-surface-variant)", maxWidth: 700, margin: "14px auto 0" }}>
-              Program RPL STIMI YAPMI Makassar diselenggarakan dengan kepatuhan penuh terhadap standar mutu nasional Kemendikbudristek.
-            </p>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 24 }}>
-            <div style={{ padding: 28, borderRadius: 20, background: "var(--md-surface-1)", border: "1px solid var(--md-outline-variant)" }}>
-              <div style={{ fontSize: 28, marginBottom: 12 }}>⚖️</div>
-              <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 8 }}>Dasar Hukum Penyelenggaraan RPL</h3>
-              <p style={{ fontSize: 13.5, color: "var(--md-on-surface-variant)", lineHeight: 1.6 }}>
-                Berdasarkan <strong>Permendikbudristek No. 41 Tahun 2021</strong> tentang Rekognisi Pembelajaran Lampau dan Keputusan Dirjen Diktiristek tentang Petunjuk Teknis RPL Tipe A. Seluruh mahasiswa RPL dilaporkan resmi ke Pangkalan Data Pendidikan Tinggi (PDDikti) dan sistem SIERRA.
-              </p>
-            </div>
-
-            <div style={{ padding: 28, borderRadius: 20, background: "var(--md-surface-1)", border: "1px solid var(--md-outline-variant)" }}>
-              <div style={{ fontSize: 28, marginBottom: 12 }}>🏅</div>
-              <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 8 }}>Akreditasi STIMI YAPMI Makassar</h3>
-              <p style={{ fontSize: 13.5, color: "var(--md-on-surface-variant)", lineHeight: 1.6 }}>
-                STIMI YAPMI Makassar dan Program Studi S1 Manajemen memiliki status akreditasi resmi dari BAN-PT dan Lembaga Akreditasi Mandiri Ekonomi Manajemen Bisnis dan Akuntansi (LAMEMBA), menjamin kualitas akademik dan rekognisi ijazah di dunia kerja & instansi pemerintah.
-              </p>
-            </div>
-
-            <div style={{ padding: 28, borderRadius: 20, background: "var(--md-surface-1)", border: "1px solid var(--md-outline-variant)" }}>
-              <div style={{ fontSize: 28, marginBottom: 12 }}>🛡️</div>
-              <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 8 }}>Verifikasi Digital Anti-Pemalsuan</h3>
-              <p style={{ fontSize: 13.5, color: "var(--md-on-surface-variant)", lineHeight: 1.6 }}>
-                Setiap Surat Keputusan (SK) Hasil RPL, Transkrip Konversi, dan Sertifikat Matrikulasi dilengkapi <strong>QR Code Token Verifikasi Publik</strong> yang dapat dicek instan oleh instansi atau pengguna lulusan tanpa membocorkan data pribadi sensitif.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 7. FAQ SECTION ─── */}
-      <section id="faq" style={{ padding: "80px 20px", maxWidth: 960, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 40 }}>
-          <h2 style={{ fontSize: "clamp(26px, 4vw, 36px)", fontWeight: 800, letterSpacing: "-0.02em" }}>
-            Pertanyaan yang Sering Diajukan
-          </h2>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {FAQS.map((faq, index) => {
-            const isOpen = activeFaq === index;
-            return (
-              <div
-                key={index}
-                style={{
-                  borderRadius: 16,
-                  backgroundColor: "var(--md-surface-1)",
-                  border: "1px solid var(--md-outline-variant)",
-                  overflow: "hidden",
-                  transition: "all 0.15s ease",
-                }}
-              >
-                <button
-                  onClick={() => setActiveFaq(isOpen ? null : index)}
+              <div className="mb-1 flex items-center gap-2.5">
+                <span
+                  className="rounded px-2 py-0.5 text-[11px] font-bold"
                   style={{
-                    width: "100%",
-                    padding: "18px 22px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 16,
-                    background: "transparent",
-                    border: "none",
-                    cursor: "pointer",
-                    textAlign: "left",
-                    color: "var(--md-on-surface)",
-                    fontSize: 15,
-                    fontWeight: 700,
+                    backgroundColor: "var(--md-primary-container)",
+                    color: "var(--md-on-primary-container)",
                   }}
                 >
-                  <span>{faq.q}</span>
-                  <span style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s", color: "var(--md-primary)" }}>
-                    ▼
-                  </span>
-                </button>
-                {isOpen && (
-                  <div style={{ padding: "0 22px 20px 22px", fontSize: 14, color: "var(--md-on-surface-variant)", lineHeight: 1.6, borderTop: "1px solid var(--md-outline-variant)", paddingTop: 14 }}>
-                    {faq.a}
-                  </div>
-                )}
+                  {selectedKlaster.code}
+                </span>
+                <h3 className="text-[17.5px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
+                  {selectedKlaster.name}
+                </h3>
               </div>
-            );
-          })}
-        </div>
-      </section>
+              <p className="text-[14px]" style={{ color: "var(--md-on-surface-variant)" }}>
+                {selectedKlaster.desc}
+              </p>
+            </div>
 
-      {/* ─── 8. BOTTOM CALL TO ACTION ─── */}
-      <section style={{ padding: "60px 20px 100px", maxWidth: 1160, margin: "0 auto", textAlign: "center" }}>
-        <div
-          style={{
-            padding: "48px 32px",
-            borderRadius: 32,
-            background: "linear-gradient(135deg, var(--md-primary) 0%, var(--md-primary-container) 100%)",
-            color: "var(--md-on-primary)",
-            boxShadow: "0 16px 40px var(--theme-glow)",
-          }}
-        >
-          <h2 style={{ fontSize: "clamp(24px, 4vw, 36px)", fontWeight: 900, marginBottom: 14, color: "#fff" }}>
-            Siap Raih Gelar Sarjana Manajemen dengan Pengalaman Anda?
-          </h2>
-          <p style={{ fontSize: 16, maxWidth: 640, margin: "0 auto 30px", opacity: 0.95, color: "#f8fafc" }}>
-            Pendaftaran dibuka untuk Periode RPL Aktif. Daftarkan akun Anda secara cepat dengan data ringan, lalu upload bukti transfer untuk memulai.
-          </p>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
-            <Link
-              href="/register"
+            <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {selectedKlaster.courses.map((c) => (
+                <div
+                  key={c.kode}
+                  className="flex flex-col rounded-xl p-5"
+                  style={{
+                    backgroundColor: "var(--md-surface-1)",
+                    border: "1px solid var(--md-outline-variant)",
+                  }}
+                >
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="font-mono text-[12px] font-bold" style={{ color: "var(--md-primary)" }}>
+                      {c.kode}
+                    </span>
+                    <span
+                      className="rounded px-2 py-0.5 text-[11px] font-semibold tabular-nums"
+                      style={{ backgroundColor: "var(--md-surface-2)", color: "var(--md-on-surface-variant)" }}
+                    >
+                      {c.sks} SKS · Sem. {c.semester}
+                    </span>
+                  </div>
+                  <h4 className="mb-3 text-[15px] font-extrabold leading-snug" style={{ color: "var(--md-on-surface)" }}>
+                    {c.nama}
+                  </h4>
+                  <div className="mt-auto pt-3" style={{ borderTop: "1px solid var(--md-outline-variant)" }}>
+                    <p className="mb-1 text-[11px] font-bold" style={{ color: "var(--md-on-surface)" }}>
+                      Contoh bukti pendukung:
+                    </p>
+                    <p className="text-[12.5px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+                      {c.evidence}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* LMS Support Split Box */}
+            <div
+              className="grid grid-cols-1 items-center overflow-hidden rounded-xl lg:grid-cols-12"
               style={{
-                padding: "16px 36px",
-                borderRadius: 999,
-                background: "#ffffff",
-                color: "var(--md-primary)",
-                fontSize: 15.5,
-                fontWeight: 900,
-                textDecoration: "none",
-                boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
+                backgroundColor: "var(--md-surface-1)",
+                border: "1px solid var(--md-outline)",
               }}
             >
-              Mulai Pendaftaran Ringan →
-            </Link>
-            <a
-              href="https://wa.me/6285174489071?text=Halo%20Panitia%20RPL%20STIMI%20YAPMI,%20saya%20ingin%20konsultasi%20jalur%20RPL"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                padding: "16px 28px",
-                borderRadius: 999,
-                background: "rgba(255,255,255,0.18)",
-                color: "#ffffff",
-                fontSize: 15,
-                fontWeight: 700,
-                textDecoration: "none",
-                border: "1px solid rgba(255,255,255,0.3)",
-                backdropFilter: "blur(10px)",
-              }}
-            >
-              💬 Chat WhatsApp Konsultan
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 9. FOOTER ─── */}
-      <footer style={{ borderTop: "1px solid var(--md-outline-variant)", padding: "40px 20px 30px", backgroundColor: "var(--md-surface-1)" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 20 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <img src="/icon-logo-reksa.png" alt="Logo REKSA" style={{ width: 40, height: 40, objectFit: "contain" }} />
-            <div>
-              <p style={{ fontSize: 14, fontWeight: 800, color: "var(--md-on-surface)" }}>STIMI YAPMI MAKASSAR</p>
-              <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)" }}>Kampus: Jl. Perintis Kemerdekaan, Makassar, Sulawesi Selatan</p>
+              <div className="aspect-[16/10] w-full overflow-hidden lg:col-span-4 lg:h-full lg:aspect-auto">
+                <img
+                  src="/images/worker-flexible-study.jpg"
+                  alt="Pekerja mengikuti materi pembelajaran mandiri REKSA STIMI lewat laptop"
+                  width={960}
+                  height={540}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col justify-between gap-5 p-6 sm:p-8 lg:col-span-8 lg:flex-row lg:items-center">
+                <div className="max-w-[600px]">
+                  <h4 className="mb-2 text-[19px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
+                    Belum Memiliki Sertifikat Pelatihan Formal?
+                  </h4>
+                  <p className="text-[14px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+                    Anda tetap dapat mendaftar. Di dalam REKSA STIMI tersedia <strong>Pembelajaran Singkat Mandiri (LMS) per klaster</strong> yang dapat diakses fleksibel sepulang kerja, berisi video materi dan kuis evaluasi. Peserta yang lulus langsung menerima <strong>Sertifikat Kompetensi Resmi STIMI YAPMI</strong> sebagai bukti sah pengajuan SKS.
+                  </p>
+                </div>
+                <Link
+                  href="/register"
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg px-5 py-3 text-[13.5px] font-bold whitespace-nowrap"
+                  style={{
+                    backgroundColor: "var(--md-primary)",
+                    color: "var(--md-on-primary)",
+                  }}
+                >
+                  Daftar &amp; Akses Modul
+                </Link>
+              </div>
             </div>
           </div>
-          <div style={{ fontSize: 12, color: "var(--md-on-surface-variant)", fontWeight: 600 }}>
-            REKSA STIMI © 2026. Hak Cipta Dilindungi Undang-Undang.
+        </section>
+
+        {/* Combined Legalitas & FAQ (2-Column Editorial Layout) */}
+        <section id="legalitas-faq" className="mx-auto max-w-[1280px] px-4 py-14 sm:px-5 lg:py-18">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left: Legalitas & Verifikasi */}
+            <div className="lg:col-span-5">
+              <h2 className="mb-3 text-[26px] font-extrabold tracking-tight sm:text-[30px]">
+                Dasar Hukum &amp; Keabsahan Ijazah
+              </h2>
+              <p className="mb-6 text-[14.5px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+                Seluruh asesmen RPL di STIMI YAPMI Makassar mengikuti ketentuan resmi Kemendikbudristek dan dilaporkan ke pangkalan data nasional.
+              </p>
+
+              <div className="space-y-5">
+                {[
+                  {
+                    title: "Permendikbudristek No. 41 Tahun 2021",
+                    body: "Penyelenggaraan RPL Tipe A sesuai petunjuk teknis Dirjen Diktiristek dan pelaporan resmi melalui sistem SIERRA serta PDDikti.",
+                  },
+                  {
+                    title: "Akreditasi BAN-PT \"Baik Sekali\"",
+                    body: "Institusi STIMI YAPMI Makassar dan Program Studi S1 Manajemen berstatus terakreditasi resmi, sah untuk kebutuhan karier ASN, BUMN, maupun swasta.",
+                  },
+                  {
+                    title: "Verifikasi Keaslian SK & Sertifikat via QR",
+                    body: "Setiap SK Hasil RPL, Transkrip Konversi, dan Sertifikat Matrikulasi dilengkapi token QR Code publik agar dapat dicek keasliannya oleh instansi pengguna.",
+                  },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="pl-4"
+                    style={{ borderLeft: "3px solid var(--md-primary)" }}
+                  >
+                    <h3 className="text-[15.5px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-[13.5px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6">
+                <Link
+                  href="/verify/dokumen/cek"
+                  className="inline-flex min-h-[42px] items-center rounded-lg px-4 py-2 text-[13.5px] font-bold"
+                  style={{
+                    backgroundColor: "var(--md-surface-1)",
+                    color: "var(--md-primary)",
+                    border: "1px solid var(--md-outline)",
+                  }}
+                >
+                  Cek Keaslian Dokumen QR
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: FAQ Accordion */}
+            <div className="lg:col-span-7">
+              <h2 className="mb-5 text-[24px] font-extrabold tracking-tight sm:text-[28px]">
+                Pertanyaan yang Sering Diajukan
+              </h2>
+
+              <div className="flex flex-col gap-3">
+                {FAQS.map((faq, index) => {
+                  const isOpen = activeFaq === index;
+                  return (
+                    <div
+                      key={index}
+                      className="overflow-hidden rounded-xl"
+                      style={{
+                        backgroundColor: "var(--md-surface-1)",
+                        border: "1px solid var(--md-outline-variant)",
+                      }}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setActiveFaq(isOpen ? null : index)}
+                        className="flex min-h-[52px] w-full items-center justify-between gap-4 px-5 py-3.5 text-left text-[14.5px] font-bold"
+                        style={{ color: "var(--md-on-surface)", background: "transparent", border: "none" }}
+                      >
+                        <span>{faq.q}</span>
+                        <svg
+                          aria-hidden="true"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          style={{
+                            flexShrink: 0,
+                            color: "var(--md-primary)",
+                            transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                            transition: "transform 0.2s ease",
+                          }}
+                        >
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </button>
+                      {isOpen && (
+                        <div
+                          className="px-5 pt-3 pb-4 text-[13.5px] leading-relaxed"
+                          style={{
+                            color: "var(--md-on-surface-variant)",
+                            borderTop: "1px solid var(--md-outline-variant)",
+                          }}
+                        >
+                          {faq.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom Solid Campus CTA */}
+        <section className="mx-auto max-w-[1280px] px-4 pb-16 sm:px-5">
+          <div
+            className="flex flex-col justify-between gap-6 rounded-2xl p-7 sm:p-10 lg:flex-row lg:items-center"
+            style={{
+              backgroundColor: "#062b66",
+              color: "#ffffff",
+            }}
+          >
+            <div className="max-w-[660px]">
+              <h2 className="mb-2 text-[24px] font-extrabold tracking-tight text-white sm:text-[30px]">
+                Pendaftaran RPL S1 Manajemen Periode Aktif Telah Dibuka
+              </h2>
+              <p className="text-[14.5px] leading-relaxed text-blue-100">
+                Buat akun pendaftaran dalam 1 menit atau konsultasikan riwayat pekerjaan Anda bersama tim panitia RPL STIMI YAPMI Makassar.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/register"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-white px-6 py-3 text-[14.5px] font-extrabold transition-opacity hover:opacity-95"
+                style={{ color: "#062b66" }}
+              >
+                Mulai Pendaftaran
+              </Link>
+              <a
+                href="https://wa.me/628998701617?text=Halo%20Panitia%20RPL%20STIMI%20YAPMI,%20saya%20ingin%20konsultasi%20jalur%20RPL"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/35 bg-white/10 px-5 py-3 text-[14px] font-bold text-white transition-colors hover:bg-white/20"
+              >
+                Chat WhatsApp Panitia
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer
+        style={{
+          borderTop: "1px solid var(--md-outline-variant)",
+          backgroundColor: "var(--md-surface-1)",
+        }}
+      >
+        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-6 px-4 py-8 sm:px-5 md:flex-row md:items-center">
+          <div className="flex items-center gap-3.5">
+            <img src="/logo_stimi.png" alt="Logo STIMI YAPMI Makassar" width={44} height={44} loading="lazy" className="h-11 w-11 object-contain" />
+            <div>
+              <p className="text-[14.5px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
+                STIMI YAPMI Makassar · Sistem REKSA RPL
+              </p>
+              <p className="text-[12.5px]" style={{ color: "var(--md-on-surface-variant)" }}>
+                Jl. Perintis Kemerdekaan KM. 9, Tamalanrea, Kota Makassar, Sulawesi Selatan 90245
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 text-[12.5px] font-semibold" style={{ color: "var(--md-on-surface-variant)" }}>
+            <Link href="/verify/dokumen/cek" className="py-1 hover:underline">
+              Verifikasi Dokumen QR
+            </Link>
+            <Link href="/login" className="py-1 hover:underline">
+              Portal Masuk
+            </Link>
+            <Link href="/register" className="py-1 hover:underline">
+              Daftar RPL
+            </Link>
+            <span>© 2026 STIMI YAPMI Makassar</span>
           </div>
         </div>
       </footer>
+
+      {/* Legalitas & Akreditasi Info Modal */}
+      {selectedLegalDoc && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="legal-modal-title"
+          onClick={() => setActiveLegalDoc(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ backgroundColor: "rgba(6, 20, 46, 0.6)" }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[520px] rounded-xl p-6"
+            style={{
+              backgroundColor: "var(--md-surface-1)",
+              border: "1px solid var(--md-outline)",
+              boxShadow: "var(--md-shadow-3)",
+            }}
+          >
+            <div className="mb-3 flex items-start justify-between gap-4">
+              <div>
+                <div className="text-[12px] font-bold" style={{ color: "var(--md-primary)" }}>
+                  {selectedLegalDoc.issuer}
+                </div>
+                <h3 id="legal-modal-title" className="mt-1 text-[18px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
+                  {selectedLegalDoc.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Tutup informasi dokumen"
+                onClick={() => setActiveLegalDoc(null)}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+                style={{
+                  backgroundColor: "var(--md-surface-2)",
+                  color: "var(--md-on-surface)",
+                  border: "1px solid var(--md-outline-variant)",
+                }}
+              >
+                ✕
+              </button>
+            </div>
+
+            <p className="mb-5 text-[14px] leading-relaxed" style={{ color: "var(--md-on-surface-variant)" }}>
+              {selectedLegalDoc.summary}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setActiveLegalDoc(null)}
+                className="inline-flex min-h-[40px] items-center rounded-lg px-4 py-2 text-[13px] font-bold"
+                style={{
+                  backgroundColor: "var(--md-surface-2)",
+                  color: "var(--md-on-surface)",
+                  border: "1px solid var(--md-outline-variant)",
+                }}
+              >
+                Tutup
+              </button>
+              <a
+                href={selectedLegalDoc.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[40px] items-center rounded-lg px-4 py-2 text-[13px] font-bold"
+                style={{
+                  backgroundColor: "var(--md-primary)",
+                  color: "var(--md-on-primary)",
+                }}
+              >
+                {selectedLegalDoc.verifyLabel}
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

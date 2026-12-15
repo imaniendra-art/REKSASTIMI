@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" data-theme="teal" data-mode="light" suppressHydrationWarning>
+    <html lang="id" data-mode="light" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -22,15 +22,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
-        {/* Anti-flash theme inline script */}
+        {/* Anti-flash mode inline script */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
-                  var savedColor = localStorage.getItem('reksa_color_theme') || 'teal';
                   var savedMode = localStorage.getItem('reksa_mode_theme') || 'light';
-                  document.documentElement.setAttribute('data-theme', savedColor);
                   document.documentElement.setAttribute('data-mode', savedMode);
                   if (savedMode === 'dark') {
                     document.documentElement.classList.add('dark');
