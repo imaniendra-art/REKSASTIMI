@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { dashboardByRole } from "@/lib/roles";
 import { getSession } from "@/lib/session";
 import { LoginForm } from "./LoginForm";
 import { ThemeSelector } from "@/components/theme/ThemeSelector";
+
+export const metadata: Metadata = {
+  title: "Masuk Portal | REKSA STIMI YAPMI Makassar",
+  description:
+    "Masuk ke portal Rekognisi Pembelajaran Lampau (REKSA) STIMI YAPMI Makassar untuk calon mahasiswa RPL, asesor penilai, dan pengelola akademik.",
+};
 
 export default async function LoginPage() {
   const session = await getSession();
@@ -15,92 +22,93 @@ export default async function LoginPage() {
   return (
     <main className="auth-page">
       {/* Top Utility Navigation */}
-      <nav className="auth-nav">
+      <nav className="auth-nav" aria-label="Navigasi halaman masuk">
         <Link href="/" className="auth-back-link" title="Kembali ke Halaman Utama">
-          <span>←</span>
+          <span aria-hidden="true">←</span>
           <span>Kembali ke Beranda</span>
         </Link>
         <ThemeSelector />
       </nav>
 
       {/* Main Auth Shell */}
-      <div className="auth-shell" style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", alignItems: "stretch" }}>
-        {/* Left Side: Portal Access Overview */}
-        <section
-          className="auth-intro"
-          aria-label="Informasi Portal REKSA STIMI"
-          style={{ padding: "32px 30px", justifyContent: "space-between", gap: 20 }}
-        >
-          <div>
-            <Link href="/" className="auth-brand" aria-label="Beranda REKSA STIMI">
-              <div className="auth-logo-box" style={{ width: 44, height: 44, borderRadius: 12 }}>
-                <img src="/logo_stimi.png" alt="Logo STIMI YAPMI Makassar" style={{ width: 34, height: 34, objectFit: "contain" }} />
-              </div>
-              <div className="auth-logo-box" style={{ width: 44, height: 44, borderRadius: 12 }}>
-                <img src="/icon-logo-reksa.png" alt="Logo REKSA STIMI" style={{ width: 34, height: 34, objectFit: "contain" }} />
-              </div>
-              <div className="auth-brand-text">
-                <div className="auth-brand-title" style={{ fontSize: 20 }}>
-                  <span>REKSA</span>
-                  <span>STIMI</span>
+      <div className="auth-shell">
+        {/* Left Side: Institutional Campus Showcase */}
+        <section className="auth-showcase" aria-label="Informasi Portal REKSA STIMI">
+          <img
+            src="/images/campus-stimi-yapmi.webp"
+            alt=""
+            aria-hidden="true"
+            className="auth-showcase-bg"
+          />
+          <div className="auth-showcase-scrim" aria-hidden="true" />
+
+          <div className="auth-showcase-content">
+            <div>
+              <Link href="/" className="auth-brand" aria-label="Beranda REKSA STIMI">
+                <div className="auth-logo-box">
+                  <img src="/logo_stimi.png" alt="Logo STIMI YAPMI Makassar" width={36} height={36} />
                 </div>
-                <span className="auth-brand-sub" style={{ fontSize: 10 }}>STIMI YAPMI MAKASSAR</span>
-              </div>
-            </Link>
+                <div className="auth-logo-box">
+                  <img src="/icon-logo-reksa.png" alt="Logo REKSA STIMI" width={36} height={36} />
+                </div>
+                <div className="auth-brand-text">
+                  <div className="auth-brand-title">
+                    <span>REKSA</span>
+                    <span>STIMI</span>
+                  </div>
+                  <span className="auth-brand-sub">STIMI YAPMI MAKASSAR</span>
+                </div>
+              </Link>
 
-            <div style={{ marginTop: 20 }}>
-              <h1 style={{ fontSize: "clamp(22px, 2.4vw, 28px)", lineHeight: 1.25, margin: "0 0 8px 0", fontWeight: 800 }}>
-                Masuk ke Portal REKSA STIMI
-              </h1>
-              <p style={{ fontSize: 13.5, lineHeight: 1.6, color: "var(--md-on-surface-variant)", margin: 0 }}>
-                Gunakan username dan password akun terdaftar Anda untuk mengakses layanan sesuai peran di sistem RPL STIMI YAPMI Makassar.
-              </p>
+              <div className="mt-6">
+                <h1>Masuk ke Portal REKSA STIMI</h1>
+                <p className="auth-showcase-lead">
+                  Gunakan username dan password akun terdaftar Anda untuk mengakses layanan sesuai peran pada program RPL Tipe A STIMI YAPMI Makassar.
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div
-            style={{
-              display: "grid",
-              gap: 10,
-              background: "var(--md-surface-2)",
-              border: "1px solid var(--md-outline-variant)",
-              borderRadius: 14,
-              padding: "16px 18px",
-            }}
-          >
-            <div style={{ fontSize: 12.5, fontWeight: 800, color: "var(--md-on-surface)" }}>
-              Akses Layanan Berdasarkan Peran Akun
+            <div className="auth-showcase-panel">
+              <div className="auth-showcase-panel-title">Akses Layanan Berdasarkan Peran Akun</div>
+              <div className="auth-showcase-list">
+                <div>
+                  <strong>Calon Mahasiswa RPL:</strong> Unggah bukti pembayaran, lengkapi biodata, LMS klaster, evaluasi diri F03, dan SK hasil konversi.
+                </div>
+                <div>
+                  <strong>Tim Penilai / Asesor:</strong> Pemeriksaan portofolio F03 dan penilaian VATM sesuai SK penugasan periode.
+                </div>
+                <div>
+                  <strong>Admin, Akademik &amp; Keuangan:</strong> Verifikasi pembayaran, plotting penilai, pleno SK, dan pelaporan SIERRA.
+                </div>
+              </div>
             </div>
-            <div style={{ display: "grid", gap: 8, fontSize: 12.5, color: "var(--md-on-surface-variant)", lineHeight: 1.45 }}>
-              <div>
-                <strong style={{ color: "var(--md-on-surface)" }}>Calon Mahasiswa RPL:</strong> Unggah bukti pembayaran, lengkapi biodata, LMS klaster, evaluasi diri F03, dan SK hasil konversi.
-              </div>
-              <div>
-                <strong style={{ color: "var(--md-on-surface)" }}>Tim Penilai / Asesor:</strong> Pemeriksaan portofolio F03 dan penilaian VATM sesuai SK penugasan periode.
-              </div>
-              <div>
-                <strong style={{ color: "var(--md-on-surface)" }}>Admin, Akademik &amp; Keuangan:</strong> Verifikasi pembayaran, plotting penilai, pleno SK, dan pelaporan SIERRA.
-              </div>
+
+            <div className="auth-trust-strip" aria-label="Legalitas program">
+              <span className="auth-trust-badge">
+                <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>BAN-PT &quot;Baik Sekali&quot;</span>
+              </span>
+              <span className="auth-trust-badge">Permendikbudristek 41/2021</span>
+              <span className="auth-trust-badge">Terdaftar PDDikti</span>
             </div>
           </div>
         </section>
 
         {/* Right Side: Form Card */}
-        <section
-          className="auth-card"
-          aria-label="Form login akun"
-          style={{ padding: "32px 30px", justifyContent: "space-between" }}
-        >
+        <section className="auth-card" aria-label="Form login akun">
           <div>
-            <div className="auth-card-heading" style={{ marginBottom: 18, paddingBottom: 14 }}>
-              <h2 style={{ fontSize: 22, margin: "0 0 4px 0" }}>Selamat Datang Kembali</h2>
-              <p style={{ fontSize: 12.5, margin: 0 }}>Masukkan username dan password akun Anda.</p>
+            <div className="auth-card-heading">
+              <h2>Selamat Datang Kembali</h2>
+              <p>Masukkan username dan password akun Anda untuk melanjutkan.</p>
             </div>
 
             <LoginForm />
           </div>
 
-          <div className="auth-switch" style={{ marginTop: 20, paddingTop: 14 }}>
+          <div className="auth-switch">
             Belum memiliki akun calon mahasiswa?{" "}
             <Link href="/register">Daftar Akun RPL</Link>
           </div>

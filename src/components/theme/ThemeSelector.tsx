@@ -13,9 +13,10 @@ export function ThemeSelector() {
       title={isDark ? "Ganti ke Mode Terang" : "Ganti ke Mode Gelap"}
       aria-label={isDark ? "Ganti ke Mode Terang" : "Ganti ke Mode Gelap"}
       style={{
-        height: 36,
+        height: 40,
+        minWidth: 40,
         padding: "0 12px",
-        borderRadius: 10,
+        borderRadius: "var(--md-radius-btn, 10px)",
         border: "1px solid var(--md-outline-variant)",
         background: "var(--md-surface-1)",
         color: "var(--md-on-surface)",
@@ -24,8 +25,8 @@ export function ThemeSelector() {
         alignItems: "center",
         justifyContent: "center",
         gap: 6,
-        fontSize: 12,
-        fontWeight: 600,
+        fontSize: 12.5,
+        fontWeight: 700,
         boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
         transition: "background-color 0.18s ease, border-color 0.18s ease",
       }}
@@ -53,7 +54,7 @@ export function ThemeSelector() {
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
           </svg>
-          <span className="hidden sm:inline">Light</span>
+          <span className="hidden sm:inline">Terang</span>
         </>
       ) : (
         <>
@@ -70,7 +71,7 @@ export function ThemeSelector() {
           >
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
-          <span className="hidden sm:inline">Dark</span>
+          <span className="hidden sm:inline">Gelap</span>
         </>
       )}
     </button>

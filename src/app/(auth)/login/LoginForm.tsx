@@ -47,7 +47,17 @@ export function LoginForm() {
       </div>
 
       <div className="auth-field">
-        <label htmlFor="password">Password</label>
+        <div className="auth-field-header">
+          <label htmlFor="password">Password</label>
+          <a
+            href="https://wa.me/628998701617?text=Halo%20Panitia%20RPL%20STIMI%20YAPMI,%20saya%20memerlukan%20bantuan%20reset%20password%20akun%20REKSA%20STIMI"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="auth-help-link"
+          >
+            Lupa password?
+          </a>
+        </div>
         <div className="auth-input-wrap auth-password-wrap">
           <span className="auth-input-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -70,6 +80,7 @@ export function LoginForm() {
             className="auth-password-toggle"
             onClick={() => setShowPassword((v) => !v)}
             aria-label={showPassword ? "Sembunyikan password" : "Lihat password"}
+            aria-pressed={showPassword}
           >
             {showPassword ? (
               <>
@@ -95,7 +106,18 @@ export function LoginForm() {
       <button className="auth-submit" disabled={pending} type="submit">
         {pending ? (
           <>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ animation: "spin 1s linear infinite" }}>
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="auth-spinner"
+            >
               <circle cx="12" cy="12" r="10" strokeDasharray="32" strokeDashoffset="12" />
             </svg>
             <span>Memproses Masuk...</span>

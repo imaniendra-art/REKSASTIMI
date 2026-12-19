@@ -1,15 +1,22 @@
 "use client";
 
 import { useEffect, useState, use } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function VerifyDokumenPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = use(params);
+  const router = useRouter();
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (token.toLowerCase() === "cek") {
+      router.replace("/verify/dokumen");
+      return;
+    }
+
     const verify = async () => {
       try {
         const res = await fetch(`/api/public/verify/${token}`);
@@ -26,7 +33,7 @@ export default function VerifyDokumenPage({ params }: { params: Promise<{ token:
       }
     };
     verify();
-  }, [token]);
+  }, [token, router]);
 
   if (loading) {
     return (

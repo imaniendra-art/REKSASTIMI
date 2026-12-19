@@ -28,12 +28,30 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (password.length < 6) {
+      return NextResponse.json(
+        { message: "Password minimal 6 karakter." },
+        { status: 400 }
+      );
+    }
+
+    if (whatsapp) {
+      const waDigits = whatsapp.replace(/\D/g, "");
+      if (waDigits.length < 9 || waDigits.length > 15) {
+        return NextResponse.json(
+          { message: "Nomor WhatsApp tidak valid. Masukkan 9–15 digit angka aktif." },
+          { status: 400 }
+        );
+      }
+    }
+
     // Auto-generate username from email or name if omitted
     if (!username) {
       const base = email ? email.split("@")[0].replace(/[^a-z0-9]/g, "") : name.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10);
       username = `rpl-${base || "mhs"}-${Math.floor(1000 + Math.random() * 9000)}`;
-    } else if (!username.startsWith("rpl-")) {
-      username = `rpl-${username}`;
+    } else {
+      const cleaned = username.replace(/^rpl-/, "").replace(/[^a-z0-9._-]/g, "");
+      username = `rpl-${cleaned || "mhs"}`;
     }
 
     const existingUser = await User.findOne({ username }).lean();

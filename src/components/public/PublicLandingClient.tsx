@@ -1,8 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ThemeSelector } from "@/components/theme/ThemeSelector";
+
+const NAV_ITEMS = [
+  { href: "#profil-pekerja", label: "Peserta RPL" },
+  { href: "#kampus-rpl", label: "Jalur Pengakuan" },
+  { href: "#alur", label: "Alur Proses" },
+  { href: "#katalog-klaster", label: "Klaster Mata Kuliah" },
+  { href: "#legalitas-faq", label: "Legalitas & FAQ" },
+];
 
 type LegalDocKey = "rpl" | "prodi" | "pts";
 
@@ -50,7 +58,7 @@ const WORKER_PROFILES = [
   {
     title: "Manajer Operasional & Supervisor",
     subtitle: "Kepala Cabang, Koordinator Produksi, Team Leader",
-    image: "/images/worker-operations.jpg",
+    image: "/images/worker-operations.webp",
     alt: "Manajer operasional memeriksa alur kerja dengan tablet di kantor",
     description:
       "Pengalaman memimpin tim, menyusun SOP operasional, kontrol mutu, dan pengelolaan logistik dapat dikonversi menjadi SKS Manajemen Operasional dan Kepemimpinan.",
@@ -59,7 +67,7 @@ const WORKER_PROFILES = [
   {
     title: "Staf & Praktisi HRD / Keuangan",
     subtitle: "HRD, Payroll, Akuntansi, Analis Anggaran, Perbankan",
-    image: "/images/worker-hr-finance.jpg",
+    image: "/images/worker-hr-finance.webp",
     alt: "Profesional HRD dan keuangan meninjau laporan di meja kerja",
     description:
       "Pengalaman rekrutmen, evaluasi kinerja karyawan, penyusunan laporan keuangan, anggaran, atau perpajakan diakui pada klaster Manajemen SDM dan Keuangan.",
@@ -68,7 +76,7 @@ const WORKER_PROFILES = [
   {
     title: "Wirausahawan & Pemilik UMKM",
     subtitle: "Pemilik Usaha, Pengelola Toko, Bisnis Digital",
-    image: "/images/worker-entrepreneur.jpg",
+    image: "/images/worker-entrepreneur.webp",
     alt: "Pemilik usaha meninjau data pertumbuhan bisnis pada laptop",
     description:
       "Pengalaman membangun dan menjalankan usaha, mulai dari perencanaan bisnis, pemasaran digital, hingga pengelolaan penjualan, dapat diajukan sebagai SKS terapan.",
@@ -77,8 +85,8 @@ const WORKER_PROFILES = [
   {
     title: "ASN, TNI / POLRI & Lulusan Diploma",
     subtitle: "PNS, Personel TNI/POLRI, Pegawai BUMN, Lulusan D1-D3",
-    image: "/images/worker-flexible-study.jpg",
-    alt: "Pekerja mengikuti perkuliahan daring fleksibel sepulang jam kantor",
+    image: "/images/worker-asn-diploma.webp",
+    alt: "ASN dan lulusan diploma meninjau berkas transkrip dan portofolio kerja di ruang rapat",
     description:
       "Rekam jejak dinas, diklat teknis maupun kepemimpinan, serta transkrip kuliah D1/D2/D3 dapat diakui atau ditransfer melalui asesmen dan LMS fleksibel.",
     evidence: "SK Pangkat / Tugas, Sertifikat Diklat, Transkrip Terdahulu",
@@ -125,8 +133,8 @@ const KLASTER_DATA = [
   {
     id: "bisnis",
     name: "Kewirausahaan & Operasional",
-    code: "Klaster D",
-    desc: "Mencakup pendirian usaha, perizinan, perencanaan model bisnis, manajemen operasional, dan tata kelola UMKM.",
+    code: "Klaster D · Pengembangan Bisnis",
+    desc: "Mencakup pendirian usaha, perizinan, perencanaan model bisnis, pengembangan bisnis, manajemen operasional, dan tata kelola UMKM.",
     courses: [
       { kode: "WIR101", nama: "Kewirausahaan Mandiri", sks: 3, semester: 2, evidence: "NIB (Nomor Induk Berusaha), legalitas usaha CV/PT, profil usaha berjalan" },
       { kode: "WIR102", nama: "Perencanaan Bisnis", sks: 3, semester: 4, evidence: "Dokumen Business Model Canvas, proposal kemitraan, rencana pengembangan usaha" },
@@ -163,19 +171,64 @@ export function PublicLandingClient() {
   const [activeKlaster, setActiveKlaster] = useState("sdm");
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocKey | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const modalCloseRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   const selectedKlaster = KLASTER_DATA.find((k) => k.id === activeKlaster) || KLASTER_DATA[0];
   const selectedLegalDoc = activeLegalDoc ? LEGAL_DOCS[activeLegalDoc] : null;
 
+  const openLegalDoc = (key: LegalDocKey) => {
+    lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    setActiveLegalDoc(key);
+  };
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [mobileMenuOpen]);
+
   useEffect(() => {
     if (!activeLegalDoc) return;
+
+    modalCloseRef.current?.focus();
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveLegalDoc(null);
+        return;
+      }
+      if (e.key !== "Tab" || !modalRef.current) return;
+
+      const focusable = Array.from(
+        modalRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      lastFocusedRef.current?.focus();
+    };
   }, [activeLegalDoc]);
 
   return (
@@ -205,7 +258,7 @@ export function PublicLandingClient() {
           <div className="flex items-center gap-4 font-semibold">
             <span>Akreditasi BAN-PT Baik Sekali</span>
             <span aria-hidden="true" className="opacity-40">|</span>
-            <Link href="/verify/dokumen/cek" className="text-white hover:underline">
+            <Link href="/verify/dokumen" className="text-white hover:underline">
               Verifikasi Keaslian SK
             </Link>
           </div>
@@ -227,13 +280,13 @@ export function PublicLandingClient() {
         <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-3.5 sm:h-[74px] sm:gap-4 sm:px-5">
           <Link href="/" className="flex min-w-0 items-center gap-2 no-underline sm:gap-3">
             <div
-              className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1 sm:h-11 sm:w-11"
+              className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white p-1 sm:h-11 sm:w-11"
               style={{ border: "1px solid var(--md-outline-variant)" }}
             >
               <img src="/logo_stimi.png" alt="Logo STIMI YAPMI Makassar" width={40} height={40} className="h-full w-full object-contain" />
             </div>
             <div
-              className="hidden h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1 sm:flex sm:h-11 sm:w-11"
+              className="hidden h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white p-1 sm:flex sm:h-11 sm:w-11"
               style={{ border: "1px solid var(--md-outline-variant)" }}
             >
               <img src="/icon-logo-reksa.png" alt="Logo REKSA STIMI" width={40} height={40} className="h-full w-full object-contain" />
@@ -250,13 +303,7 @@ export function PublicLandingClient() {
           </Link>
 
           <nav aria-label="Navigasi utama" className="hidden items-center gap-6 lg:flex">
-            {[
-              { href: "#profil-pekerja", label: "Peserta RPL" },
-              { href: "#kampus-rpl", label: "Jalur Pengakuan" },
-              { href: "#alur", label: "Alur Proses" },
-              { href: "#katalog-klaster", label: "Klaster Mata Kuliah" },
-              { href: "#legalitas-faq", label: "Legalitas & FAQ" },
-            ].map((item) => (
+            {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -273,7 +320,7 @@ export function PublicLandingClient() {
 
             <Link
               href="/login"
-              className="inline-flex min-h-[38px] items-center rounded-lg px-2.5 text-[12px] font-bold whitespace-nowrap transition-colors sm:min-h-[40px] sm:px-4 sm:text-[13px]"
+              className="hidden min-h-[40px] items-center rounded-[10px] px-4 text-[13px] font-bold whitespace-nowrap transition-colors sm:inline-flex"
               style={{
                 border: "1.5px solid var(--md-primary)",
                 color: "var(--md-primary)",
@@ -285,7 +332,7 @@ export function PublicLandingClient() {
 
             <Link
               href="/register"
-              className="inline-flex min-h-[38px] items-center rounded-lg px-3 text-[12px] font-bold whitespace-nowrap transition-opacity hover:opacity-90 sm:min-h-[40px] sm:px-4 sm:text-[13px]"
+              className="inline-flex min-h-[40px] items-center rounded-[10px] px-3.5 text-[12.5px] font-bold whitespace-nowrap transition-opacity hover:opacity-90 sm:px-4 sm:text-[13px]"
               style={{
                 backgroundColor: "var(--md-primary)",
                 color: "var(--md-on-primary)",
@@ -293,8 +340,97 @@ export function PublicLandingClient() {
             >
               Daftar RPL
             </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-menu"
+              aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              className="inline-flex h-[40px] w-[40px] items-center justify-center rounded-[10px] lg:hidden"
+              style={{
+                backgroundColor: "var(--md-surface-1)",
+                color: "var(--md-on-surface)",
+                border: "1px solid var(--md-outline-variant)",
+              }}
+            >
+              {mobileMenuOpen ? (
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              ) : (
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
+
+        {mobileMenuOpen && (
+          <nav
+            id="mobile-nav-menu"
+            aria-label="Navigasi seluler"
+            className="border-t px-4 py-3 lg:hidden"
+            style={{
+              backgroundColor: "var(--md-surface-1)",
+              borderColor: "var(--md-outline-variant)",
+              boxShadow: "var(--md-shadow-2)",
+            }}
+          >
+            <div className="mx-auto flex max-w-[1280px] flex-col gap-1">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex min-h-[42px] items-center rounded-[10px] px-3 text-[14px] font-semibold transition-colors"
+                  style={{ color: "var(--md-on-surface)" }}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <Link
+                href="/verify/dokumen"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-[42px] items-center rounded-[10px] px-3 text-[14px] font-semibold"
+                style={{ color: "var(--md-primary)" }}
+              >
+                Verifikasi Keaslian SK
+              </Link>
+              <div
+                className="mt-2 flex gap-2 border-t pt-3 sm:hidden"
+                style={{ borderColor: "var(--md-outline-variant)" }}
+              >
+                <Link
+                  href="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-[10px] text-[13.5px] font-bold"
+                  style={{
+                    border: "1.5px solid var(--md-primary)",
+                    color: "var(--md-primary)",
+                  }}
+                >
+                  Masuk Portal
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-[10px] text-[13.5px] font-bold"
+                  style={{
+                    backgroundColor: "var(--md-primary)",
+                    color: "var(--md-on-primary)",
+                  }}
+                >
+                  Daftar RPL
+                </Link>
+              </div>
+            </div>
+          </nav>
+        )}
       </header>
 
       <main>
@@ -326,46 +462,47 @@ export function PublicLandingClient() {
                   terdaftar di PDDikti.
                 </p>
 
-                <div className="mb-7 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                  <Link
-                    href="/register"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg px-3 py-2.5 text-center text-[13.5px] font-bold whitespace-nowrap transition-opacity hover:opacity-90"
-                    style={{
-                      backgroundColor: "var(--md-primary)",
-                      color: "var(--md-on-primary)",
-                    }}
-                  >
-                    Daftar Akun RPL
-                  </Link>
+                <div className="mb-7 flex flex-col gap-3">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                    <Link
+                      href="/register"
+                      className="inline-flex min-h-[46px] items-center justify-center rounded-[10px] px-6 py-2.5 text-center text-[14px] font-bold transition-opacity hover:opacity-90 sm:min-w-[190px]"
+                      style={{
+                        backgroundColor: "var(--md-primary)",
+                        color: "var(--md-on-primary)",
+                      }}
+                    >
+                      Daftar Akun RPL
+                    </Link>
 
-                  <a
-                    href="https://wa.me/628998701617?text=Halo%20Panitia%20RPL%20STIMI%20YAPMI,%20saya%20ingin%20konsultasi%20jalur%20RPL"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-center text-[13.5px] font-bold whitespace-nowrap transition-colors"
-                    style={{
-                      backgroundColor: "var(--md-surface-1)",
-                      color: "var(--md-on-surface)",
-                      border: "1px solid var(--md-outline)",
-                    }}
-                  >
-                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--md-primary)" }}>
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg>
-                    <span>Konsultasi Tim PMB</span>
-                  </a>
+                    <a
+                      href="https://wa.me/628998701617?text=Halo%20Panitia%20RPL%20STIMI%20YAPMI,%20saya%20ingin%20konsultasi%20jalur%20RPL"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 text-center text-[14px] font-bold transition-colors"
+                      style={{
+                        backgroundColor: "var(--md-surface-1)",
+                        color: "var(--md-on-surface)",
+                        border: "1px solid var(--md-outline)",
+                      }}
+                    >
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--md-primary)" }}>
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                      <span>Konsultasi Tim PMB</span>
+                    </a>
+                  </div>
 
-                  <a
-                    href="#katalog-klaster"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg px-3 py-2.5 text-center text-[13.5px] font-bold whitespace-nowrap transition-colors"
-                    style={{
-                      backgroundColor: "var(--md-primary-container)",
-                      color: "var(--md-on-primary-container)",
-                      border: "1px solid var(--md-outline)",
-                    }}
-                  >
-                    Telusuri Mata Kuliah
-                  </a>
+                  <div>
+                    <a
+                      href="#katalog-klaster"
+                      className="inline-flex items-center gap-1.5 text-[13.5px] font-bold hover:underline"
+                      style={{ color: "var(--md-primary)" }}
+                    >
+                      <span>Telusuri Klaster Mata Kuliah &amp; Contoh Bukti</span>
+                      <span aria-hidden="true">↓</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -415,7 +552,7 @@ export function PublicLandingClient() {
               >
                 <div className="aspect-[16/10] w-full flex-1 overflow-hidden lg:aspect-auto lg:min-h-[260px]">
                   <img
-                    src="/images/hero-management-team.jpg"
+                    src="/images/hero-management-team.webp"
                     alt="Tim manajemen perusahaan berdiskusi strategi kerja di kantor"
                     width={1280}
                     height={800}
@@ -428,14 +565,18 @@ export function PublicLandingClient() {
                   style={{ borderTop: "1px solid var(--md-outline-variant)" }}
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <img
-                      src="/images/campus-stimi-yapmi.jpg"
-                      alt="Gedung dan halaman kampus STIMI YAPMI Makassar"
-                      width={80}
-                      height={56}
-                      loading="lazy"
-                      className="h-12 w-18 shrink-0 rounded-md object-cover"
-                    />
+                    <div
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-white p-1.5"
+                      style={{ border: "1px solid var(--md-outline-variant)" }}
+                    >
+                      <img
+                        src="/logo_stimi.png"
+                        alt="Lambang STIMI YAPMI Makassar"
+                        width={40}
+                        height={40}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
                     <div className="min-w-0">
                       <div className="truncate text-[13.5px] font-extrabold" style={{ color: "var(--md-on-surface)" }}>
                         STIMI YAPMI Makassar
@@ -447,7 +588,7 @@ export function PublicLandingClient() {
                   </div>
                   <a
                     href="#kampus-rpl"
-                    className="inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-lg px-3 py-1.5 text-[12px] font-bold"
+                    className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-[10px] px-3.5 py-1.5 text-[12.5px] font-bold"
                     style={{
                       backgroundColor: "var(--md-primary-container)",
                       color: "var(--md-on-primary-container)",
@@ -581,7 +722,7 @@ export function PublicLandingClient() {
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden">
                     <img
-                      src="/images/campus-stimi-yapmi.jpg"
+                      src="/images/campus-stimi-yapmi.webp"
                       alt="Kampus STIMI YAPMI Makassar dan mahasiswa berjas almamater biru"
                       width={1280}
                       height={720}
@@ -690,8 +831,8 @@ export function PublicLandingClient() {
                       <button
                         key={key}
                         type="button"
-                        onClick={() => setActiveLegalDoc(key)}
-                        className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-bold whitespace-nowrap transition-colors"
+                        onClick={() => openLegalDoc(key)}
+                        className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-[10px] px-3 py-2 text-[13px] font-bold whitespace-nowrap transition-colors"
                         style={{
                           backgroundColor: "var(--md-surface-2)",
                           color: "var(--md-primary)",
@@ -756,15 +897,12 @@ export function PublicLandingClient() {
                 title: "Kuliah Sisa & Wisuda",
                 desc: "Selesaikan sisa mata kuliah dan tugas akhir hingga diwisuda sebagai Sarjana Manajemen (S.M.).",
               },
-            ].map((st, index) => (
-              <li
-                key={st.step}
-                className="flex flex-col p-5"
-                style={{
-                  borderBottom: "1px solid var(--md-outline-variant)",
-                  borderRight: index < 4 ? "1px solid var(--md-outline-variant)" : "none",
-                }}
-              >
+            ].map((st) => (
+                <li
+                  key={st.step}
+                  className="flex flex-col border-b p-5 last:border-b-0 sm:border-r sm:even:border-r-0 lg:border-b-0 lg:border-r lg:even:border-r lg:last:border-r-0"
+                  style={{ borderColor: "var(--md-outline-variant)" }}
+                >
                 <span className="mb-2 text-[13px] font-extrabold tabular-nums" style={{ color: "var(--md-primary)" }}>
                   Langkah {st.step}
                 </span>
@@ -800,8 +938,8 @@ export function PublicLandingClient() {
                 </p>
               </div>
               <Link
-                href="/register"
-                className="inline-flex min-h-[40px] shrink-0 items-center rounded-lg px-4 py-2 text-[13px] font-bold"
+                href={`/register?klaster=${activeKlaster}`}
+                className="inline-flex min-h-[42px] shrink-0 items-center rounded-[10px] px-4 py-2 text-[13px] font-bold transition-opacity hover:opacity-90"
                 style={{
                   backgroundColor: "var(--md-primary)",
                   color: "var(--md-on-primary)",
@@ -821,7 +959,7 @@ export function PublicLandingClient() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveKlaster(k.id)}
-                    className="min-h-[42px] rounded-lg px-4 py-2 text-[13.5px] font-bold transition-colors"
+                    className="min-h-[42px] rounded-[10px] px-4 py-2 text-[13.5px] font-bold transition-colors"
                     style={{
                       border: isSelected ? "1.5px solid var(--md-primary)" : "1px solid var(--md-outline-variant)",
                       backgroundColor: isSelected ? "var(--md-primary)" : "var(--md-surface-1)",
@@ -906,7 +1044,7 @@ export function PublicLandingClient() {
             >
               <div className="aspect-[16/10] w-full overflow-hidden lg:col-span-4 lg:h-full lg:aspect-auto">
                 <img
-                  src="/images/worker-flexible-study.jpg"
+                  src="/images/worker-flexible-study.webp"
                   alt="Pekerja mengikuti materi pembelajaran mandiri REKSA STIMI lewat laptop"
                   width={960}
                   height={540}
@@ -925,7 +1063,7 @@ export function PublicLandingClient() {
                 </div>
                 <Link
                   href="/register"
-                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg px-5 py-3 text-[13.5px] font-bold whitespace-nowrap"
+                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[10px] px-5 py-3 text-[13.5px] font-bold whitespace-nowrap transition-opacity hover:opacity-90"
                   style={{
                     backgroundColor: "var(--md-primary)",
                     color: "var(--md-on-primary)",
@@ -982,8 +1120,8 @@ export function PublicLandingClient() {
 
               <div className="mt-6">
                 <Link
-                  href="/verify/dokumen/cek"
-                  className="inline-flex min-h-[42px] items-center rounded-lg px-4 py-2 text-[13.5px] font-bold"
+                  href="/verify/dokumen"
+                  className="inline-flex min-h-[42px] items-center rounded-[10px] px-4 py-2 text-[13.5px] font-bold"
                   style={{
                     backgroundColor: "var(--md-surface-1)",
                     color: "var(--md-primary)",
@@ -1080,7 +1218,7 @@ export function PublicLandingClient() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/register"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-white px-6 py-3 text-[14.5px] font-extrabold transition-opacity hover:opacity-95"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-white px-6 py-3 text-[14.5px] font-extrabold transition-opacity hover:opacity-95"
                 style={{ color: "#062b66" }}
               >
                 Mulai Pendaftaran
@@ -1089,7 +1227,7 @@ export function PublicLandingClient() {
                 href="https://wa.me/628998701617?text=Halo%20Panitia%20RPL%20STIMI%20YAPMI,%20saya%20ingin%20konsultasi%20jalur%20RPL"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/35 bg-white/10 px-5 py-3 text-[14px] font-bold text-white transition-colors hover:bg-white/20"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-white/35 bg-white/10 px-5 py-3 text-[14px] font-bold text-white transition-colors hover:bg-white/20"
               >
                 Chat WhatsApp Panitia
               </a>
@@ -1119,7 +1257,7 @@ export function PublicLandingClient() {
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-[12.5px] font-semibold" style={{ color: "var(--md-on-surface-variant)" }}>
-            <Link href="/verify/dokumen/cek" className="py-1 hover:underline">
+            <Link href="/verify/dokumen" className="py-1 hover:underline">
               Verifikasi Dokumen QR
             </Link>
             <Link href="/login" className="py-1 hover:underline">
@@ -1144,8 +1282,9 @@ export function PublicLandingClient() {
           style={{ backgroundColor: "rgba(6, 20, 46, 0.6)" }}
         >
           <div
+            ref={modalRef}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[520px] rounded-xl p-6"
+            className="w-full max-w-[520px] rounded-[16px] p-6"
             style={{
               backgroundColor: "var(--md-surface-1)",
               border: "1px solid var(--md-outline)",
@@ -1162,17 +1301,21 @@ export function PublicLandingClient() {
                 </h3>
               </div>
               <button
+                ref={modalCloseRef}
                 type="button"
                 aria-label="Tutup informasi dokumen"
                 onClick={() => setActiveLegalDoc(null)}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]"
                 style={{
                   backgroundColor: "var(--md-surface-2)",
                   color: "var(--md-on-surface)",
                   border: "1px solid var(--md-outline-variant)",
                 }}
               >
-                ✕
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
               </button>
             </div>
 
@@ -1184,7 +1327,7 @@ export function PublicLandingClient() {
               <button
                 type="button"
                 onClick={() => setActiveLegalDoc(null)}
-                className="inline-flex min-h-[40px] items-center rounded-lg px-4 py-2 text-[13px] font-bold"
+                className="inline-flex min-h-[42px] items-center rounded-[10px] px-4 py-2 text-[13px] font-bold"
                 style={{
                   backgroundColor: "var(--md-surface-2)",
                   color: "var(--md-on-surface)",
@@ -1197,7 +1340,7 @@ export function PublicLandingClient() {
                 href={selectedLegalDoc.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center rounded-lg px-4 py-2 text-[13px] font-bold"
+                className="inline-flex min-h-[42px] items-center rounded-[10px] px-4 py-2 text-[13px] font-bold transition-opacity hover:opacity-90"
                 style={{
                   backgroundColor: "var(--md-primary)",
                   color: "var(--md-on-primary)",

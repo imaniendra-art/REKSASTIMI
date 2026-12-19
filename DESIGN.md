@@ -26,9 +26,10 @@
 
 ## 3. Public Landing Page Visual Assets (`public/images/`)
 
-- `hero-management-team.jpg` — Indonesian management professionals collaborating in an office meeting.
-- `campus-stimi-yapmi.jpg` — Indonesian management campus courtyard & royal-blue *jas almamater* students.
-- `worker-operations.jpg` — Operations manager / supervisor in glass corporate office.
-- `worker-hr-finance.jpg` — HR & Finance specialist at desk with laptop and reports.
-- `worker-entrepreneur.jpg` — Indonesian UMKM business owner in modern batik with business analytics.
-- `worker-flexible-study.jpg` — Working professional taking evening online LMS course via laptop.
+- `hero-management-team.webp` — Indonesian management professionals collaborating in an office meeting.
+- `campus-stimi-yapmi.webp` — Indonesian management campus courtyard & royal-blue *jas almamater* students.
+- `worker-operations.webp` — Operations manager / supervisor in glass corporate office.
+- `worker-hr-finance.webp` — HR & Finance specialist at desk with laptop and reports.
+- `worker-entrepreneur.webp` — Indonesian UMKM business owner in modern batik with business analytics.
+- `worker-asn-diploma.webp` — Indonesian ASN professional & diploma graduate reviewing academic documents in a modern office.
+- `worker-flexible-study.webp` — Working professional taking evening online LMS course via laptop.
