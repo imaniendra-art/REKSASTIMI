@@ -334,6 +334,9 @@ export function renderMenuSvg(label: string, size = 18) {
   if (l.includes("tarif") || l.includes("rekening") || l.includes("pengaturan")) {
     return <IconSettings size={size} />;
   }
+  if (l.includes("penilai") || l.includes("asesor")) {
+    return <IconUserCheck size={size} />;
+  }
   if (l.includes("f03") || l.includes("rekognisi")) {
     return <IconScale size={size} />;
   }
@@ -342,9 +345,6 @@ export function renderMenuSvg(label: string, size = 18) {
   }
   if (l.includes("download") || l.includes("unduh")) {
     return <IconDownload size={size} />;
-  }
-  if (l.includes("penilai") || l.includes("asesor")) {
-    return <IconUserCheck size={size} />;
   }
   if (l.includes("akademik") || l.includes("kurikulum") || l.includes("matkul") || l.includes("klaster")) {
     return <IconGraduation size={size} />;
@@ -358,11 +358,11 @@ export function renderMenuSvg(label: string, size = 18) {
   if (l.includes("akun") || l.includes("user") || l.includes("keamanan")) {
     return <IconShield size={size} />;
   }
-  if (l.includes("mahasiswa") || l.includes("pendaftar")) {
-    return <IconUsers size={size} />;
-  }
   if (l.includes("biodata") || l.includes("identitas") || l.includes("profil")) {
     return <IconClipboardCheck size={size} />;
+  }
+  if (l.includes("mahasiswa") || l.includes("pendaftar")) {
+    return <IconUsers size={size} />;
   }
   return <IconFileText size={size} />;
 }

@@ -1,7 +1,11 @@
+import Link from "next/link";
 import { connectMongoDB } from "@/lib/mongodb";
 import { getSession } from "@/lib/session";
 import { Payment } from "@/models/Payment";
 import { getFinanceSettings } from "@/lib/finance-settings";
+import { REGISTRATION_PAYMENT_REGEX } from "@/lib/payment-types";
+import { PageHero } from "@/components/dashboard/UIComponents";
+import { StatCard } from "@/components/dashboard/SirestiCards";
 import KeuanganClient from "./KeuanganClient";
 
 export const metadata = {
@@ -34,19 +38,19 @@ export default async function MahasiswaKeuanganPage() {
   const acceptedRegistrationPayment = await Payment.exists({
     userId: session.id,
     statusVerifikasi: "Diterima",
-    jenisPembayaran: /^Biaya Pendaftaran RPL$/i,
+    jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
   });
 
   const pendingRegistrationPaymentDoc = await Payment.findOne({
     userId: session.id,
     statusVerifikasi: "Proses",
-    jenisPembayaran: /^Biaya Pendaftaran RPL$/i,
+    jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
   }).sort({ createdAt: -1 }).lean();
 
   const rejectedRegistrationPaymentDoc = await Payment.findOne({
     userId: session.id,
     statusVerifikasi: "Ditolak",
-    jenisPembayaran: /^Biaya Pendaftaran RPL$/i,
+    jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
   }).sort({ createdAt: -1 }).lean();
 
   const totalDana = histori.reduce((acc, curr) => {
@@ -58,162 +62,77 @@ export default async function MahasiswaKeuanganPage() {
   const ditolakCount = histori.filter((item) => item.statusVerifikasi === "Ditolak").length;
   const isRegistrationAccepted = Boolean(acceptedRegistrationPayment);
 
-  const pendingRegistrationPayment = pendingRegistrationPaymentDoc ? {
-    tanggalBayar: pendingRegistrationPaymentDoc.tanggalBayar.toISOString(),
-    nominal: pendingRegistrationPaymentDoc.nominal,
-    createdAt: pendingRegistrationPaymentDoc.createdAt.toISOString(),
-  } : null;
+  const pendingRegistrationPayment = pendingRegistrationPaymentDoc
+    ? {
+        tanggalBayar: pendingRegistrationPaymentDoc.tanggalBayar.toISOString(),
+        nominal: pendingRegistrationPaymentDoc.nominal,
+        createdAt: pendingRegistrationPaymentDoc.createdAt.toISOString(),
+      }
+    : null;
 
-  const rejectedRegistrationPayment = rejectedRegistrationPaymentDoc ? {
-    catatanAdmin: rejectedRegistrationPaymentDoc.catatanAdmin || "",
-    tanggalBayar: rejectedRegistrationPaymentDoc.tanggalBayar.toISOString(),
-  } : null;
+  const rejectedRegistrationPayment = rejectedRegistrationPaymentDoc
+    ? {
+        catatanAdmin: rejectedRegistrationPaymentDoc.catatanAdmin || "",
+        tanggalBayar: rejectedRegistrationPaymentDoc.tanggalBayar.toISOString(),
+      }
+    : null;
 
   const statusRegistrasiValue = isRegistrationAccepted
     ? "Terverifikasi"
     : prosesCount > 0
-    ? "Diproses"
-    : "Belum Lunas";
+      ? "Diproses"
+      : "Belum Lunas";
 
   const statusRegistrasiBadge = isRegistrationAccepted
-    ? "Akses Aktif"
+    ? "Akses akademik aktif"
     : prosesCount > 0
-    ? "Menunggu Validasi"
-    : "Wajib Registrasi";
-
-  const statusRegistrasiColor = isRegistrationAccepted
-    ? "var(--md-success)"
-    : prosesCount > 0
-    ? "var(--md-warning)"
-    : "var(--md-primary)";
-
-  const statusRegistrasiBg = isRegistrationAccepted
-    ? "var(--md-success-container)"
-    : prosesCount > 0
-    ? "var(--md-warning-container)"
-    : "var(--md-primary-container)";
-
-  const statusRegistrasiIcon = isRegistrationAccepted ? "✓" : prosesCount > 0 ? "⏳" : "💳";
-
-  const cards = [
-    {
-      label: "Status Pendaftaran",
-      value: statusRegistrasiValue,
-      badge: statusRegistrasiBadge,
-      color: statusRegistrasiColor,
-      bg: statusRegistrasiBg,
-      icon: statusRegistrasiIcon,
-    },
-    {
-      label: "Menunggu Validasi",
-      value: `${prosesCount} Transaksi`,
-      badge: prosesCount > 0 ? "Dalam Antrean" : "Antrean Bersih",
-      color: "var(--md-warning)",
-      bg: "var(--md-warning-container)",
-      icon: "⏳",
-    },
-    {
-      label: "Pembayaran Diterima",
-      value: `${diterimaCount} Transaksi`,
-      badge: totalDana > 0 ? `Total: Rp ${totalDana.toLocaleString("id-ID")}` : "Belum Ada",
-      color: "var(--md-success)",
-      bg: "var(--md-success-container)",
-      icon: "✓",
-    },
-    {
-      label: "Pembayaran Ditolak",
-      value: `${ditolakCount} Transaksi`,
-      badge: ditolakCount > 0 ? "Perlu Revisi" : "Tidak Ada",
-      color: "var(--md-error)",
-      bg: "var(--md-error-container)",
-      icon: "⚠️",
-    },
-  ];
+      ? "Menunggu validasi keuangan"
+      : "Wajib registrasi awal";
 
   return (
-    <div style={{ width: "100%", margin: "0 auto", paddingBottom: 40, display: "flex", flexDirection: "column", gap: 14 }}>
-      {/* ── 4 Kartu Status & Metrik Keuangan ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {cards.map((item) => (
-          <div
-            key={item.label}
-            className="md-card"
-            style={{
-              padding: "14px 18px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 12,
-              background: "var(--md-surface-1)",
-              borderRadius: 16,
-              border: "1px solid var(--md-outline-variant)",
-            }}
-          >
-            <div style={{ minWidth: 0 }}>
-              <p
-                style={{
-                  color: "var(--md-on-surface-variant)",
-                  fontSize: 10.5,
-                  fontWeight: 800,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                  margin: 0,
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {item.label}
-              </p>
-              <p
-                style={{
-                  color: "var(--md-on-surface)",
-                  fontSize: 17,
-                  fontWeight: 900,
-                  margin: "3px 0 2px",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {item.value}
-              </p>
-              <span
-                style={{
-                  fontSize: 10,
-                  fontWeight: 700,
-                  color: item.color,
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                  display: "block",
-                }}
-              >
-                {item.badge}
-              </span>
-            </div>
-            <div
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 12,
-                background: item.bg,
-                color: item.color,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 18,
-                fontWeight: 900,
-                flexShrink: 0,
-              }}
-            >
-              {item.icon}
-            </div>
-          </div>
-        ))}
+    <div style={{ width: "100%", paddingBottom: 40, display: "flex", flexDirection: "column", gap: 16 }}>
+      <PageHero
+        title="Administrasi Keuangan RPL"
+        subtitle="Kelola pembayaran pendaftaran atau pembayaran awal, unggah 4 berkas legalitas, dan pantau status verifikasi."
+        tone={isRegistrationAccepted ? "success" : prosesCount > 0 ? "warning" : "primary"}
+        badgeText={isRegistrationAccepted ? "Terverifikasi" : prosesCount > 0 ? "Diproses" : "Wajib Bayar"}
+        rightContent={
+          <Link href="/dashboard/mahasiswa" className="reksa-btn reksa-btn-secondary">
+            Kembali ke Dashboard
+          </Link>
+        }
+      />
+
+      {/* 4 Kartu Status & Metrik Keuangan (Standar StatCard Admin) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full">
+        <StatCard
+          label="Status Pendaftaran"
+          value={statusRegistrasiValue}
+          note={statusRegistrasiBadge}
+          tone={isRegistrationAccepted ? "success" : prosesCount > 0 ? "warning" : "primary"}
+          isTextValue
+        />
+        <StatCard
+          label="Menunggu Validasi"
+          value={String(prosesCount)}
+          note={prosesCount > 0 ? "Transaksi dalam antrean" : "Antrean bersih"}
+          tone="warning"
+        />
+        <StatCard
+          label="Pembayaran Diterima"
+          value={String(diterimaCount)}
+          note={totalDana > 0 ? `Total: Rp ${totalDana.toLocaleString("id-ID")}` : "Belum ada pembayaran"}
+          tone="success"
+        />
+        <StatCard
+          label="Pembayaran Ditolak"
+          value={String(ditolakCount)}
+          note={ditolakCount > 0 ? "Perlu unggah ulang bukti" : "Tidak ada penolakan"}
+          tone="danger"
+        />
       </div>
 
-      {/* ── Client Component dengan Form & Transaksi ── */}
+      {/* Client Component dengan Form & Transaksi */}
       <KeuanganClient
         histori={histori}
         isRegistrationAccepted={isRegistrationAccepted}

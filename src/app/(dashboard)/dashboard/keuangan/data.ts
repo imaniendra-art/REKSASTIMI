@@ -3,6 +3,7 @@ import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { Payment } from "@/models/Payment";
 import { User } from "@/models/User";
 import { Period } from "@/models/Period";
+import { isRegistrationPaymentType } from "@/lib/payment-types";
 import type { FinanceAnalytics, FinancePaymentRow } from "./types";
 
 export * from "./types";
@@ -66,7 +67,7 @@ export async function getFinanceDashboardData(): Promise<{
 
   for (const p of acceptedPayments) {
     const jenis = p.jenisPembayaran.toLowerCase();
-    if (jenis.includes("pendaftaran")) {
+    if (jenis.includes("pendaftaran") || isRegistrationPaymentType(p.jenisPembayaran)) {
       totalPendaftaranNominal += p.nominal;
       totalPendaftaranCount += 1;
     } else if (jenis.includes("asesmen")) {

@@ -1,10 +1,22 @@
 "use client";
 
 import type { FinanceSettingsData } from "@/lib/finance-settings";
+import { INITIAL_PAYMENT_LABEL, REGISTRATION_FEE_LABEL } from "@/lib/payment-types";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { compressImageIfNeeded } from "@/lib/image-compressor";
+import { FilePreviewModal } from "@/components/dashboard/FilePreviewModal";
+import {
+  IconAlertTriangle,
+  IconArrowRight,
+  IconCheckCircle,
+  IconClipboardCheck,
+  IconFileText,
+  IconInfo,
+  IconReceipt,
+  IconWallet,
+} from "@/components/dashboard/DashboardIcons";
 
 type PaymentHistory = {
   _id: string;
@@ -44,8 +56,8 @@ function StatusBadge({ status }: { status: PaymentHistory["statusVerifikasi"] })
         : { background: "var(--md-warning-container)", color: "var(--md-warning)", border: "1px solid rgba(245, 158, 11, 0.3)" };
 
   return (
-    <span style={{ ...style, display: "inline-flex", alignItems: "center", gap: 4, borderRadius: 999, padding: "3px 9px", fontSize: 10.5, fontWeight: 800 }}>
-      <span>{status === "Diterima" ? "✓" : status === "Ditolak" ? "✕" : "⏳"}</span>
+    <span style={{ ...style, display: "inline-flex", alignItems: "center", gap: 4, borderRadius: 6, padding: "3px 9px", fontSize: 12, fontWeight: 700 }}>
+      <span>{status === "Diterima" ? "✓" : status === "Ditolak" ? "✕" : "•"}</span>
       <span>{status}</span>
     </span>
   );
@@ -69,7 +81,7 @@ export default function KeuanganClient({
   const [copied, setCopied] = useState(false);
 
   // Form states
-  const [jenis, setJenis] = useState(isRegistrationAccepted ? "Biaya Asesmen RPL" : "Biaya Pendaftaran RPL");
+  const [jenis, setJenis] = useState(isRegistrationAccepted ? "Biaya Asesmen RPL" : REGISTRATION_FEE_LABEL);
   const [nominal, setNominal] = useState(isRegistrationAccepted ? "500000" : String(registrationFee));
   const [tanggalBayar, setTanggalBayar] = useState(new Date().toISOString().split("T")[0]);
   const [keterangan, setKeterangan] = useState("");
@@ -80,8 +92,28 @@ export default function KeuanganClient({
   const [fileKk, setFileKk] = useState<File | null>(null);
   const [fileAkta, setFileAkta] = useState<File | null>(null);
   const [fileIjazah, setFileIjazah] = useState<File | null>(null);
+  const [previewFile, setPreviewFile] = useState<{ url: string; title: string; subtitle?: string } | null>(null);
 
-  const isPendaftaran = !isRegistrationAccepted || jenis.toLowerCase().includes("pendaftaran");
+  const isInitialFlexiblePayment = !isRegistrationAccepted && jenis === INITIAL_PAYMENT_LABEL;
+  const isPendaftaran =
+    !isRegistrationAccepted ||
+    jenis === REGISTRATION_FEE_LABEL ||
+    jenis === INITIAL_PAYMENT_LABEL ||
+    jenis.toLowerCase().includes("pendaftaran");
+
+  const nominalDigits = Number(nominal.replace(/\D/g, "")) || 0;
+
+  const handleJenisAwalChange = (nextJenis: string) => {
+    setJenis(nextJenis);
+    if (nextJenis === REGISTRATION_FEE_LABEL) {
+      setNominal(String(registrationFee));
+    } else if (nextJenis === INITIAL_PAYMENT_LABEL) {
+      setNominal((prev) => {
+        const parsed = Number(prev.replace(/\D/g, "")) || 0;
+        return parsed > registrationFee ? String(parsed) : "";
+      });
+    }
+  };
 
   // Copy bank account number
   const handleCopyRekening = async () => {
@@ -101,6 +133,15 @@ export default function KeuanganClient({
     setMessage({ type: "", text: "" });
 
     // Client-side validations
+    const submitNominal = isRegistrationAccepted || isInitialFlexiblePayment ? nominalDigits : registrationFee;
+    if (isInitialFlexiblePayment && submitNominal < registrationFee) {
+      setMessage({
+        type: "error",
+        text: `Nominal Pembayaran Awal minimal Rp ${registrationFee.toLocaleString("id-ID")}.`,
+      });
+      return;
+    }
+
     if (!fileBukti) {
       setMessage({ type: "error", text: "File bukti pembayaran transfer bank wajib diunggah." });
       return;
@@ -130,9 +171,9 @@ export default function KeuanganClient({
 
     try {
       const formData = new FormData();
-      formData.set("jenis", isRegistrationAccepted ? jenis : "Biaya Pendaftaran RPL");
+      formData.set("jenis", jenis);
       formData.set("tanggal_bayar", tanggalBayar);
-      formData.set("nominal", isRegistrationAccepted ? nominal : "250000");
+      formData.set("nominal", String(submitNominal));
       formData.set("keterangan", keterangan);
 
       // Smart auto-resize compression before uploading
@@ -219,9 +260,9 @@ export default function KeuanganClient({
                 <p
                   style={{
                     color: "var(--md-primary)",
-                    fontSize: 10,
-                    fontWeight: 900,
-                    letterSpacing: "0.1em",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    letterSpacing: "0.06em",
                     textTransform: "uppercase",
                     margin: 0,
                   }}
@@ -232,8 +273,8 @@ export default function KeuanganClient({
                   style={{
                     margin: "2px 0 0",
                     color: "var(--md-on-surface)",
-                    fontSize: 16.5,
-                    fontWeight: 900,
+                    fontSize: 16,
+                    fontWeight: 700,
                   }}
                 >
                   {!isRegistrationAccepted ? "Konfirmasi Pendaftaran & Berkas" : "Konfirmasi Pembayaran"}
@@ -247,18 +288,20 @@ export default function KeuanganClient({
                   style={{
                     marginBottom: 18,
                     borderRadius: 12,
-                    border: message.type === "success" ? "1px solid #86efac" : "1px solid #fca5a5",
+                    border: message.type === "success" ? "1px solid var(--md-success)" : "1px solid var(--md-error)",
                     background: message.type === "success" ? "var(--md-success-container)" : "var(--md-error-container)",
                     color: message.type === "success" ? "var(--md-success)" : "var(--md-error)",
                     padding: "14px 16px",
-                    fontSize: 12.5,
-                    fontWeight: 800,
+                    fontSize: 13,
+                    fontWeight: 700,
                     display: "flex",
                     alignItems: "center",
                     gap: 10,
                   }}
                 >
-                  <span style={{ fontSize: 18 }}>{message.type === "success" ? "✅" : "⚠️"}</span>
+                  <span style={{ display: "flex", flexShrink: 0 }}>
+                    {message.type === "success" ? <IconCheckCircle size={18} /> : <IconAlertTriangle size={18} />}
+                  </span>
                   <span>{message.text}</span>
                 </div>
               )}
@@ -269,53 +312,92 @@ export default function KeuanganClient({
                 {!isRegistrationAccepted ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label style={labelStyle}>
+                      <label htmlFor="jenis-pembayaran-awal" style={labelStyle}>
                         Jenis Pembayaran <span className="text-red-500">*</span>
                       </label>
-                      <input type="hidden" name="jenis" value="Biaya Pendaftaran RPL" />
-                      <div
-                        style={{
-                          minHeight: 44,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          padding: "0 14px",
-                          borderRadius: 12,
-                          background: "var(--md-primary-container)",
-                          color: "var(--md-on-primary-container)",
-                          fontWeight: 800,
-                          fontSize: 13,
-                          border: "1px solid var(--md-primary)",
-                        }}
+                      <select
+                        id="jenis-pembayaran-awal"
+                        name="jenis"
+                        required
+                        value={jenis}
+                        onChange={(e) => handleJenisAwalChange(e.target.value)}
+                        style={fieldStyle}
                       >
-                        <span>Biaya Pendaftaran RPL</span>
-                        <span style={{ fontSize: 10, background: "var(--md-primary)", color: "#fff", padding: "2px 8px", borderRadius: 999 }}>
-                          Wajib
-                        </span>
-                      </div>
+                        <option value={REGISTRATION_FEE_LABEL}>
+                          {REGISTRATION_FEE_LABEL} (Rp {registrationFee.toLocaleString("id-ID")})
+                        </option>
+                        <option value={INITIAL_PAYMENT_LABEL}>
+                          {INITIAL_PAYMENT_LABEL} (Nominal Bebas)
+                        </option>
+                      </select>
+                      <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--md-on-surface-variant)", lineHeight: 1.4 }}>
+                        {isInitialFlexiblePayment
+                          ? "Bisa langsung transfer lebih besar di awal (mis. Rp 5.000.000 atau Rp 8.000.000)."
+                          : `Tetap bisa bayar biaya pendaftaran saja (Rp ${registrationFee.toLocaleString("id-ID")}).`}
+                      </p>
                     </div>
 
                     <div>
-                      <label style={labelStyle}>
-                        Tarif Biaya Registrasi <span className="text-red-500">*</span>
+                      <label htmlFor="nominal-pembayaran-awal" style={labelStyle}>
+                        {isInitialFlexiblePayment ? "Nominal Transfer (Rp)" : "Tarif Biaya Registrasi"}{" "}
+                        <span className="text-red-500">*</span>
                       </label>
-                      <input type="hidden" name="nominal" value="250000" />
-                      <div
-                        style={{
-                          minHeight: 44,
-                          display: "flex",
-                          alignItems: "center",
-                          padding: "0 14px",
-                          borderRadius: 12,
-                          background: "var(--md-surface-2)",
-                          color: "var(--md-on-surface)",
-                          fontWeight: 900,
-                          fontSize: 14,
-                          border: "1px solid var(--md-outline-variant)",
-                        }}
-                      >
-                        Rp 250.000 <span style={{ marginLeft: 8, fontSize: 11, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>(Tarif Standar RPL)</span>
-                      </div>
+                      {isInitialFlexiblePayment ? (
+                        <>
+                          <input
+                            id="nominal-pembayaran-awal"
+                            type="text"
+                            inputMode="numeric"
+                            name="nominal"
+                            required
+                            value={nominal}
+                            onChange={(e) => setNominal(e.target.value.replace(/\D/g, ""))}
+                            placeholder="Contoh: 5000000"
+                            style={{ ...fieldStyle, fontVariantNumeric: "tabular-nums" }}
+                          />
+                          <p
+                            style={{
+                              margin: "6px 0 0",
+                              fontSize: 12,
+                              fontWeight: nominalDigits >= registrationFee ? 700 : 600,
+                              color:
+                                nominal.length > 0 && nominalDigits < registrationFee
+                                  ? "var(--md-error)"
+                                  : nominalDigits >= registrationFee
+                                    ? "var(--md-primary)"
+                                    : "var(--md-on-surface-variant)",
+                              lineHeight: 1.4,
+                            }}
+                          >
+                            {nominalDigits > 0
+                              ? `Terbaca: Rp ${nominalDigits.toLocaleString("id-ID")}${nominalDigits < registrationFee ? ` (minimal Rp ${registrationFee.toLocaleString("id-ID")})` : ""}`
+                              : `Ketik angka tanpa titik. Minimal Rp ${registrationFee.toLocaleString("id-ID")}.`}
+                          </p>
+                        </>
+                      ) : (
+                        <>
+                          <input type="hidden" name="nominal" value={String(registrationFee)} />
+                          <div
+                            style={{
+                              minHeight: 46,
+                              display: "flex",
+                              alignItems: "center",
+                              padding: "0 14px",
+                              borderRadius: 12,
+                              background: "var(--md-surface-2)",
+                              color: "var(--md-on-surface)",
+                              fontWeight: 700,
+                              fontSize: 14,
+                              border: "1px solid var(--md-outline-variant)",
+                            }}
+                          >
+                            Rp {registrationFee.toLocaleString("id-ID")}{" "}
+                            <span style={{ marginLeft: 8, fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>
+                              (Biaya Pendaftaran RPL)
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </div>
                   </div>
                 ) : (
@@ -392,10 +474,10 @@ export default function KeuanganClient({
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
                     <label style={{ ...labelStyle, marginBottom: 0 }}>
-                      1. Bukti Transfer Bank (Resi / Struk / Screenshot BRI Mobile) <span className="text-red-500">*</span>
+                      1. Bukti Transfer Bank (Resi / Struk / Screenshot m-Banking) <span className="text-red-500">*</span>
                     </label>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: "var(--md-primary)" }}>
-                      Format Otomatis: pendaftaran_nama.ext
+                    <span style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>
+                      Foto otomatis diringankan
                     </span>
                   </div>
                   <div
@@ -412,14 +494,14 @@ export default function KeuanganClient({
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                      <div style={{ width: 42, height: 42, borderRadius: 12, background: "var(--md-primary-container)", color: "var(--md-primary)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>
-                        🧾
+                      <div style={{ width: 42, height: 42, borderRadius: 10, background: "var(--md-primary-container)", color: "var(--md-on-primary-container)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <IconReceipt size={20} />
                       </div>
                       <div>
-                        <p style={{ margin: 0, fontSize: 13, fontWeight: 800, color: "var(--md-on-surface)" }}>
+                        <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "var(--md-on-surface)" }}>
                           {fileBukti ? fileBukti.name : "Pilih file struk bukti transfer"}
                         </p>
-                        <p style={{ margin: "2px 0 0", fontSize: 11, color: "var(--md-on-surface-variant)" }}>
+                        <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--md-on-surface-variant)" }}>
                           {fileBukti ? `Ukuran: ${(fileBukti.size / 1024).toFixed(0)} KB (akan di-resize otomatis jika foto besar)` : "Format didukung: JPG, PNG, atau PDF"}
                         </p>
                       </div>
@@ -429,19 +511,18 @@ export default function KeuanganClient({
                       htmlFor="bukti-pembayaran"
                       style={{
                         padding: "9px 18px",
-                        borderRadius: 999,
+                        borderRadius: 10,
                         background: "var(--md-primary)",
                         color: "var(--md-on-primary)",
                         cursor: "pointer",
-                        fontSize: 12,
-                        fontWeight: 800,
+                        fontSize: 13,
+                        fontWeight: 700,
                         display: "inline-flex",
                         alignItems: "center",
                         gap: 6,
-                        boxShadow: "0 2px 8px var(--theme-glow)",
                       }}
                     >
-                      <span>📁</span>
+                      <IconFileText size={15} />
                       <span>{fileBukti ? "Ganti File" : "Pilih Bukti Transfer"}</span>
                     </label>
                     <input
@@ -457,14 +538,14 @@ export default function KeuanganClient({
 
                 {/* ── Dokumen Wajib Calon Mahasiswa (Wajib Pendaftaran) ── */}
                 {isPendaftaran && (
-                  <div style={{ marginTop: 6, padding: "16px 18px", borderRadius: 16, background: "var(--md-surface-2)", border: "1px solid var(--md-outline-variant)" }}>
+                  <div style={{ marginTop: 6, padding: "16px 18px", borderRadius: 12, background: "var(--md-surface-2)", border: "1px solid var(--md-outline-variant)" }}>
                     <div style={{ marginBottom: 14 }}>
-                      <p style={{ color: "var(--md-primary)", fontSize: 11, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em", display: "flex", alignItems: "center", gap: 6, margin: 0 }}>
-                        <span>📋</span>
+                      <p style={{ color: "var(--md-primary)", fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", display: "flex", alignItems: "center", gap: 6, margin: 0 }}>
+                        <IconClipboardCheck size={15} />
                         <span>4 Berkas Legalitas Calon Mahasiswa</span>
                       </p>
-                      <p style={{ color: "var(--md-on-surface-variant)", fontSize: 11.5, marginTop: 4, lineHeight: 1.5 }}>
-                        Format berkas: JPG, PNG, atau PDF (maksimal 2MB).
+                      <p style={{ color: "var(--md-on-surface-variant)", fontSize: 13, marginTop: 4, lineHeight: 1.5 }}>
+                        Foto langsung dari kamera HP atau file PDF yang jelas terbaca (ukuran foto besar akan diringankan otomatis).
                       </p>
                     </div>
 
@@ -472,15 +553,15 @@ export default function KeuanganClient({
                       {/* Foto KTP */}
                       <div style={{ padding: "10px 12px", background: "var(--md-surface-1)", borderRadius: 12, border: "1px solid var(--md-outline-variant)" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                          <span style={{ fontSize: 11.5, fontWeight: 800, color: "var(--md-on-surface)" }}>🪪 KTP Asli <span className="text-red-500">*</span></span>
-                          {fileKtp && <span style={{ fontSize: 10, fontWeight: 900, color: "var(--md-primary)" }}>✓ Terpilih</span>}
+                          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-on-surface)" }}>KTP Asli <span className="text-red-500">*</span></span>
+                          {fileKtp && <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-primary)" }}>✓ Terpilih</span>}
                         </div>
                         <input
                           type="file"
                           accept=".jpg,.jpeg,.png,.webp,.pdf"
                           required={isPendaftaran}
                           onChange={(e) => setFileKtp(e.currentTarget.files?.[0] || null)}
-                          style={{ ...fieldStyle, minHeight: 36, padding: "6px 10px", fontSize: 11 }}
+                          style={{ ...fieldStyle, minHeight: 40, padding: "7px 10px", fontSize: 13 }}
                         />
                         
                       </div>
@@ -488,15 +569,15 @@ export default function KeuanganClient({
                       {/* Foto KK */}
                       <div style={{ padding: "10px 12px", background: "var(--md-surface-1)", borderRadius: 12, border: "1px solid var(--md-outline-variant)" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                          <span style={{ fontSize: 11.5, fontWeight: 800, color: "var(--md-on-surface)" }}>👨‍👩‍👧‍👦 Kartu Keluarga (KK) <span className="text-red-500">*</span></span>
-                          {fileKk && <span style={{ fontSize: 10, fontWeight: 900, color: "var(--md-primary)" }}>✓ Terpilih</span>}
+                          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-on-surface)" }}>Kartu Keluarga (KK) <span className="text-red-500">*</span></span>
+                          {fileKk && <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-primary)" }}>✓ Terpilih</span>}
                         </div>
                         <input
                           type="file"
                           accept=".jpg,.jpeg,.png,.webp,.pdf"
                           required={isPendaftaran}
                           onChange={(e) => setFileKk(e.currentTarget.files?.[0] || null)}
-                          style={{ ...fieldStyle, minHeight: 36, padding: "6px 10px", fontSize: 11 }}
+                          style={{ ...fieldStyle, minHeight: 40, padding: "7px 10px", fontSize: 13 }}
                         />
                         
                       </div>
@@ -504,15 +585,15 @@ export default function KeuanganClient({
                       {/* Foto Akta Kelahiran */}
                       <div style={{ padding: "10px 12px", background: "var(--md-surface-1)", borderRadius: 12, border: "1px solid var(--md-outline-variant)" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                          <span style={{ fontSize: 11.5, fontWeight: 800, color: "var(--md-on-surface)" }}>📜 Akta Kelahiran <span className="text-red-500">*</span></span>
-                          {fileAkta && <span style={{ fontSize: 10, fontWeight: 900, color: "var(--md-primary)" }}>✓ Terpilih</span>}
+                          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-on-surface)" }}>Akta Kelahiran <span className="text-red-500">*</span></span>
+                          {fileAkta && <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-primary)" }}>✓ Terpilih</span>}
                         </div>
                         <input
                           type="file"
                           accept=".jpg,.jpeg,.png,.webp,.pdf"
                           required={isPendaftaran}
                           onChange={(e) => setFileAkta(e.currentTarget.files?.[0] || null)}
-                          style={{ ...fieldStyle, minHeight: 36, padding: "6px 10px", fontSize: 11 }}
+                          style={{ ...fieldStyle, minHeight: 40, padding: "7px 10px", fontSize: 13 }}
                         />
                         
                       </div>
@@ -520,15 +601,15 @@ export default function KeuanganClient({
                       {/* Foto Ijazah SMA */}
                       <div style={{ padding: "10px 12px", background: "var(--md-surface-1)", borderRadius: 12, border: "1px solid var(--md-outline-variant)" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                          <span style={{ fontSize: 11.5, fontWeight: 800, color: "var(--md-on-surface)" }}>🎓 Ijazah SMA/Sederajat <span className="text-red-500">*</span></span>
-                          {fileIjazah && <span style={{ fontSize: 10, fontWeight: 900, color: "var(--md-primary)" }}>✓ Terpilih</span>}
+                          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-on-surface)" }}>Ijazah SMA/Sederajat <span className="text-red-500">*</span></span>
+                          {fileIjazah && <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-primary)" }}>✓ Terpilih</span>}
                         </div>
                         <input
                           type="file"
                           accept=".jpg,.jpeg,.png,.webp,.pdf"
                           required={isPendaftaran}
                           onChange={(e) => setFileIjazah(e.currentTarget.files?.[0] || null)}
-                          style={{ ...fieldStyle, minHeight: 36, padding: "6px 10px", fontSize: 11 }}
+                          style={{ ...fieldStyle, minHeight: 40, padding: "7px 10px", fontSize: 13 }}
                         />
                         
                       </div>
@@ -544,13 +625,12 @@ export default function KeuanganClient({
                     minHeight: 48,
                     marginTop: 4,
                     border: 0,
-                    borderRadius: 999,
+                    borderRadius: 10,
                     background: "var(--md-primary)",
                     color: "var(--md-on-primary)",
                     cursor: loading || compressing ? "wait" : "pointer",
-                    boxShadow: "0 4px 14px var(--theme-glow)",
-                    fontSize: 13,
-                    fontWeight: 900,
+                    fontSize: 14,
+                    fontWeight: 700,
                     opacity: loading || compressing ? 0.75 : 1,
                     display: "flex",
                     alignItems: "center",
@@ -584,7 +664,7 @@ export default function KeuanganClient({
             style={{
               padding: "22px 20px",
               background: "linear-gradient(135deg, var(--md-surface-1) 0%, var(--md-surface-2) 100%)",
-              border: "1.5px solid var(--md-primary)",
+              border: "1px solid var(--md-primary)",
               position: "relative",
               overflow: "hidden",
             }}
@@ -592,28 +672,28 @@ export default function KeuanganClient({
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
               <span
                 style={{
-                  fontSize: 10,
-                  fontWeight: 900,
+                  fontSize: 12,
+                  fontWeight: 700,
                   textTransform: "uppercase",
-                  letterSpacing: "0.08em",
+                  letterSpacing: "0.06em",
                   padding: "4px 10px",
-                  borderRadius: 999,
+                  borderRadius: 6,
                   background: "var(--md-primary-container)",
                   color: "var(--md-primary)",
                 }}
               >
                 Rekening Resmi RPL
               </span>
-              <span style={{ fontSize: 12, fontWeight: 900, color: "var(--md-on-surface)" }}>
+              <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-on-surface)" }}>
                 {bankName}
               </span>
             </div>
 
-            <p style={{ margin: "0 0 4px", fontSize: 11, fontWeight: 800, color: "var(--md-on-surface-variant)", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+            <p style={{ margin: "0 0 4px", fontSize: 12, fontWeight: 700, color: "var(--md-on-surface-variant)", textTransform: "uppercase", letterSpacing: "0.04em" }}>
               Nomor Rekening Tujuan
             </p>
             <div style={{ display: "flex", alignItems: "baseline", gap: 8, margin: "2px 0 6px" }}>
-              <span style={{ fontSize: 20, fontWeight: 950, letterSpacing: "0.03em", fontFamily: "monospace", color: "var(--md-on-surface)" }}>
+              <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: "0.03em", fontVariantNumeric: "tabular-nums", color: "var(--md-on-surface)" }}>
                 {accountNumber}
               </span>
             </div>
@@ -627,12 +707,12 @@ export default function KeuanganClient({
               style={{
                 width: "100%",
                 padding: "9px 14px",
-                borderRadius: 999,
+                borderRadius: 10,
                 border: "1px solid var(--md-primary)",
                 background: copied ? "var(--md-primary)" : "var(--md-surface-1)",
                 color: copied ? "var(--md-on-primary)" : "var(--md-primary)",
                 fontSize: 12,
-                fontWeight: 800,
+                fontWeight: 700,
                 cursor: "pointer",
                 display: "flex",
                 alignItems: "center",
@@ -641,8 +721,7 @@ export default function KeuanganClient({
                 transition: "all 0.18s ease",
               }}
             >
-              <span>{copied ? "✓" : "📋"}</span>
-              <span>{copied ? "Nomor Rekening Tersalin!" : `Salin Nomor Rekening ${bankName}`}</span>
+              <span>{copied ? "Nomor Rekening Tersalin" : `Salin Nomor Rekening ${bankName}`}</span>
             </button>
           </div>
 
@@ -660,28 +739,27 @@ export default function KeuanganClient({
                 style={{
                   width: 38,
                   height: 38,
-                  borderRadius: 12,
-                  background: "#25D366",
-                  color: "#fff",
+                  borderRadius: 10,
+                  background: "#15803d",
+                  color: "#ffffff",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: 20,
                   flexShrink: 0,
                 }}
               >
-                💬
+                <IconInfo size={18} />
               </div>
               <div>
-                <p style={{ margin: 0, fontSize: 13, fontWeight: 900, color: "var(--md-on-surface)" }}>
+                <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "var(--md-on-surface)" }}>
                   Helpdesk Keuangan RPL
                 </p>
-                <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "var(--md-on-surface-variant)", fontWeight: 650 }}>
+                <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--md-on-surface-variant)", fontWeight: 600 }}>
                   Riswan (+62 851-7448-9071)
                 </p>
               </div>
             </div>
-            <p style={{ margin: "0 0 12px", fontSize: 11.5, color: "var(--md-on-surface-variant)", lineHeight: 1.45 }}>
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "var(--md-on-surface-variant)", lineHeight: 1.45 }}>
               Hubungi admin keuangan jika membutuhkan bantuan transaksi.
             </p>
             <a
@@ -694,17 +772,16 @@ export default function KeuanganClient({
                 justifyContent: "center",
                 gap: 8,
                 padding: "9px 16px",
-                borderRadius: 999,
-                background: "#25D366",
-                color: "#fff",
-                fontSize: 12,
-                fontWeight: 900,
+                borderRadius: 10,
+                background: "#15803d",
+                color: "#ffffff",
+                fontSize: 13,
+                fontWeight: 700,
                 textDecoration: "none",
-                boxShadow: "0 2px 10px rgba(37, 211, 102, 0.25)",
               }}
             >
               <span>Chat WhatsApp Admin Keuangan</span>
-              <span>↗</span>
+              <IconArrowRight size={14} />
             </a>
           </div>
 
@@ -715,14 +792,14 @@ export default function KeuanganClient({
       <div className="md-card" style={{ overflow: "hidden", width: "100%" }}>
         <div style={{ padding: "18px 24px", borderBottom: "1px solid var(--md-outline-variant)", background: "var(--md-surface-2)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <div>
-            <p style={{ color: "var(--md-primary)", fontSize: 10.5, fontWeight: 900, letterSpacing: "0.14em", textTransform: "uppercase" }}>
+            <p style={{ color: "var(--md-primary)", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
               Histori
             </p>
-            <h2 style={{ marginTop: 2, color: "var(--md-on-surface)", fontSize: 17, fontWeight: 900 }}>
+            <h2 style={{ marginTop: 2, color: "var(--md-on-surface)", fontSize: 16, fontWeight: 700 }}>
               Riwayat Transaksi & Status Validasi
             </h2>
           </div>
-          <span style={{ borderRadius: 999, background: "var(--md-surface-1)", color: "var(--md-on-surface-variant)", border: "1px solid var(--md-outline-variant)", padding: "5px 12px", fontSize: 11, fontWeight: 900 }}>
+          <span style={{ borderRadius: 6, background: "var(--md-surface-1)", color: "var(--md-on-surface-variant)", border: "1px solid var(--md-outline-variant)", padding: "5px 12px", fontSize: 12, fontWeight: 700 }}>
             {histori.length} Transaksi Tercatat
           </span>
         </div>
@@ -730,10 +807,10 @@ export default function KeuanganClient({
         {histori.length === 0 ? (
           <div style={{ minHeight: 220, display: "flex", alignItems: "center", justifyContent: "center", padding: 32 }}>
             <div style={{ maxWidth: 380, textAlign: "center" }}>
-              <div style={{ width: 56, height: 56, margin: "0 auto 12px", borderRadius: 16, background: "var(--md-primary-container)", color: "var(--md-primary)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, fontWeight: 900 }}>
-                💳
+              <div style={{ width: 52, height: 52, margin: "0 auto 12px", borderRadius: 12, background: "var(--md-primary-container)", color: "var(--md-on-primary-container)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <IconWallet size={24} />
               </div>
-              <p style={{ color: "var(--md-on-surface)", fontSize: 15, fontWeight: 900, margin: 0 }}>
+              <p style={{ color: "var(--md-on-surface)", fontSize: 14, fontWeight: 700, margin: 0 }}>
                 Belum Ada Riwayat Transaksi
               </p>
               <p style={{ marginTop: 6, color: "var(--md-on-surface-variant)", fontSize: 12, lineHeight: 1.55 }}>
@@ -747,7 +824,7 @@ export default function KeuanganClient({
               <thead>
                 <tr style={{ background: "var(--md-surface-2)", borderBottom: "1px solid var(--md-outline-variant)" }}>
                   {["Tanggal", "Jenis Transaksi", "Nominal", "Bukti Resi", "Status"].map((heading) => (
-                    <th key={heading} style={{ padding: "9px 14px", color: "var(--md-on-surface-variant)", fontSize: 10.5, fontWeight: 900, letterSpacing: "0.05em", textTransform: "uppercase" }}>
+                    <th key={heading} style={{ padding: "10px 14px", color: "var(--md-on-surface-variant)", fontSize: 12, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>
                       {heading}
                     </th>
                   ))}
@@ -758,7 +835,7 @@ export default function KeuanganClient({
                   const cleanKet = getCleanKeterangan(h.jenisPembayaran, h.keterangan);
                   return (
                     <tr key={h._id} style={{ borderBottom: "1px solid var(--md-outline-variant)" }}>
-                      <td style={{ padding: "8px 14px", color: "var(--md-on-surface-variant)", fontSize: 11.5, fontWeight: 700, whiteSpace: "nowrap" }}>
+                      <td style={{ padding: "10px 14px", color: "var(--md-on-surface-variant)", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap" }}>
                         {new Date(h.tanggalBayar).toLocaleDateString("id-ID", {
                           day: "numeric",
                           month: "short",
@@ -767,18 +844,18 @@ export default function KeuanganClient({
                       </td>
                       <td style={{ padding: "8px 14px" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
-                          <span style={{ color: "var(--md-on-surface)", fontSize: 12, fontWeight: 800 }}>
+                          <span style={{ color: "var(--md-on-surface)", fontSize: 12, fontWeight: 700 }}>
                             {h.jenisPembayaran}
                           </span>
                           {cleanKet && (
-                            <span style={{ fontSize: 11, color: "var(--md-on-surface-variant)", fontWeight: 600 }}>
+                            <span style={{ fontSize: 12, color: "var(--md-on-surface-variant)", fontWeight: 600 }}>
                               ({cleanKet})
                             </span>
                           )}
                           {h.statusVerifikasi === "Ditolak" && h.catatanAdmin && (
                             <span
                               style={{
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: 700,
                                 color: "var(--md-error)",
                                 background: "var(--md-error-container)",
@@ -792,34 +869,38 @@ export default function KeuanganClient({
                           )}
                         </div>
                       </td>
-                      <td style={{ padding: "8px 14px", color: "var(--md-on-surface)", fontSize: 12, fontWeight: 900, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+                      <td style={{ padding: "8px 14px", color: "var(--md-on-surface)", fontSize: 12, fontWeight: 700, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
                         Rp {Number(h.nominal || 0).toLocaleString("id-ID")}
                       </td>
                       <td style={{ padding: "8px 14px", whiteSpace: "nowrap" }}>
                         {h.buktiBayar ? (
-                          <a
-                            href={h.buktiBayar}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPreviewFile({
+                                url: h.buktiBayar!,
+                                title: `Bukti ${h.jenisPembayaran}`,
+                                subtitle: `Rp ${Number(h.nominal || 0).toLocaleString("id-ID")} • ${new Date(h.tanggalBayar).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}`,
+                              })
+                            }
                             style={{
                               display: "inline-flex",
                               alignItems: "center",
-                              gap: 3,
-                              fontSize: 10.5,
-                              fontWeight: 800,
+                              gap: 4,
+                              fontSize: 12,
+                              fontWeight: 700,
                               color: "var(--md-primary)",
-                              textDecoration: "none",
-                              padding: "2px 8px",
-                              borderRadius: 5,
+                              cursor: "pointer",
+                              padding: "5px 12px",
+                              borderRadius: 8,
                               background: "var(--md-primary-container)",
                               border: "1px solid var(--md-outline-variant)",
                             }}
                           >
                             <span>Lihat File</span>
-                            <span>↗</span>
-                          </a>
+                          </button>
                         ) : (
-                          <span style={{ fontSize: 11, color: "var(--md-on-surface-variant)" }}>-</span>
+                          <span style={{ fontSize: 12, color: "var(--md-on-surface-variant)" }}>-</span>
                         )}
                       </td>
                       <td style={{ padding: "8px 14px", whiteSpace: "nowrap" }}>
@@ -833,6 +914,14 @@ export default function KeuanganClient({
           </div>
         )}
       </div>
+
+      <FilePreviewModal
+        isOpen={Boolean(previewFile)}
+        fileUrl={previewFile?.url ?? null}
+        title={previewFile?.title}
+        subtitle={previewFile?.subtitle}
+        onClose={() => setPreviewFile(null)}
+      />
     </div>
   );
 }
@@ -841,21 +930,20 @@ const labelStyle: React.CSSProperties = {
   display: "block",
   marginBottom: 6,
   color: "var(--md-on-surface-variant)",
-  fontSize: 10.5,
-  fontWeight: 900,
-  letterSpacing: "0.06em",
-  textTransform: "uppercase",
+  fontSize: 12,
+  fontWeight: 700,
+  letterSpacing: "0.02em",
 };
 
 const fieldStyle: React.CSSProperties = {
   width: "100%",
-  minHeight: 44,
+  minHeight: 46,
   border: "1px solid var(--md-outline-variant)",
   borderRadius: 12,
   background: "var(--md-surface-2)",
   color: "var(--md-on-surface)",
-  padding: "0 13px",
+  padding: "0 14px",
   outline: "none",
-  fontSize: 13,
+  fontSize: 14,
   fontWeight: 600,
 };

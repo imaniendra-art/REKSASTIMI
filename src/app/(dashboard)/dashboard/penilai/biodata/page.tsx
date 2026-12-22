@@ -154,7 +154,6 @@ export default function BiodataPenilaiPage() {
   return (
     <div style={{ width: "100%", maxWidth: 1000, margin: "0 auto", paddingBottom: 60 }}>
       <PageHero
-        badgeText="Profil Anda"
         title="Lengkapi Biodata"
         subtitle="Data ini akan digunakan untuk keperluan cetak form F04/F05 sebagai bagian dari dokumen mutu RPL."
         tone="primary"

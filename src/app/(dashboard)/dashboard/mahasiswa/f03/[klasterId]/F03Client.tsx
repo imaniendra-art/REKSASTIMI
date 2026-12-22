@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { PageHero } from "@/components/dashboard/UIComponents";
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 
 type FormValue = {
   tingkatKemampuan: string;
@@ -23,6 +24,7 @@ function safeUrl(value?: string) {
 
 export default function F03Client({ klasterId }: { klasterId: string }) {
   const router = useRouter();
+  const { toast } = useFeedback();
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -102,10 +104,10 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
       const json = await res.json();
       if (!res.ok) throw new Error(json.message);
 
-      alert(isSubmitted ? "F03 berhasil diajukan permanen!" : "F03 berhasil disimpan sebagai draft!");
+      toast.success(isSubmitted ? "F03 berhasil diajukan permanen!" : "F03 berhasil disimpan sebagai draft!");
       if (isSubmitted) router.push("/dashboard/mahasiswa/f03");
     } catch (err: any) {
-      alert("Gagal menyimpan: " + err.message);
+      toast.error("Gagal menyimpan: " + err.message);
     } finally {
       setSaving(false);
     }
@@ -131,7 +133,7 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
   if (loading) {
     return (
       <main className="mx-auto w-full max-w-5xl px-4 py-10 lg:px-8">
-        <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center text-sm font-semibold text-slate-500 shadow-sm">
+        <div className="rounded-2xl px-6 py-12 text-center text-sm font-semibold shadow-sm" style={{ background: "var(--md-surface-1)", border: "1px solid var(--md-outline-variant)", color: "var(--md-on-surface-variant)" }}>
           Memuat form F03...
         </div>
       </main>
@@ -141,17 +143,17 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
   if (error) {
     return (
       <main className="mx-auto w-full max-w-4xl px-4 py-8 lg:px-8">
-        <section className="rounded-2xl border border-amber-200 bg-amber-50 px-6 py-10 text-center shadow-sm">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl font-black text-amber-700">
+        <section className="rounded-2xl px-6 py-10 text-center shadow-sm" style={{ background: "var(--md-warning-container)", border: "1px solid var(--md-warning)" }}>
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full text-xl font-black" style={{ background: "var(--md-surface-1)", color: "var(--md-warning)" }}>
             !
           </div>
-          <h1 className="text-lg font-extrabold text-slate-900">F03 belum dapat diakses</h1>
-          <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-amber-800">
+          <h1 className="text-lg font-extrabold" style={{ color: "var(--md-on-surface)" }}>F03 belum dapat diakses</h1>
+          <p className="mx-auto mt-2 max-w-xl text-sm leading-6" style={{ color: "var(--md-on-surface-variant)" }}>
             {error || "F03 belum dapat diakses. Selesaikan Tes Kompetensi terlebih dahulu."}
           </p>
           <button
             onClick={() => router.push("/dashboard/mahasiswa/f03")}
-            className="mt-6 inline-flex min-h-10 items-center justify-center rounded-lg border border-amber-300 bg-white px-5 text-sm font-bold text-amber-800 shadow-sm hover:bg-amber-100"
+            className="reksa-btn reksa-btn-secondary mt-6"
           >
             Kembali ke Daftar F03
           </button>
@@ -176,10 +178,10 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
               { label: "Status", value: progress.label, mono: false },
             ].map((info) => (
               <div key={info.label} style={{ background: "rgba(255,255,255,0.12)", borderRadius: 12, padding: "10px 12px", border: "1px solid rgba(255,255,255,0.2)", color: "#fff" }}>
-                <p style={{ fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", opacity: 0.7, marginBottom: 3 }}>
+                <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", opacity: 0.8, marginBottom: 3 }}>
                   {info.label}
                 </p>
-                <p style={{ fontWeight: 800, fontSize: 13, fontFamily: info.mono ? "monospace" : "inherit" }}>
+                <p style={{ fontWeight: 700, fontSize: 13, fontVariantNumeric: info.mono ? "tabular-nums" : "normal" }}>
                   {info.value}
                 </p>
               </div>
@@ -191,9 +193,9 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-5">
           {data.matkuls.length === 0 ? (
-            <section className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
-              <h2 className="text-lg font-extrabold text-slate-900">Mata kuliah belum tersedia</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Belum ada mata kuliah yang dapat diisi pada F03 klaster ini.</p>
+            <section className="rounded-2xl px-6 py-12 text-center shadow-sm" style={{ background: "var(--md-surface-1)", border: "1px solid var(--md-outline-variant)" }}>
+              <h2 className="text-lg font-extrabold" style={{ color: "var(--md-on-surface)" }}>Mata kuliah belum tersedia</h2>
+              <p className="mt-2 text-sm leading-6" style={{ color: "var(--md-on-surface-variant)" }}>Belum ada mata kuliah yang dapat diisi pada F03 klaster ini.</p>
             </section>
           ) : (
             data.matkuls.map((m: any, index: number) => {
@@ -207,15 +209,15 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                   {/* Header Card */}
                   <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--md-outline-variant)", background: "var(--md-surface-2)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-                      <span className="md-chip" style={{ fontWeight: 800, fontSize: 12, padding: "4px 10px" }}>
+                      <span className="md-chip" style={{ fontWeight: 700, fontSize: 12, padding: "4px 10px" }}>
                         Mata Kuliah {index + 1}
                       </span>
                       <span style={{
                         display: "inline-flex", alignItems: "center", gap: 4,
-                        padding: "4px 10px", borderRadius: 999, fontSize: 10, fontWeight: 800, letterSpacing: "0.04em", textTransform: "uppercase",
+                        padding: "4px 10px", borderRadius: 6, fontSize: 12, fontWeight: 700, letterSpacing: "0.03em", textTransform: "uppercase",
                         background: complete ? "var(--md-success-container)" : "var(--md-error-container)",
                         color: complete ? "var(--md-success)" : "var(--md-error)",
-                        border: `1px solid ${complete ? "#6ee7b7" : "#fca5a5"}`,
+                        border: `1px solid ${complete ? "var(--md-success)" : "var(--md-error)"}`,
                       }}>
                         {complete ? "✓ Lengkap" : "Belum Lengkap"}
                       </span>
@@ -225,7 +227,7 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                         const res = data.attempt?.matkulResults?.find((r: any) => String(r.matkulId) === courseId);
                         if (res && res.finalGrade) {
                           return (
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 12px", background: "var(--md-surface-1)", border: "1.5px solid var(--md-outline)", borderRadius: 999, fontSize: 11, fontWeight: 700, color: "var(--md-on-surface-variant)" }}>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 10px", background: "var(--md-surface-1)", border: "1px solid var(--md-outline-variant)", borderRadius: 6, fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>
                               Nilai Tes: <strong style={{ fontSize: 14, color: "var(--md-primary)" }}>{res.finalGrade}</strong>
                             </span>
                           );
@@ -240,7 +242,7 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                           style={{
                             display: "inline-flex", alignItems: "center", padding: "4px 12px",
                             borderRadius: "var(--md-radius-full)", background: "var(--md-primary-container)",
-                            color: "var(--md-primary)", fontSize: 11, fontWeight: 800, border: "1px solid var(--md-outline-variant)"
+                            color: "var(--md-primary)", fontSize: 12, fontWeight: 700, border: "1px solid var(--md-outline-variant)"
                           }}
                         >
                           Buka Bukti &rarr;
@@ -253,7 +255,7 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                   <div style={{ padding: "20px 24px 28px" }}>
                     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: 16, marginBottom: 20 }}>
                       <div style={{ flex: "1 1 500px" }}>
-                        <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--md-on-surface)", marginBottom: 2, lineHeight: 1.3 }}>{m.namaMatkul}</h2>
+                        <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 2, lineHeight: 1.3 }}>{m.namaMatkul}</h2>
                         <p style={{ fontSize: 13, fontWeight: 700, color: "var(--md-on-surface-variant)" }}>{m.kode || "Kode belum tersedia"}</p>
                         
                         {m.deskripsi && (
@@ -278,7 +280,7 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                       {/* Input: Tingkat Kemampuan & Link Bukti (Diperkecil / Dibuat Sebelah Kanan jika layar lebar) */}
                       <div style={{ flex: "0 1 340px", width: "100%", display: "flex", flexDirection: "column", gap: 16, background: "var(--md-surface-2)", padding: 16, borderRadius: 12, border: "1px solid var(--md-outline-variant)" }}>
                         <div>
-                          <label style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 12, fontWeight: 800, color: "var(--md-on-surface)", marginBottom: 6 }}>
+                          <label style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 12, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 6 }}>
                             <span>Tingkat Kemampuan</span>
                           </label>
                           <select
@@ -301,7 +303,7 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                         </div>
 
                         <div>
-                          <label style={{ display: "block", fontSize: 12, fontWeight: 800, color: "var(--md-on-surface)", marginBottom: 6 }}>
+                          <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 6 }}>
                             Link Bukti Portofolio
                           </label>
                           <input
@@ -325,8 +327,8 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                     {/* Jenis Bukti Grid (Lebih Padat) */}
                     <div>
                       <div style={{ marginBottom: 12, paddingBottom: 10, borderBottom: "1px dashed var(--md-outline)" }}>
-                        <h3 style={{ fontSize: 13, fontWeight: 800, color: "var(--md-on-surface)", marginBottom: 2 }}>
-                          Jenis Bukti Portofolio <span style={{ fontWeight: 600, color: "var(--md-on-surface-variant)", fontSize: 11 }}>(Pilih satu atau lebih)</span>
+                        <h3 style={{ fontSize: 13, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 2 }}>
+                          Jenis Bukti Portofolio <span style={{ fontWeight: 500, color: "var(--md-on-surface-variant)", fontSize: 12 }}>(Pilih satu atau lebih)</span>
                         </h3>
                       </div>
 
@@ -357,16 +359,16 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                               />
                               <span style={{
                                 width: 20, height: 20, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
-                                fontSize: 9, fontWeight: 800, flexShrink: 0,
+                                fontSize: 12, fontWeight: 700, flexShrink: 0,
                                 background: checked ? "var(--md-primary)" : "var(--md-surface-2)",
-                                color: checked ? "#fff" : "var(--md-on-surface-variant)",
+                                color: checked ? "var(--md-on-primary)" : "var(--md-on-surface-variant)",
                                 border: checked ? "none" : "1px solid var(--md-outline)",
                                 transition: "background 150ms, color 150ms",
                               }}>
                                 {checked ? "✓" : numberStr}
                               </span>
                               <span style={{
-                                flex: 1, fontSize: 11, lineHeight: 1.3,
+                                flex: 1, fontSize: 12, lineHeight: 1.35,
                                 fontWeight: checked ? 800 : 600,
                                 color: checked ? "var(--md-on-primary-container)" : "var(--md-on-surface)",
                                 whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"
@@ -389,8 +391,8 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
         <aside className="exam-sidebar" style={{ display: "flex", flexDirection: "column", gap: 16, position: "sticky", top: 96 }}>
           <div className="md-card" style={{ padding: 24 }}>
             <div style={{ marginBottom: 20 }}>
-              <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", color: "var(--md-primary)", letterSpacing: "0.05em", marginBottom: 4 }}>Ringkasan Progres</p>
-              <h2 style={{ fontSize: 18, fontWeight: 900, color: "var(--md-on-surface)" }}>Kelengkapan F03</h2>
+              <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--md-primary)", letterSpacing: "0.04em", marginBottom: 4 }}>Ringkasan Progres</p>
+              <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--md-on-surface)" }}>Kelengkapan F03</h2>
             </div>
 
             <div style={{ display: "flex", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
@@ -400,8 +402,8 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                 { label: "Belum", value: progress.empty, bg: "var(--md-error-container)", color: "var(--md-error)" },
               ].map(s => (
                 <div key={s.label} style={{ flex: 1, minWidth: "30%", textAlign: "center", padding: "12px 8px", borderRadius: "var(--md-radius-md)", background: s.bg }}>
-                  <div style={{ fontSize: 22, fontWeight: 900, color: s.color, lineHeight: 1.1 }}>{s.value}</div>
-                  <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.04em", textTransform: "uppercase", color: s.color, opacity: 0.85, marginTop: 4 }}>{s.label}</div>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: s.color, lineHeight: 1.1 }}>{s.value}</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.03em", textTransform: "uppercase", color: s.color, opacity: 0.9, marginTop: 4 }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -414,7 +416,7 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
               <div style={{ height: 8, borderRadius: 99, background: "var(--md-outline-variant)", overflow: "hidden" }}>
                 <div style={{ height: "100%", borderRadius: 99, background: "linear-gradient(90deg, var(--md-primary), var(--md-secondary))", width: `${progress.percent}%`, transition: "width 0.5s ease" }} />
               </div>
-              <div style={{ marginTop: 12, display: "inline-flex", minHeight: 32, alignItems: "center", borderRadius: "var(--md-radius-sm)", background: "var(--md-surface-2)", padding: "0 12px", fontSize: 11, fontWeight: 800, textTransform: "uppercase", color: "var(--md-on-surface)" }}>
+              <div style={{ marginTop: 12, display: "inline-flex", minHeight: 34, alignItems: "center", borderRadius: 8, background: "var(--md-surface-2)", padding: "0 12px", fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--md-on-surface)" }}>
                 {progress.label}
               </div>
             </div>
@@ -424,7 +426,7 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                 onClick={() => saveF03(false)}
                 disabled={saving}
                 className="md-btn-outlined"
-                style={{ width: "100%", padding: "12px 16px", fontSize: 13, fontWeight: 800, borderRadius: "var(--md-radius-full)", opacity: saving ? 0.6 : 1, cursor: saving ? "not-allowed" : "pointer" }}
+                style={{ width: "100%", padding: "12px 16px", fontSize: 13, fontWeight: 700, borderRadius: "var(--md-radius-full)", opacity: saving ? 0.6 : 1, cursor: saving ? "not-allowed" : "pointer" }}
               >
                 {saving ? "Menyimpan..." : "Simpan Draft"}
               </button>
@@ -432,21 +434,21 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                 onClick={() => saveF03(true)}
                 disabled={saving}
                 className="md-btn"
-                style={{ width: "100%", padding: "12px 16px", fontSize: 13, fontWeight: 800, borderRadius: "var(--md-radius-full)", opacity: saving ? 0.6 : 1, cursor: saving ? "not-allowed" : "pointer" }}
+                style={{ width: "100%", padding: "12px 16px", fontSize: 13, fontWeight: 700, borderRadius: "var(--md-radius-full)", opacity: saving ? 0.6 : 1, cursor: saving ? "not-allowed" : "pointer" }}
               >
                 {saving ? "Menyimpan..." : "Simpan F03"}
               </button>
               <Link
                 href={`/mahasiswa/cetak-f03/${klasterId}`}
                 className="md-btn"
-                style={{ width: "100%", display: "inline-flex", justifyContent: "center", padding: "12px 16px", fontSize: 13, fontWeight: 800, borderRadius: "var(--md-radius-full)", background: "var(--md-success)", color: "#fff" }}
+                style={{ width: "100%", display: "inline-flex", justifyContent: "center", padding: "12px 16px", fontSize: 14, fontWeight: 700, borderRadius: 10, background: "var(--md-success)", color: "#fff" }}
               >
                 Cetak F03
               </Link>
               <button
                 onClick={() => router.push("/dashboard/mahasiswa/f03")}
                 className="md-btn-outlined"
-                style={{ width: "100%", padding: "12px 16px", fontSize: 13, fontWeight: 800, borderRadius: "var(--md-radius-full)", border: "1.5px solid var(--md-outline)", color: "var(--md-on-surface-variant)" }}
+                style={{ width: "100%", padding: "12px 16px", fontSize: 13, fontWeight: 700, borderRadius: "var(--md-radius-full)", border: "1px solid var(--md-outline)", color: "var(--md-on-surface-variant)" }}
               >
                 Kembali
               </button>

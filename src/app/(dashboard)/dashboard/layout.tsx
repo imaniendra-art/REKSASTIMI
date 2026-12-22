@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { getSession } from "@/lib/session";
 import { connectMongoDB } from "@/lib/mongodb";
+import { REGISTRATION_PAYMENT_REGEX } from "@/lib/payment-types";
 import { Payment } from "@/models/Payment";
 import mongoose from "mongoose";
 
@@ -23,7 +24,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         ...(isObjectId ? [{ userId: new mongoose.Types.ObjectId(session.id) }] : [])
       ],
       statusVerifikasi: "Diterima",
-      jenisPembayaran: /^Biaya Pendaftaran RPL$/i,
+      jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
     });
     isPaymentLocked = !acceptedPayment;
   }

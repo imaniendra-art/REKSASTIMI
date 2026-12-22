@@ -11,8 +11,8 @@ export type MenuItem = {
 
 export const workflowSteps = [
   "PENDAFTARAN",
-  "LENGKAPI CV",
   "PEMBAYARAN",
+  "LENGKAPI CV",
   "ASESMEN F02",
   "ASESMEN KOMPETENSI",
   "EVALUASI F03",
@@ -60,7 +60,27 @@ export const roleMenu: Record<Role, MenuItem[]> = {
       label: "Manajemen Akademik",
       href: "/dashboard/akademik",
       description: "Kurikulum, mata kuliah RPL, dan klaster.",
-      tone: "success"
+      tone: "success",
+      children: [
+        {
+          label: "Master Kurikulum",
+          href: "/dashboard/akademik/kurikulum",
+          description: "Database seluruh mata kuliah prodi.",
+          tone: "primary"
+        },
+        {
+          label: "Mata Kuliah RPL",
+          href: "/dashboard/akademik/matkul-rpl",
+          description: "Daftar mata kuliah jalur RPL.",
+          tone: "success"
+        },
+        {
+          label: "Data Klaster",
+          href: "/dashboard/akademik/klaster",
+          description: "Rumpun ilmu untuk plotting penilai.",
+          tone: "info"
+        }
+      ]
     },
     {
       label: "Manajemen Penilai",
@@ -85,6 +105,12 @@ export const roleMenu: Record<Role, MenuItem[]> = {
           href: "/dashboard/admin/hasil-penilaian-f03",
           description: "Daftar hasil penilaian F03.",
           tone: "info"
+        },
+        {
+          label: "Finalisasi Hasil RPL",
+          href: "/dashboard/admin/finalisasi-rpl",
+          description: "Draf konversi, sanggahan, dan pleno RPL.",
+          tone: "success"
         }
       ]
     },
@@ -110,7 +136,27 @@ export const roleMenu: Record<Role, MenuItem[]> = {
       label: "Keuangan",
       href: "/dashboard/keuangan",
       description: "Validasi pembayaran dan rekap dana.",
-      tone: "success"
+      tone: "success",
+      children: [
+        {
+          label: "Laporan & Ekspor Kas",
+          href: "/dashboard/keuangan/laporan",
+          description: "Rekapitulasi keuangan dan ekspor laporan kas.",
+          tone: "primary"
+        },
+        {
+          label: "Kuitansi & Tanda Terima",
+          href: "/dashboard/keuangan/kuitansi",
+          description: "Cetak bukti kuitansi pembayaran resmi.",
+          tone: "info"
+        },
+        {
+          label: "Tarif & Rekening",
+          href: "/dashboard/keuangan/tarif",
+          description: "Konfigurasi biaya pendaftaran dan rekening bank.",
+          tone: "success"
+        }
+      ]
     },
     {
       label: "Periode",
@@ -222,57 +268,55 @@ export const roleMenu: Record<Role, MenuItem[]> = {
       label: "Dashboard Mahasiswa",
       href: "/dashboard/mahasiswa",
       description: "Roadmap dan status proses RPL.",
-      tone: "primary",
-      icon: "🏠"
+      tone: "primary"
     },
     {
       label: "Keuangan Mahasiswa",
       href: "/dashboard/mahasiswa/keuangan",
       description: "Tagihan dan bukti pembayaran.",
-      tone: "danger",
-      icon: "💰"
+      tone: "danger"
     },
     {
       label: "Biodata Diri Mahasiswa",
       href: "/dashboard/mahasiswa/biodata",
       description: "Data diri, orang tua, dan alamat.",
-      tone: "primary",
-      icon: "📋"
+      tone: "primary"
     },
     {
       label: "CV Riwayat",
       href: "/dashboard/mahasiswa/cv",
       description: "Pendidikan, pekerjaan, dan organisasi.",
-      tone: "warning",
-      icon: "📜"
+      tone: "warning"
+    },
+    {
+      label: "Form F01",
+      href: "/dashboard/mahasiswa/f01",
+      description: "Petunjuk pemohon dan persetujuan F-01.",
+      tone: "primary"
     },
     {
       label: "Form F02",
       href: "/dashboard/mahasiswa/f02",
       description: "Pemilihan mata kuliah RPL.",
-      tone: "success",
-      icon: "📝"
+      tone: "success"
     },
     {
       label: "Test Kompetensi RPL",
       href: "/dashboard/mahasiswa/asesmen",
       description: "Ujian dan capaian pembelajaran.",
-      tone: "info",
-      icon: "📊"
+      tone: "info"
     },
     {
       label: "Form F03",
       href: "/dashboard/mahasiswa/f03",
       description: "Evaluasi diri dan portofolio.",
-      tone: "secondary",
-      icon: "⚖️"
+      tone: "secondary"
     },
     {
       label: "Pusat Download",
       href: "/dashboard/mahasiswa/download",
       description: "Unduh berkas RPL.",
-      tone: "dark",
-      icon: "📥"
+      tone: "dark"
     }
   ]
 };

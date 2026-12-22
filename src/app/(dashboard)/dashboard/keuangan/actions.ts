@@ -8,17 +8,23 @@ import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { Payment } from "@/models/Payment";
 import { Period } from "@/models/Period";
 import { formatRplRegistrationNumber, generateRplIdentityNumber } from "@/lib/rpl-registration";
+import { isRegistrationPaymentType } from "@/lib/payment-types";
 
-const allowedRoles = new Set(["admin", "keuangan"]);
-const registrationFeeLabel = "biaya pendaftaran rpl";
+const allowedRoles = new Set(["keuangan"]);
 
 function isRegistrationFeePayment(jenisPembayaran: string) {
-  return jenisPembayaran.trim().toLowerCase() === registrationFeeLabel;
+  return isRegistrationPaymentType(jenisPembayaran);
 }
 
 async function requireFinanceUser() {
   const session = await getSession();
-  if (!session || !allowedRoles.has(session.role)) {
+  if (!session) {
+    redirect("/login");
+  }
+  if (session.role === "admin") {
+    redirect("/dashboard/keuangan-auth");
+  }
+  if (!allowedRoles.has(session.role)) {
     redirect("/dashboard");
   }
   return session;

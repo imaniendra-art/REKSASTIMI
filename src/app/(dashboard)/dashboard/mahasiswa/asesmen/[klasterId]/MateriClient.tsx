@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LearningStepper } from "./LearningStepper";
 import { getYoutubeEmbedUrl } from "@/lib/youtube";
+import { IconAlertTriangle, IconCheckCircle, IconFileText, IconGraduation, IconPrinter } from "@/components/dashboard/DashboardIcons";
 
 type TesData = {
   klaster: { 
@@ -47,12 +48,14 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
     return (
       <div style={{ width: "100%" }}>
         <PageHero tone="primary" title={isCompleted ? "Tes Sudah Selesai" : "Materi Belum Dapat Dibuka"} subtitle="" />
-        <div style={{ padding: 40, textAlign: "center", background: "#f8fafc", borderRadius: 12, marginTop: 24 }}>
-          <span style={{ fontSize: 40 }}>{isCompleted ? "✅" : "⚠️"}</span>
-          <h3 style={{ marginTop: 12, fontSize: 16, fontWeight: 800, color: "var(--md-on-surface)" }}>
+        <div style={{ padding: 40, textAlign: "center", background: "var(--md-surface-2)", border: "1px solid var(--md-outline-variant)", borderRadius: 12, marginTop: 24 }}>
+          <div style={{ display: "flex", justifyContent: "center", color: isCompleted ? "var(--md-success)" : "var(--md-warning)" }}>
+            {isCompleted ? <IconCheckCircle size={38} /> : <IconAlertTriangle size={38} />}
+          </div>
+          <h3 style={{ marginTop: 12, fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
             {isCompleted ? "Anda sudah menyelesaikan tes ini" : message}
           </h3>
-          <Link href="/dashboard/mahasiswa/asesmen" style={{ display: "inline-block", marginTop: 16, background: "var(--md-primary)", color: "#fff", padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>
+          <Link href="/dashboard/mahasiswa/asesmen" className="reksa-btn reksa-btn-primary" style={{ marginTop: 16 }}>
             Kembali ke Daftar Asesmen
           </Link>
         </div>
@@ -97,30 +100,32 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
 
       <div className="md-card" style={{ padding: "32px", marginTop: 24, minHeight: 400 }}>
         {isCompleted && (
-          <div style={{ marginBottom: 24, padding: "16px 20px", background: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: 12, display: "flex", gap: 16, alignItems: "center" }}>
-            <span style={{ fontSize: 24 }}>🎓</span>
+          <div style={{ marginBottom: 24, padding: "16px 20px", background: "var(--md-success-container)", border: "1px solid var(--md-success)", borderRadius: 12, display: "flex", gap: 16, alignItems: "center" }}>
+            <span style={{ color: "var(--md-success)", display: "flex", flexShrink: 0 }}>
+              <IconGraduation size={24} />
+            </span>
             <div>
-              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: "#065f46" }}>Asesmen Selesai</h3>
-              <p style={{ margin: "4px 0 0", fontSize: 13, color: "#047857", lineHeight: 1.5 }}>
+              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--md-success)" }}>Asesmen Selesai</h3>
+              <p style={{ margin: "4px 0 0", fontSize: 14, color: "var(--md-on-surface)", lineHeight: 1.5 }}>
                 Nilai akhir Anda telah diterbitkan. Modul di bawah ini tetap dapat Anda akses kembali.
               </p>
             </div>
           </div>
         )}
 
-        <h2 style={{ fontSize: 22, fontWeight: 800, color: "var(--md-on-surface)", marginBottom: 24 }}>
+        <h2 style={{ fontSize: 22, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 24 }}>
           Pengantar Modul Klaster
         </h2>
         
         <div style={{ 
-          fontSize: 15, 
+          fontSize: 14, 
           lineHeight: 1.8, 
           color: "var(--md-on-surface)",
           whiteSpace: "pre-wrap",
-          background: "#f8fafc",
+          background: "var(--md-surface-2)",
           padding: "24px",
-          borderRadius: 16,
-          border: "1px solid #e2e8f0",
+          borderRadius: 12,
+          border: "1px solid var(--md-outline-variant)",
           marginBottom: 32
         }}>
           {tesData.klaster.lmsDeskripsi || "Belum ada materi pembelajaran yang disediakan untuk klaster ini."}
@@ -138,7 +143,7 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
           <>
             {videos.length > 0 && (
               <div style={{ marginBottom: 32 }}>
-                <h3 style={{ fontSize: 18, fontWeight: 800, color: "var(--md-on-surface)", marginBottom: 16 }}>
+                <h3 style={{ fontSize: 18, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 16 }}>
                   Video Pembelajaran
                 </h3>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 20 }}>
@@ -147,7 +152,7 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
                     const isYoutubeEmbed = embedUrl.includes("youtube.com/embed");
 
                     return (
-                      <div key={idx} style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #e2e8f0", background: "#000" }}>
+                      <div key={idx} style={{ borderRadius: 12, overflow: "hidden", border: "1px solid var(--md-outline-variant)", background: "#000" }}>
                         {isYoutubeEmbed ? (
                           <iframe 
                             width="100%" 
@@ -161,7 +166,7 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
                             style={{ display: "block" }}
                           ></iframe>
                         ) : (
-                          <div style={{ padding: 20, textAlign: "center", background: "#f8fafc" }}>
+                          <div style={{ padding: 20, textAlign: "center", background: "var(--md-surface-2)" }}>
                             <a href={vidUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--md-primary)", fontWeight: 700, textDecoration: "none" }}>
                               Tonton Video {idx + 1} &rarr;
                             </a>
@@ -176,7 +181,7 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
 
             {documents.length > 0 && (
               <div style={{ marginBottom: 32 }}>
-                <h3 style={{ fontSize: 18, fontWeight: 800, color: "var(--md-on-surface)", marginBottom: 16 }}>
+                <h3 style={{ fontSize: 18, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 16 }}>
                   Materi Unduhan
                 </h3>
                 <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -188,22 +193,24 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
                       rel="noopener noreferrer"
                       style={{ 
                         display: "flex", alignItems: "center", gap: 16, padding: "16px 20px", 
-                        borderRadius: 12, border: "1px solid #e2e8f0", background: "#f8fafc",
+                        borderRadius: 12, border: "1px solid var(--md-outline-variant)", background: "var(--md-surface-2)",
                         textDecoration: "none", color: "inherit", transition: "all 0.2s"
                       }}
                       onMouseEnter={(e) => e.currentTarget.style.borderColor = "var(--md-primary)"}
-                      onMouseLeave={(e) => e.currentTarget.style.borderColor = "#e2e8f0"}
+                      onMouseLeave={(e) => e.currentTarget.style.borderColor = "var(--md-outline-variant)"}
                     >
-                      <span style={{ fontSize: 24 }}>📄</span>
+                      <span style={{ color: "var(--md-primary)", display: "flex", flexShrink: 0 }}>
+                        <IconFileText size={22} />
+                      </span>
                       <div style={{ flex: 1 }}>
-                        <h4 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: "var(--md-on-surface)" }}>
+                        <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: "var(--md-on-surface)" }}>
                           {doc.title || "Dokumen Pembelajaran"}
                         </h4>
                         <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--md-on-surface-variant)" }}>
                           Klik untuk melihat atau mengunduh file
                         </p>
                       </div>
-                      <span style={{ color: "var(--md-primary)", fontWeight: 800, fontSize: 13 }}>Buka &rarr;</span>
+                      <span style={{ color: "var(--md-primary)", fontWeight: 700, fontSize: 13 }}>Buka &rarr;</span>
                     </a>
                   ))}
                 </div>
@@ -214,9 +221,9 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
 
 
         {!isCompleted && !isStepperActive && (
-          <div style={{ marginTop: 40, padding: 24, background: "#fffbeb", borderRadius: 12, border: "1px solid #fde68a" }}>
-            <h3 style={{ fontSize: 16, fontWeight: 800, color: "#b45309", marginBottom: 8 }}>Perhatian Sebelum Ujian</h3>
-            <ul style={{ paddingLeft: 20, margin: 0, color: "#92400e", fontSize: 14, lineHeight: 1.6 }}>
+          <div style={{ marginTop: 40, padding: 24, background: "var(--md-warning-container)", borderRadius: 12, border: "1px solid var(--md-warning)" }}>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-warning)", marginBottom: 8 }}>Perhatian Sebelum Ujian</h3>
+            <ul style={{ paddingLeft: 20, margin: 0, color: "var(--md-on-surface)", fontSize: 14, lineHeight: 1.65 }}>
               <li>Pastikan Anda telah memahami materi pengantar di atas.</li>
               <li>Ujian terdiri dari pertanyaan pilihan ganda yang disesuaikan dengan mata kuliah.</li>
               <li>Jawaban yang sudah dikumpulkan tidak dapat diubah lagi.</li>
@@ -229,13 +236,13 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
       {/* Sticky Bottom Bar */}
       <div style={{ 
         position: "fixed", bottom: 0, left: 0, right: 0, 
-        background: "#fff", padding: "16px 24px", 
-        borderTop: "1px solid #e2e8f0", boxShadow: "0 -4px 12px rgba(0,0,0,0.05)",
+        background: "var(--md-surface-1)", padding: "16px 24px", 
+        borderTop: "1px solid var(--md-outline-variant)", boxShadow: "0 -4px 12px rgba(0,0,0,0.08)",
         display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12,
         zIndex: 50
       }}>
         <div>
-          <p style={{ fontSize: 14, fontWeight: 800, color: "var(--md-on-surface)", margin: 0 }}>
+          <p style={{ fontSize: 14, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
             {isCompleted ? "Asesmen ini telah diselesaikan." : "Sudah siap mengikuti ujian?"}
           </p>
         </div>
@@ -243,7 +250,7 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
         <div style={{ display: "flex", gap: 12 }}>
           <button 
             onClick={() => router.push("/dashboard/mahasiswa/asesmen")}
-            style={{ padding: "10px 20px", borderRadius: 8, fontSize: 13, fontWeight: 800, color: "#64748b", background: "transparent", border: "1px solid #cbd5e1", cursor: "pointer" }}
+            style={{ padding: "10px 20px", borderRadius: 8, fontSize: 14, fontWeight: 700, color: "var(--md-on-surface)", background: "var(--md-surface-2)", border: "1px solid var(--md-outline-variant)", cursor: "pointer" }}
           >
             Kembali
           </button>
@@ -253,20 +260,24 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
               <Link 
                 href={`/dashboard/mahasiswa/asesmen/${klasterId}/hasil`}
                 style={{ 
-                  padding: "10px 20px", borderRadius: 8, fontSize: 13, fontWeight: 800, 
-                  background: "#f1f5f9", color: "#334155", border: "1px solid #cbd5e1", textDecoration: "none"
+                  padding: "10px 20px", borderRadius: 8, fontSize: 14, fontWeight: 700, 
+                  background: "var(--md-surface-2)", color: "var(--md-on-surface)", border: "1px solid var(--md-outline-variant)", textDecoration: "none"
                 }}
               >
                 Lihat Hasil
               </Link>
               <Link 
-                href={`/dashboard/mahasiswa/asesmen/${klasterId}/sertifikat`}
+                href={`/mahasiswa/cetak-sertifikat/${klasterId}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{ 
-                  padding: "10px 24px", borderRadius: 8, fontSize: 13, fontWeight: 800, 
-                  background: "var(--md-primary)", color: "#fff", border: "none", cursor: "pointer", textDecoration: "none"
+                  padding: "10px 24px", borderRadius: 10, fontSize: 13, fontWeight: 700, 
+                  background: "var(--md-primary)", color: "var(--md-on-primary)", border: "none", cursor: "pointer", textDecoration: "none",
+                  display: "inline-flex", alignItems: "center", gap: 6
                 }}
               >
-                🎓 Unduh Sertifikat
+                <IconPrinter size={15} />
+                <span>Unduh Sertifikat</span>
               </Link>
             </>
           ) : (
@@ -275,8 +286,8 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
                 <Link 
                   href={`/dashboard/mahasiswa/asesmen/${klasterId}/ujian`}
                   style={{ 
-                    padding: "10px 24px", borderRadius: 8, fontSize: 13, fontWeight: 800, 
-                    background: "var(--md-primary)", color: "#fff", border: "none", cursor: "pointer", textDecoration: "none"
+                    padding: "10px 24px", borderRadius: 8, fontSize: 13, fontWeight: 700, 
+                    background: "var(--md-primary)", color: "var(--md-on-primary)", border: "none", cursor: "pointer", textDecoration: "none"
                   }}
                 >
                   Mulai Ujian Sekarang
@@ -285,8 +296,8 @@ export function MateriClient({ klasterId }: { klasterId: string }) {
                 <button 
                   disabled
                   style={{ 
-                    padding: "10px 24px", borderRadius: 8, fontSize: 13, fontWeight: 800, 
-                    background: "#cbd5e1", color: "#64748b", border: "none", cursor: "not-allowed"
+                    padding: "10px 24px", borderRadius: 8, fontSize: 13, fontWeight: 700, 
+                    background: "var(--md-surface-2)", color: "var(--md-on-surface-variant)", border: "1px solid var(--md-outline-variant)", cursor: "not-allowed"
                   }}
                 >
                   Selesaikan Materi Dulu

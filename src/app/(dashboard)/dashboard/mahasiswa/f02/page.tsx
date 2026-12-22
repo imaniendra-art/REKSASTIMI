@@ -5,6 +5,8 @@ import { MataKuliah } from "@/models/MataKuliah";
 import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { F02Pengajuan } from "@/models/F02Pengajuan";
 import { redirect } from "next/navigation";
+import Link from "next/link";
+import { PageHero } from "@/components/dashboard/UIComponents";
 import FormF02Client from "./FormF02Client";
 
 export const metadata = {
@@ -78,7 +80,17 @@ export default async function F02Page() {
   });
 
   return (
-    <div style={{ width: "100%", margin: "0 auto", paddingBottom: 40 }}>
+    <div style={{ width: "100%", paddingBottom: 40 }}>
+      <PageHero
+        title="Formulir Aplikasi RPL (F-02)"
+        subtitle="Pilih mata kuliah yang akan diajukan konversi melalui jalur Transfer atau Perolehan SKS (maksimal 100 SKS)."
+        tone="primary"
+        rightContent={
+          <Link href="/dashboard/mahasiswa" className="reksa-btn reksa-btn-secondary">
+            Kembali ke Dashboard
+          </Link>
+        }
+      />
       <FormF02Client
         profile={profile}
         matkulPerSemester={matkulPerSemester}

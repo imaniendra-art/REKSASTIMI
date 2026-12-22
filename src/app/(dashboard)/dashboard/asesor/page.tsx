@@ -12,7 +12,6 @@ export default function AsesorDashboardPage() {
       {/* ── Hero Banner ── */}
       <PageHero
         badgeIcon="⚖️"
-        badgeText="Dashboard Penilai"
         title="Selamat Datang, Tim Penilai"
         subtitle="Kelola dan selesaikan asesmen kompetensi mahasiswa RPL"
       />

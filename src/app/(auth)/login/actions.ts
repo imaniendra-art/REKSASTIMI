@@ -21,7 +21,7 @@ export async function loginAction(_state: LoginState, formData: FormData): Promi
 
   await connectMongoDB();
 
-  const user = await User.findOne({ username, status: "aktif" }).lean();
+  const user = await User.findOne({ username, status: "aktif" }).select("+passwordHash").lean();
 
   if (!user) {
     return { error: "Username atau password salah." };
@@ -31,13 +31,6 @@ export async function loginAction(_state: LoginState, formData: FormData): Promi
 
   if (!passwordValid) {
     return { error: "Username atau password salah." };
-  }
-
-  // Auto-upgrade plain password to bcrypt if needed
-  if (user.passwordHash.startsWith("plain:")) {
-    const { hashPassword } = await import("@/lib/password");
-    const newHash = await hashPassword(password);
-    await User.updateOne({ _id: user._id }, { $set: { passwordHash: newHash } });
   }
 
   if (!isRole(user.role)) {

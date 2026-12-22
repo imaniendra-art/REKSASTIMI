@@ -469,18 +469,15 @@ a {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.4);
-  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.12);
   color: #fff;
-  padding: 10px 20px;
-  font-size: 12px;
-  font-weight: 800;
+  padding: 0 15px;
+  font-size: 13px;
+  font-weight: 600;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   cursor: pointer;
 }
 
@@ -1115,7 +1112,7 @@ a {
 }
 
 .auth-field label {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--md-on-surface);
 }
@@ -1183,13 +1180,13 @@ a {
 
 .auth-input-wrap input {
   width: 100%;
-  min-height: var(--md-input-height);
+  min-height: 46px;
   padding: 0 16px 0 44px;
   border-radius: var(--md-radius-input);
   border: 1.5px solid var(--md-outline-variant);
   background: var(--md-surface-2);
   color: var(--md-on-surface);
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 600;
   outline: none;
   transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
@@ -1326,13 +1323,13 @@ a {
 
 .auth-reg-input {
   width: 100%;
-  min-height: var(--md-input-height);
+  min-height: 46px;
   padding: 0 14px;
   border-radius: var(--md-radius-input);
   border: 1.5px solid var(--md-outline-variant);
   background: var(--md-surface-2);
   color: var(--md-on-surface);
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 600;
   outline: none;
   box-sizing: border-box;
@@ -1355,7 +1352,7 @@ a {
 }
 
 select.auth-reg-input {
-  height: var(--md-input-height);
+  height: 46px;
   text-overflow: ellipsis;
 }
 
@@ -1365,8 +1362,8 @@ select.auth-reg-input {
 }
 
 .auth-hint {
-  font-size: 11.5px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 1.45;
   color: var(--md-on-surface-variant);
   margin: 0;
 }
@@ -1531,5 +1528,10 @@ div[data-nextjs-dev-indicator] {
   }
   .biodata-grid-12 > div {
     grid-column: span 1 !important;
+  }
+  .dashboard-shell input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .dashboard-shell select,
+  .dashboard-shell textarea {
+    font-size: 16px !important;
   }
 }

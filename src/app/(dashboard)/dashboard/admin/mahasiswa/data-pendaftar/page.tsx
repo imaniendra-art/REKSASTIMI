@@ -21,6 +21,7 @@ export default function DataPendaftarPage() {
   const { data, isLoading, error } = query;
   const { confirm } = useFeedback();
   const [showCreate, setShowCreate] = useState(false);
+  const [createdTempPassword, setCreatedTempPassword] = useState<{ username: string; password: string } | null>(null);
 
   const thStyle: React.CSSProperties = {
     padding: "13px 16px",
@@ -64,6 +65,15 @@ export default function DataPendaftarPage() {
         }
       />
 
+      {createdTempPassword && (
+        <div style={{ marginBottom: 16 }}>
+          <AlertNotice
+            tone="success"
+            message={`Akun ${createdTempPassword.username} dibuat. Password sementara (catat sekarang, tidak ditampilkan ulang): ${createdTempPassword.password}`}
+          />
+        </div>
+      )}
+
       {/* ── Create Form ── */}
       {showCreate && (
         <div
@@ -79,14 +89,19 @@ export default function DataPendaftarPage() {
               <div>
                 <h2 style={{ fontWeight: 700, fontSize: 16, color: "var(--md-on-surface)", margin: 0 }}>Tambah Mahasiswa / Pendaftar</h2>
                 <p style={{ fontSize: 12, marginTop: 2, marginBottom: 0, color: "var(--md-on-surface-variant)" }}>
-                  Password awal akun mahasiswa baru: <strong>mahasiswa123</strong>
+                  Password sementara acak akan dibuat otomatis dan ditampilkan sekali setelah tersimpan.
                 </p>
               </div>
               <button onClick={() => setShowCreate(false)} type="button" className="reksa-btn reksa-btn-secondary" style={{ minHeight: 32, fontSize: 12 }}>
                 Tutup
               </button>
             </div>
-            <CreateApplicantForm onSuccess={() => setShowCreate(false)} />
+            <CreateApplicantForm
+              onSuccess={(tempInfo) => {
+                setShowCreate(false);
+                if (tempInfo) setCreatedTempPassword(tempInfo);
+              }}
+            />
           </div>
         </div>
       )}
@@ -250,7 +265,7 @@ export default function DataPendaftarPage() {
 }
 
 /* ── Inline Create Form helper ── */
-function CreateApplicantForm({ onSuccess }: { onSuccess: () => void }) {
+function CreateApplicantForm({ onSuccess }: { onSuccess: (tempInfo?: { username: string; password: string }) => void }) {
   const queryClient = useQueryClient();
   const createMutation = useMutation({
     mutationFn: async (formData: FormData) => {
@@ -259,8 +274,12 @@ function CreateApplicantForm({ onSuccess }: { onSuccess: () => void }) {
       if (!response.ok) throw new Error(body.message ?? "Gagal menambah mahasiswa.");
       return body;
     },
-    onSuccess: async () => {
-      onSuccess();
+    onSuccess: async (body) => {
+      const tempInfo =
+        body?.temporaryPassword && body?.data?.username
+          ? { username: String(body.data.username), password: String(body.temporaryPassword) }
+          : undefined;
+      onSuccess(tempInfo);
       await queryClient.invalidateQueries({ queryKey: ["admin-mahasiswa"] });
     },
   });
@@ -269,7 +288,7 @@ function CreateApplicantForm({ onSuccess }: { onSuccess: () => void }) {
     <>
       <ApplicantForm
         mode="create"
-        onCancel={onSuccess}
+        onCancel={() => onSuccess()}
         onSubmit={async (formData) => { await createMutation.mutateAsync(formData); }}
         submitting={createMutation.isPending}
       />

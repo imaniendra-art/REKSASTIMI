@@ -183,8 +183,16 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  const providedPassword = cleanText(formData.get("password"));
+  if (providedPassword && providedPassword.length < 8) {
+    return NextResponse.json({ message: "Password minimal 8 karakter." }, { status: 400 });
+  }
+
+  const crypto = await import("crypto");
+  const generatedPassword = providedPassword ? null : crypto.randomBytes(9).toString("base64url");
+  const initialPassword = providedPassword || generatedPassword!;
   const { hashPassword } = await import("@/lib/password");
-  const passwordHash = await hashPassword("mahasiswa123");
+  const passwordHash = await hashPassword(initialPassword);
 
   const user = await User.create({
     username,
@@ -212,5 +220,11 @@ export async function POST(request: NextRequest) {
 
   const populated = await profile.populate("userId", "username name email status");
 
-  return NextResponse.json({ data: serializeApplicant(populated.toObject() as never) }, { status: 201 });
+  return NextResponse.json(
+    {
+      data: serializeApplicant(populated.toObject() as never),
+      ...(generatedPassword ? { temporaryPassword: generatedPassword } : {})
+    },
+    { status: 201 }
+  );
 }

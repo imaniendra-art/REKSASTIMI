@@ -76,7 +76,7 @@ export function StatCard({ label, value, note, tone, isTextValue = false }: Stat
 
       <p
         style={{
-          fontSize: 11.5,
+          fontSize: 12,
           fontWeight: 400,
           color: "var(--md-on-surface-variant)",
           opacity: 0.85,

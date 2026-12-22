@@ -5,6 +5,7 @@ import { IconArrowRight } from "@/components/dashboard/DashboardIcons";
 import { roleMenu } from "@/lib/dashboard-data";
 import { connectMongoDB } from "@/lib/mongodb";
 import { ApplicantProfile } from "@/models/ApplicantProfile";
+import { Payment } from "@/models/Payment";
 import { User } from "@/models/User";
 import { Period } from "@/models/Period";
 import { getSession } from "@/lib/session";
@@ -18,6 +19,7 @@ export default async function AdminDashboardPage() {
     totalPendaftar,
     penilaiAktif,
     prosesAsesmen,
+    pembayaranMenunggu,
     siapPlotting,
     butuhKonfirmasi,
     siapPleno,
@@ -29,6 +31,7 @@ export default async function AdminDashboardPage() {
     ApplicantProfile.countDocuments({
       statusRpl: { $in: ["ASESMEN_F02", "ASESMEN_KOMPETENSI", "EVALUASI_F03", "EVALUASI_ASESOR"] },
     }),
+    Payment.countDocuments({ statusVerifikasi: "Proses" }),
     ApplicantProfile.countDocuments({ statusRpl: "ASESMEN_KOMPETENSI" }),
     ApplicantProfile.countDocuments({ statusRpl: "KONFIRMASI_HASIL" }),
     ApplicantProfile.countDocuments({ statusRpl: "SIAP_PLENO" }),
@@ -53,6 +56,13 @@ export default async function AdminDashboardPage() {
   ] as const;
 
   const queues = [
+    {
+      title: "Validasi Pembayaran Keuangan",
+      desc: "Bukti transfer mahasiswa baru maupun pembayaran lanjutan menunggu verifikasi bagian keuangan.",
+      count: pembayaranMenunggu,
+      href: "/dashboard/keuangan",
+      action: "Validasi Keuangan",
+    },
     {
       title: "Siap Plotting Penilai F03",
       desc: "Mahasiswa telah menyelesaikan asesmen kompetensi dan perlu ditugaskan ke penilai.",

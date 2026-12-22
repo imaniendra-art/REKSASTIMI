@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
+import { requireAdmin } from "@/lib/admin-auth";
 import { RplDocument } from "@/models/RplDocument";
 import { ApplicantProfile } from "@/models/ApplicantProfile";
 
@@ -21,8 +23,14 @@ const titleByDocumentType: Record<string, string> = {
 };
 
 export async function POST(req: Request, { params }: { params: Promise<{ mahasiswaId: string }> }) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     const { mahasiswaId } = await params;
+    if (!isValidObjectId(mahasiswaId)) {
+      return NextResponse.json({ message: "ID mahasiswa tidak valid" }, { status: 400 });
+    }
     const body = await req.json();
     const { documentType } = body;
     

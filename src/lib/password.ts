@@ -6,10 +6,8 @@ export async function hashPassword(password: string): Promise<string> {
 }
 
 export async function verifyPassword(inputPassword: string, storedPassword: string): Promise<boolean> {
-  if (!storedPassword) return false;
-
-  if (storedPassword.startsWith("plain:")) {
-    return storedPassword.slice("plain:".length) === inputPassword;
+  if (!storedPassword || !storedPassword.startsWith("$2")) {
+    return false;
   }
 
   return bcrypt.compare(inputPassword, storedPassword);

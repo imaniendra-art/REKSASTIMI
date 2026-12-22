@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
+import { requireAdmin } from "@/lib/admin-auth";
 import { User } from "@/models/User";
 import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { RplFinalResult } from "@/models/RplFinalResult";
@@ -7,12 +9,20 @@ import { PenilaiPlotting } from "@/models/PenilaiPlotting";
 import { RplDocument } from "@/models/RplDocument";
 
 export async function GET(req: Request, { params }: { params: Promise<{ mahasiswaId: string }> }) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     const { mahasiswaId } = await params;
+    if (!isValidObjectId(mahasiswaId)) {
+      return NextResponse.json({ message: "ID mahasiswa tidak valid" }, { status: 400 });
+    }
     await connectMongoDB();
 
-    const student = await User.findById(mahasiswaId).lean();
-    if (!student) throw new Error("Mahasiswa tidak ditemukan");
+    const student = await User.findById(mahasiswaId).select("-passwordHash").lean();
+    if (!student) {
+      return NextResponse.json({ message: "Mahasiswa tidak ditemukan" }, { status: 404 });
+    }
 
     const profile = await ApplicantProfile.findOne({ userId: mahasiswaId }).populate("periodId").lean();
     
@@ -24,7 +34,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ mahasisw
     const finalResult = await RplFinalResult.findOne({ mahasiswaId }).lean();
     
     // Gather plotting
-    const plottings = await PenilaiPlotting.find({ mahasiswaId }).populate("penilaiId").populate("klasterId").lean();
+    const plottings = await PenilaiPlotting.find({ mahasiswaId })
+      .populate({ path: "penilaiId", select: "name username email role status", model: User })
+      .populate("klasterId")
+      .lean();
 
     return NextResponse.json({
       success: true,
@@ -44,8 +57,14 @@ export async function GET(req: Request, { params }: { params: Promise<{ mahasisw
 }
 
 export async function POST(req: Request, { params }: { params: Promise<{ mahasiswaId: string }> }) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     const { mahasiswaId } = await params;
+    if (!isValidObjectId(mahasiswaId)) {
+      return NextResponse.json({ message: "ID mahasiswa tidak valid" }, { status: 400 });
+    }
     await connectMongoDB();
 
     let bundleDoc = await RplDocument.findOne({ mahasiswaId, documentType: "BUNDLE", isLatestVersion: true });

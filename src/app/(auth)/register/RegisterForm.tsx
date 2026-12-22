@@ -22,6 +22,7 @@ export function RegisterForm({
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [prodi] = useState("S1 Manajemen");
   const [concentration, setConcentration] = useState(initialConcentration);
@@ -29,10 +30,24 @@ export function RegisterForm({
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [registeredInfo, setRegisteredInfo] = useState<{ username: string; redirectUrl: string } | null>(null);
+  const [copied, setCopied] = useState(false);
   const router = useRouter();
 
   const usernamePreview = normalizeUsernamePreview(username);
   const passwordTooShort = password.length > 0 && password.length < 6;
+  const passwordMismatch = confirmPassword.length > 0 && confirmPassword !== password;
+
+  async function handleCopyUsername() {
+    if (!registeredInfo) return;
+    try {
+      await navigator.clipboard.writeText(registeredInfo.username);
+    } catch {
+      // Clipboard API may be unavailable on insecure origins; user can still read and copy manually.
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -46,6 +61,11 @@ export function RegisterForm({
 
     if (password.length < 6) {
       setError("Password minimal 6 karakter.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("Ulangi password belum sama. Periksa kembali ketikan password Anda.");
       return;
     }
 
@@ -73,12 +93,100 @@ export function RegisterForm({
         throw new Error(data.message || "Gagal melakukan registrasi.");
       }
 
-      router.push(data.redirectUrl || "/dashboard/mahasiswa/keuangan");
+      if (data.username) {
+        setRegisteredInfo({
+          username: String(data.username),
+          redirectUrl: data.redirectUrl || "/dashboard/mahasiswa/keuangan",
+        });
+      } else {
+        router.push(data.redirectUrl || "/dashboard/mahasiswa/keuangan");
+      }
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Gagal melakukan registrasi.");
     } finally {
       setLoading(false);
     }
+  }
+
+  if (registeredInfo) {
+    return (
+      <div
+        role="status"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 16,
+          padding: "20px",
+          borderRadius: 16,
+          background: "var(--md-success-container)",
+          border: "1.5px solid var(--md-success)",
+        }}
+      >
+        <div>
+          <p
+            style={{
+              margin: 0,
+              fontSize: 12,
+              fontWeight: 800,
+              textTransform: "uppercase",
+              letterSpacing: "0.06em",
+              color: "var(--md-success)",
+            }}
+          >
+            Pendaftaran Berhasil
+          </p>
+          <h3 style={{ margin: "4px 0 6px", fontSize: 19, fontWeight: 900, color: "var(--md-on-surface)" }}>
+            Catat Username Login Anda
+          </h3>
+          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--md-on-surface-variant)" }}>
+            Simpan username di bawah ini agar mudah masuk kembali nanti dari HP maupun laptop.
+          </p>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+            flexWrap: "wrap",
+            padding: "14px 16px",
+            borderRadius: 12,
+            background: "var(--md-surface-1)",
+            border: "1px solid var(--md-outline-variant)",
+          }}
+        >
+          <code
+            style={{
+              fontSize: 18,
+              fontWeight: 900,
+              color: "var(--md-primary)",
+              letterSpacing: "0.01em",
+              wordBreak: "break-all",
+            }}
+          >
+            {registeredInfo.username}
+          </code>
+          <button
+            type="button"
+            onClick={handleCopyUsername}
+            className="reksa-btn reksa-btn-secondary"
+            style={{ minHeight: 40, fontSize: 13 }}
+          >
+            {copied ? "✓ Disalin" : "Salin Username"}
+          </button>
+        </div>
+
+        <button
+          type="button"
+          className="auth-submit"
+          onClick={() => router.push(registeredInfo.redirectUrl)}
+        >
+          <span>Lanjut ke Pembayaran &amp; Unggah Berkas</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    );
   }
 
   return (
@@ -137,8 +245,12 @@ export function RegisterForm({
             placeholder="0812xxxxxxxx"
             value={whatsapp}
             onChange={(e) => setWhatsapp(e.target.value)}
+            aria-describedby="whatsapp-hint"
             className="auth-reg-input"
           />
+          <p id="whatsapp-hint" className="auth-hint">
+            Dipakai panitia untuk konfirmasi verifikasi.
+          </p>
         </div>
       </div>
 
@@ -202,7 +314,7 @@ export function RegisterForm({
         <div className="auth-field">
           <label htmlFor="username">
             Username Akun{" "}
-            <span className="text-[11px] font-medium" style={{ color: "var(--md-on-surface-variant)" }}>
+            <span className="text-[12px] font-medium" style={{ color: "var(--md-on-surface-variant)" }}>
               (Opsional)
             </span>
           </label>
@@ -223,67 +335,80 @@ export function RegisterForm({
                 Username login Anda: <strong>{usernamePreview}</strong>
               </>
             ) : (
-              "Otomatis diberi awalan rpl- (kosongkan untuk dibuat sistem)."
+              "Otomatis diberi awalan rpl- (ditampilkan setelah daftar)."
             )}
           </p>
         </div>
       </div>
 
-      {/* Baris 4: Password Akun */}
-      <div className="auth-field">
-        <label htmlFor="password">
-          Password Akun <span style={{ color: "var(--md-error)" }}>*</span>
-        </label>
-        <div className="auth-input-wrap">
+      {/* Baris 4: Password & Konfirmasi Password */}
+      <div className="auth-reg-row">
+        <div className="auth-field">
+          <label htmlFor="password">
+            Password Akun <span style={{ color: "var(--md-error)" }}>*</span>
+          </label>
+          <div className="auth-input-wrap">
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
+              required
+              minLength={6}
+              placeholder="Minimal 6 karakter"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              aria-describedby="password-hint"
+              aria-invalid={passwordTooShort}
+              className="auth-reg-input auth-reg-password"
+            />
+            <button
+              type="button"
+              className="auth-password-toggle"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? "Sembunyikan password" : "Lihat password"}
+              aria-pressed={showPassword}
+            >
+              <span>{showPassword ? "Tutup" : "Lihat"}</span>
+            </button>
+          </div>
+          <p
+            id="password-hint"
+            className="auth-hint"
+            style={passwordTooShort ? { color: "var(--md-error)", fontWeight: 700 } : undefined}
+          >
+            {passwordTooShort
+              ? `Kurang ${6 - password.length} karakter lagi.`
+              : "Minimal 6 karakter (huruf/angka)."}
+          </p>
+        </div>
+
+        <div className="auth-field">
+          <label htmlFor="confirmPassword">
+            Ulangi Password <span style={{ color: "var(--md-error)" }}>*</span>
+          </label>
           <input
-            id="password"
-            name="password"
+            id="confirmPassword"
+            name="confirmPassword"
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             required
             minLength={6}
-            placeholder="Minimal 6 karakter"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            aria-describedby="password-hint"
-            aria-invalid={passwordTooShort}
-            className="auth-reg-input auth-reg-password"
+            placeholder="Ketik ulang password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            aria-describedby="confirm-password-hint"
+            aria-invalid={passwordMismatch}
+            className="auth-reg-input"
           />
-          <button
-            type="button"
-            className="auth-password-toggle"
-            onClick={() => setShowPassword((v) => !v)}
-            aria-label={showPassword ? "Sembunyikan password" : "Lihat password"}
-            aria-pressed={showPassword}
+          <p
+            id="confirm-password-hint"
+            className="auth-hint"
+            style={passwordMismatch ? { color: "var(--md-error)", fontWeight: 700 } : undefined}
           >
-            {showPassword ? (
-              <>
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
-                  <line x1="1" y1="1" x2="23" y2="23" />
-                </svg>
-                <span>Tutup</span>
-              </>
-            ) : (
-              <>
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-                <span>Lihat</span>
-              </>
-            )}
-          </button>
+            {passwordMismatch ? "Password belum sama." : "Pastikan sama agar tidak salah ketik."}
+          </p>
         </div>
-        <p
-          id="password-hint"
-          className="auth-hint"
-          style={passwordTooShort ? { color: "var(--md-error)", fontWeight: 700 } : undefined}
-        >
-          {passwordTooShort
-            ? `Kurang ${6 - password.length} karakter lagi (minimal 6 karakter).`
-            : "Gunakan kombinasi huruf dan angka minimal 6 karakter."}
-        </p>
       </div>
 
       {/* Submit Button */}
@@ -308,7 +433,7 @@ export function RegisterForm({
           </>
         ) : (
           <>
-            <span>Daftar &amp; Lanjut ke Pembayaran</span>
+            <span>Buat Akun &amp; Lanjutkan</span>
             <span aria-hidden="true">→</span>
           </>
         )}

@@ -3,10 +3,25 @@ import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { Payment } from "@/models/Payment";
 import { Period } from "@/models/Period";
 import { formatRplRegistrationNumber, generateRplIdentityNumber } from "@/lib/rpl-registration";
+import { REGISTRATION_PAYMENT_REGEX } from "@/lib/payment-types";
 import type { SessionUser } from "@/lib/session";
 import fs from "fs";
 import path from "path";
 import mongoose from "mongoose";
+
+function hasCompleteCv(profile: any): boolean {
+  const formalEducation = Array.isArray(profile?.cv?.formalEducation) ? profile.cv.formalEducation : [];
+  const hasSMAOrHigher = formalEducation.some((edu: any) => {
+    const lvl = String(edu?.level || "").toUpperCase();
+    return ["SMA", "SMK", "MA", "SLTA", "D1", "D2", "D3", "D4", "S1", "S2", "S3", "SARJANA", "DIPLOMA"].some((k) =>
+      lvl.includes(k)
+    );
+  });
+
+  const institution = String(profile?.cv?.currentWork?.institution || profile?.work?.institution || "").trim();
+  const position = String(profile?.cv?.currentWork?.position || profile?.work?.position || "").trim();
+  return hasSMAOrHigher && Boolean(institution && position);
+}
 
 export async function getOrCreateApplicantProfile(session: SessionUser) {
   await connectMongoDB();
@@ -20,7 +35,7 @@ export async function getOrCreateApplicantProfile(session: SessionUser) {
   const acceptedPayment = await Payment.exists({
     ...userIdFilter,
     statusVerifikasi: "Diterima",
-    jenisPembayaran: /^Biaya Pendaftaran RPL$/i,
+    jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
   });
   const hasAcceptedPayment = Boolean(acceptedPayment);
 
@@ -28,7 +43,7 @@ export async function getOrCreateApplicantProfile(session: SessionUser) {
     ? await Payment.exists({
         ...userIdFilter,
         statusVerifikasi: "Proses",
-        jenisPembayaran: /^Biaya Pendaftaran RPL$/i,
+        jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
       })
     : null;
   const hasPendingPayment = Boolean(pendingPayment);
@@ -134,8 +149,13 @@ export async function getOrCreateApplicantProfile(session: SessionUser) {
         profile.statusPembayaran = "DITERIMA";
         shouldUpdate = true;
       }
-      if (profile.statusRpl === "PENDAFTARAN" || profile.statusRpl === "PEMBAYARAN") {
-        profile.statusRpl = "LENGKAPI_CV";
+      const cvReady = hasCompleteCv(profile);
+      if (
+        profile.statusRpl === "PENDAFTARAN" ||
+        profile.statusRpl === "PEMBAYARAN" ||
+        (profile.statusRpl === "LENGKAPI_CV" && cvReady)
+      ) {
+        profile.statusRpl = cvReady ? "ASESMEN_F02" : "LENGKAPI_CV";
         shouldUpdate = true;
       }
     }

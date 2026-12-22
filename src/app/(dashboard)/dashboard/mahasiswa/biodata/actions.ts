@@ -11,7 +11,7 @@ import { revalidatePath } from "next/cache";
 export async function saveBiodata(formData: FormData) {
   try {
     const session = await getSession();
-    if (!session || !session.id) {
+    if (!session || session.role !== "mahasiswa") {
       return { success: false, error: "Unauthorized" };
     }
 
@@ -24,32 +24,35 @@ export async function saveBiodata(formData: FormData) {
         userId: session.id,
         periodId: activePeriod?._id,
         periodName: activePeriod?.namaPeriode || "2025/2026 Ganjil",
-        statusRpl: "LENGKAPI_CV",
-        statusPembayaran: "DITERIMA",
-        identity: { fullName: (session.name || "MAHASISWA RPL").toUpperCase() },
-        contact: { email: (session.username?.includes("@") ? session.username : "MAHASISWA@STIMI.AC.ID").toUpperCase() },
+        statusRpl: "PENDAFTARAN",
+        statusPembayaran: "BELUM_BAYAR",
+        identity: { fullName: (session.name || "").toUpperCase() },
+        contact: { email: session.username?.includes("@") ? session.username.toUpperCase() : "" },
       });
     }
 
-    // Parse Text Fields with Automatic Uppercase
-    const fullName = ((formData.get("nama_lengkap") as string)?.trim() || profile.identity?.fullName || "MAHASISWA RPL").toUpperCase();
-    const nameOnCertificate = ((formData.get("nama_ijazah") as string)?.trim() || fullName).toUpperCase();
-    const placeOfBirth = ((formData.get("tempat_lahir") as string)?.trim() || profile.identity?.placeOfBirth || "MAKASSAR").toUpperCase();
-    const dateOfBirth = (formData.get("tanggal_lahir") as string)?.trim() || (profile.identity?.dateOfBirth ? new Date(profile.identity.dateOfBirth).toISOString().split("T")[0] : "1998-05-15");
-    const rawGender = ((formData.get("jenis_kelamin") as string)?.trim() || profile.identity?.gender || "L").toUpperCase();
-    const gender = (rawGender === "P" ? "P" : "L") as "L" | "P";
-    const religion = ((formData.get("agama") as string)?.trim() || profile.identity?.religion || "ISLAM").toUpperCase();
-    const motherName = ((formData.get("nama_ibu") as string)?.trim() || profile.identity?.motherName || "IBU KANDUNG").toUpperCase();
-    
+    // Parse Text Fields with Automatic Uppercase (no dummy fallback values)
+    const rawDate = (formData.get("tanggal_lahir") as string)?.trim();
+    const parsedDate = rawDate ? new Date(rawDate) : profile.identity?.dateOfBirth;
+    const validDate = parsedDate && !Number.isNaN(new Date(parsedDate).getTime()) ? new Date(parsedDate) : undefined;
+
+    const fullName = ((formData.get("nama_lengkap") as string)?.trim() || profile.identity?.fullName || "").toUpperCase();
+    const nameOnCertificate = ((formData.get("nama_ijazah") as string)?.trim() || profile.identity?.nameOnCertificate || fullName).toUpperCase();
+    const placeOfBirth = ((formData.get("tempat_lahir") as string)?.trim() || profile.identity?.placeOfBirth || "").toUpperCase();
+    const rawGender = ((formData.get("jenis_kelamin") as string)?.trim() || profile.identity?.gender || "").toUpperCase();
+    const gender = (rawGender === "P" ? "P" : rawGender === "L" ? "L" : "") as "" | "L" | "P";
+    const religion = ((formData.get("agama") as string)?.trim() || profile.identity?.religion || "").toUpperCase();
+    const motherName = ((formData.get("nama_ibu") as string)?.trim() || profile.identity?.motherName || "").toUpperCase();
+
     const rawCitizenship = ((formData.get("kewarganegaraan") as string)?.trim() || profile.identity?.citizenship || "WNI").toUpperCase();
     const citizenship = rawCitizenship === "WNA" ? "WNA" : "WNI";
-    const nik = (formData.get("nik") as string)?.trim() || profile.identity?.nik || "7371141901920001";
-    const nisn = (formData.get("nisn") as string)?.trim() || profile.identity?.nisn || "0008999121";
-    const address = ((formData.get("alamat") as string)?.trim() || profile.contact?.address || "JL. PERINTIS KEMERDEKAAN KM. 10").toUpperCase();
-    const village = ((formData.get("kelurahan") as string)?.trim() || profile.contact?.village || "TAMALANREA").toUpperCase();
-    const district = ((formData.get("kecamatan") as string)?.trim() || profile.contact?.district || "TAMALANREA").toUpperCase();
-    const email = ((formData.get("email") as string)?.trim() || profile.contact?.email || "MAHASISWA@STIMI.AC.ID").toUpperCase();
-    const phone = (formData.get("no_hp") as string)?.trim() || profile.contact?.phone || "081234567890";
+    const nik = (formData.get("nik") as string)?.trim() || profile.identity?.nik || "";
+    const nisn = (formData.get("nisn") as string)?.trim() || profile.identity?.nisn || "";
+    const address = ((formData.get("alamat") as string)?.trim() || profile.contact?.address || "").toUpperCase();
+    const village = ((formData.get("kelurahan") as string)?.trim() || profile.contact?.village || "").toUpperCase();
+    const district = ((formData.get("kecamatan") as string)?.trim() || profile.contact?.district || "").toUpperCase();
+    const email = ((formData.get("email") as string)?.trim() || profile.contact?.email || "").toUpperCase();
+    const phone = (formData.get("no_hp") as string)?.trim() || profile.contact?.phone || "";
 
     // Update Identity & Contact
     profile.identity = {
@@ -57,7 +60,7 @@ export async function saveBiodata(formData: FormData) {
       fullName,
       nameOnCertificate,
       placeOfBirth,
-      dateOfBirth: new Date(dateOfBirth),
+      dateOfBirth: validDate,
       gender,
       religion,
       motherName,
@@ -97,16 +100,32 @@ export async function saveBiodata(formData: FormData) {
       uploadedAt: doc.uploadedAt,
     }));
 
+    const allowedExts = new Set([".jpg", ".jpeg", ".png", ".webp", ".pdf"]);
+    const maxFileSize = 10 * 1024 * 1024;
+    const extByMime: Record<string, string> = {
+      "image/jpeg": ".jpg",
+      "image/jpg": ".jpg",
+      "image/png": ".png",
+      "image/webp": ".webp",
+      "application/pdf": ".pdf",
+    };
+
     for (const field of fileFields) {
       const file = formData.get(field.key) as File | null;
       
       if (file && file.size > 0) {
+        if (file.size > maxFileSize) {
+          return { success: false, error: `Ukuran file ${field.type.toUpperCase()} maksimal 10 MB.` };
+        }
+        const safeExt = extByMime[file.type] || path.extname(file.name).toLowerCase();
+        if (!allowedExts.has(safeExt) || !extByMime[file.type]) {
+          return { success: false, error: `Format file ${field.type.toUpperCase()} harus JPG, PNG, WEBP, atau PDF.` };
+        }
+
         const bytes = await file.arrayBuffer();
         const buffer = Buffer.from(bytes);
         
-        // Sanitize filename
-        const ext = path.extname(file.name) || ".jpg";
-        const fileName = `${field.type}_${Date.now()}${ext}`;
+        const fileName = `${field.type}_${Date.now()}${safeExt}`;
         const filePath = path.join(uploadDir, fileName);
         
         await fs.writeFile(filePath, buffer);

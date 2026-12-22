@@ -78,13 +78,13 @@ export default async function RegisterPage({
               <div className="mt-5">
                 <h1>Yang Perlu Disiapkan untuk Mendaftar</h1>
                 <p className="auth-showcase-lead">
-                  Pembuatan akun hanya sekitar 1 menit. Berkas berikut baru diunggah setelah akun aktif dan Anda menyelesaikan pembayaran pendaftaran.
+                  Pembuatan akun hanya sekitar 1 menit. Setelah akun aktif, Anda langsung mengunggah bukti transfer beserta 4 berkas dasar agar diverifikasi sekaligus oleh tim keuangan.
                 </p>
               </div>
             </div>
 
             <div className="auth-showcase-panel">
-              <div className="auth-showcase-panel-title">1. Berkas Identitas &amp; Pendidikan (JPG / PNG / PDF)</div>
+              <div className="auth-showcase-panel-title">1. Berkas yang Perlu Difoto dari HP / PDF</div>
               <div className="auth-checklist-grid">
                 <div className="auth-checklist-item">
                   <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -118,19 +118,19 @@ export default async function RegisterPage({
                   <div className="auth-step-mini">
                     <span className="auth-step-num">1</span>
                     <span>
-                      <strong>Unggah Bukti Pembayaran:</strong> Transfer biaya pendaftaran dan verifikasi Admin Keuangan (1–24 jam kerja).
+                      <strong>Bayar &amp; Unggah 4 Berkas:</strong> Kirim bukti transfer bersama foto KTP, KK, Akta, dan Ijazah (diverifikasi 1 kali, 1–24 jam kerja).
                     </span>
                   </div>
                   <div className="auth-step-mini">
                     <span className="auth-step-num">2</span>
                     <span>
-                      <strong>Lengkapi Biodata &amp; Berkas:</strong> Unggah KTP, KK, Akta, dan Ijazah terakhir di menu Biodata Mahasiswa.
+                      <strong>Lengkapi Biodata &amp; CV Kerja:</strong> Isi identitas diri sesuai KTP dan riwayat pengalaman kerja/pendidikan.
                     </span>
                   </div>
                   <div className="auth-step-mini">
                     <span className="auth-step-num">3</span>
                     <span>
-                      <strong>Bukti Kerja atau Modul LMS:</strong> Lampirkan SK kerja/sertifikat, atau ikuti LMS klaster jika berkas lama tercecer.
+                      <strong>Pilih Mata Kuliah &amp; Evaluasi:</strong> Ajukan mata kuliah konversi, ikuti tes mandiri, lalu unggah bukti portofolio.
                     </span>
                   </div>
                 </div>

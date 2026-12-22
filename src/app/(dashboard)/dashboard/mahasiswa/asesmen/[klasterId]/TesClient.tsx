@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHero } from "@/components/dashboard/UIComponents";
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
+import { IconAlertTriangle, IconCheckCircle } from "@/components/dashboard/DashboardIcons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -29,6 +31,7 @@ type TesData = {
 export function TesClient({ klasterId }: { klasterId: string }) {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const { toast, confirm } = useFeedback();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
@@ -58,11 +61,11 @@ export function TesClient({ klasterId }: { klasterId: string }) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["mahasiswa_asesmen"] });
-      alert("Asesmen berhasil diselesaikan!");
+      toast.success("Asesmen berhasil diselesaikan!");
       router.push(`/dashboard/mahasiswa/asesmen/${klasterId}/hasil`);
     },
     onError: () => {
-      alert("Gagal mengirim jawaban. Silakan coba lagi.");
+      toast.error("Gagal mengirim jawaban. Silakan coba lagi.");
     }
   });
 
@@ -78,17 +81,28 @@ export function TesClient({ klasterId }: { klasterId: string }) {
     }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!tesData) return;
 
     const unanswered = tesData.questions.filter(q => !answers[q.id]);
-    if (unanswered.length > 0) {
-      if (!confirm(`Terdapat ${unanswered.length} soal yang belum dijawab. Apakah Anda yakin ingin mengumpulkan?`)) {
-        return;
-      }
-    } else if (!confirm("Apakah Anda yakin ingin mengumpulkan semua jawaban? Jawaban yang sudah dikumpulkan tidak dapat diubah.")) {
-      return;
-    }
+    const confirmed = await confirm(
+      unanswered.length > 0
+        ? {
+            title: "Masih Ada Soal Belum Dijawab",
+            message: `Terdapat ${unanswered.length} soal yang belum Anda jawab. Yakin ingin tetap mengumpulkan sekarang?`,
+            confirmLabel: "Ya, Kumpulkan",
+            cancelLabel: "Periksa Lagi",
+            tone: "warning",
+          }
+        : {
+            title: "Kumpulkan Jawaban Ujian",
+            message: "Pastikan seluruh jawaban sudah sesuai. Jawaban yang dikumpulkan tidak dapat diubah lagi.",
+            confirmLabel: "Kumpulkan Sekarang",
+            cancelLabel: "Periksa Lagi",
+            tone: "primary",
+          }
+    );
+    if (!confirmed) return;
 
     const payload = tesData.questions.map(q => ({
       questionId: q.id,
@@ -106,8 +120,10 @@ export function TesClient({ klasterId }: { klasterId: string }) {
       <div style={{ width: "100%" }}>
         <PageHero tone="primary" title={isCompleted ? "Tes Sudah Selesai" : "Tes Belum Dapat Dibuka"} subtitle="" rightContent={null} />
         <div style={{ padding: 40, textAlign: "center", background: "var(--md-surface-1)", borderRadius: "var(--md-radius-lg)", border: "1px solid var(--md-outline-variant)", marginTop: 24 }}>
-          <span style={{ fontSize: 40 }}>{isCompleted ? "✅" : "⚠️"}</span>
-          <h3 style={{ marginTop: 12, fontSize: 16, fontWeight: 800, color: "var(--md-on-surface)" }}>
+          <div style={{ display: "flex", justifyContent: "center", color: isCompleted ? "var(--md-success)" : "var(--md-warning)" }}>
+            {isCompleted ? <IconCheckCircle size={38} /> : <IconAlertTriangle size={38} />}
+          </div>
+          <h3 style={{ marginTop: 12, fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
             {isCompleted ? "Anda sudah menyelesaikan tes ini" : message}
           </h3>
           <Link href={`/dashboard/mahasiswa/asesmen/${klasterId}`} className="md-btn" style={{ marginTop: 16, display: "inline-flex" }}>
@@ -136,9 +152,9 @@ export function TesClient({ klasterId }: { klasterId: string }) {
       <div style={{ width: "100%" }}>
         <PageHero tone="primary" title="Soal Belum Tersedia" subtitle="" rightContent={null} />
         <div className="md-card" style={{ padding: "40px 24px", textAlign: "center", marginTop: 24 }}>
-          <h3 style={{ fontSize: 16, fontWeight: 800, color: "var(--md-on-surface)" }}>Belum ada soal aktif</h3>
+          <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>Belum ada soal aktif</h3>
           <p style={{ marginTop: 8, fontSize: 13, color: "var(--md-on-surface-variant)" }}>Belum ada soal yang dapat ditampilkan untuk klaster ini.</p>
-          <button onClick={() => router.push(`/dashboard/mahasiswa/asesmen/${klasterId}`)} className="md-btn-outlined" style={{ marginTop: 16, padding: "10px 20px", borderRadius: "var(--md-radius-full)", cursor: "pointer", fontSize: 13, fontWeight: 700, border: "1.5px solid var(--md-outline)" }}>
+          <button onClick={() => router.push(`/dashboard/mahasiswa/asesmen/${klasterId}`)} className="md-btn-outlined" style={{ marginTop: 16, padding: "10px 20px", borderRadius: "var(--md-radius-full)", cursor: "pointer", fontSize: 13, fontWeight: 700, border: "1px solid var(--md-outline)" }}>
             Kembali ke Materi
           </button>
         </div>
@@ -167,8 +183,8 @@ export function TesClient({ klasterId }: { klasterId: string }) {
               { label: "Belum", value: belum, color: "#fca5a5" },
             ].map(s => (
               <div key={s.label} style={{ textAlign: "center", background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", borderRadius: 12, padding: "8px 16px", minWidth: 72 }}>
-                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" as const, opacity: 0.8, marginBottom: 4, color: "#fff" }}>{s.label}</div>
-                <div style={{ fontSize: 22, fontWeight: 900, lineHeight: 1, color: s.color }}>{s.value}</div>
+                <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase" as const, opacity: 0.85, marginBottom: 4, color: "#fff" }}>{s.label}</div>
+                <div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1, color: s.color }}>{s.value}</div>
               </div>
             ))}
           </div>
@@ -200,22 +216,22 @@ export function TesClient({ klasterId }: { klasterId: string }) {
           {/* Header Soal */}
           <div style={{ padding: "18px 24px", borderBottom: "1px solid var(--md-outline-variant)", background: "var(--md-surface-2)", display: "flex", flexWrap: "wrap" as const, alignItems: "center", justifyContent: "space-between", gap: 12 }}>
             <div style={{ display: "flex", flexWrap: "wrap" as const, alignItems: "center", gap: 10 }}>
-              <span className="md-chip" style={{ fontWeight: 800, fontSize: 13 }}>
+              <span className="md-chip" style={{ fontWeight: 700, fontSize: 13 }}>
                 Soal {currentQuestionIndex + 1} dari {totalQ}
               </span>
               <span style={{
                 display: "inline-flex", alignItems: "center", gap: 4,
-                padding: "5px 12px", borderRadius: 999, fontSize: 11, fontWeight: 700, letterSpacing: "0.04em",
+                padding: "4px 10px", borderRadius: 6, fontSize: 12, fontWeight: 700, letterSpacing: "0.03em",
                 background: isAnswered ? "var(--md-success-container)" : "var(--md-error-container)",
                 color: isAnswered ? "var(--md-success)" : "var(--md-error)",
-                border: `1px solid ${isAnswered ? "#6ee7b7" : "#fca5a5"}`,
+                border: `1px solid ${isAnswered ? "var(--md-success)" : "var(--md-error)"}`,
               }}>
                 {isAnswered ? "✓ Terjawab" : "Belum Dijawab"}
               </span>
             </div>
             {matkul && (
               <span style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>
-                Mata Kuliah: <strong style={{ color: "var(--md-on-surface)", fontWeight: 800 }}>{matkul.namaMatkul}</strong>
+                Mata Kuliah: <strong style={{ color: "var(--md-on-surface)", fontWeight: 700 }}>{matkul.namaMatkul}</strong>
               </span>
             )}
           </div>
@@ -241,7 +257,7 @@ export function TesClient({ klasterId }: { klasterId: string }) {
                       minHeight: "180px",
                       padding: "16px",
                       borderRadius: "var(--md-radius-lg)",
-                      border: "1.5px solid var(--md-outline-variant)",
+                      border: "1px solid var(--md-outline-variant)",
                       background: "var(--md-surface-1)",
                       fontSize: "15px",
                       lineHeight: "1.6",
@@ -283,16 +299,16 @@ export function TesClient({ klasterId }: { klasterId: string }) {
                       />
                       <span style={{
                         width: 38, height: 38, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
-                        fontSize: 14, fontWeight: 800, flexShrink: 0, marginTop: 1,
+                        fontSize: 14, fontWeight: 700, flexShrink: 0, marginTop: 1,
                         background: isSelected ? "var(--md-primary)" : "var(--md-surface-2)",
-                        color: isSelected ? "#fff" : "var(--md-on-surface-variant)",
+                        color: isSelected ? "var(--md-on-primary)" : "var(--md-on-surface-variant)",
                         border: isSelected ? "none" : "1.5px solid var(--md-outline)",
                         transition: "background 180ms, color 180ms",
                       }}>
                         {letter}
                       </span>
                       <span style={{
-                        flex: 1, paddingTop: 7, fontSize: 15, lineHeight: 1.65,
+                        flex: 1, paddingTop: 7, fontSize: 14, lineHeight: 1.65,
                         fontWeight: isSelected ? 700 : 500,
                         color: isSelected ? "var(--md-on-primary-container)" : "var(--md-on-surface)",
                       }}>
@@ -314,7 +330,7 @@ export function TesClient({ klasterId }: { klasterId: string }) {
               style={{
                 padding: "10px 18px", borderRadius: "var(--md-radius-full)", fontSize: 13, fontWeight: 700, cursor: currentQuestionIndex === 0 ? "not-allowed" : "pointer",
                 opacity: currentQuestionIndex === 0 ? 0.4 : 1,
-                border: "1.5px solid var(--md-outline)",
+                border: "1px solid var(--md-outline)",
                 background: "transparent", color: "var(--md-primary)",
               }}
             >
@@ -325,7 +341,7 @@ export function TesClient({ klasterId }: { klasterId: string }) {
               <button
                 onClick={() => setCurrentQuestionIndex(prev => Math.min(totalQ - 1, prev + 1))}
                 className="md-btn"
-                style={{ padding: "10px 24px", borderRadius: "var(--md-radius-full)", fontSize: 13, fontWeight: 800, cursor: "pointer" }}
+                style={{ padding: "10px 24px", borderRadius: "var(--md-radius-full)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}
               >
                 Berikutnya →
               </button>
@@ -335,7 +351,7 @@ export function TesClient({ klasterId }: { klasterId: string }) {
                 disabled={submitMutation.isPending}
                 className="md-btn"
                 style={{
-                  padding: "10px 24px", borderRadius: "var(--md-radius-full)", fontSize: 13, fontWeight: 800, cursor: submitMutation.isPending ? "not-allowed" : "pointer",
+                  padding: "10px 24px", borderRadius: "var(--md-radius-full)", fontSize: 13, fontWeight: 700, cursor: submitMutation.isPending ? "not-allowed" : "pointer",
                   background: submitMutation.isPending ? "var(--md-outline)" : "var(--md-success)",
                 }}
               >
@@ -353,7 +369,7 @@ export function TesClient({ klasterId }: { klasterId: string }) {
           <div className="md-card" style={{ padding: 20 }}>
 
             {/* Ringkasan */}
-            <h3 style={{ fontSize: 15, fontWeight: 800, color: "var(--md-on-surface)", marginBottom: 14 }}>Ringkasan Ujian</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 14 }}>Ringkasan Ujian</h3>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 18 }}>
               {[
                 { label: "Total", value: totalQ, bg: "var(--md-surface-2)", color: "var(--md-on-surface)" },
@@ -361,8 +377,8 @@ export function TesClient({ klasterId }: { klasterId: string }) {
                 { label: "Belum", value: belum, bg: "var(--md-error-container)", color: "var(--md-error)" },
               ].map(s => (
                 <div key={s.label} style={{ textAlign: "center", padding: "10px 6px", borderRadius: "var(--md-radius-md)", background: s.bg }}>
-                  <div style={{ fontSize: 20, fontWeight: 900, color: s.color }}>{s.value}</div>
-                  <div style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: s.color, opacity: 0.8 }}>{s.label}</div>
+                  <div style={{ fontSize: 20, fontWeight: 700, color: s.color }}>{s.value}</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" as const, color: s.color, opacity: 0.9 }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -380,10 +396,10 @@ export function TesClient({ klasterId }: { klasterId: string }) {
                     style={{
                       height: 40, display: "flex", alignItems: "center", justifyContent: "center",
                       borderRadius: "var(--md-radius-sm)", fontSize: 13, fontWeight: 700, cursor: "pointer",
-                      border: isActive ? "2px solid var(--md-primary)" : `1px solid ${qAnswered ? "#6ee7b7" : "var(--md-outline-variant)"}`,
+                      border: isActive ? "2px solid var(--md-primary)" : `1px solid ${qAnswered ? "var(--md-success)" : "var(--md-outline-variant)"}`,
                       background: isActive ? "var(--md-primary)" : qAnswered ? "var(--md-success-container)" : "var(--md-surface-1)",
-                      color: isActive ? "#fff" : qAnswered ? "var(--md-success)" : "var(--md-on-surface-variant)",
-                      boxShadow: isActive ? "0 0 0 3px rgba(26,86,219,0.2)" : "none",
+                      color: isActive ? "var(--md-on-primary)" : qAnswered ? "var(--md-success)" : "var(--md-on-surface-variant)",
+                      boxShadow: isActive ? "0 0 0 3px var(--theme-ring)" : "none",
                       transition: "all 180ms",
                     }}
                   >
@@ -394,7 +410,7 @@ export function TesClient({ klasterId }: { klasterId: string }) {
             </div>
 
             {/* Tombol Submit */}
-            <p style={{ fontSize: 11, lineHeight: 1.5, color: "var(--md-on-surface-variant)", marginBottom: 12 }}>
+            <p style={{ fontSize: 12, lineHeight: 1.5, color: "var(--md-on-surface-variant)", marginBottom: 12 }}>
               Pastikan semua soal telah terjawab sebelum mengumpulkan ujian.
             </p>
             <button
@@ -402,7 +418,7 @@ export function TesClient({ klasterId }: { klasterId: string }) {
               disabled={submitMutation.isPending}
               className="md-btn"
               style={{
-                width: "100%", height: 44, borderRadius: "var(--md-radius-full)", fontSize: 13, fontWeight: 800, cursor: submitMutation.isPending ? "not-allowed" : "pointer",
+                width: "100%", height: 44, borderRadius: "var(--md-radius-full)", fontSize: 13, fontWeight: 700, cursor: submitMutation.isPending ? "not-allowed" : "pointer",
                 background: submitMutation.isPending ? "var(--md-outline)" : "var(--md-primary)",
               }}
             >
@@ -416,7 +432,7 @@ export function TesClient({ klasterId }: { klasterId: string }) {
             className="md-btn-outlined"
             style={{
               width: "100%", height: 42, borderRadius: "var(--md-radius-full)", fontSize: 13, fontWeight: 700, cursor: "pointer",
-              border: "1.5px solid var(--md-outline)", background: "var(--md-surface-1)", color: "var(--md-primary)",
+              border: "1px solid var(--md-outline)", background: "var(--md-surface-1)", color: "var(--md-primary)",
             }}
           >
             Tunda & Kembali ke Materi

@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { getYoutubeEmbedUrl } from "@/lib/youtube";
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
+import { IconBarChart, IconCheckCircle, IconFileText } from "@/components/dashboard/DashboardIcons";
 
 type PretestQuestion = {
   id: string;
@@ -42,6 +44,7 @@ export function LearningStepper({
   isGlobalCompleted?: boolean;
 }) {
   const queryClient = useQueryClient();
+  const { toast } = useFeedback();
   const [activeMaterialId, setActiveMaterialId] = useState<string | null>(
     materials.find(m => !progress.find(p => p.materialId === m.id)?.isCompleted)?.id || materials[0]?.id || null
   );
@@ -73,7 +76,7 @@ export function LearningStepper({
     },
     onError: (err) => {
       console.error(err);
-      alert("Error: " + (err as Error).message);
+      toast.error("Error: " + (err as Error).message);
     }
   });
 
@@ -99,7 +102,7 @@ export function LearningStepper({
     },
     onError: (err) => {
       console.error(err);
-      alert("Error: " + (err as Error).message);
+      toast.error("Error: " + (err as Error).message);
     }
   });
 
@@ -122,9 +125,9 @@ export function LearningStepper({
 
   const getStatusColor = (m: Material) => {
     const prog = progress.find(p => p.materialId === m.id);
-    if (prog?.isCompleted) return "#10b981"; // green
-    if (m.id === activeMaterialId) return "var(--md-primary)"; // blue
-    return "#cbd5e1"; // gray
+    if (prog?.isCompleted) return "var(--md-success)";
+    if (m.id === activeMaterialId) return "var(--md-primary)";
+    return "var(--md-outline)";
   };
 
   if (!activeMaterialId) return null;
@@ -153,22 +156,22 @@ export function LearningStepper({
             }}
             style={{ 
               display: "flex", alignItems: "center", gap: 8, 
-              opacity: getStatusColor(m) === "#cbd5e1" ? 0.5 : 1,
+              opacity: getStatusColor(m) === "var(--md-outline)" ? 0.6 : 1,
               cursor: isClickable ? "pointer" : "not-allowed"
             }}
           >
             <div style={{
               width: 24, height: 24, borderRadius: "50%",
-              background: getStatusColor(m), color: "#fff",
+              background: getStatusColor(m), color: getStatusColor(m) === "var(--md-outline)" ? "var(--md-on-surface-variant)" : "#fff",
               display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 12, fontWeight: 900
+              fontSize: 12, fontWeight: 700
             }}>
               {progress.find(p => p.materialId === m.id)?.isCompleted ? "✓" : (idx + 1)}
             </div>
-            <span style={{ fontSize: 13, fontWeight: 800, color: getStatusColor(m) !== "#cbd5e1" ? "var(--md-on-surface)" : "#64748b", whiteSpace: "nowrap" }}>
+            <span style={{ fontSize: 13, fontWeight: 700, color: getStatusColor(m) !== "var(--md-outline)" ? "var(--md-on-surface)" : "var(--md-on-surface-variant)", whiteSpace: "nowrap" }}>
               {m.title}
             </span>
-            {idx < materials.length - 1 && <div style={{ width: 20, height: 2, background: "#e2e8f0" }} />}
+            {idx < materials.length - 1 && <div style={{ width: 20, height: 2, background: "var(--md-outline-variant)" }} />}
           </div>
         )})}
       </div>
@@ -177,7 +180,7 @@ export function LearningStepper({
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(360px,1fr)] gap-6 items-start">
 
         {/* Kolom Kiri: Video & Deskripsi */}
-        <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 16, overflow: "hidden" }}>
+        <div style={{ background: "var(--md-surface-2)", border: "1px solid var(--md-outline-variant)", borderRadius: 12, overflow: "hidden" }}>
           {activeMaterial?.videoUrl ? (
             <iframe
               src={getYoutubeEmbedUrl(activeMaterial.videoUrl)}
@@ -190,20 +193,20 @@ export function LearningStepper({
               style={{ display: "block", background: "#000", width: "100%", aspectRatio: "16/9", border: "none" }}
             />
           ) : (
-            <div className="w-full aspect-video flex items-center justify-center bg-slate-300 text-slate-600" style={{ width: "100%", aspectRatio: "16/9", display: "flex", alignItems: "center", justifyContent: "center", background: "#cbd5e1", color: "#475569" }}>
+            <div className="w-full aspect-video flex items-center justify-center" style={{ width: "100%", aspectRatio: "16/9", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--md-surface-2)", color: "var(--md-on-surface-variant)", fontSize: 14 }}>
               Video pembelajaran belum tersedia.
             </div>
           )}
           <div style={{ padding: 24 }}>
-            <h3 style={{ fontSize: 20, fontWeight: 900, marginBottom: 8 }}>{activeMaterial?.title}</h3>
+            <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{activeMaterial?.title}</h3>
             <p style={{ color: "var(--md-on-surface-variant)", fontSize: 14, lineHeight: 1.6, whiteSpace: "pre-wrap" }}>
               {activeMaterial?.description || "Tidak ada deskripsi."}
             </p>
           </div>
 
           {/* A. Modul Pembelajaran (Dipindah ke bawah video) */}
-          <div style={{ padding: "0 24px 24px 24px", borderTop: "1px solid #e2e8f0", paddingTop: 20, marginTop: 4 }}>
-            <h4 style={{ fontSize: 16, fontWeight: 900, marginBottom: 8 }}>Modul Pembelajaran</h4>
+          <div style={{ padding: "0 24px 24px 24px", borderTop: "1px solid var(--md-outline-variant)", paddingTop: 20, marginTop: 4 }}>
+            <h4 style={{ fontSize: 16, fontWeight: 700, marginBottom: 8 }}>Modul Pembelajaran</h4>
             <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)", marginBottom: 16 }}>
               Mahasiswa dapat membaca modul sambil menonton video.
             </p>
@@ -213,13 +216,14 @@ export function LearningStepper({
                   href={activeMaterial.pdfUrl}
                   target="_blank"
                   rel="noreferrer"
-                  style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "10px 16px", background: "#f1f5f9", color: "var(--md-on-surface)", borderRadius: 8, fontSize: 13, fontWeight: 800, textDecoration: "none", border: "1px solid #cbd5e1" }}
+                  style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "10px 16px", background: "var(--md-surface-1)", color: "var(--md-on-surface)", borderRadius: 8, fontSize: 14, fontWeight: 700, textDecoration: "none", border: "1px solid var(--md-outline-variant)" }}
                 >
-                  📄 Baca / Download Modul
+                  <IconFileText size={16} />
+                  <span>Baca / Download Modul</span>
                 </a>
               </div>
             ) : (
-              <div style={{ fontSize: 13, color: "#94a3b8", fontStyle: "italic" }}>
+              <div style={{ fontSize: 13, color: "var(--md-on-surface-variant)", fontStyle: "italic" }}>
                 Modul PDF belum tersedia.
               </div>
             )}
@@ -230,8 +234,8 @@ export function LearningStepper({
         <div className="flex flex-col gap-6" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
 
           {/* B. Card Aksi Pretest */}
-          <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 16, padding: 24 }}>
-            <h4 style={{ fontSize: 16, fontWeight: 900, marginBottom: 12 }}>
+          <div style={{ background: "var(--md-surface-1)", border: "1px solid var(--md-outline-variant)", borderRadius: 12, padding: 24 }}>
+            <h4 style={{ fontSize: 16, fontWeight: 700, marginBottom: 12 }}>
               Soal Pretest ({activeMaterial?.courseName || "Materi Umum"})
             </h4>
             <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)", marginBottom: 16, lineHeight: 1.5 }}>
@@ -240,15 +244,17 @@ export function LearningStepper({
 
             {(showSuccessMessage || isCompleted) && !isRetaking ? (
               <div style={{ textAlign: "center", padding: "16px 0" }}>
-                <div style={{ fontSize: 40, marginBottom: 12 }}>📊</div>
-                <h3 style={{ fontSize: 18, fontWeight: 900, marginBottom: 8 }}>
+                <div style={{ display: "flex", justifyContent: "center", marginBottom: 10, color: "var(--md-primary)" }}>
+                  <IconBarChart size={34} />
+                </div>
+                <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>
                   Nilai Pretest Anda: {activeProgress?.pretestScore !== undefined ? activeProgress.pretestScore : "?"}
                 </h3>
                 <p style={{ color: "var(--md-on-surface-variant)", fontSize: 14, marginBottom: 16 }}>
                   Jawaban benar: {activeProgress?.pretestAnswers?.filter((a: any) => a.isCorrect).length || 0} dari {activeMaterial?.pretestQuestions?.length || 0} soal
                 </p>
-                <div style={{ padding: "12px 16px", borderRadius: 8, background: activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80 ? "#f0fdf4" : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60 ? "#fefce8" : "#fef2f2", marginBottom: 20 }}>
-                  <p style={{ color: activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80 ? "#166534" : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60 ? "#854d0e" : "#991b1b", fontWeight: 800, fontSize: 13, lineHeight: 1.5, margin: 0 }}>
+                <div style={{ padding: "12px 16px", borderRadius: 8, background: activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80 ? "var(--md-success-container)" : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60 ? "var(--md-warning-container)" : "var(--md-error-container)", marginBottom: 20 }}>
+                  <p style={{ color: activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80 ? "var(--md-success)" : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60 ? "var(--md-warning)" : "var(--md-error)", fontWeight: 700, fontSize: 14, lineHeight: 1.5, margin: 0 }}>
                     {activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80
                       ? "Sangat baik. Anda dapat melanjutkan ke materi berikutnya."
                       : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60
@@ -260,9 +266,11 @@ export function LearningStepper({
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   {materials.findIndex(m => m.id === activeMaterialId) === materials.length - 1 ? (
                     <>
-                      <div style={{ padding: "16px", background: "#f0fdf4", border: "1px solid #86efac", borderRadius: 8, marginBottom: 8, textAlign: "center" }}>
-                        <span style={{ fontSize: 24, display: "block", marginBottom: 8 }}>🎯</span>
-                        <p style={{ fontWeight: 800, color: "#166534", fontSize: 14, margin: 0 }}>Semua Materi & Pretest Selesai!</p>
+                      <div style={{ padding: "16px", background: "var(--md-success-container)", border: "1px solid var(--md-success)", borderRadius: 8, marginBottom: 8, textAlign: "center" }}>
+                        <div style={{ display: "flex", justifyContent: "center", marginBottom: 6, color: "var(--md-success)" }}>
+                          <IconCheckCircle size={24} />
+                        </div>
+                        <p style={{ fontWeight: 700, color: "var(--md-success)", fontSize: 14, margin: 0 }}>Semua Materi & Pretest Selesai!</p>
                       </div>
                       <button 
                         onClick={() => { 
@@ -272,14 +280,14 @@ export function LearningStepper({
                           setShowSuccessMessage(firstProg?.isCompleted ? true : false);
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
-                        style={{ background: "#f8fafc", color: "var(--md-on-surface)", border: "1px solid #cbd5e1", padding: "10px 20px", borderRadius: 8, fontWeight: 800, cursor: "pointer", width: "100%" }}
+                        style={{ background: "var(--md-surface-2)", color: "var(--md-on-surface)", border: "1px solid var(--md-outline-variant)", padding: "10px 20px", borderRadius: 8, fontWeight: 700, cursor: "pointer", width: "100%" }}
                       >
                         Tinjau Ulang Materi
                       </button>
                       {!isGlobalCompleted && materials.every(m => progress.find(p => p.materialId === m.id)?.isCompleted) && (
                         <a 
                           href={`/dashboard/mahasiswa/asesmen/${klasterId}/ujian`}
-                          style={{ background: "var(--md-primary)", color: "#fff", border: "none", padding: "10px 20px", borderRadius: 8, fontWeight: 800, cursor: "pointer", width: "100%", textDecoration: "none", display: "inline-block" }}
+                          style={{ background: "var(--md-primary)", color: "var(--md-on-primary)", border: "none", padding: "10px 20px", borderRadius: 10, fontWeight: 700, cursor: "pointer", width: "100%", textDecoration: "none", display: "inline-block" }}
                         >
                           Lanjut ke Ujian Kompetensi
                         </a>
@@ -289,13 +297,13 @@ export function LearningStepper({
                     <>
                       <button 
                         onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); }}
-                        style={{ background: "#f8fafc", color: "var(--md-on-surface)", border: "1px solid #cbd5e1", padding: "10px 20px", borderRadius: 8, fontWeight: 800, cursor: "pointer", width: "100%" }}
+                        style={{ background: "var(--md-surface-2)", color: "var(--md-on-surface)", border: "1px solid var(--md-outline-variant)", padding: "10px 20px", borderRadius: 8, fontWeight: 700, cursor: "pointer", width: "100%" }}
                       >
                         Tonton Ulang Materi
                       </button>
                       <button 
                         onClick={handleNextMaterial}
-                        style={{ background: "var(--md-primary)", color: "#fff", border: "none", padding: "10px 20px", borderRadius: 8, fontWeight: 800, cursor: "pointer", width: "100%" }}
+                        style={{ background: "var(--md-primary)", color: "var(--md-on-primary)", border: "none", padding: "10px 20px", borderRadius: 10, fontWeight: 700, cursor: "pointer", width: "100%" }}
                       >
                         Lanjut ke Materi Berikutnya
                       </button>
@@ -307,9 +315,9 @@ export function LearningStepper({
                         setIsRetaking(true);
                         setAnswers({});
                       }}
-                      style={{ background: "#fff", color: "#b45309", border: "1px solid #fde68a", padding: "10px 20px", borderRadius: 8, fontWeight: 800, cursor: "pointer", width: "100%" }}
+                      style={{ background: "var(--md-warning-container)", color: "var(--md-warning)", border: "1px solid var(--md-warning)", padding: "10px 20px", borderRadius: 8, fontWeight: 700, cursor: "pointer", width: "100%" }}
                     >
-                      🔄 Ulangi Pretest
+                      Ulangi Pretest
                     </button>
                   )}
                 </div>
@@ -317,15 +325,15 @@ export function LearningStepper({
             ) : showPretest || isRetaking ? (
               <div style={{ display: "grid", gap: 20 }}>
                 {activeMaterial?.pretestQuestions?.length === 0 ? (
-                  <div style={{ textAlign: "center", color: "#64748b", fontSize: 14 }}>Tidak ada pretest untuk materi ini.</div>
+                  <div style={{ textAlign: "center", color: "var(--md-on-surface-variant)", fontSize: 14 }}>Tidak ada pretest untuk materi ini.</div>
                 ) : (
                   <div style={{ display: "grid", gap: 20 }}>
                     {activeMaterial?.pretestQuestions?.map((q, idx) => (
-                      <div key={q.id} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", padding: 16, borderRadius: 12 }}>
-                        <p style={{ fontWeight: 800, fontSize: 14, marginBottom: 12 }}>{idx + 1}. {q.questionText}</p>
+                      <div key={q.id} style={{ background: "var(--md-surface-2)", border: "1px solid var(--md-outline-variant)", padding: 16, borderRadius: 12 }}>
+                        <p style={{ fontWeight: 700, fontSize: 14, color: "var(--md-on-surface)", marginBottom: 12 }}>{idx + 1}. {q.questionText}</p>
                         <div style={{ display: "grid", gap: 8 }}>
                           {q.options.map((opt) => (
-                            <label key={opt.label} style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer", padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 8, background: answers[q.id] === opt.label ? "#eff6ff" : "#fff", borderColor: answers[q.id] === opt.label ? "var(--md-primary)" : "#e2e8f0" }}>
+                            <label key={opt.label} style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer", padding: "10px 12px", border: "1px solid var(--md-outline-variant)", borderRadius: 8, background: answers[q.id] === opt.label ? "var(--md-primary-container)" : "var(--md-surface-1)", borderColor: answers[q.id] === opt.label ? "var(--md-primary)" : "var(--md-outline-variant)", color: "var(--md-on-surface)" }}>
                               <input
                                 type="radio"
                                 name={q.id}
@@ -346,7 +354,7 @@ export function LearningStepper({
                 <button
                   onClick={() => submitPretestMutation.mutate()}
                   disabled={submitPretestMutation.isPending || ((activeMaterial?.pretestQuestions?.length || 0) > 0 && Object.keys(answers).length < (activeMaterial?.pretestQuestions?.length || 0))}
-                  style={{ background: "var(--md-primary)", color: "#fff", border: "none", padding: "12px", borderRadius: 8, fontWeight: 800, cursor: "pointer", opacity: submitPretestMutation.isPending || ((activeMaterial?.pretestQuestions?.length || 0) > 0 && Object.keys(answers).length < (activeMaterial?.pretestQuestions?.length || 0)) ? 0.5 : 1, width: "100%", marginTop: 8 }}
+                  style={{ background: "var(--md-primary)", color: "var(--md-on-primary)", border: "none", padding: "12px", borderRadius: 10, fontWeight: 700, cursor: "pointer", opacity: submitPretestMutation.isPending || ((activeMaterial?.pretestQuestions?.length || 0) > 0 && Object.keys(answers).length < (activeMaterial?.pretestQuestions?.length || 0)) ? 0.5 : 1, width: "100%", marginTop: 8 }}
                 >
                   {submitPretestMutation.isPending ? "Menyimpan..." : "Submit Pretest"}
                 </button>
@@ -359,7 +367,7 @@ export function LearningStepper({
                 <button
                   onClick={() => markWatchedMutation.mutate()}
                   disabled={markWatchedMutation.isPending}
-                  style={{ background: "var(--md-primary)", color: "#fff", border: "none", padding: "12px", borderRadius: 8, fontWeight: 900, fontSize: 14, cursor: "pointer", width: "100%", boxShadow: "0 4px 12px rgba(26,86,219,0.2)" }}
+                  style={{ background: "var(--md-primary)", color: "var(--md-on-primary)", border: "none", padding: "12px", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer", width: "100%" }}
                 >
                   {markWatchedMutation.isPending ? "Memproses..." : "Saya sudah menonton, lanjut pretest"}
                 </button>

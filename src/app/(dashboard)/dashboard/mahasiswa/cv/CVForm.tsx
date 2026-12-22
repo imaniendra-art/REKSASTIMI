@@ -8,12 +8,12 @@ import { saveCVData } from "./actions";
 /* ── Standardized Style Helpers (Identik dengan Keuangan & Biodata) ── */
 const inputBase: React.CSSProperties = {
   width: "100%",
-  minHeight: 44,
-  background: "var(--md-surface-2)",
-  border: "1px solid var(--md-outline-variant)",
+  minHeight: 46,
+  background: "var(--md-surface-1)",
+  border: "1px solid var(--md-outline)",
   borderRadius: 12,
-  padding: "0 13px",
-  fontSize: 13,
+  padding: "0 14px",
+  fontSize: 14,
   fontWeight: 600,
   color: "var(--md-on-surface)",
   outline: "none",
@@ -22,12 +22,11 @@ const inputBase: React.CSSProperties = {
 
 const labelBase: React.CSSProperties = {
   display: "block",
-  fontSize: 10.5,
-  fontWeight: 900,
+  fontSize: 12,
+  fontWeight: 700,
   color: "var(--md-on-surface-variant)",
   marginBottom: 6,
-  textTransform: "uppercase",
-  letterSpacing: "0.06em",
+  letterSpacing: "0.02em",
 };
 
 const requiredStar: React.CSSProperties = {
@@ -37,7 +36,7 @@ const requiredStar: React.CSSProperties = {
 
 const sectionCard: React.CSSProperties = {
   background: "var(--md-surface-1)",
-  borderRadius: 16,
+  borderRadius: 12,
   boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
   border: "1px solid var(--md-outline-variant)",
   overflow: "hidden",
@@ -47,19 +46,18 @@ const entryCard: React.CSSProperties = {
   background: "var(--md-surface-2)",
   border: "1px solid var(--md-outline-variant)",
   borderRadius: 12,
-  padding: 16,
+  padding: "14px 16px 16px",
   marginBottom: 12,
-  position: "relative",
 };
 
 const addButton: React.CSSProperties = {
   background: "var(--md-primary-container)",
   color: "var(--md-primary)",
   border: "1px solid var(--md-outline-variant)",
-  borderRadius: 999,
+  borderRadius: 8,
   padding: "8px 16px",
-  fontSize: 11.5,
-  fontWeight: 800,
+  fontSize: 13,
+  fontWeight: 700,
   cursor: "pointer",
   marginTop: 4,
   display: "inline-flex",
@@ -69,18 +67,41 @@ const addButton: React.CSSProperties = {
 };
 
 const removeButton: React.CSSProperties = {
-  position: "absolute",
-  top: 10,
-  right: 10,
   background: "var(--md-error-container)",
   color: "var(--md-error)",
-  border: "1px solid rgba(239, 68, 68, 0.2)",
+  border: "1px solid color-mix(in srgb, var(--md-error) 25%, transparent)",
   borderRadius: 6,
-  padding: "3px 8px",
-  fontSize: 10,
-  fontWeight: 800,
+  padding: "4px 10px",
+  fontSize: 12,
+  fontWeight: 700,
   cursor: "pointer",
+  whiteSpace: "nowrap",
 };
+
+function EntryHeader({ label, canRemove, onRemove }: { label: string; canRemove: boolean; onRemove: () => void }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 8,
+        paddingBottom: 10,
+        marginBottom: 12,
+        borderBottom: "1px solid var(--md-outline-variant)",
+      }}
+    >
+      <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-on-surface-variant)", letterSpacing: "0.02em" }}>
+        {label}
+      </span>
+      {canRemove && (
+        <button type="button" onClick={onRemove} style={removeButton}>
+          Hapus
+        </button>
+      )}
+    </div>
+  );
+}
 
 /* ── Standard 2-Line Header Component (Paten Sesuai Standar) ── */
 function SectionHeader({ kicker, title, badge }: { kicker: string; title: string; badge?: string }) {
@@ -101,9 +122,9 @@ function SectionHeader({ kicker, title, badge }: { kicker: string; title: string
         <p
           style={{
             color: "var(--md-primary)",
-            fontSize: 10,
-            fontWeight: 900,
-            letterSpacing: "0.1em",
+            fontSize: 12,
+            fontWeight: 700,
+            letterSpacing: "0.06em",
             textTransform: "uppercase",
             margin: 0,
           }}
@@ -114,8 +135,8 @@ function SectionHeader({ kicker, title, badge }: { kicker: string; title: string
           style={{
             margin: "2px 0 0",
             color: "var(--md-on-surface)",
-            fontSize: 16.5,
-            fontWeight: 900,
+            fontSize: 16,
+            fontWeight: 700,
           }}
         >
           {title}
@@ -124,10 +145,10 @@ function SectionHeader({ kicker, title, badge }: { kicker: string; title: string
       {badge && (
         <div
           style={{
-            fontSize: 10.5,
-            fontWeight: 800,
+            fontSize: 12,
+            fontWeight: 700,
             padding: "3px 10px",
-            borderRadius: 999,
+            borderRadius: 6,
             background: "var(--md-primary-container)",
             color: "var(--md-primary)",
             border: "1px solid var(--md-outline-variant)",
@@ -187,7 +208,7 @@ function Field({
           e.currentTarget.style.boxShadow = "0 0 0 3px var(--theme-ring)";
         }}
         onBlur={(e) => {
-          e.currentTarget.style.borderColor = "var(--md-outline-variant)";
+          e.currentTarget.style.borderColor = "var(--md-outline)";
           e.currentTarget.style.boxShadow = "none";
         }}
       />
@@ -227,7 +248,7 @@ function SelectField({
           e.currentTarget.style.boxShadow = "0 0 0 3px var(--theme-ring)";
         }}
         onBlur={(e) => {
-          e.currentTarget.style.borderColor = "var(--md-outline-variant)";
+          e.currentTarget.style.borderColor = "var(--md-outline)";
           e.currentTarget.style.boxShadow = "none";
         }}
       >
@@ -283,7 +304,7 @@ function TextArea({
           e.currentTarget.style.boxShadow = "0 0 0 3px var(--theme-ring)";
         }}
         onBlur={(e) => {
-          e.currentTarget.style.borderColor = "var(--md-outline-variant)";
+          e.currentTarget.style.borderColor = "var(--md-outline)";
           e.currentTarget.style.boxShadow = "none";
         }}
       />
@@ -435,95 +456,102 @@ export default function CVForm({ initialData }: { initialData: any }) {
           badge="Wajib Standar RPL"
         />
         <div style={{ padding: "20px 22px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
-            <SelectField
-              label="1. Status Pernikahan"
-              value={currentWork.maritalStatus}
-              onChange={(v) => setCurrentWork({ ...currentWork, maritalStatus: v })}
-              options={[
-                { value: "LAJANG", label: "Lajang" },
-                { value: "MENIKAH", label: "Menikah" },
-              ]}
-              required
-            />
-            <SelectField
-              label="2. Status Pekerjaan"
-              value={currentWork.employmentStatus}
-              onChange={(v) => setCurrentWork({ ...currentWork, employmentStatus: v })}
-              options={[
-                { value: "PEGAWAI TETAP", label: "Pegawai Tetap" },
-                { value: "PEGAWAI HONORER", label: "Pegawai Honorer" },
-                { value: "PNS", label: "PNS / ASN" },
-                { value: "WIRASWASTA", label: "Wiraswasta / Wirausaha" },
-                { value: "BELUM BEKERJA", label: "Belum Bekerja" },
-              ]}
-              required
-            />
-            <Field
-              label="3. Institusi / Perusahaan"
-              value={currentWork.institution}
-              onChange={(v) => setCurrentWork({ ...currentWork, institution: v })}
-              placeholder="PT / CV / Lembaga"
-              required
-            />
-            <Field
-              label="4. Jabatan Saat Ini"
-              value={currentWork.position}
-              onChange={(v) => setCurrentWork({ ...currentWork, position: v })}
-              placeholder="Staff / Supervisor / Manager"
-              required
-            />
-            <Field
-              label="5. Telepon Kantor"
-              value={currentWork.officePhone}
-              onChange={(v) => setCurrentWork({ ...currentWork, officePhone: v })}
-              placeholder="0411-xxxx"
-              uppercase={false}
-            />
-            <Field
-              label="6. Email Kantor"
-              type="email"
-              value={currentWork.officeEmail}
-              onChange={(v) => setCurrentWork({ ...currentWork, officeEmail: v })}
-              placeholder="kantor@perusahaan.com"
-            />
-          </div>
-          <div style={{ marginTop: 12 }}>
-            <Field
-              label="7. Alamat Lengkap Kantor / Usaha"
-              value={currentWork.officeAddress}
-              onChange={(v) => setCurrentWork({ ...currentWork, officeAddress: v })}
-              placeholder="Jl. ... Kota ..."
-              required
-            />
+          <div className="biodata-grid-12">
+            <div className="col-span-3" style={{ gridColumn: "span 3" }}>
+              <SelectField
+                label="1. Status Pernikahan"
+                value={currentWork.maritalStatus}
+                onChange={(v) => setCurrentWork({ ...currentWork, maritalStatus: v })}
+                options={[
+                  { value: "LAJANG", label: "Lajang" },
+                  { value: "MENIKAH", label: "Menikah" },
+                ]}
+                required
+              />
+            </div>
+            <div className="col-span-3" style={{ gridColumn: "span 3" }}>
+              <SelectField
+                label="2. Status Pekerjaan"
+                value={currentWork.employmentStatus}
+                onChange={(v) => setCurrentWork({ ...currentWork, employmentStatus: v })}
+                options={[
+                  { value: "PEGAWAI TETAP", label: "Pegawai Tetap" },
+                  { value: "PEGAWAI HONORER", label: "Pegawai Honorer" },
+                  { value: "PNS", label: "PNS / ASN" },
+                  { value: "WIRASWASTA", label: "Wiraswasta / Wirausaha" },
+                  { value: "BELUM BEKERJA", label: "Belum Bekerja" },
+                ]}
+                required
+              />
+            </div>
+            <div className="col-span-3" style={{ gridColumn: "span 3" }}>
+              <Field
+                label="3. Institusi / Perusahaan"
+                value={currentWork.institution}
+                onChange={(v) => setCurrentWork({ ...currentWork, institution: v })}
+                placeholder="PT / CV / Lembaga"
+                required
+              />
+            </div>
+            <div className="col-span-3" style={{ gridColumn: "span 3" }}>
+              <Field
+                label="4. Jabatan Saat Ini"
+                value={currentWork.position}
+                onChange={(v) => setCurrentWork({ ...currentWork, position: v })}
+                placeholder="Staff / Supervisor / Manager"
+                required
+              />
+            </div>
+            <div className="col-span-3" style={{ gridColumn: "span 3" }}>
+              <Field
+                label="5. Telepon Kantor"
+                value={currentWork.officePhone}
+                onChange={(v) => setCurrentWork({ ...currentWork, officePhone: v })}
+                placeholder="0411-xxxx"
+                uppercase={false}
+              />
+            </div>
+            <div className="col-span-4" style={{ gridColumn: "span 4" }}>
+              <Field
+                label="6. Email Kantor"
+                type="email"
+                value={currentWork.officeEmail}
+                onChange={(v) => setCurrentWork({ ...currentWork, officeEmail: v })}
+                placeholder="kantor@perusahaan.com"
+              />
+            </div>
+            <div className="col-span-5" style={{ gridColumn: "span 5" }}>
+              <Field
+                label="7. Alamat Lengkap Kantor / Usaha"
+                value={currentWork.officeAddress}
+                onChange={(v) => setCurrentWork({ ...currentWork, officeAddress: v })}
+                placeholder="Jl. ... Kota ..."
+                required
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* ── BAGIAN II & III (2 KOLOM SEJAJAR DI DESKTOP) ── */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-        {/* Bagian II: Pendidikan Formal */}
-        <div style={sectionCard}>
-          <SectionHeader
-            kicker="Bagian II • Pendidikan Formal"
-            title="Riwayat Pendidikan Formal"
-            badge={`${formalEducation.length} Riwayat`}
-          />
-          <div style={{ padding: "18px 20px" }}>
-            {formalEducation.map((item, index) => (
-              <div key={index} style={entryCard}>
-                {formalEducation.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setFormalEducation((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
-                    }
-                    style={removeButton}
-                  >
-                    ✕ Hapus
-                  </button>
-                )}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
+      {/* ── BAGIAN II: PENDIDIKAN FORMAL (FULL WIDTH) ── */}
+      <div style={sectionCard}>
+        <SectionHeader
+          kicker="Bagian II • Pendidikan Formal"
+          title="Riwayat Pendidikan Formal"
+          badge={`${formalEducation.length} Riwayat`}
+        />
+        <div style={{ padding: "18px 20px" }}>
+          {formalEducation.map((item, index) => (
+            <div key={index} style={entryCard}>
+              <EntryHeader
+                label={`Pendidikan Formal #${index + 1}`}
+                canRemove={formalEducation.length > 1}
+                onRemove={() =>
+                  setFormalEducation((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
+                }
+              />
+              <div className="biodata-grid-12">
+                <div className="col-span-3" style={{ gridColumn: "span 3" }}>
                   <SelectField
                     label="Jenjang"
                     required
@@ -538,6 +566,8 @@ export default function CVForm({ initialData }: { initialData: any }) {
                       { value: "S2", label: "Magister (S2)" },
                     ]}
                   />
+                </div>
+                <div className="col-span-4" style={{ gridColumn: "span 4" }}>
                   <Field
                     label="Nama Sekolah / Kampus"
                     required
@@ -545,6 +575,8 @@ export default function CVForm({ initialData }: { initialData: any }) {
                     onChange={(v) => updateArray(setFormalEducation, index, "institution", v)}
                     placeholder="Nama institusi"
                   />
+                </div>
+                <div className="col-span-3" style={{ gridColumn: "span 3" }}>
                   <Field
                     label="Jurusan / Program Studi"
                     required
@@ -552,6 +584,8 @@ export default function CVForm({ initialData }: { initialData: any }) {
                     onChange={(v) => updateArray(setFormalEducation, index, "major", v)}
                     placeholder="Jurusan"
                   />
+                </div>
+                <div className="col-span-2" style={{ gridColumn: "span 2" }}>
                   <Field
                     label="Tahun Lulus"
                     required
@@ -563,76 +597,82 @@ export default function CVForm({ initialData }: { initialData: any }) {
                   />
                 </div>
               </div>
-            ))}
-            <button
-              type="button"
-              onClick={() => setFormalEducation((prev) => [...prev, {}])}
-              style={addButton}
-            >
-              <span>+</span> <span>Tambah Riwayat Pendidikan</span>
-            </button>
-          </div>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => setFormalEducation((prev) => [...prev, {}])}
+            style={addButton}
+          >
+            <span>+</span> <span>Tambah Riwayat Pendidikan</span>
+          </button>
         </div>
+      </div>
 
-        {/* Bagian III: Riwayat Pekerjaan */}
-        <div style={sectionCard}>
-          <SectionHeader
-            kicker="Bagian III • Pengalaman Kerja"
-            title="Riwayat Pengalaman Kerja"
-            badge={`${workExperience.length} Riwayat`}
-          />
-          <div style={{ padding: "18px 20px" }}>
-            {workExperience.map((item, index) => (
-              <div key={index} style={entryCard}>
-                {workExperience.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setWorkExperience((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
-                    }
-                    style={removeButton}
-                  >
-                    ✕ Hapus
-                  </button>
-                )}
-                <div style={{ display: "grid", gap: 10 }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
-                    <Field
-                      label="Perusahaan / Institusi"
-                      required
-                      value={item.company}
-                      onChange={(v) => updateArray(setWorkExperience, index, "company", v)}
-                      placeholder="Nama perusahaan"
-                    />
-                    <Field
-                      label="Alamat Perusahaan"
-                      required
-                      value={item.companyAddress}
-                      onChange={(v) => updateArray(setWorkExperience, index, "companyAddress", v)}
-                      placeholder="Kota / Alamat"
-                    />
-                    <Field
-                      label="Jabatan / Peran"
-                      required
-                      value={item.position}
-                      onChange={(v) => updateArray(setWorkExperience, index, "position", v)}
-                      placeholder="Posisi kerja"
-                    />
-                    <Field
-                      label="Mulai (Bln/Thn)"
-                      required
-                      value={item.startDate || item.startYear}
-                      onChange={(v) => updateArray(setWorkExperience, index, "startDate", v)}
-                      placeholder="01/2020"
-                    />
-                    <Field
-                      label="Selesai (Bln/Thn)"
-                      required
-                      value={item.endDate || item.endYear}
-                      onChange={(v) => updateArray(setWorkExperience, index, "endDate", v)}
-                      placeholder="SEKARANG"
-                    />
-                  </div>
+      {/* ── BAGIAN III: RIWAYAT PEKERJAAN (FULL WIDTH) ── */}
+      <div style={sectionCard}>
+        <SectionHeader
+          kicker="Bagian III • Pengalaman Kerja"
+          title="Riwayat Pengalaman Kerja"
+          badge={`${workExperience.length} Riwayat`}
+        />
+        <div style={{ padding: "18px 20px" }}>
+          {workExperience.map((item, index) => (
+            <div key={index} style={entryCard}>
+              <EntryHeader
+                label={`Pengalaman Kerja #${index + 1}`}
+                canRemove={workExperience.length > 1}
+                onRemove={() =>
+                  setWorkExperience((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
+                }
+              />
+              <div className="biodata-grid-12">
+                <div className="col-span-6" style={{ gridColumn: "span 6" }}>
+                  <Field
+                    label="Perusahaan / Institusi"
+                    required
+                    value={item.company}
+                    onChange={(v) => updateArray(setWorkExperience, index, "company", v)}
+                    placeholder="Nama perusahaan"
+                  />
+                </div>
+                <div className="col-span-6" style={{ gridColumn: "span 6" }}>
+                  <Field
+                    label="Alamat Perusahaan"
+                    required
+                    value={item.companyAddress}
+                    onChange={(v) => updateArray(setWorkExperience, index, "companyAddress", v)}
+                    placeholder="Kota / Alamat"
+                  />
+                </div>
+                <div className="col-span-6" style={{ gridColumn: "span 6" }}>
+                  <Field
+                    label="Jabatan / Peran"
+                    required
+                    value={item.position}
+                    onChange={(v) => updateArray(setWorkExperience, index, "position", v)}
+                    placeholder="Posisi kerja"
+                  />
+                </div>
+                <div className="col-span-3" style={{ gridColumn: "span 3" }}>
+                  <Field
+                    label="Mulai (Bln/Thn)"
+                    required
+                    value={item.startDate || item.startYear}
+                    onChange={(v) => updateArray(setWorkExperience, index, "startDate", v)}
+                    placeholder="01/2020"
+                  />
+                </div>
+                <div className="col-span-3" style={{ gridColumn: "span 3" }}>
+                  <Field
+                    label="Selesai (Bln/Thn)"
+                    required
+                    value={item.endDate || item.endYear}
+                    onChange={(v) => updateArray(setWorkExperience, index, "endDate", v)}
+                    placeholder="SEKARANG"
+                  />
+                </div>
+                <div style={{ gridColumn: "1 / -1" }}>
                   <TextArea
                     label="Uraian Tugas & Tanggung Jawab Utama"
                     value={item.description}
@@ -641,54 +681,53 @@ export default function CVForm({ initialData }: { initialData: any }) {
                   />
                 </div>
               </div>
-            ))}
-            <button
-              type="button"
-              onClick={() => setWorkExperience((prev) => [...prev, {}])}
-              style={addButton}
-            >
-              <span>+</span> <span>Tambah Pengalaman Kerja</span>
-            </button>
-          </div>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => setWorkExperience((prev) => [...prev, {}])}
+            style={addButton}
+          >
+            <span>+</span> <span>Tambah Pengalaman Kerja</span>
+          </button>
         </div>
       </div>
 
-      {/* ── BAGIAN IV & V (2 KOLOM SEJAJAR DI DESKTOP) ── */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-        {/* Bagian IV: Pelatihan & Kursus */}
-        <div style={sectionCard}>
-          <SectionHeader
-            kicker="Bagian IV • Pelatihan Profesional"
-            title="Pelatihan & Kursus Profesional"
-            badge={`${trainings.length} Sertifikat`}
-          />
-          <div style={{ padding: "18px 20px" }}>
-            {trainings.map((item, index) => (
-              <div key={index} style={entryCard}>
-                {trainings.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setTrainings((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
-                    }
-                    style={removeButton}
-                  >
-                    ✕ Hapus
-                  </button>
-                )}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
+      {/* ── BAGIAN IV: PELATIHAN & KURSUS (FULL WIDTH) ── */}
+      <div style={sectionCard}>
+        <SectionHeader
+          kicker="Bagian IV • Pelatihan Profesional"
+          title="Pelatihan & Kursus Profesional"
+          badge={`${trainings.length} Sertifikat`}
+        />
+        <div style={{ padding: "18px 20px" }}>
+          {trainings.map((item, index) => (
+            <div key={index} style={entryCard}>
+              <EntryHeader
+                label={`Pelatihan #${index + 1}`}
+                canRemove={trainings.length > 1}
+                onRemove={() =>
+                  setTrainings((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
+                }
+              />
+              <div className="biodata-grid-12">
+                <div className="col-span-6" style={{ gridColumn: "span 6" }}>
                   <Field
                     label="Nama Pelatihan / Kursus"
                     value={item.name}
                     onChange={(v) => updateArray(setTrainings, index, "name", v)}
                     placeholder="Nama sertifikasi/pelatihan"
                   />
+                </div>
+                <div className="col-span-4" style={{ gridColumn: "span 4" }}>
                   <Field
                     label="Penyelenggara"
                     value={item.organizer}
                     onChange={(v) => updateArray(setTrainings, index, "organizer", v)}
                     placeholder="Lembaga penerbit"
                   />
+                </div>
+                <div className="col-span-2" style={{ gridColumn: "span 2" }}>
                   <Field
                     label="Tahun"
                     type="number"
@@ -699,51 +738,53 @@ export default function CVForm({ initialData }: { initialData: any }) {
                   />
                 </div>
               </div>
-            ))}
-            <button
-              type="button"
-              onClick={() => setTrainings((prev) => [...prev, {}])}
-              style={addButton}
-            >
-              <span>+</span> <span>Tambah Pelatihan</span>
-            </button>
-          </div>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => setTrainings((prev) => [...prev, {}])}
+            style={addButton}
+          >
+            <span>+</span> <span>Tambah Pelatihan</span>
+          </button>
         </div>
+      </div>
 
-        {/* Bagian V: Konferensi & Seminar */}
-        <div style={sectionCard}>
-          <SectionHeader
-            kicker="Bagian V • Seminar & Lokakarya"
-            title="Konferensi, Seminar & Lokakarya"
-            badge={`${conferences.length} Kegiatan`}
-          />
-          <div style={{ padding: "18px 20px" }}>
-            {conferences.map((item, index) => (
-              <div key={index} style={entryCard}>
-                {conferences.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setConferences((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
-                    }
-                    style={removeButton}
-                  >
-                    ✕ Hapus
-                  </button>
-                )}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
+      {/* ── BAGIAN V: KONFERENSI & SEMINAR (FULL WIDTH) ── */}
+      <div style={sectionCard}>
+        <SectionHeader
+          kicker="Bagian V • Seminar & Lokakarya"
+          title="Konferensi, Seminar & Lokakarya"
+          badge={`${conferences.length} Kegiatan`}
+        />
+        <div style={{ padding: "18px 20px" }}>
+          {conferences.map((item, index) => (
+            <div key={index} style={entryCard}>
+              <EntryHeader
+                label={`Kegiatan Seminar #${index + 1}`}
+                canRemove={conferences.length > 1}
+                onRemove={() =>
+                  setConferences((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
+                }
+              />
+              <div className="biodata-grid-12">
+                <div className="col-span-5" style={{ gridColumn: "span 5" }}>
                   <Field
                     label="Judul Kegiatan"
                     value={item.title}
                     onChange={(v) => updateArray(setConferences, index, "title", v)}
                     placeholder="Tema seminar"
                   />
+                </div>
+                <div className="col-span-3" style={{ gridColumn: "span 3" }}>
                   <Field
                     label="Penyelenggara"
                     value={item.organizer}
                     onChange={(v) => updateArray(setConferences, index, "organizer", v)}
                     placeholder="Institusi"
                   />
+                </div>
+                <div className="col-span-2" style={{ gridColumn: "span 2" }}>
                   <Field
                     label="Tahun"
                     type="number"
@@ -752,6 +793,8 @@ export default function CVForm({ initialData }: { initialData: any }) {
                     placeholder="YYYY"
                     uppercase={false}
                   />
+                </div>
+                <div className="col-span-2" style={{ gridColumn: "span 2" }}>
                   <SelectField
                     label="Peran / Status"
                     value={item.status}
@@ -764,54 +807,53 @@ export default function CVForm({ initialData }: { initialData: any }) {
                   />
                 </div>
               </div>
-            ))}
-            <button
-              type="button"
-              onClick={() => setConferences((prev) => [...prev, {}])}
-              style={addButton}
-            >
-              <span>+</span> <span>Tambah Seminar</span>
-            </button>
-          </div>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => setConferences((prev) => [...prev, {}])}
+            style={addButton}
+          >
+            <span>+</span> <span>Tambah Seminar</span>
+          </button>
         </div>
       </div>
 
-      {/* ── BAGIAN VI & VII (2 KOLOM SEJAJAR DI DESKTOP) ── */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-        {/* Bagian VI: Prestasi & Penghargaan */}
-        <div style={sectionCard}>
-          <SectionHeader
-            kicker="Bagian VI • Prestasi & Penghargaan"
-            title="Prestasi & Penghargaan"
-            badge={`${achievements.length} Prestasi`}
-          />
-          <div style={{ padding: "18px 20px" }}>
-            {achievements.map((item, index) => (
-              <div key={index} style={entryCard}>
-                {achievements.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setAchievements((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
-                    }
-                    style={removeButton}
-                  >
-                    ✕ Hapus
-                  </button>
-                )}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
+      {/* ── BAGIAN VI: PRESTASI & PENGHARGAAN (FULL WIDTH) ── */}
+      <div style={sectionCard}>
+        <SectionHeader
+          kicker="Bagian VI • Prestasi & Penghargaan"
+          title="Prestasi & Penghargaan"
+          badge={`${achievements.length} Prestasi`}
+        />
+        <div style={{ padding: "18px 20px" }}>
+          {achievements.map((item, index) => (
+            <div key={index} style={entryCard}>
+              <EntryHeader
+                label={`Penghargaan #${index + 1}`}
+                canRemove={achievements.length > 1}
+                onRemove={() =>
+                  setAchievements((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
+                }
+              />
+              <div className="biodata-grid-12">
+                <div className="col-span-6" style={{ gridColumn: "span 6" }}>
                   <Field
                     label="Bentuk Penghargaan"
                     value={item.name}
                     onChange={(v) => updateArray(setAchievements, index, "name", v)}
                     placeholder="Juara / Best Employee"
                   />
+                </div>
+                <div className="col-span-4" style={{ gridColumn: "span 4" }}>
                   <Field
                     label="Lembaga Pemberi"
                     value={item.issuer}
                     onChange={(v) => updateArray(setAchievements, index, "issuer", v)}
                     placeholder="Perusahaan / Dinas"
                   />
+                </div>
+                <div className="col-span-2" style={{ gridColumn: "span 2" }}>
                   <Field
                     label="Tahun"
                     type="number"
@@ -822,51 +864,53 @@ export default function CVForm({ initialData }: { initialData: any }) {
                   />
                 </div>
               </div>
-            ))}
-            <button
-              type="button"
-              onClick={() => setAchievements((prev) => [...prev, {}])}
-              style={addButton}
-            >
-              <span>+</span> <span>Tambah Penghargaan</span>
-            </button>
-          </div>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => setAchievements((prev) => [...prev, {}])}
+            style={addButton}
+          >
+            <span>+</span> <span>Tambah Penghargaan</span>
+          </button>
         </div>
+      </div>
 
-        {/* Bagian VII: Pengalaman Organisasi */}
-        <div style={sectionCard}>
-          <SectionHeader
-            kicker="Bagian VII • Pengalaman Organisasi"
-            title="Pengalaman Organisasi & Komunitas"
-            badge={`${organizations.length} Organisasi`}
-          />
-          <div style={{ padding: "18px 20px" }}>
-            {organizations.map((item, index) => (
-              <div key={index} style={entryCard}>
-                {organizations.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOrganizations((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
-                    }
-                    style={removeButton}
-                  >
-                    ✕ Hapus
-                  </button>
-                )}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
+      {/* ── BAGIAN VII: PENGALAMAN ORGANISASI (FULL WIDTH) ── */}
+      <div style={sectionCard}>
+        <SectionHeader
+          kicker="Bagian VII • Pengalaman Organisasi"
+          title="Pengalaman Organisasi & Komunitas"
+          badge={`${organizations.length} Organisasi`}
+        />
+        <div style={{ padding: "18px 20px" }}>
+          {organizations.map((item, index) => (
+            <div key={index} style={entryCard}>
+              <EntryHeader
+                label={`Organisasi #${index + 1}`}
+                canRemove={organizations.length > 1}
+                onRemove={() =>
+                  setOrganizations((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : [{}]))
+                }
+              />
+              <div className="biodata-grid-12">
+                <div className="col-span-4" style={{ gridColumn: "span 4" }}>
                   <Field
                     label="Nama Organisasi / Komunitas"
                     value={item.name}
                     onChange={(v) => updateArray(setOrganizations, index, "name", v)}
                     placeholder="Asosiasi / Komunitas"
                   />
+                </div>
+                <div className="col-span-4" style={{ gridColumn: "span 4" }}>
                   <Field
                     label="Jabatan / Peran"
                     value={item.position}
                     onChange={(v) => updateArray(setOrganizations, index, "position", v)}
                     placeholder="Ketua / Anggota"
                   />
+                </div>
+                <div className="col-span-2" style={{ gridColumn: "span 2" }}>
                   <Field
                     label="Tahun Mulai"
                     type="number"
@@ -875,6 +919,8 @@ export default function CVForm({ initialData }: { initialData: any }) {
                     placeholder="YYYY"
                     uppercase={false}
                   />
+                </div>
+                <div className="col-span-2" style={{ gridColumn: "span 2" }}>
                   <Field
                     label="Tahun Selesai"
                     value={item.endYear}
@@ -883,15 +929,15 @@ export default function CVForm({ initialData }: { initialData: any }) {
                   />
                 </div>
               </div>
-            ))}
-            <button
-              type="button"
-              onClick={() => setOrganizations((prev) => [...prev, {}])}
-              style={addButton}
-            >
-              <span>+</span> <span>Tambah Organisasi</span>
-            </button>
-          </div>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => setOrganizations((prev) => [...prev, {}])}
+            style={addButton}
+          >
+            <span>+</span> <span>Tambah Organisasi</span>
+          </button>
         </div>
       </div>
 
@@ -903,14 +949,14 @@ export default function CVForm({ initialData }: { initialData: any }) {
               padding: "10px 16px",
               borderRadius: 12,
               fontSize: 12,
-              fontWeight: 800,
+              fontWeight: 700,
               background: "var(--md-error-container)",
               color: "var(--md-error)",
               border: "1px solid var(--md-error)",
               textAlign: "center",
             }}
           >
-            ⚠️ {errorMessage}
+            {errorMessage}
           </div>
         )}
 
@@ -922,13 +968,12 @@ export default function CVForm({ initialData }: { initialData: any }) {
             background: savedSuccess ? "var(--md-success)" : "var(--md-primary)",
             color: "var(--md-on-primary)",
             border: "none",
-            borderRadius: 999,
+            borderRadius: 10,
             padding: "12px 24px",
-            fontSize: 13.5,
-            fontWeight: 800,
+            fontSize: 14,
+            fontWeight: 700,
             cursor: loading ? "wait" : "pointer",
             opacity: loading ? 0.7 : 1,
-            boxShadow: "0 4px 14px var(--theme-glow)",
             transition: "all 0.18s ease",
             display: "flex",
             alignItems: "center",
@@ -952,11 +997,11 @@ export default function CVForm({ initialData }: { initialData: any }) {
               width: "100%",
               background: "var(--md-surface-1)",
               color: "var(--md-primary)",
-              border: "1.5px solid var(--md-primary)",
-              borderRadius: 999,
+              border: "1px solid var(--md-primary)",
+              borderRadius: 10,
               padding: "10px 20px",
-              fontSize: 12.5,
-              fontWeight: 800,
+              fontSize: 13,
+              fontWeight: 700,
               textDecoration: "none",
               display: "flex",
               alignItems: "center",

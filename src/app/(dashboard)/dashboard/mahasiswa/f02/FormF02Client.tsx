@@ -144,7 +144,7 @@ export default function FormF02Client({
       {/* ── Bagian 1: Data Mahasiswa ── */}
       <section
         style={{
-          borderRadius: 20,
+          borderRadius: 12,
           background: "var(--md-surface-1)",
           border: "1px solid var(--md-outline-variant)",
           overflow: "hidden",
@@ -163,10 +163,10 @@ export default function FormF02Client({
           }}
         >
           <div>
-            <p style={{ margin: 0, fontSize: 10, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--md-primary)" }}>
+            <p style={{ margin: 0, fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--md-primary)" }}>
               BAGIAN 1 • DATA PEMOHON
             </p>
-            <h2 style={{ margin: "2px 0 0", fontSize: 17, fontWeight: 900, color: "var(--md-on-surface)" }}>
+            <h2 style={{ margin: "2px 0 0", fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
               Data Diri Mahasiswa RPL
             </h2>
           </div>
@@ -175,12 +175,12 @@ export default function FormF02Client({
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
-              padding: "4px 12px",
-              borderRadius: 999,
+              padding: "4px 10px",
+              borderRadius: 6,
               background: "var(--md-surface-1)",
               border: "1px solid var(--md-outline-variant)",
-              fontSize: 10.5,
-              fontWeight: 800,
+              fontSize: 12,
+              fontWeight: 700,
               color: "var(--md-primary)",
             }}
           >
@@ -202,7 +202,7 @@ export default function FormF02Client({
       {/* ── Bagian 2: Pemilihan Mata Kuliah ── */}
       <section
         style={{
-          borderRadius: 20,
+          borderRadius: 12,
           background: "var(--md-surface-1)",
           border: "1px solid var(--md-outline-variant)",
           overflow: "hidden",
@@ -221,10 +221,10 @@ export default function FormF02Client({
           }}
         >
           <div>
-            <p style={{ margin: 0, fontSize: 10, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--md-primary)" }}>
+            <p style={{ margin: 0, fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--md-primary)" }}>
               BAGIAN 2 • APLIKASI RPL
             </p>
-            <h2 style={{ margin: "2px 0 0", fontSize: 17, fontWeight: 900, color: "var(--md-on-surface)" }}>
+            <h2 style={{ margin: "2px 0 0", fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
               Klaim Mata Kuliah Konversi RPL
             </h2>
           </div>
@@ -237,12 +237,12 @@ export default function FormF02Client({
                 gap: 8,
                 border: "1px solid var(--md-outline-variant)",
                 background: "var(--md-surface-1)",
-                borderRadius: 999,
+                borderRadius: 8,
                 padding: "4px 10px 4px 12px",
-                minHeight: 34,
+                minHeight: 38,
               }}
             >
-              <span style={{ fontSize: 10, fontWeight: 900, textTransform: "uppercase", color: "var(--md-on-surface-variant)", letterSpacing: "0.05em" }}>
+              <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--md-on-surface-variant)", letterSpacing: "0.04em" }}>
                 Konsentrasi:
               </span>
               <select
@@ -253,12 +253,12 @@ export default function FormF02Client({
                 }}
                 style={{
                   height: 28,
-                  borderRadius: 999,
+                  borderRadius: 6,
                   border: "none",
                   background: "transparent",
                   color: "var(--md-on-surface)",
-                  fontSize: 11.5,
-                  fontWeight: 800,
+                  fontSize: 13,
+                  fontWeight: 700,
                   outline: "none",
                   cursor: "pointer",
                 }}
@@ -303,14 +303,13 @@ export default function FormF02Client({
                   border: isActive ? "1px solid var(--md-primary)" : "1px solid var(--md-outline-variant)",
                   background: isActive ? "var(--md-primary)" : "var(--md-surface-2)",
                   color: isActive ? "var(--md-on-primary)" : "var(--md-on-surface)",
-                  borderRadius: 999,
-                  padding: "7px 16px",
-                  fontSize: 12,
-                  fontWeight: 900,
+                  borderRadius: 8,
+                  padding: "7px 14px",
+                  fontSize: 13,
+                  fontWeight: 700,
                   whiteSpace: "nowrap",
                   cursor: "pointer",
                   transition: "all 0.16s ease",
-                  boxShadow: isActive ? "0 4px 12px var(--theme-glow)" : "none",
                 }}
               >
                 SEMESTER {semester} {count > 0 ? `(${count})` : ""}
@@ -335,14 +334,14 @@ export default function FormF02Client({
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 11.5, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--md-primary)" }}>
+                <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--md-primary)" }}>
                   DAFTAR MATA KULIAH SEMESTER {activeSemester}
                 </span>
                 <span
                   style={{
-                    fontSize: 10.5,
-                    fontWeight: 800,
-                    borderRadius: 999,
+                    fontSize: 12,
+                    fontWeight: 700,
+                    borderRadius: 6,
                     padding: "2px 8px",
                     background: "var(--md-surface-1)",
                     border: "1px solid var(--md-outline-variant)",
@@ -360,10 +359,10 @@ export default function FormF02Client({
                   border: "1px solid var(--md-outline-variant)",
                   background: "var(--md-surface-1)",
                   color: "var(--md-primary)",
-                  borderRadius: 999,
-                  padding: "5px 14px",
-                  fontSize: 11,
-                  fontWeight: 900,
+                  borderRadius: 8,
+                  padding: "6px 12px",
+                  fontSize: 12,
+                  fontWeight: 700,
                   cursor: "pointer",
                   textTransform: "uppercase",
                   letterSpacing: "0.04em",
@@ -382,12 +381,12 @@ export default function FormF02Client({
               <table style={{ width: "100%", minWidth: 840, borderCollapse: "collapse" }}>
                 <thead>
                   <tr style={{ background: "var(--md-surface-2)", borderBottom: "1.5px solid var(--md-outline-variant)" }}>
-                    <th style={{ padding: "10px 12px", fontSize: 10.5, fontWeight: 900, textAlign: "center", width: 50, color: "var(--md-on-surface)", letterSpacing: "0.06em" }}>NO</th>
-                    <th style={{ padding: "10px 12px", fontSize: 10.5, fontWeight: 900, textAlign: "center", width: 110, color: "var(--md-on-surface)", letterSpacing: "0.06em" }}>KODE MK</th>
-                    <th style={{ padding: "10px 16px", fontSize: 10.5, fontWeight: 900, textAlign: "left", color: "var(--md-on-surface)", letterSpacing: "0.06em" }}>NAMA MATA KULIAH</th>
-                    <th style={{ padding: "10px 12px", fontSize: 10.5, fontWeight: 900, textAlign: "center", width: 70, color: "var(--md-on-surface)", letterSpacing: "0.06em" }}>BOBOT</th>
-                    <th style={{ padding: "10px 12px", fontSize: 10.5, fontWeight: 900, textAlign: "center", width: 80, color: "var(--md-on-surface)", letterSpacing: "0.06em" }}>KLAIM</th>
-                    <th style={{ padding: "10px 16px", fontSize: 10.5, fontWeight: 900, textAlign: "center", width: 270, color: "var(--md-on-surface)", letterSpacing: "0.06em" }}>JALUR PENGAJUAN RPL</th>
+                    <th style={{ padding: "10px 12px", fontSize: 12, fontWeight: 700, textAlign: "center", width: 50, color: "var(--md-on-surface)", letterSpacing: "0.04em" }}>NO</th>
+                    <th style={{ padding: "10px 12px", fontSize: 12, fontWeight: 700, textAlign: "center", width: 110, color: "var(--md-on-surface)", letterSpacing: "0.04em" }}>KODE MK</th>
+                    <th style={{ padding: "10px 16px", fontSize: 12, fontWeight: 700, textAlign: "left", color: "var(--md-on-surface)", letterSpacing: "0.04em" }}>NAMA MATA KULIAH</th>
+                    <th style={{ padding: "10px 12px", fontSize: 12, fontWeight: 700, textAlign: "center", width: 80, color: "var(--md-on-surface)", letterSpacing: "0.04em" }}>BOBOT</th>
+                    <th style={{ padding: "10px 12px", fontSize: 12, fontWeight: 700, textAlign: "center", width: 80, color: "var(--md-on-surface)", letterSpacing: "0.04em" }}>KLAIM</th>
+                    <th style={{ padding: "10px 16px", fontSize: 12, fontWeight: 700, textAlign: "center", width: 270, color: "var(--md-on-surface)", letterSpacing: "0.04em" }}>JALUR PENGAJUAN RPL</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -419,21 +418,21 @@ export default function FormF02Client({
                           <td style={{ padding: "10px 12px", textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--md-on-surface-variant)" }}>
                             {idx + 1}
                           </td>
-                          <td style={{ padding: "10px 12px", textAlign: "center", fontSize: 12, fontWeight: 900, fontFamily: "monospace", color: "var(--md-on-surface)" }}>
+                          <td style={{ padding: "10px 12px", textAlign: "center", fontSize: 12, fontWeight: 700, fontVariantNumeric: "tabular-nums", color: "var(--md-on-surface)" }}>
                             {mk.kode}
                           </td>
-                          <td style={{ padding: "10px 16px", fontSize: 13, fontWeight: 800 }}>
+                          <td style={{ padding: "10px 16px", fontSize: 13, fontWeight: 700 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                               <span>{(mk.namaMatkul || (mk as any).nama || mk.kode || "Mata Kuliah").toUpperCase()}</span>
                               {!isSelectable && (
                                 <span
                                   style={{
-                                    borderRadius: 999,
+                                    borderRadius: 6,
                                     padding: "2px 8px",
                                     background: "var(--md-surface-2)",
                                     color: "var(--md-on-surface-variant)",
-                                    fontSize: 9.5,
-                                    fontWeight: 900,
+                                    fontSize: 12,
+                                    fontWeight: 600,
                                     border: "1px solid var(--md-outline-variant)",
                                     textTransform: "uppercase",
                                   }}
@@ -443,7 +442,7 @@ export default function FormF02Client({
                               )}
                             </div>
                           </td>
-                          <td style={{ padding: "10px 12px", textAlign: "center", fontWeight: 900, color: "var(--md-primary)", fontSize: 13 }}>
+                          <td style={{ padding: "10px 12px", textAlign: "center", fontWeight: 700, color: "var(--md-primary)", fontSize: 13 }}>
                             {mk.sks} SKS
                           </td>
                           <td style={{ padding: "10px 12px", textAlign: "center" }}>
@@ -474,7 +473,7 @@ export default function FormF02Client({
                                   color: "var(--md-on-surface)",
                                   padding: "0 10px",
                                   fontSize: 12,
-                                  fontWeight: 800,
+                                  fontWeight: 700,
                                   outline: "none",
                                   opacity: isSelected ? 1 : 0.45,
                                   cursor: isSelected ? "pointer" : "not-allowed",
@@ -484,7 +483,7 @@ export default function FormF02Client({
                                 <option value="Transfer">TRANSFER (KULIAH / DIPLOMA / SARJANA)</option>
                               </select>
                             ) : (
-                              <span style={{ color: "var(--md-on-surface-variant)", fontSize: 11, fontWeight: 700 }}>-</span>
+                              <span style={{ color: "var(--md-on-surface-variant)", fontSize: 12, fontWeight: 700 }}>-</span>
                             )}
                           </td>
                         </tr>
@@ -504,11 +503,11 @@ export default function FormF02Client({
           style={{
             padding: "14px 18px",
             borderRadius: 14,
-            fontWeight: 800,
+            fontWeight: 700,
             fontSize: 13,
             background: "var(--md-error-container)",
             color: "var(--md-error)",
-            border: "1.5px solid var(--md-error)",
+            border: "1px solid var(--md-error)",
           }}
         >
           {saveMessage.text}
@@ -523,7 +522,7 @@ export default function FormF02Client({
           zIndex: 20,
           padding: "16px 24px",
           border: "1px solid var(--md-outline-variant)",
-          borderRadius: 20,
+          borderRadius: 12,
           background: "var(--md-surface-1)",
           boxShadow: "0 10px 30px rgba(0, 0, 0, 0.12)",
           display: "flex",
@@ -535,24 +534,24 @@ export default function FormF02Client({
       >
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <p style={{ margin: 0, fontSize: 14, color: "var(--md-on-surface)", fontWeight: 900 }}>
+            <p style={{ margin: 0, fontSize: 14, color: "var(--md-on-surface)", fontWeight: 700 }}>
               TOTAL KLAIM TERPILIH: <span style={{ color: "var(--md-primary)", fontSize: 16 }}>{totalSks} SKS</span>
             </p>
             <span
               style={{
-                borderRadius: 999,
+                borderRadius: 6,
                 padding: "3px 10px",
                 background: totalSks > 100 ? "var(--md-error-container)" : "var(--md-surface-2)",
                 color: totalSks > 100 ? "var(--md-error)" : "var(--md-primary)",
-                fontSize: 11,
-                fontWeight: 900,
+                fontSize: 12,
+                fontWeight: 700,
                 border: "1px solid var(--md-outline-variant)",
               }}
             >
               {selectedItems.length} MATA KULIAH {totalSks > 100 ? "(Maks 100 SKS)" : ""}
             </span>
           </div>
-          <p style={{ margin: "3px 0 0", fontSize: 11.5, color: "var(--md-on-surface-variant)", fontWeight: 600 }}>
+          <p style={{ margin: "3px 0 0", fontSize: 12, color: "var(--md-on-surface-variant)", fontWeight: 500 }}>
             Maksimal rekomendasi konversi RPL Tipe A adalah 100 SKS. Pengajuan ini akan menjadi acuan Test Asesmen Mandiri.
           </p>
         </div>
@@ -562,17 +561,16 @@ export default function FormF02Client({
             <>
               <div
                 style={{
-                  background: "#059669",
+                  background: "var(--md-success)",
                   color: "#ffffff",
-                  borderRadius: 999,
-                  padding: "12px 24px",
+                  borderRadius: 10,
+                  padding: "11px 20px",
                   fontSize: 13,
-                  fontWeight: 900,
+                  fontWeight: 700,
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 8,
-                  boxShadow: "0 4px 14px rgba(5, 150, 105, 0.25)",
-                  letterSpacing: "0.04em",
+                  letterSpacing: "0.02em",
                 }}
               >
                 <span>✓</span>
@@ -583,16 +581,15 @@ export default function FormF02Client({
                 style={{
                   background: "var(--md-primary)",
                   color: "var(--md-on-primary)",
-                  borderRadius: 999,
-                  padding: "12px 26px",
+                  borderRadius: 10,
+                  padding: "11px 22px",
                   fontSize: 13,
-                  fontWeight: 900,
+                  fontWeight: 700,
                   textDecoration: "none",
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 8,
-                  boxShadow: "0 4px 16px var(--theme-glow)",
-                  letterSpacing: "0.02em",
+                  letterSpacing: "0.01em",
                   transition: "all 0.18s ease",
                 }}
               >
@@ -608,14 +605,13 @@ export default function FormF02Client({
                   background: isSaving ? "var(--md-surface-2)" : "var(--md-primary)",
                   color: isSaving ? "var(--md-on-surface-variant)" : "var(--md-on-primary)",
                   border: "none",
-                  borderRadius: 999,
-                  padding: "12px 28px",
-                  fontSize: 13.5,
-                  fontWeight: 900,
+                  borderRadius: 10,
+                  padding: "11px 24px",
+                  fontSize: 14,
+                  fontWeight: 700,
                   cursor: isSaving ? "not-allowed" : "pointer",
-                  boxShadow: isSaving ? "none" : "0 4px 16px var(--theme-glow)",
                   transition: "all 0.18s ease",
-                  letterSpacing: "0.02em",
+                  letterSpacing: "0.01em",
                 }}
               >
                 {isSaving ? "Menyimpan Data..." : "Simpan Formulir F02 →"}
@@ -628,10 +624,10 @@ export default function FormF02Client({
                     background: "var(--md-surface-2)",
                     color: "var(--md-on-surface)",
                     border: "1px solid var(--md-outline-variant)",
-                    borderRadius: 999,
-                    padding: "12px 22px",
+                    borderRadius: 10,
+                    padding: "11px 20px",
                     fontSize: 13,
-                    fontWeight: 800,
+                    fontWeight: 700,
                     textDecoration: "none",
                     display: "inline-flex",
                     alignItems: "center",
@@ -656,11 +652,11 @@ function ReadOnlyField({ label, value }: { label: string; value: string }) {
         style={{
           display: "block",
           marginBottom: 6,
-          fontSize: 10.5,
-          fontWeight: 900,
+          fontSize: 12,
+          fontWeight: 700,
           color: "var(--md-on-surface-variant)",
           textTransform: "uppercase",
-          letterSpacing: "0.06em",
+          letterSpacing: "0.04em",
         }}
       >
         {label}
@@ -675,7 +671,7 @@ function ReadOnlyField({ label, value }: { label: string; value: string }) {
           alignItems: "center",
           padding: "0 13px",
           fontSize: 13,
-          fontWeight: 800,
+          fontWeight: 700,
           color: "var(--md-on-surface)",
           textTransform: "uppercase",
         }}
@@ -693,19 +689,19 @@ function SummaryPill({ label, value, highlight = false }: { label: string; value
         border: highlight ? "1px solid var(--md-primary)" : "1px solid var(--md-outline-variant)",
         background: highlight ? "var(--md-surface-2)" : "var(--md-surface-1)",
         color: highlight ? "var(--md-primary)" : "var(--md-on-surface)",
-        borderRadius: 999,
-        padding: "5px 12px",
+        borderRadius: 6,
+        padding: "4px 10px",
         display: "inline-flex",
         alignItems: "center",
         gap: 6,
         whiteSpace: "nowrap",
-        fontSize: 11,
+        fontSize: 12,
       }}
     >
-      <span style={{ fontSize: 10, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.05em", opacity: 0.8 }}>
+      <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.03em", opacity: 0.85 }}>
         {label}:
       </span>
-      <strong style={{ fontSize: 11.5, fontWeight: 900 }}>{value}</strong>
+      <strong style={{ fontSize: 12, fontWeight: 700 }}>{value}</strong>
     </div>
   );
 }

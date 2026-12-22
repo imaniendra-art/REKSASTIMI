@@ -1,14 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
+import { requireAdmin } from "@/lib/admin-auth";
 import { User } from "@/models/User";
 import { PenilaiProfile } from "@/models/PenilaiProfile";
 
 export const dynamic = "force-dynamic";
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     await connectMongoDB();
     const { id } = await params;
+
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ message: "ID penilai tidak valid" }, { status: 400 });
+    }
+
     const body = await request.json();
     const { status } = body;
 

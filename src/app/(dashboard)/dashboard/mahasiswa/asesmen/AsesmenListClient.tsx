@@ -37,7 +37,7 @@ export function AsesmenListClient() {
 
       <div
         style={{
-          borderRadius: 20,
+          borderRadius: 12,
           background: "var(--md-surface-1)",
           border: "1px solid var(--md-outline-variant)",
           padding: "24px 28px",
@@ -47,14 +47,14 @@ export function AsesmenListClient() {
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
           <div>
-            <h2 style={{ fontSize: 16, fontWeight: 900, color: "var(--md-on-surface)" }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
               Daftar Klaster Mata Kuliah Tersedia
             </h2>
             <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", marginTop: 2 }}>
               Klaster ujian otomatis dipetakan sesuai pilihan mata kuliah pada Form F02 Anda.
             </p>
           </div>
-          <span style={{ fontSize: 12, fontWeight: 800, color: "var(--md-primary)" }}>
+          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-primary)" }}>
             {klasters.length} Klaster Terpetakan
           </span>
         </div>
@@ -69,14 +69,14 @@ export function AsesmenListClient() {
               padding: 40,
               textAlign: "center",
               background: "var(--md-surface-2)",
-              borderRadius: 16,
+              borderRadius: 12,
               border: "1px dashed var(--md-outline-variant)",
             }}
           >
-            <h3 style={{ fontSize: 16, fontWeight: 900, color: "var(--md-on-surface)" }}>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
               Belum Ada Klaster Ujian Tersedia
             </h3>
-            <p style={{ marginTop: 6, fontSize: 12.5, color: "var(--md-on-surface-variant)", maxWidth: 460, margin: "6px auto 16px" }}>
+            <p style={{ marginTop: 6, fontSize: 13, color: "var(--md-on-surface-variant)", maxWidth: 460, margin: "6px auto 16px" }}>
               Anda belum memilih mata kuliah pada Formulir F02 atau mata kuliah terpilih belum memiliki pemetaan klaster.
             </p>
             <Link
@@ -85,12 +85,11 @@ export function AsesmenListClient() {
                 display: "inline-block",
                 background: "var(--md-primary)",
                 color: "var(--md-on-primary)",
-                padding: "10px 22px",
-                borderRadius: 999,
-                fontSize: 12.5,
-                fontWeight: 800,
+                padding: "10px 20px",
+                borderRadius: 10,
+                fontSize: 13,
+                fontWeight: 700,
                 textDecoration: "none",
-                boxShadow: "0 4px 12px var(--theme-glow)",
               }}
             >
               Buka Form F02 Sekarang &rarr;
@@ -106,7 +105,7 @@ export function AsesmenListClient() {
                   key={klaster.id}
                   style={{
                     border: "1px solid var(--md-outline-variant)",
-                    borderRadius: 18,
+                    borderRadius: 12,
                     padding: 20,
                     background: isCompleted ? "var(--md-surface-2)" : "var(--md-surface-1)",
                     display: "flex",
@@ -119,8 +118,8 @@ export function AsesmenListClient() {
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                       <span
                         style={{
-                          fontSize: 10,
-                          fontWeight: 900,
+                          fontSize: 12,
+                          fontWeight: 700,
                           padding: "3px 8px",
                           borderRadius: 6,
                           background: isCompleted ? "var(--md-success-container)" : "var(--md-primary-container)",
@@ -131,12 +130,12 @@ export function AsesmenListClient() {
                       >
                         {isCompleted ? "✓ Selesai" : "○ Siap Diambil"}
                       </span>
-                      <span style={{ fontSize: 11, fontWeight: 800, color: "var(--md-on-surface-variant)" }}>
+                      <span style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>
                         {klaster.matkulCount} Mata Kuliah
                       </span>
                     </div>
 
-                    <h3 style={{ fontSize: 15.5, fontWeight: 900, color: "var(--md-on-surface)", marginBottom: 12, lineHeight: 1.35 }}>
+                    <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 12, lineHeight: 1.35 }}>
                       {klaster.namaKlaster}
                     </h3>
 
@@ -158,9 +157,9 @@ export function AsesmenListClient() {
                             padding: "9px 14px",
                             background: "var(--md-primary)",
                             color: "var(--md-on-primary)",
-                            borderRadius: 999,
-                            fontSize: 12,
-                            fontWeight: 800,
+                            borderRadius: 10,
+                            fontSize: 13,
+                            fontWeight: 700,
                             textDecoration: "none",
                           }}
                         >
@@ -175,9 +174,9 @@ export function AsesmenListClient() {
                             background: "var(--md-surface-1)",
                             border: "1px solid var(--md-outline)",
                             color: "var(--md-on-surface)",
-                            borderRadius: 999,
-                            fontSize: 12,
-                            fontWeight: 800,
+                            borderRadius: 10,
+                            fontSize: 13,
+                            fontWeight: 700,
                             textDecoration: "none",
                           }}
                         >
@@ -193,11 +192,10 @@ export function AsesmenListClient() {
                           padding: "10px 14px",
                           background: "var(--md-primary)",
                           color: "var(--md-on-primary)",
-                          borderRadius: 999,
-                          fontSize: 12.5,
-                          fontWeight: 800,
+                          borderRadius: 10,
+                          fontSize: 13,
+                          fontWeight: 700,
                           textDecoration: "none",
-                          boxShadow: "0 4px 14px var(--theme-glow)",
                         }}
                       >
                         Buka Modul & Uji Mandiri &rarr;

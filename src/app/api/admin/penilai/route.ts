@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectMongoDB } from "@/lib/mongodb";
+import { requireAdmin } from "@/lib/admin-auth";
 import { User } from "@/models/User";
 import { PenilaiProfile } from "@/models/PenilaiProfile";
 import { PenilaiKlaster } from "@/models/PenilaiKlaster";
@@ -9,10 +10,13 @@ import { Klaster } from "@/models/Klaster";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     await connectMongoDB();
     
-    const penilais = await User.find({ role: "penilai" }).lean();
+    const penilais = await User.find({ role: "penilai" }).select("-passwordHash").lean();
     
     // Fetch profiles and mappings
     const profiles = await PenilaiProfile.find({ userId: { $in: penilais.map(p => p._id) } }).lean();
@@ -51,6 +55,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     await connectMongoDB();
     const body = await request.json();
@@ -99,7 +106,20 @@ export async function POST(request: NextRequest) {
       isActive: true
     });
 
-    return NextResponse.json({ message: "Penilai berhasil ditambahkan", user: newUser }, { status: 201 });
+    return NextResponse.json(
+      {
+        message: "Penilai berhasil ditambahkan",
+        user: {
+          _id: newUser._id,
+          username: newUser.username,
+          name: newUser.name,
+          email: newUser.email,
+          role: newUser.role,
+          status: newUser.status
+        }
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("Error creating penilai:", error);
     return NextResponse.json({ message: "Internal server error" }, { status: 500 });

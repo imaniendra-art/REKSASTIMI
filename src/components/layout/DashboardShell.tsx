@@ -70,8 +70,8 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMobileDrawerOpen]);
 
-  const toggleMenu = (label: string) => {
-    setExpandedMenus((prev) => ({ ...prev, [label]: !prev[label] }));
+  const toggleMenu = (label: string, currentlyExpanded: boolean) => {
+    setExpandedMenus((prev) => ({ ...prev, [label]: !currentlyExpanded }));
   };
 
   const navItems = roleMenu[user.role] ?? [];
@@ -215,7 +215,7 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
             const hasActiveChild = Boolean(
               item.children?.some((child) => pathname === child.href || pathname.startsWith(`${child.href}/`))
             );
-            const isExpanded = expandedMenus[item.label] || hasActiveChild;
+            const isExpanded = expandedMenus[item.label] ?? (hasActiveChild || isExactActive);
 
             const isLocked = Boolean(
               user.role === "mahasiswa" &&
@@ -317,7 +317,7 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
                   {hasChildren && !collapsed && (
                     <button
                       type="button"
-                      onClick={() => toggleMenu(item.label)}
+                      onClick={() => toggleMenu(item.label, isExpanded)}
                       aria-label={isExpanded ? `Ciutkan ${item.label}` : `Perluas ${item.label}`}
                       aria-expanded={isExpanded}
                       className="dashboard-nav-toggle"

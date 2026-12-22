@@ -106,44 +106,19 @@ export default function DataKlasterClient({ initialData }: { initialData: Klaste
     <div>
       <PageHero
         badgeIcon="KLST"
-        badgeText="Data Akademik"
         title="Klaster Rumpun Ilmu"
         subtitle="Pengelompokan Matkul Untuk Pemetaan Kompetensi"
         tone="info"
         rightContent={
           <button
+            type="button"
+            className="reksa-btn reksa-btn-primary"
             onClick={() => {
               setNamaKlaster("");
               setIsTambahOpen(true);
             }}
-            style={{
-              background: "rgba(255,255,255,0.2)",
-              color: "#fff",
-              border: "1px solid rgba(255,255,255,0.4)",
-              borderRadius: 999,
-              padding: "10px 20px",
-              fontWeight: 800,
-              fontSize: 12,
-              cursor: "pointer",
-              boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              textTransform: "uppercase",
-              letterSpacing: "0.05em",
-              transition: "transform 0.2s, background 0.2s",
-              whiteSpace: "nowrap"
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = "translateY(-1px)";
-              e.currentTarget.style.background = "rgba(255,255,255,0.3)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.background = "rgba(255,255,255,0.2)";
-            }}
           >
-            Tambah Klaster
+            + Tambah Klaster
           </button>
         }
       />

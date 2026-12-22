@@ -8,3 +8,4 @@ export type SessionUser = {
 };
 
 export const sessionCookieName = "reksa_session";
+export const adminReturnCookieName = "reksa_admin_return";

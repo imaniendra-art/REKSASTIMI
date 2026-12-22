@@ -1,13 +1,22 @@
 import { NextResponse } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
+import { requireRoles } from "@/lib/admin-auth";
 import { MataKuliah } from "@/models/MataKuliah";
 import { MatkulCpmk } from "@/models/MatkulCpmk";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { response } = await requireRoles(["admin", "akademik"]);
+  if (response) return response;
+
   try {
     await connectMongoDB();
     const body = await req.json();
     const { id } = await params;
+
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: "Invalid matkul ID" }, { status: 400 });
+    }
 
     const { nomorUrut, deskripsiCpmk } = body;
     if (!nomorUrut || !deskripsiCpmk) {

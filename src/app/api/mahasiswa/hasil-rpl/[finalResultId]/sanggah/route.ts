@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
 import { getSession } from "@/lib/session";
 import { RplFinalResult } from "@/models/RplFinalResult";
@@ -10,6 +11,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fin
     if (!session || session.role !== "mahasiswa") return NextResponse.json({ message: "Akses ditolak" }, { status: 403 });
 
     const { finalResultId } = await params;
+    if (!isValidObjectId(finalResultId)) {
+      return NextResponse.json({ message: "ID hasil RPL tidak valid" }, { status: 400 });
+    }
     await connectMongoDB();
 
     const body = await req.json();

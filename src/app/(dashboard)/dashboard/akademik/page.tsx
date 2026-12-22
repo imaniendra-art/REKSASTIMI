@@ -14,15 +14,8 @@ export default async function AkademikDashboardPage() {
     <div style={{ width: "100%", margin: "0 auto" }}>
       {/* ── Hero Banner ── */}
       <PageHero
-        badgeIcon="🎓"
-        badgeText="Portal Akademik"
         title="Data Akademik RPL"
-        subtitle="Manajemen Kurikulum & Klaster Ilmu — STIMI YAPMI"
-        rightContent={
-          <span style={{ display: "inline-flex", alignItems: "center", background: "rgba(255,255,255,0.18)", borderRadius: 999, padding: "4px 12px", fontSize: 11, fontWeight: 700, border: "1px solid rgba(255,255,255,0.25)" }}>
-            Role: Akademik
-          </span>
-        }
+        subtitle="Manajemen Kurikulum & Klaster Ilmu · STIMI YAPMI Makassar"
       />
 
       {/* ── Stat Cards ── */}

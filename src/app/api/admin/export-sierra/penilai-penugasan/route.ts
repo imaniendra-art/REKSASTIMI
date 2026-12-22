@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
+import { requireAdmin } from "@/lib/admin-auth";
 import { PenilaiPlotting } from "@/models/PenilaiPlotting";
 import { User } from "@/models/User";
 import { Period } from "@/models/Period";
@@ -8,9 +10,15 @@ import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { RplPeriodPenilai } from "@/models/RplPeriodPenilai";
 
 export async function GET(req: Request) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     const { searchParams } = new URL(req.url);
     const periodId = searchParams.get("periodId");
+    if (periodId && !isValidObjectId(periodId)) {
+      return NextResponse.json({ message: "ID periode tidak valid" }, { status: 400 });
+    }
     
     await connectMongoDB();
     

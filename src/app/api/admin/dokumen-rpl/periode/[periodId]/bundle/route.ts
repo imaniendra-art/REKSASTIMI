@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
+import { requireAdmin } from "@/lib/admin-auth";
 import { RplSkDocument } from "@/models/RplSkDocument";
 import { RplFinalResult } from "@/models/RplFinalResult";
 import { RplDocument } from "@/models/RplDocument";
@@ -8,8 +10,14 @@ import { User } from "@/models/User";
 import { generateVerifiedToken } from "@/lib/document-token";
 
 export async function GET(req: Request, { params }: { params: Promise<{ periodId: string }> }) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     const { periodId } = await params;
+    if (!isValidObjectId(periodId)) {
+      return NextResponse.json({ message: "ID periode tidak valid" }, { status: 400 });
+    }
     await connectMongoDB();
 
     const period = await Period.findById(periodId).lean();
@@ -39,8 +47,14 @@ export async function GET(req: Request, { params }: { params: Promise<{ periodId
 }
 
 export async function POST(req: Request, { params }: { params: Promise<{ periodId: string }> }) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     const { periodId } = await params;
+    if (!isValidObjectId(periodId)) {
+      return NextResponse.json({ message: "ID periode tidak valid" }, { status: 400 });
+    }
     await connectMongoDB();
 
     let bundleDoc = await RplDocument.findOne({ periodId, documentType: "BUNDLE_PERIODE", isLatestVersion: true });

@@ -120,7 +120,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       {
-        message: "Registrasi berhasil! Silakan unggah bukti transfer pendaftaran Anda.",
+        message: "Registrasi berhasil! Silakan catat username Anda dan lanjut unggah bukti transfer serta berkas.",
+        username: user.username,
         redirectUrl: "/dashboard/mahasiswa/keuangan",
       },
       { status: 201 }

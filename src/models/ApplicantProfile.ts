@@ -179,6 +179,11 @@ const applicantProfileSchema = new Schema(
       ]
     },
     progress: {
+      f01Approved: {
+        type: Boolean,
+        default: false
+      },
+      f01ApprovedAt: Date,
       paymentStatus: {
         type: String,
         enum: ["BELUM_BAYAR", "PROSES", "DITERIMA", "DITOLAK"],

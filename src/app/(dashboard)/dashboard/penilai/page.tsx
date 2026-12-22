@@ -63,7 +63,6 @@ export default function PenilaiDashboardPage() {
   return (
     <div style={{ width: "100%" }}>
       <PageHero
-        badgeText="Dashboard Penilai"
         title="Daftar Penugasan F03"
         subtitle="Daftar mahasiswa yang ditugaskan kepada Anda untuk dinilai portofolio F03-nya."
         tone="primary"

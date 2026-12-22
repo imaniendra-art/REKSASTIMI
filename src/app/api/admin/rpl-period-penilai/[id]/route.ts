@@ -1,25 +1,41 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
-import { getSession } from "@/lib/session";
+import { requireAdmin } from "@/lib/admin-auth";
 import { RplPeriodPenilai } from "@/models/RplPeriodPenilai";
 
 export const dynamic = "force-dynamic";
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  try {
-    const session = await getSession();
-    if (session?.role !== "admin") return NextResponse.json({ message: "Akses ditolak" }, { status: 403 });
+  const { response } = await requireAdmin();
+  if (response) return response;
 
+  try {
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ message: "ID tidak valid" }, { status: 400 });
+    }
     const body = await req.json();
 
-    // Prevent direct manipulation of eligibility if not from finalize
-    if ("isEligibleForPlotting" in body) {
-      delete body.isEligibleForPlotting;
+    const allowedUpdate: Record<string, unknown> = {};
+    if (body.jenisPenilai !== undefined) allowedUpdate.jenisPenilai = body.jenisPenilai;
+    if (Array.isArray(body.klasterIds)) allowedUpdate.klasterIds = body.klasterIds;
+    if (typeof body.isActive === "boolean") allowedUpdate.isActive = body.isActive;
+    if (body.notes !== undefined) allowedUpdate.notes = body.notes;
+
+    if (Object.keys(allowedUpdate).length === 0) {
+      return NextResponse.json({ message: "Tidak ada field valid untuk diperbarui" }, { status: 400 });
     }
 
     await connectMongoDB();
-    const updated = await RplPeriodPenilai.findByIdAndUpdate(id, { $set: body }, { new: true });
+    const updated = await RplPeriodPenilai.findByIdAndUpdate(
+      id,
+      { $set: allowedUpdate },
+      { new: true, runValidators: true }
+    );
+    if (!updated) {
+      return NextResponse.json({ message: "Data penilai periode tidak ditemukan" }, { status: 404 });
+    }
 
     return NextResponse.json({ message: "Data penilai periode berhasil diupdate", data: updated });
   } catch (error: any) {
@@ -28,11 +44,14 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 }
 
 export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  try {
-    const session = await getSession();
-    if (session?.role !== "admin") return NextResponse.json({ message: "Akses ditolak" }, { status: 403 });
+  const { response } = await requireAdmin();
+  if (response) return response;
 
+  try {
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ message: "ID tidak valid" }, { status: 400 });
+    }
 
     await connectMongoDB();
     

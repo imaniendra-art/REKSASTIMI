@@ -213,6 +213,7 @@ export function LaporanClient({ payments, analytics }: LaporanClientProps) {
           >
             <option value="semua">Semua Pos Pembayaran</option>
             <option value="pendaftaran">Biaya Pendaftaran RPL</option>
+            <option value="pembayaran awal">Pembayaran Awal</option>
             <option value="asesmen">Biaya Asesmen RPL</option>
           </select>
         </div>

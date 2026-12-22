@@ -5,6 +5,7 @@ import { connectMongoDB } from "@/lib/mongodb";
 import { AssessmentAttempt } from "@/models/AssessmentAttempt";
 import { Klaster } from "@/models/Klaster";
 import { PageHero } from "@/components/dashboard/UIComponents";
+import { IconPrinter } from "@/components/dashboard/DashboardIcons";
 import Link from "next/link";
 
 export default async function MahasiswaHasilAsesmenPage({ params }: { params: Promise<{ klasterId: string }> }) {
@@ -15,8 +16,11 @@ export default async function MahasiswaHasilAsesmenPage({ params }: { params: Pr
   const resolvedParams = await params;
   await connectMongoDB();
 
-  const klaster = await Klaster.findById(resolvedParams.klasterId).lean() as any;
-  const attempt = await AssessmentAttempt.findOne({ userId: session.id, klasterId: resolvedParams.klasterId }).lean() as any;
+  const klaster = (await Klaster.findById(resolvedParams.klasterId).lean()) as { namaKlaster?: string } | null;
+  const attempt = (await AssessmentAttempt.findOne({ userId: session.id, klasterId: resolvedParams.klasterId }).lean()) as {
+    submittedAt: string | Date;
+    matkulResults?: Array<{ matkulId: unknown; matkulName: string; finalScore: number; finalGrade: string }>;
+  } | null;
 
   if (!klaster || !attempt) {
     redirect("/dashboard/mahasiswa/asesmen");
@@ -25,36 +29,76 @@ export default async function MahasiswaHasilAsesmenPage({ params }: { params: Pr
   const matkulResults = attempt.matkulResults || [];
 
   return (
-    <div style={{ width: "100%" }}>
+    <div style={{ width: "100%", paddingBottom: 32 }}>
       <PageHero
         tone="primary"
-        title={klaster.namaKlaster as string}
+        title={klaster.namaKlaster || "Hasil Asesmen"}
         subtitle="Rincian hasil evaluasi kemampuan untuk rumpun ilmu ini."
+        rightContent={
+          <Link href="/dashboard/mahasiswa/asesmen" className="reksa-btn reksa-btn-secondary">
+            Kembali ke Asesmen
+          </Link>
+        }
       />
 
-      <div className="md-card" style={{ padding: "24px", marginTop: 24 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--md-on-surface)" }}>
+      <div className="md-card" style={{ padding: "24px", borderRadius: 12 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
+          <h2 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
             Rekapitulasi Nilai Mata Kuliah
           </h2>
-          <span style={{ fontSize: 12, fontWeight: 700, background: "#dcfce7", color: "#166534", padding: "6px 12px", borderRadius: 8 }}>
-            Selesai pada {new Date(attempt.submittedAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 700,
+              background: "var(--md-success-container)",
+              color: "var(--md-success)",
+              padding: "5px 12px",
+              borderRadius: 6,
+            }}
+          >
+            Selesai pada{" "}
+            {new Date(attempt.submittedAt).toLocaleDateString("id-ID", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
           </span>
         </div>
 
-        <div style={{ display: "grid", gap: 16 }}>
-          {matkulResults.map((res: any) => (
-            <div key={res.matkulId.toString()} style={{ border: "1px solid var(--md-outline-variant)", borderRadius: 12, padding: 20, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ display: "grid", gap: 12 }}>
+          {matkulResults.map((res) => (
+            <div
+              key={String(res.matkulId)}
+              style={{
+                border: "1px solid var(--md-outline-variant)",
+                background: "var(--md-surface-2)",
+                borderRadius: 10,
+                padding: "16px 20px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 12,
+              }}
+            >
               <div>
-                <h3 style={{ fontSize: 16, fontWeight: 800, color: "var(--md-on-surface)" }}>{res.matkulName}</h3>
+                <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
+                  {res.matkulName}
+                </h3>
               </div>
 
               <div style={{ textAlign: "right" }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 6, justifyContent: "flex-end" }}>
-                  <span style={{ fontSize: 32, fontWeight: 900, color: "var(--md-primary)", lineHeight: 1 }}>{res.finalScore}</span>
-                  <span style={{ fontSize: 18, fontWeight: 800, color: "var(--md-on-surface-variant)" }}>({res.finalGrade})</span>
+                  <span style={{ fontSize: 28, fontWeight: 700, color: "var(--md-primary)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+                    {res.finalScore}
+                  </span>
+                  <span style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface-variant)" }}>
+                    ({res.finalGrade})
+                  </span>
                 </div>
-                <p style={{ fontSize: 11, fontWeight: 700, color: "var(--md-on-surface-variant)", marginTop: 4, textTransform: "uppercase" }}>
+                <p style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)", margin: "4px 0 0", textTransform: "uppercase" }}>
                   Nilai Akhir
                 </p>
               </div>
@@ -62,25 +106,17 @@ export default async function MahasiswaHasilAsesmenPage({ params }: { params: Pr
           ))}
         </div>
 
-        <div style={{ marginTop: 32, textAlign: "center", display: "flex", gap: "16px", justifyContent: "center" }}>
-          <Link 
-            href="/dashboard/mahasiswa/asesmen"
-            style={{ 
-              display: "inline-block", padding: "12px 24px", background: "#f1f5f9", 
-              color: "var(--md-on-surface)", border: "1px solid #cbd5e1", borderRadius: 8, fontSize: 14, fontWeight: 800, textDecoration: "none" 
-            }}
-          >
-            &larr; Kembali ke Asesmen
+        <div style={{ marginTop: 28, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+          <Link href="/dashboard/mahasiswa/asesmen" className="reksa-btn reksa-btn-secondary">
+            Kembali ke Asesmen
           </Link>
-          <Link 
+          <Link
             href={`/mahasiswa/cetak-sertifikat/${resolvedParams.klasterId}`}
             target="_blank"
-            style={{ 
-              display: "inline-block", padding: "12px 24px", background: "#d97706", 
-              color: "#fff", borderRadius: 8, fontSize: 14, fontWeight: 800, textDecoration: "none", boxShadow: "0 4px 12px rgba(217, 119, 6, 0.25)"
-            }}
+            className="reksa-btn reksa-btn-primary"
           >
-            🎓 Lihat & Cetak Sertifikat
+            <IconPrinter size={15} />
+            <span>Lihat & Cetak Sertifikat</span>
           </Link>
         </div>
       </div>

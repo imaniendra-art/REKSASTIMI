@@ -4,12 +4,12 @@ import { revalidatePath } from "next/cache";
 import { getSession } from "@/lib/session";
 import { saveFinanceSettings, type FinanceSettingsData } from "@/lib/finance-settings";
 
-const allowedRoles = new Set(["admin", "keuangan"]);
+const allowedRoles = new Set(["keuangan"]);
 
 export async function updateFinanceSettingsAction(formData: FormData) {
   const session = await getSession();
   if (!session || !allowedRoles.has(session.role)) {
-    throw new Error("Akses ditolak. Hanya admin keuangan yang berwenang.");
+    throw new Error("Akses ditolak. Masuk menggunakan akun dengan peran Keuangan yang terdaftar.");
   }
 
   const registrationFee = Number(formData.get("registrationFee") ?? 250000);

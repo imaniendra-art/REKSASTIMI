@@ -3,6 +3,8 @@ import { getSession } from "@/lib/session";
 import { connectMongoDB } from "@/lib/mongodb";
 import { Payment } from "@/models/Payment";
 import { ApplicantProfile } from "@/models/ApplicantProfile";
+import { getFinanceSettings } from "@/lib/finance-settings";
+import { isRegistrationPaymentType } from "@/lib/payment-types";
 import { revalidatePath } from "next/cache";
 import fs from "fs";
 import path from "path";
@@ -49,7 +51,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: "Format file bukti pembayaran tidak didukung. Gunakan JPG, PNG, atau PDF." }, { status: 400 });
     }
 
-    const isPendaftaran = jenis.toLowerCase().includes("pendaftaran");
+    const isPendaftaran = isRegistrationPaymentType(jenis) || jenis.toLowerCase().includes("pendaftaran");
+    if (isPendaftaran) {
+      const financeSettings = await getFinanceSettings();
+      const minFee = financeSettings.registrationFee || 250000;
+      if (nominalNumber < minFee) {
+        return NextResponse.json(
+          { success: false, error: `Nominal pembayaran awal minimal Rp ${minFee.toLocaleString("id-ID")}.` },
+          { status: 400 }
+        );
+      }
+    }
     const fileKtp = formData.get("file_ktp") as File | null;
     const fileKk = formData.get("file_kk") as File | null;
     const fileAkta = formData.get("file_akta") as File | null;

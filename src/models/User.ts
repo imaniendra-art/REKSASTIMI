@@ -12,7 +12,8 @@ const userSchema = new Schema(
     },
     passwordHash: {
       type: String,
-      required: true
+      required: true,
+      select: false
     },
     name: {
       type: String,

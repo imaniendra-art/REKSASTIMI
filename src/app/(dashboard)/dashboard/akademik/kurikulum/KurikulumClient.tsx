@@ -149,7 +149,6 @@ export default function KurikulumClient({
     <div>
       <PageHero
         badgeIcon="MK"
-        badgeText="Data Akademik"
         title="Master Kurikulum"
         subtitle="Basis data seluruh mata kuliah prodi."
         tone="primary"
@@ -158,38 +157,11 @@ export default function KurikulumClient({
             <span style={heroChipStyle}>Total: {matkulList.length} Matkul</span>
             <span style={heroChipStyle}>RPL: {rplCount} Matkul</span>
             <button
-              className="hero-action-button"
+              type="button"
+              className="reksa-btn reksa-btn-primary"
               onClick={() => setShowAddForm(true)}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-1px)";
-                e.currentTarget.style.background = "rgba(255,255,255,0.3)";
-                e.currentTarget.style.boxShadow = "0 10px 22px rgba(15,23,42,0.18)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.background = "rgba(255,255,255,0.2)";
-                e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)";
-              }}
-              style={{
-                border: "1px solid rgba(255,255,255,0.4)",
-                borderRadius: 999,
-                background: "rgba(255,255,255,0.2)",
-                color: "#fff",
-                padding: "10px 20px",
-                fontSize: 12,
-                fontWeight: 800,
-                cursor: "pointer",
-                boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                textTransform: "uppercase",
-                letterSpacing: "0.05em",
-                whiteSpace: "nowrap",
-                transition: "transform 0.2s, background 0.2s, box-shadow 0.2s",
-              }}
             >
-              Tambah Matkul
+              + Tambah Matkul
             </button>
           </div>
         }
@@ -745,25 +717,29 @@ const labelStyle: React.CSSProperties = {
 };
 
 const heroChipStyle: React.CSSProperties = {
-  borderRadius: 999,
-  background: "rgba(255,255,255,0.18)",
-  color: "#fff",
-  border: "1px solid rgba(255,255,255,0.28)",
-  padding: "7px 11px",
-  fontSize: 10,
-  fontWeight: 900,
+  height: 38,
+  display: "inline-flex",
+  alignItems: "center",
+  borderRadius: 10,
+  background: "rgba(255,255,255,0.12)",
+  color: "#f8fafc",
+  border: "1px solid rgba(255,255,255,0.22)",
+  padding: "0 14px",
+  fontSize: 13,
+  fontWeight: 600,
+  fontVariantNumeric: "tabular-nums",
   whiteSpace: "nowrap",
 };
 
 function heroSemesterButtonStyle(active: boolean): React.CSSProperties {
   return {
-    borderRadius: 999,
+    borderRadius: 8,
     border: active ? "1px solid #fff" : "1px solid rgba(255,255,255,0.28)",
-    background: active ? "#fff" : "rgba(255,255,255,0.14)",
-    color: active ? "var(--md-primary)" : "#fff",
+    background: active ? "#fff" : "rgba(255,255,255,0.12)",
+    color: active ? "#062b66" : "#fff",
     padding: "5px 10px",
-    fontSize: 10,
-    fontWeight: 900,
+    fontSize: 11.5,
+    fontWeight: 600,
     cursor: "pointer",
   };
 }

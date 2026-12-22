@@ -36,7 +36,7 @@ export default function F03ListPage() {
 
       <div
         style={{
-          borderRadius: 20,
+          borderRadius: 12,
           background: "var(--md-surface-1)",
           border: "1px solid var(--md-outline-variant)",
           padding: "24px 28px",
@@ -46,14 +46,14 @@ export default function F03ListPage() {
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
           <div>
-            <h2 style={{ fontSize: 16, fontWeight: 900, color: "var(--md-on-surface)" }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
               Daftar Klaster Evaluasi Portofolio
             </h2>
             <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", marginTop: 2 }}>
               Form F03 dapat diakses untuk klaster yang telah menyelesaikan Uji Mandiri / LMS Asesmen.
             </p>
           </div>
-          <span style={{ fontSize: 12, fontWeight: 800, color: "var(--md-secondary)" }}>
+          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-secondary)" }}>
             {data.length} Klaster Portofolio
           </span>
         </div>
@@ -72,14 +72,14 @@ export default function F03ListPage() {
               padding: 40,
               textAlign: "center",
               background: "var(--md-surface-2)",
-              borderRadius: 16,
+              borderRadius: 12,
               border: "1px dashed var(--md-outline-variant)",
             }}
           >
-            <h3 style={{ fontSize: 16, fontWeight: 900, color: "var(--md-on-surface)" }}>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
               Belum Ada Klaster Portofolio F03
             </h3>
-            <p style={{ marginTop: 6, fontSize: 12.5, color: "var(--md-on-surface-variant)", maxWidth: 440, margin: "6px auto 16px" }}>
+            <p style={{ marginTop: 6, fontSize: 13, color: "var(--md-on-surface-variant)", maxWidth: 440, margin: "6px auto 16px" }}>
               Anda harus memilih mata kuliah pada Formulir F02 terlebih dahulu agar klaster dapat dibuat.
             </p>
             <Link
@@ -88,12 +88,11 @@ export default function F03ListPage() {
                 display: "inline-block",
                 background: "var(--md-primary)",
                 color: "var(--md-on-primary)",
-                padding: "10px 22px",
-                borderRadius: 999,
-                fontSize: 12.5,
-                fontWeight: 800,
+                padding: "10px 20px",
+                borderRadius: 10,
+                fontSize: 13,
+                fontWeight: 700,
                 textDecoration: "none",
-                boxShadow: "0 4px 12px var(--theme-glow)",
               }}
             >
               Isi Form F02 Sekarang &rarr;
@@ -109,7 +108,7 @@ export default function F03ListPage() {
                   key={k.klasterId}
                   style={{
                     border: "1px solid var(--md-outline-variant)",
-                    borderRadius: 18,
+                    borderRadius: 12,
                     padding: 20,
                     background: k.canAccess ? "var(--md-surface-1)" : "var(--md-surface-2)",
                     display: "flex",
@@ -123,8 +122,8 @@ export default function F03ListPage() {
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                       <span
                         style={{
-                          fontSize: 10,
-                          fontWeight: 900,
+                          fontSize: 12,
+                          fontWeight: 700,
                           padding: "3px 8px",
                           borderRadius: 6,
                           background: k.canAccess
@@ -141,14 +140,14 @@ export default function F03ListPage() {
                           letterSpacing: "0.04em",
                         }}
                       >
-                        {k.canAccess ? (k.isSubmitted ? "✓ Terkirim" : "○ Terbuka") : "🔒 Terkunci"}
+                        {k.canAccess ? (k.isSubmitted ? "✓ Terkirim" : "Terbuka") : "Terkunci"}
                       </span>
-                      <span style={{ fontSize: 11, fontWeight: 800, color: "var(--md-on-surface-variant)" }}>
+                      <span style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>
                         {k.completedEntries} / {k.totalEntries} Mata Kuliah
                       </span>
                     </div>
 
-                    <h3 style={{ fontSize: 15.5, fontWeight: 900, color: "var(--md-on-surface)", marginBottom: 12, lineHeight: 1.35 }}>
+                    <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 12, lineHeight: 1.35 }}>
                       {k.klasterName}
                     </h3>
 
@@ -167,7 +166,7 @@ export default function F03ListPage() {
                     )}
 
                     {!k.canAccess && (
-                      <div style={{ fontSize: 11, color: "var(--md-warning)", marginBottom: 16, fontWeight: 700 }}>
+                      <div style={{ fontSize: 12, color: "var(--md-warning)", marginBottom: 16, fontWeight: 600 }}>
                         Selesaikan Tes Mandiri & Modul LMS terlebih dahulu untuk membuka form ini.
                       </div>
                     )}
@@ -180,15 +179,14 @@ export default function F03ListPage() {
                       style={{
                         width: "100%",
                         padding: "10px",
-                        borderRadius: 999,
-                        fontSize: 12.5,
-                        fontWeight: 800,
+                        borderRadius: 10,
+                        fontSize: 13,
+                        fontWeight: 700,
                         textAlign: "center",
                         background: k.canAccess ? "var(--md-primary)" : "var(--md-surface-2)",
                         color: k.canAccess ? "var(--md-on-primary)" : "var(--md-on-surface-variant)",
                         border: k.canAccess ? "none" : "1px solid var(--md-outline-variant)",
                         cursor: k.canAccess ? "pointer" : "not-allowed",
-                        boxShadow: k.canAccess ? "0 4px 12px var(--theme-glow)" : "none",
                         transition: "all 0.18s ease",
                       }}
                     >

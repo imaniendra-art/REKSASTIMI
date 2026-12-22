@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { dashboardByRole, isRole } from "@/lib/roles";
-import { sessionCookieName, type SessionUser } from "@/lib/session-config";
+import { dashboardByRole } from "@/lib/roles";
+import { sessionCookieName } from "@/lib/session-config";
+import { verifySessionToken } from "@/lib/session-token";
 import type { Role } from "@/types/roles";
 
 const guardedPaths: Array<{ path: string; roles: Role[] }> = [
@@ -11,34 +12,15 @@ const guardedPaths: Array<{ path: string; roles: Role[] }> = [
   { path: "/dashboard/mahasiswa", roles: ["mahasiswa"] }
 ];
 
-function readSession(request: NextRequest): SessionUser | null {
-  const raw = request.cookies.get(sessionCookieName)?.value;
-
-  if (!raw) {
-    return null;
-  }
-
-  try {
-    const base64 = raw.replace(/-/g, "+").replace(/_/g, "/");
-    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
-    const parsed = JSON.parse(atob(padded)) as SessionUser;
-    if (!parsed.id || !parsed.username || !isRole(parsed.role)) {
-      return null;
-    }
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (!pathname.startsWith("/dashboard")) {
     return NextResponse.next();
   }
 
-  const session = readSession(request);
+  const raw = request.cookies.get(sessionCookieName)?.value;
+  const session = await verifySessionToken(raw);
 
   if (!session) {
     return NextResponse.redirect(new URL("/login", request.url));

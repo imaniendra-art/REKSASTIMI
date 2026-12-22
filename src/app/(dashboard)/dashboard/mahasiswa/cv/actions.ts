@@ -2,13 +2,16 @@
 
 import { getSession } from "@/lib/session";
 import { ApplicantProfile } from "@/models/ApplicantProfile";
+import { Payment } from "@/models/Payment";
 import { connectMongoDB } from "@/lib/mongodb";
+import { REGISTRATION_PAYMENT_REGEX } from "@/lib/payment-types";
 import { revalidatePath } from "next/cache";
+import mongoose from "mongoose";
 
 export async function saveCVData(cvData: any) {
   try {
     const session = await getSession();
-    if (!session || !session.id) {
+    if (!session || session.role !== "mahasiswa") {
       return { success: false, error: "Unauthorized" };
     }
 
@@ -53,8 +56,17 @@ export async function saveCVData(cvData: any) {
     const hasCurrentWork = !!(nextCV.currentWork.institution && nextCV.currentWork.position);
     
     if (hasSMAOrHigher && hasCurrentWork) {
-      if (newStatus === "PENDAFTARAN" || newStatus === "LENGKAPI_CV") {
-        newStatus = "PEMBAYARAN";
+      if (newStatus === "PENDAFTARAN" || newStatus === "LENGKAPI_CV" || newStatus === "PEMBAYARAN") {
+        const isObjectId = mongoose.Types.ObjectId.isValid(session.id);
+        const acceptedPayment = await Payment.exists({
+          $or: [
+            { userId: session.id },
+            ...(isObjectId ? [{ userId: new mongoose.Types.ObjectId(session.id) }] : [])
+          ],
+          statusVerifikasi: "Diterima",
+          jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
+        });
+        newStatus = acceptedPayment ? "ASESMEN_F02" : "PEMBAYARAN";
       }
     }
 

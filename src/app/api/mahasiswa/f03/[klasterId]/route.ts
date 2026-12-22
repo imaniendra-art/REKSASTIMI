@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
 import { getSession } from "@/lib/session";
 import { F02Pengajuan } from "@/models/F02Pengajuan";
@@ -13,8 +14,13 @@ import { JENIS_BUKTI_F03, isAttemptCompleted } from "@/lib/f03";
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ klasterId: string }> }) {
   const session = await getSession();
-  if (!session) return NextResponse.json({ message: "Akses ditolak" }, { status: 401 });
+  if (!session || session.role !== "mahasiswa") {
+    return NextResponse.json({ message: "Akses ditolak" }, { status: session ? 403 : 401 });
+  }
   const { klasterId } = await params;
+  if (!isValidObjectId(klasterId)) {
+    return NextResponse.json({ message: "ID klaster tidak valid" }, { status: 400 });
+  }
 
   try {
     await connectMongoDB();
@@ -86,8 +92,13 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ klasterId: string }> }) {
   const session = await getSession();
-  if (!session) return NextResponse.json({ message: "Akses ditolak" }, { status: 401 });
+  if (!session || session.role !== "mahasiswa") {
+    return NextResponse.json({ message: "Akses ditolak" }, { status: session ? 403 : 401 });
+  }
   const { klasterId } = await params;
+  if (!isValidObjectId(klasterId)) {
+    return NextResponse.json({ message: "ID klaster tidak valid" }, { status: 400 });
+  }
 
   try {
     await connectMongoDB();
@@ -120,6 +131,14 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         continue; // Skip invalid entries
       }
 
+      const rawUrl = typeof entry.buktiFileUrl === "string" ? entry.buktiFileUrl.trim() : "";
+      if (rawUrl && !/^https?:\/\//i.test(rawUrl)) {
+        return NextResponse.json(
+          { message: "Tautan bukti portofolio harus diawali http:// atau https://." },
+          { status: 400 }
+        );
+      }
+
       await F03Evaluasi.findOneAndUpdate(
         { userId: session.id, klasterId, courseId: entry.courseId },
         {
@@ -127,7 +146,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
             assessmentAttemptId: attempt._id,
             tingkatKemampuan: entry.tingkatKemampuan,
             jenisBukti: entry.jenisBukti,
-            buktiFileUrl: entry.buktiFileUrl || "",
+            buktiFileUrl: rawUrl,
             isSubmitted: isSubmitted || false,
             submittedAt: isSubmitted ? new Date() : undefined
           }

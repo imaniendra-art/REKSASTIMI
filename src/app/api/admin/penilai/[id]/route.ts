@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
+import { requireAdmin } from "@/lib/admin-auth";
 import { User } from "@/models/User";
 import { PenilaiProfile } from "@/models/PenilaiProfile";
 import { PenilaiKlaster } from "@/models/PenilaiKlaster";
@@ -7,11 +9,18 @@ import { PenilaiKlaster } from "@/models/PenilaiKlaster";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     await connectMongoDB();
     const { id } = await params;
 
-    const user = await User.findOne({ _id: id, role: "penilai" }).lean();
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ message: "ID penilai tidak valid" }, { status: 400 });
+    }
+
+    const user = await User.findOne({ _id: id, role: "penilai" }).select("-passwordHash").lean();
     if (!user) return NextResponse.json({ message: "Penilai tidak ditemukan" }, { status: 404 });
 
     const profile = await PenilaiProfile.findOne({ userId: id }).lean();
@@ -29,9 +38,17 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 }
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { response } = await requireAdmin();
+  if (response) return response;
+
   try {
     await connectMongoDB();
     const { id } = await params;
+
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ message: "ID penilai tidak valid" }, { status: 400 });
+    }
+
     const body = await request.json();
 
     const updateFields: any = {
@@ -70,11 +87,15 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     // Remove undefined values
     Object.keys(updateFields).forEach(key => updateFields[key] === undefined && delete updateFields[key]);
 
+    const userUpdate: Record<string, unknown> = {};
+    if (body.namaLengkap !== undefined) userUpdate.name = body.namaLengkap;
+    if (body.email !== undefined) userUpdate.email = body.email;
+
     const user = await User.findOneAndUpdate(
       { _id: id, role: "penilai" },
-      { $set: { name: body.namaLengkap, email: body.email } },
+      Object.keys(userUpdate).length > 0 ? { $set: userUpdate } : {},
       { new: true }
-    );
+    ).select("-passwordHash");
 
     if (!user) return NextResponse.json({ message: "Penilai tidak ditemukan" }, { status: 404 });
 

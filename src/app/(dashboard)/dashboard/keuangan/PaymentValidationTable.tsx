@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import { verifyPayment } from "./actions";
 import { formatDate, formatRupiah, type FinancePaymentRow } from "./types";
+import { FilePreviewModal } from "@/components/dashboard/FilePreviewModal";
 
 type PaymentValidationTableProps = {
   rows: FinancePaymentRow[];
@@ -33,6 +34,8 @@ export function PaymentValidationTable({
   emptyTitle = "Tidak ada transaksi pembayaran",
   emptyMessage = "Belum ada transaksi pembayaran yang tercatat.",
 }: PaymentValidationTableProps) {
+  const [previewFile, setPreviewFile] = useState<{ url: string; title: string; subtitle?: string } | null>(null);
+
   if (rows.length === 0) {
     return (
       <div className="md-card" style={{ minHeight: 220, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
@@ -103,10 +106,15 @@ export function PaymentValidationTable({
                 {/* Bukti Bayar Bank (Khusus Keuangan Murni, Zero Academic SS) */}
                 <td style={{ padding: "16px 18px", whiteSpace: "nowrap" }}>
                   {item.buktiBayar ? (
-                    <Link
-                      href={item.buktiBayar}
-                      target="_blank"
-                      rel="noreferrer"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPreviewFile({
+                          url: item.buktiBayar,
+                          title: `Bukti Transfer — ${item.studentName}`,
+                          subtitle: `${item.jenisPembayaran} • ${formatRupiah(item.nominal)} • ${formatDate(item.tanggalBayar)}`,
+                        })
+                      }
                       style={{
                         minHeight: 34,
                         display: "inline-flex",
@@ -117,16 +125,14 @@ export function PaymentValidationTable({
                         background: "var(--md-primary-container)",
                         color: "var(--md-on-primary-container)",
                         padding: "7px 15px",
-                        fontSize: 11.5,
-                        fontWeight: 900,
-                        textDecoration: "none",
+                        fontSize: 12,
+                        fontWeight: 800,
+                        cursor: "pointer",
                         boxShadow: "0 2px 6px rgba(0,0,0,0.04)",
                       }}
                     >
-                      <span>🧾</span>
-                      <span>Struk BRI</span>
-                      <span style={{ fontSize: 9 }}>↗</span>
-                    </Link>
+                      <span>Lihat Struk</span>
+                    </button>
                   ) : (
                     <span style={{ fontSize: 11, color: "var(--md-error)", fontWeight: 700 }}>Tidak ada file</span>
                   )}
@@ -213,6 +219,14 @@ export function PaymentValidationTable({
           </tbody>
         </table>
       </div>
+
+      <FilePreviewModal
+        isOpen={Boolean(previewFile)}
+        fileUrl={previewFile?.url ?? null}
+        title={previewFile?.title}
+        subtitle={previewFile?.subtitle}
+        onClose={() => setPreviewFile(null)}
+      />
     </div>
   );
 }
