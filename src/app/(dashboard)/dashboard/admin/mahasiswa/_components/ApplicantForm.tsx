@@ -19,23 +19,23 @@ const statuses = [
 /* ── Inline styles matching Kurikulum modal reference ── */
 const labelStyle: CSSProperties = {
   display: "block",
-  fontSize: 9,
-  fontWeight: 800,
-  color: "#94a3b8",
-  marginBottom: 3,
+  fontSize: 11,
+  fontWeight: 600,
+  color: "var(--md-on-surface-variant)",
+  marginBottom: 4,
   textTransform: "uppercase",
-  letterSpacing: "0.08em",
+  letterSpacing: "0.04em",
 };
 
 const inputStyle: CSSProperties = {
   width: "100%",
-  background: "var(--md-surface-2)",
+  background: "var(--md-surface-1)",
   border: "1px solid var(--md-outline-variant)",
   borderRadius: 10,
-  padding: "7px 10px",
-  fontSize: 12,
-  fontWeight: 700,
-  color: "#1e293b",
+  padding: "8px 11px",
+  fontSize: 13,
+  fontWeight: 500,
+  color: "var(--md-on-surface)",
   outline: "none",
   fontFamily: "inherit",
 };
@@ -62,7 +62,7 @@ export function ApplicantForm({ applicant, mode, onSubmit, onCancel, submitting 
           gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
           gap: 10,
           padding: 18,
-          background: "#f8fafc",
+          background: "var(--md-surface-2)",
         }}
       >
         {/* Row 1 */}
@@ -149,43 +149,31 @@ export function ApplicantForm({ applicant, mode, onSubmit, onCancel, submitting 
       </div>
 
       {/* Footer */}
-      <div style={{ display: "flex", gap: 12, justifyContent: "flex-end", padding: "16px 24px", background: "#f8fafc" }}>
+      <div
+        style={{
+          display: "flex",
+          gap: 10,
+          justifyContent: "flex-end",
+          padding: "14px 18px",
+          background: "var(--md-surface-1)",
+          borderTop: "1px solid var(--md-outline-variant)",
+        }}
+      >
         {onCancel && (
           <button
             type="button"
             onClick={onCancel}
-            style={{
-              padding: "10px 20px",
-              borderRadius: 999,
-              border: "2px solid #e2e8f0",
-              background: "#fff",
-              color: "#64748b",
-              fontWeight: 800,
-              fontSize: 12,
-              cursor: "pointer",
-              fontFamily: "inherit",
-            }}
+            className="reksa-btn reksa-btn-secondary"
           >
-            BATAL
+            Batal
           </button>
         )}
         <button
           type="submit"
           disabled={submitting}
-          style={{
-            padding: "10px 24px",
-            borderRadius: 999,
-            border: "none",
-            background: "#0ea5e9",
-            color: "#fff",
-            fontWeight: 800,
-            fontSize: 12,
-            cursor: submitting ? "wait" : "pointer",
-            opacity: submitting ? 0.7 : 1,
-            fontFamily: "inherit",
-          }}
+          className="reksa-btn reksa-btn-primary"
         >
-          {submitting ? "MENYIMPAN..." : mode === "create" ? "TAMBAH MAHASISWA" : "SIMPAN PERUBAHAN"}
+          {submitting ? "Menyimpan..." : mode === "create" ? "Tambah Mahasiswa" : "Simpan Perubahan"}
         </button>
       </div>
     </form>

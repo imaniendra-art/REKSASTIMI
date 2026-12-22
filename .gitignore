@@ -8,4 +8,5 @@ coverage/
 *.err
 *.tsbuildinfo
 .DS_Store
+public/uploads/
 

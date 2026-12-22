@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { PageHero } from "@/components/dashboard/UIComponents";
+import { IconSearch } from "@/components/dashboard/DashboardIcons";
 
 export default function AdminHasilPenilaianPage() {
   const [data, setData] = useState<any[]>([]);
@@ -42,51 +44,79 @@ export default function AdminHasilPenilaianPage() {
     dikonfirmasi: data.filter((d) => d.statusKonfirmasi === "Dikonfirmasi").length,
   };
 
+  const kpis = [
+    { label: "Total Plotting", value: stats.total, dot: "var(--md-on-surface-variant)" },
+    { label: "Belum Dinilai", value: stats.belum, dot: "var(--md-outline)" },
+    { label: "Sebagian", value: stats.sebagian, dot: "var(--md-warning)" },
+    { label: "Lengkap", value: stats.lengkap, dot: "var(--md-primary)" },
+    { label: "Dikonfirmasi", value: stats.dikonfirmasi, dot: "var(--md-success)" },
+  ];
+
   return (
-    <div className="p-6 max-w-7xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-800">Monitoring Hasil Penilaian F03</h1>
-        <p className="text-slate-500 mt-1">Pantau hasil penilaian F03 dari Penilai dan lakukan konfirmasi hasil sebelum pleno/finalisasi.</p>
+    <div style={{ width: "100%" }}>
+      <PageHero
+        title="Monitoring Hasil Penilaian F03"
+        subtitle="Pantau hasil penilaian F03 dari penilai dan lakukan konfirmasi sebelum tahap pleno / finalisasi."
+      />
+
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5" style={{ marginBottom: 20 }}>
+        {kpis.map((k) => (
+          <div
+            key={k.label}
+            className="md-card"
+            style={{ padding: "14px 16px", borderRadius: 14, display: "flex", flexDirection: "column", gap: 6 }}
+          >
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>{k.label}</span>
+              <span style={{ width: 8, height: 8, borderRadius: "50%", background: k.dot }} />
+            </div>
+            <span style={{ fontSize: 24, fontWeight: 800, color: "var(--md-on-surface)", fontVariantNumeric: "tabular-nums" }}>
+              {k.value}
+            </span>
+          </div>
+        ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center">
-          <p className="text-sm text-slate-500 font-medium">Total Plotting</p>
-          <p className="text-2xl font-bold text-slate-800">{stats.total}</p>
-        </div>
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center">
-          <p className="text-sm text-slate-500 font-medium">Belum Dinilai</p>
-          <p className="text-2xl font-bold text-slate-400">{stats.belum}</p>
-        </div>
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center">
-          <p className="text-sm text-slate-500 font-medium">Sebagian</p>
-          <p className="text-2xl font-bold text-orange-500">{stats.sebagian}</p>
-        </div>
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center">
-          <p className="text-sm text-slate-500 font-medium">Lengkap</p>
-          <p className="text-2xl font-bold text-blue-600">{stats.lengkap}</p>
-        </div>
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center border-l-4 border-l-emerald-500">
-          <p className="text-sm text-slate-500 font-medium">Dikonfirmasi</p>
-          <p className="text-2xl font-bold text-emerald-600">{stats.dikonfirmasi}</p>
-        </div>
-      </div>
-
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="p-4 border-b border-slate-200 flex flex-col md:flex-row gap-4 items-center justify-between bg-slate-50">
-          <div className="relative w-full md:w-64">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+      <div className="md-card" style={{ borderRadius: 14, overflow: "hidden" }}>
+        <div
+          style={{
+            padding: 14,
+            borderBottom: "1px solid var(--md-outline-variant)",
+            background: "var(--md-surface-2)",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 10,
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{ position: "relative", flex: "1 1 240px", maxWidth: 320 }}>
+            <span
+              style={{
+                position: "absolute",
+                left: 11,
+                top: "50%",
+                transform: "translateY(-50%)",
+                color: "var(--md-on-surface-variant)",
+                display: "flex",
+                pointerEvents: "none",
+              }}
+            >
+              <IconSearch size={15} />
+            </span>
             <input
               type="text"
               placeholder="Cari mahasiswa atau NIM..."
-              className="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="reksa-input"
+              style={{ paddingLeft: 34 }}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <div className="flex gap-2 w-full md:w-auto">
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <select
-              className="px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="reksa-input"
+              style={{ width: "auto", minWidth: 190 }}
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
             >
@@ -96,7 +126,8 @@ export default function AdminHasilPenilaianPage() {
               <option value="Lengkap">Lengkap</option>
             </select>
             <select
-              className="px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="reksa-input"
+              style={{ width: "auto", minWidth: 190 }}
               value={konfirmasiFilter}
               onChange={(e) => setKonfirmasiFilter(e.target.value)}
             >
@@ -108,82 +139,112 @@ export default function AdminHasilPenilaianPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="text-xs text-slate-500 bg-white border-b border-slate-200 uppercase">
-              <tr>
-                <th className="px-6 py-4 font-semibold">Mahasiswa</th>
-                <th className="px-6 py-4 font-semibold">Klaster</th>
-                <th className="px-6 py-4 font-semibold">Penilai</th>
-                <th className="px-6 py-4 font-semibold text-center">Progress</th>
-                <th className="px-6 py-4 font-semibold text-center">Status Konfirmasi</th>
-                <th className="px-6 py-4 font-semibold text-center">Aksi</th>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, textAlign: "left", minWidth: 880 }}>
+            <thead>
+              <tr style={{ background: "var(--md-surface-1)", borderBottom: "1px solid var(--md-outline-variant)" }}>
+                {["Mahasiswa", "Klaster", "Penilai", "Progress", "Status Konfirmasi", "Aksi"].map((h, i) => (
+                  <th
+                    key={h}
+                    style={{
+                      padding: "12px 18px",
+                      fontSize: 11,
+                      fontWeight: 700,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.04em",
+                      color: "var(--md-on-surface-variant)",
+                      textAlign: i >= 3 ? "center" : "left",
+                    }}
+                  >
+                    {h}
+                  </th>
+                ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
-                    <span className="block text-2xl mb-2 text-blue-500">⏳</span>
+                  <td colSpan={6} style={{ padding: 40, textAlign: "center", color: "var(--md-on-surface-variant)" }}>
                     Memuat data...
                   </td>
                 </tr>
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
+                  <td colSpan={6} style={{ padding: 40, textAlign: "center", color: "var(--md-on-surface-variant)" }}>
                     Tidak ada data hasil penilaian yang sesuai.
                   </td>
                 </tr>
               ) : (
                 data.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50 transition-colors">
-                    <td className="px-6 py-4">
-                      <div className="font-semibold text-slate-800">{item.mahasiswaNama}</div>
-                      <div className="text-xs text-slate-500">{item.username}</div>
+                  <tr
+                    key={idx}
+                    className="account-table-row"
+                    style={{ borderBottom: "1px solid var(--md-outline-variant)" }}
+                  >
+                    <td style={{ padding: "14px 18px" }}>
+                      <div style={{ fontWeight: 700, color: "var(--md-on-surface)" }}>{item.mahasiswaNama}</div>
+                      <div style={{ fontSize: 12, color: "var(--md-on-surface-variant)" }}>{item.username}</div>
                     </td>
-                    <td className="px-6 py-4 text-slate-600">{item.klasterName}</td>
-                    <td className="px-6 py-4 text-slate-600">{item.penilaiNama}</td>
-                    <td className="px-6 py-4">
-                      <div className="flex flex-col items-center gap-1">
-                        <div className="text-xs font-medium text-slate-600">
+                    <td style={{ padding: "14px 18px", color: "var(--md-on-surface-variant)" }}>{item.klasterName}</td>
+                    <td style={{ padding: "14px 18px", color: "var(--md-on-surface-variant)" }}>{item.penilaiNama}</td>
+                    <td style={{ padding: "14px 18px" }}>
+                      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+                        <div style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)", fontVariantNumeric: "tabular-nums" }}>
                           {item.totalSudahDinilai} / {item.totalMatkul} MK
                         </div>
-                        <div className="w-full bg-slate-200 rounded-full h-1.5 max-w-[80px]">
-                          <div 
-                            className={`h-1.5 rounded-full ${item.progressPenilaian === 100 ? "bg-emerald-500" : "bg-blue-500"}`} 
-                            style={{ width: `${item.progressPenilaian}%` }}
-                          ></div>
+                        <div style={{ width: 84, height: 6, background: "var(--md-surface-2)", borderRadius: 999, overflow: "hidden" }}>
+                          <div
+                            style={{
+                              height: "100%",
+                              width: `${item.progressPenilaian}%`,
+                              background: item.progressPenilaian === 100 ? "var(--md-success)" : "var(--md-primary)",
+                            }}
+                          />
                         </div>
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
-                          item.statusPenilaian === "Lengkap" ? "bg-emerald-100 text-emerald-700" :
-                          item.statusPenilaian === "Sebagian" ? "bg-orange-100 text-orange-700" :
-                          "bg-slate-100 text-slate-600"
-                        }`}>
+                        <span
+                          style={{
+                            fontSize: 10.5,
+                            padding: "2px 8px",
+                            borderRadius: 6,
+                            fontWeight: 700,
+                            background:
+                              item.statusPenilaian === "Lengkap"
+                                ? "var(--md-success-container)"
+                                : item.statusPenilaian === "Sebagian"
+                                ? "var(--md-warning-container)"
+                                : "var(--md-surface-2)",
+                            color:
+                              item.statusPenilaian === "Lengkap"
+                                ? "var(--md-success)"
+                                : item.statusPenilaian === "Sebagian"
+                                ? "var(--md-warning)"
+                                : "var(--md-on-surface-variant)",
+                          }}
+                        >
                           {item.statusPenilaian}
                         </span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-center">
-                        <div className="flex justify-center">
-                          {item.statusKonfirmasi === "Dikonfirmasi" ? (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                ✓ Dikonfirmasi
-                            </span>
-                          ) : item.statusKonfirmasi === "Dikembalikan" ? (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200">
-                                ⚠️ Dikembalikan
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
-                                🕒 Belum
-                            </span>
-                          )}
-                        </div>
+                    <td style={{ padding: "14px 18px", textAlign: "center" }}>
+                      {item.statusKonfirmasi === "Dikonfirmasi" ? (
+                        <span style={{ padding: "3px 9px", borderRadius: 6, fontSize: 11, fontWeight: 700, background: "var(--md-success-container)", color: "var(--md-success)" }}>
+                          Dikonfirmasi
+                        </span>
+                      ) : item.statusKonfirmasi === "Dikembalikan" ? (
+                        <span style={{ padding: "3px 9px", borderRadius: 6, fontSize: 11, fontWeight: 700, background: "var(--md-error-container)", color: "var(--md-error)" }}>
+                          Dikembalikan
+                        </span>
+                      ) : (
+                        <span style={{ padding: "3px 9px", borderRadius: 6, fontSize: 11, fontWeight: 700, background: "var(--md-surface-2)", color: "var(--md-on-surface-variant)" }}>
+                          Belum
+                        </span>
+                      )}
                     </td>
-                    <td className="px-6 py-4 text-center">
-                      <Link 
+                    <td style={{ padding: "14px 18px", textAlign: "center" }}>
+                      <Link
                         href={`/dashboard/admin/hasil-penilaian-f03/${item.plottingId}`}
-                        className="inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors"
+                        className="reksa-btn reksa-btn-primary"
+                        style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }}
                       >
                         Detail & Konfirmasi
                       </Link>

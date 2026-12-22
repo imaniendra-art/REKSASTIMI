@@ -307,98 +307,142 @@ a {
 .dashboard-shell .dashboard-nav-item,
 .dashboard-shell .dashboard-subnav-item,
 .dashboard-shell .dashboard-nav-toggle,
-.dashboard-shell .dashboard-back-button,
-.dashboard-shell .dashboard-menu-card-blob,
-.dashboard-shell .dashboard-menu-card-icon,
-.dashboard-shell .dashboard-menu-card-action {
-  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease, filter 180ms ease !important;
-}
-
-.dashboard-shell .dashboard-menu-card {
-  isolation: isolate;
-}
-
-.dashboard-shell .dashboard-menu-card::after {
-  content: "";
-  position: absolute;
-  inset: auto 18px 0;
-  height: 3px;
-  border-radius: 999px 999px 0 0;
-  background: var(--menu-border, var(--md-primary));
-  opacity: 0;
-  transform: scaleX(0.42);
-  transform-origin: center;
-  transition: opacity 180ms ease, transform 180ms ease !important;
-  z-index: 1;
+.dashboard-shell .dashboard-back-button {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease !important;
 }
 
 .dashboard-shell .dashboard-menu-card:hover {
-  transform: translateY(-6px) scale(1.01) !important;
-  box-shadow: 0 16px 34px rgba(15,23,42,0.13), 0 6px 16px var(--theme-glow) !important;
-  border-color: var(--menu-border, var(--md-primary)) !important;
-  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--menu-bg, var(--md-primary-container)) 34%, #ffffff) 100%) !important;
-}
-
-.dashboard-shell .dashboard-menu-card:hover::after {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-.dashboard-shell .dashboard-menu-card:hover .dashboard-menu-card-blob {
-  opacity: 0.95 !important;
-  transform: scale(1.12) translate(-4px, 4px) !important;
-  filter: saturate(1.15) !important;
-}
-
-.dashboard-shell .dashboard-menu-card:hover .dashboard-menu-card-icon {
-  transform: translateY(-2px) scale(1.12) !important;
-}
-
-.dashboard-shell .dashboard-menu-card:hover .dashboard-menu-card-title {
-  color: var(--menu-text, var(--md-primary)) !important;
-}
-
-.dashboard-shell .dashboard-menu-card:hover .dashboard-menu-card-action {
-  transform: translateX(4px) !important;
-  color: var(--menu-text, var(--md-primary)) !important;
+  border-color: var(--md-primary) !important;
+  background-color: var(--md-surface-1) !important;
+  box-shadow: var(--md-shadow-2) !important;
 }
 
 .dashboard-shell .dashboard-stat-card:hover {
-  transform: translateY(-4px) !important;
-  box-shadow: 0 16px 34px rgba(15,23,42,0.14), 0 8px 18px var(--theme-glow) !important;
-  filter: saturate(1.05) brightness(1.02) !important;
+  border-color: var(--md-outline) !important;
+  box-shadow: var(--md-shadow-2) !important;
 }
 
 .dashboard-shell .dashboard-nav-item:hover {
-  transform: translateX(4px) !important;
-  background: color-mix(in srgb, var(--md-primary-container) 58%, #ffffff) !important;
-  color: var(--md-primary) !important;
-  box-shadow: inset 3px 0 0 var(--md-primary), 0 6px 14px var(--theme-glow) !important;
-}
-
-.dashboard-shell .dashboard-nav-item:hover .dashboard-nav-icon {
-  transform: scale(1.12) !important;
+  background-color: var(--md-surface-2) !important;
+  color: var(--md-on-surface) !important;
 }
 
 .dashboard-shell .dashboard-subnav-item:hover {
-  transform: translateX(4px) !important;
-  background: var(--theme-glow) !important;
+  background-color: var(--md-surface-2) !important;
   color: var(--md-primary) !important;
-  box-shadow: inset 2px 0 0 var(--md-primary) !important;
 }
 
 .dashboard-shell .dashboard-nav-toggle:hover {
-  background: var(--md-primary-container) !important;
-  color: var(--md-primary) !important;
-  border-radius: 999px !important;
-  transform: scale(1.06) !important;
+  background-color: var(--md-surface-2) !important;
+  color: var(--md-on-surface) !important;
 }
 
 .dashboard-shell .dashboard-back-button:hover {
-  transform: translateX(-3px) !important;
   border-color: var(--md-primary) !important;
-  box-shadow: var(--md-shadow-2) !important;
-  background: var(--md-primary-container) !important;
+  background-color: var(--md-primary-container) !important;
+}
+
+/* ─── Unified Admin Controls (Light/Dark Safe) ─── */
+.reksa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: var(--md-radius-btn, 10px);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.reksa-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.reksa-btn-primary {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  border-color: var(--md-primary);
+}
+
+.reksa-btn-primary:hover:not(:disabled) {
+  background: var(--md-primary-hover);
+  border-color: var(--md-primary-hover);
+}
+
+.reksa-btn-secondary {
+  background: var(--md-surface-1);
+  color: var(--md-on-surface);
+  border-color: var(--md-outline-variant);
+}
+
+.reksa-btn-secondary:hover:not(:disabled) {
+  background: var(--md-surface-2);
+  border-color: var(--md-outline);
+}
+
+.reksa-btn-danger {
+  background: var(--md-error-container);
+  color: var(--md-error);
+  border-color: color-mix(in srgb, var(--md-error) 28%, transparent);
+}
+
+.reksa-btn-danger:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.reksa-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--md-radius-input, 10px);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-1);
+  color: var(--md-on-surface);
+  font-size: 13.5px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.reksa-input::placeholder {
+  color: var(--md-on-surface-variant);
+  opacity: 0.65;
+}
+
+.reksa-input:focus {
+  border-color: var(--md-primary);
+  box-shadow: 0 0 0 3px var(--theme-ring);
+}
+
+/* ─── STIMI YAPMI Navy Header Button Contrast ─── */
+.reksa-page-hero .reksa-btn-primary {
+  background: #ffffff;
+  color: #062b66;
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+.reksa-page-hero .reksa-btn-primary:hover:not(:disabled) {
+  background: #eaf1fb;
+  border-color: #eaf1fb;
+}
+
+.reksa-page-hero .reksa-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.reksa-page-hero .reksa-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
 .dashboard-shell .account-primary-button,
@@ -481,12 +525,11 @@ a {
 }
 
 .dashboard-shell .account-table-row:hover {
-  background: #eff6ff !important;
-  filter: drop-shadow(0 8px 14px rgba(15,23,42,0.08)) !important;
+  background: var(--md-surface-2) !important;
 }
 
 .dashboard-shell .account-table-row:hover > td {
-  background: #eff6ff !important;
+  background: var(--md-surface-2) !important;
 }
 
 .dashboard-shell .student-hero-button,
@@ -1441,13 +1484,13 @@ select.auth-reg-input {
 
 @media (min-width: 1024px) {
   .dashboard-main-wrapper {
-    padding-left: 284px !important;
+    padding-left: 260px !important;
   }
   .dashboard-main-wrapper.sidebar-expanded {
-    padding-left: 284px !important;
+    padding-left: 260px !important;
   }
   .dashboard-main-wrapper.sidebar-collapsed {
-    padding-left: 96px !important;
+    padding-left: 72px !important;
   }
 }
 

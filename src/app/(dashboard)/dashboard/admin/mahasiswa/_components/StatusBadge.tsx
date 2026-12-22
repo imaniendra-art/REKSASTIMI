@@ -1,32 +1,36 @@
-/* ── MD3 StatusBadge — warna sesuai status RPL ── */
+/* ── StatusBadge — Tema STIMI YAPMI (Light/Dark Safe, Tanpa Emoji) ── */
 
-type BadgeConfig = { bg: string; text: string; emoji: string };
+type BadgeConfig = { bg: string; text: string; dot: string };
 
 const toneByValue: Record<string, BadgeConfig> = {
-  PENDAFTARAN:         { bg: "#f1f5f9", text: "#475569",  emoji: "📋" },
-  LENGKAPI_CV:         { bg: "#fef3c7", text: "#78350f",  emoji: "✏️" },
-  PEMBAYARAN:          { bg: "#dbeafe", text: "#1e3a8a",  emoji: "💳" },
-  ASESMEN_F02:         { bg: "#e0f2fe", text: "#0c4a6e",  emoji: "📝" },
-  ASESMEN_KOMPETENSI:  { bg: "#ede9fe", text: "#3730a3",  emoji: "🎯" },
-  EVALUASI_F03:        { bg: "#f3e8ff", text: "#6b21a8",  emoji: "📊" },
-  EVALUASI_ASESOR:     { bg: "#e0f2fe", text: "#0369a1",  emoji: "⚖️" },
-  KONFIRMASI_HASIL:    { bg: "#fef9c3", text: "#713f12",  emoji: "🔔" },
-  SIAP_PLENO:          { bg: "#d1fae5", text: "#064e3b",  emoji: "✅" },
-  LULUS:               { bg: "#059669", text: "#ffffff",  emoji: "🎓" },
-  DITERIMA:            { bg: "#d1fae5", text: "#064e3b",  emoji: "✅" },
-  DITOLAK:             { bg: "#fee2e2", text: "#7f1d1d",  emoji: "❌" },
-  PROSES:              { bg: "#fef3c7", text: "#78350f",  emoji: "⏳" },
-  BELUM_BAYAR:         { bg: "#f1f5f9", text: "#475569",  emoji: "⏸️" },
-  BELUM:               { bg: "#f1f5f9", text: "#475569",  emoji: "—"  },
-  DRAFT:               { bg: "#fef3c7", text: "#78350f",  emoji: "📄" },
-  SUBMITTED:           { bg: "#dbeafe", text: "#1e3a8a",  emoji: "📨" },
-  DINILAI:             { bg: "#d1fae5", text: "#064e3b",  emoji: "✔️" },
-  SELESAI:             { bg: "#d1fae5", text: "#064e3b",  emoji: "🏁" },
-  KONFIRMASI:          { bg: "#fef9c3", text: "#713f12",  emoji: "🔔" },
-  SIAP_PLENO_RESULT:   { bg: "#d1fae5", text: "#064e3b",  emoji: "📋" },
+  PENDAFTARAN:        { bg: "var(--md-surface-2)",           text: "var(--md-on-surface-variant)", dot: "var(--md-outline)" },
+  LENGKAPI_CV:        { bg: "var(--md-warning-container)",   text: "var(--md-warning)",            dot: "var(--md-warning)" },
+  PEMBAYARAN:         { bg: "var(--md-primary-container)",   text: "var(--md-on-primary-container)", dot: "var(--md-primary)" },
+  ASESMEN_F02:        { bg: "var(--md-info-container)",      text: "var(--md-info)",               dot: "var(--md-info)" },
+  ASESMEN_KOMPETENSI: { bg: "var(--md-primary-container)",   text: "var(--md-on-primary-container)", dot: "var(--md-primary)" },
+  EVALUASI_F03:       { bg: "var(--md-info-container)",      text: "var(--md-info)",               dot: "var(--md-info)" },
+  EVALUASI_ASESOR:    { bg: "var(--md-info-container)",      text: "var(--md-info)",               dot: "var(--md-info)" },
+  KONFIRMASI_HASIL:   { bg: "var(--md-warning-container)",   text: "var(--md-warning)",            dot: "var(--md-warning)" },
+  SIAP_PLENO:         { bg: "var(--md-success-container)",   text: "var(--md-success)",            dot: "var(--md-success)" },
+  LULUS:              { bg: "var(--md-success-container)",   text: "var(--md-success)",            dot: "var(--md-success)" },
+  DITERIMA:           { bg: "var(--md-success-container)",   text: "var(--md-success)",            dot: "var(--md-success)" },
+  DITOLAK:            { bg: "var(--md-error-container)",     text: "var(--md-error)",              dot: "var(--md-error)" },
+  PROSES:             { bg: "var(--md-warning-container)",   text: "var(--md-warning)",            dot: "var(--md-warning)" },
+  BELUM_BAYAR:        { bg: "var(--md-surface-2)",           text: "var(--md-on-surface-variant)", dot: "var(--md-outline)" },
+  BELUM:              { bg: "var(--md-surface-2)",           text: "var(--md-on-surface-variant)", dot: "var(--md-outline)" },
+  DRAFT:              { bg: "var(--md-warning-container)",   text: "var(--md-warning)",            dot: "var(--md-warning)" },
+  SUBMITTED:          { bg: "var(--md-primary-container)",   text: "var(--md-on-primary-container)", dot: "var(--md-primary)" },
+  DINILAI:            { bg: "var(--md-success-container)",   text: "var(--md-success)",            dot: "var(--md-success)" },
+  SELESAI:            { bg: "var(--md-success-container)",   text: "var(--md-success)",            dot: "var(--md-success)" },
+  KONFIRMASI:         { bg: "var(--md-warning-container)",   text: "var(--md-warning)",            dot: "var(--md-warning)" },
+  SIAP_PLENO_RESULT:  { bg: "var(--md-success-container)",   text: "var(--md-success)",            dot: "var(--md-success)" },
 };
 
-const defaultConfig: BadgeConfig = { bg: "#f1f5f9", text: "#475569", emoji: "•" };
+const defaultConfig: BadgeConfig = {
+  bg: "var(--md-surface-2)",
+  text: "var(--md-on-surface-variant)",
+  dot: "var(--md-outline)",
+};
 
 function formatLabel(value: string) {
   return value.replace(/_/g, " ").replace("ASESOR", "PENILAI");
@@ -40,20 +44,29 @@ export function StatusBadge({ value }: { value: string }) {
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: 5,
-        padding: "4px 12px",
-        borderRadius: 999,
+        gap: 6,
+        padding: "3px 9px",
+        borderRadius: 6,
         background: config.bg,
         color: config.text,
-        fontSize: 10,
+        fontSize: 10.5,
         fontWeight: 700,
         textTransform: "uppercase",
-        letterSpacing: "0.07em",
+        letterSpacing: "0.04em",
         whiteSpace: "nowrap",
         fontFamily: "inherit",
       }}
     >
-      <span style={{ fontSize: 12 }}>{config.emoji}</span>
+      <span
+        aria-hidden="true"
+        style={{
+          width: 6,
+          height: 6,
+          borderRadius: "50%",
+          background: config.dot,
+          flexShrink: 0,
+        }}
+      />
       {formatLabel(value)}
     </span>
   );

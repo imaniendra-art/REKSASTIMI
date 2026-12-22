@@ -1,4 +1,4 @@
-import { PageHero } from "@/components/dashboard/UIComponents";
+import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { connectMongoDB } from "@/lib/mongodb";
 import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { User } from "@/models/User";
@@ -8,51 +8,6 @@ import { createStudentUser, deleteStudentUser, resetStudentPassword } from "./ac
 type PageProps = {
   searchParams?: Promise<{ q?: string | string[]; status?: string | string[]; message?: string | string[]; create?: string | string[] }>;
 };
-
-const formInputStyle = {
-  width: "100%",
-  border: "1px solid var(--md-outline-variant)",
-  borderRadius: 14,
-  padding: "12px 14px",
-  fontSize: 14,
-  outline: "none",
-  background: "#fff",
-} as const;
-
-const primaryButtonStyle = {
-  border: 0,
-  borderRadius: 14,
-  padding: "12px 18px",
-  background: "var(--md-primary)",
-  color: "#fff",
-  fontWeight: 800,
-  whiteSpace: "nowrap",
-  cursor: "pointer",
-} as const;
-
-const warningButtonStyle = {
-  border: 0,
-  borderRadius: 12,
-  padding: "9px 12px",
-  background: "#f59e0b",
-  color: "#fff",
-  fontSize: 12,
-  fontWeight: 900,
-  whiteSpace: "nowrap",
-  cursor: "pointer",
-} as const;
-
-const dangerButtonStyle = {
-  border: 0,
-  borderRadius: 12,
-  padding: "9px 12px",
-  background: "#dc2626",
-  color: "#fff",
-  fontSize: 12,
-  fontWeight: 900,
-  whiteSpace: "nowrap",
-  cursor: "pointer",
-} as const;
 
 function getParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] ?? "" : value ?? "";
@@ -69,12 +24,12 @@ function statusBadge(status: string) {
     <span
       style={{
         display: "inline-flex",
-        borderRadius: 999,
-        padding: "5px 10px",
-        background: isActive ? "#d1fae5" : "#fee2e2",
-        color: isActive ? "#065f46" : "#991b1b",
+        borderRadius: 6,
+        padding: "3px 8px",
+        background: isActive ? "var(--md-success-container)" : "var(--md-error-container)",
+        color: isActive ? "var(--md-success)" : "var(--md-error)",
         fontSize: 11,
-        fontWeight: 800,
+        fontWeight: 700,
         textTransform: "uppercase",
       }}
     >
@@ -114,133 +69,134 @@ export default async function StudentAccountsPage({ searchParams }: PageProps) {
   return (
     <div style={{ width: "100%", margin: "0 auto" }}>
       <PageHero
-        badgeText="Pusat Akun"
         title="Daftar Akun Mahasiswa"
         subtitle="Daftar akun mahasiswa RPL STIMI YAPMI Makassar beserta ringkasan profil pendaftaran yang terhubung di REKSA."
-        tone="secondary"
+        tone="primary"
         rightContent={
-          <Link className="hero-action-button" href="/dashboard/admin/users/mahasiswa?create=1#form-mahasiswa">
+          <Link className="reksa-btn reksa-btn-primary" href="/dashboard/admin/users/mahasiswa?create=1#form-mahasiswa">
             Tambah Akun
           </Link>
         }
       />
 
-      {message && (
-        <div
-          className="md-card"
-          style={{
-            padding: "14px 16px",
-            marginBottom: 18,
-            borderColor: status === "success" ? "#86efac" : "#fecaca",
-            background: status === "success" ? "#f0fdf4" : "#fef2f2",
-            color: status === "success" ? "#166534" : "#991b1b",
-            fontWeight: 800,
-          }}
-        >
-          {message}
-        </div>
-      )}
+      {message && <AlertNotice tone={status === "success" ? "success" : "error"} message={message} />}
 
       {showCreate && (
-      <div id="form-mahasiswa" style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, background: "rgba(15,23,42,0.48)", backdropFilter: "blur(4px)" }}>
-        <div style={{ width: "100%", maxWidth: 600, padding: 0, overflow: "hidden", background: "#fff", borderRadius: 20, boxShadow: "0 20px 25px -5px rgba(0,0,0,0.1)" }}>
+        <div
+          id="form-mahasiswa"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 16,
+            background: "rgba(4, 15, 34, 0.56)",
+            backdropFilter: "blur(4px)",
+          }}
+        >
           <div
             style={{
-              padding: "20px 24px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              borderBottom: "1px solid #f1f5f9",
+              width: "100%",
+              maxWidth: 560,
+              overflow: "hidden",
+              background: "var(--md-surface-1)",
+              border: "1px solid var(--md-outline-variant)",
+              borderRadius: 16,
+              boxShadow: "var(--md-shadow-3)",
             }}
           >
-            <div>
-              <h2 style={{ fontSize: 16, fontWeight: 900, color: "#0284c7" }}>
-                Tambah Akun Mahasiswa
-              </h2>
-              <p style={{ marginTop: 4, fontSize: 11, fontWeight: 700, color: "#64748b" }}>
-                Buat akun mahasiswa dan profil awal pendaftaran.
-              </p>
+            <div
+              style={{
+                padding: "18px 22px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                borderBottom: "1px solid var(--md-outline-variant)",
+              }}
+            >
+              <div>
+                <h2 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
+                  Tambah Akun Mahasiswa
+                </h2>
+                <p style={{ marginTop: 2, fontSize: 12.5, color: "var(--md-on-surface-variant)", marginBottom: 0 }}>
+                  Buat akun mahasiswa dan profil awal pendaftaran.
+                </p>
+              </div>
+              <Link href="/dashboard/admin/users/mahasiswa" className="reksa-btn reksa-btn-secondary" style={{ minHeight: 34, fontSize: 12 }}>
+                Tutup
+              </Link>
             </div>
-            <Link href="/dashboard/admin/users/mahasiswa" style={{ minWidth: 72, height: 34, borderRadius: 999, border: "1px solid #bae6fd", background: "#f0f9ff", color: "#0284c7", fontSize: 12, fontWeight: 900, display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none", textTransform: "uppercase", letterSpacing: "0.04em" }}>
-              Tutup
-            </Link>
+            <form action={createStudentUser} style={{ padding: 22 }}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <input name="name" placeholder="Nama lengkap mahasiswa" required className="reksa-input" />
+                <input name="username" placeholder="Username / email login" required className="reksa-input" />
+                <input name="email" type="email" placeholder="Email aktif" className="reksa-input" />
+                <input name="phone" placeholder="No. WhatsApp" className="reksa-input" />
+                <input name="password" type="password" placeholder="Password awal" required minLength={6} className="reksa-input" />
+              </div>
+              <div style={{ marginTop: 18, display: "flex", justifyContent: "flex-end" }}>
+                <button type="submit" className="reksa-btn reksa-btn-primary">
+                  Simpan Mahasiswa
+                </button>
+              </div>
+            </form>
           </div>
-        <form action={createStudentUser} style={{ padding: 24 }}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <input name="name" placeholder="Nama lengkap mahasiswa" required style={{ width: "100%", border: "1px solid #e2e8f0", borderRadius: 14, padding: "10px 14px", fontSize: 12, fontWeight: 700, outline: "none", background: "#f8fafc", color: "#1e293b" }} />
-            <input name="username" placeholder="Username / email login" required style={{ width: "100%", border: "1px solid #e2e8f0", borderRadius: 14, padding: "10px 14px", fontSize: 12, fontWeight: 700, outline: "none", background: "#f8fafc", color: "#1e293b" }} />
-            <input name="email" type="email" placeholder="Email aktif" style={{ width: "100%", border: "1px solid #e2e8f0", borderRadius: 14, padding: "10px 14px", fontSize: 12, fontWeight: 700, outline: "none", background: "#f8fafc", color: "#1e293b" }} />
-            <input name="phone" placeholder="No. WhatsApp" style={{ width: "100%", border: "1px solid #e2e8f0", borderRadius: 14, padding: "10px 14px", fontSize: 12, fontWeight: 700, outline: "none", background: "#f8fafc", color: "#1e293b" }} />
-            <input name="password" type="password" placeholder="Password awal" required minLength={6} style={{ width: "100%", border: "1px solid #e2e8f0", borderRadius: 14, padding: "10px 14px", fontSize: 12, fontWeight: 700, outline: "none", background: "#f8fafc", color: "#1e293b" }} />
-          </div>
-          <div style={{ marginTop: 16, padding: "16px 0 0", display: "flex", justifyContent: "flex-end" }}>
-            <button type="submit" style={{ padding: "10px 24px", borderRadius: 999, border: "none", background: "#0ea5e9", fontWeight: 800, color: "#fff", fontSize: 12, cursor: "pointer" }}>
-              Simpan Mahasiswa
-            </button>
-          </div>
-        </form>
         </div>
-      </div>
       )}
 
-      <div className="md-card" style={{ padding: 20, marginBottom: 20 }}>
+      <div className="md-card" style={{ padding: 16, marginBottom: 18, borderRadius: 14 }}>
         <form className="flex flex-col md:flex-row gap-3" method="get">
-          <input
-            name="q"
-            defaultValue={q}
-            placeholder="Cari nama, username, atau email mahasiswa"
-            style={formInputStyle}
-          />
-          <button
-            className="account-primary-button"
-            type="submit"
-            style={primaryButtonStyle}
-          >
+          <input name="q" defaultValue={q} placeholder="Cari nama, username, atau email mahasiswa" className="reksa-input" />
+          <button type="submit" className="reksa-btn reksa-btn-primary">
             Cari Akun
           </button>
         </form>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 w-full" style={{ marginBottom: 20 }}>
-        <div className="md-card account-stat-card" style={{ padding: 18 }}>
-          <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", color: "var(--md-on-surface-variant)" }}>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 w-full" style={{ marginBottom: 20 }}>
+        <div className="md-card" style={{ padding: "16px 18px", borderRadius: 14 }}>
+          <p style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)", margin: 0 }}>
             Total Mahasiswa
           </p>
-          <strong style={{ display: "block", marginTop: 8, fontSize: 30, color: "var(--md-on-surface)" }}>
+          <strong style={{ display: "block", marginTop: 6, fontSize: 28, color: "var(--md-on-surface)", fontVariantNumeric: "tabular-nums" }}>
             {users.length}
           </strong>
         </div>
-        <div className="md-card account-stat-card" style={{ padding: 18 }}>
-          <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", color: "var(--md-on-surface-variant)" }}>
+        <div className="md-card" style={{ padding: "16px 18px", borderRadius: 14 }}>
+          <p style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)", margin: 0 }}>
             Akun Aktif
           </p>
-          <strong style={{ display: "block", marginTop: 8, fontSize: 30, color: "var(--md-on-surface)" }}>
+          <strong style={{ display: "block", marginTop: 6, fontSize: 28, color: "var(--md-success)", fontVariantNumeric: "tabular-nums" }}>
             {activeTotal}
           </strong>
         </div>
-        <div className="md-card account-stat-card" style={{ padding: 18 }}>
-          <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", color: "var(--md-on-surface-variant)" }}>
+        <div className="md-card" style={{ padding: "16px 18px", borderRadius: 14 }}>
+          <p style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)", margin: 0 }}>
             Akun Nonaktif
           </p>
-          <strong style={{ display: "block", marginTop: 8, fontSize: 30, color: "var(--md-on-surface)" }}>
+          <strong style={{ display: "block", marginTop: 6, fontSize: 28, color: "var(--md-error)", fontVariantNumeric: "tabular-nums" }}>
             {inactiveTotal}
           </strong>
         </div>
       </div>
 
-      <div className="md-card" style={{ overflow: "hidden" }}>
+      <div className="md-card" style={{ overflow: "hidden", borderRadius: 14 }}>
         <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 1160 }}>
-            <thead style={{ background: "#f8fafc" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 1120 }}>
+            <thead style={{ background: "var(--md-surface-2)" }}>
               <tr>
-                {["Nama Mahasiswa", "Username", "Email/Kontak", "No. Pendaftar", "Periode", "Status RPL", "Status Akun", "Aksi"].map((heading) => (
+                {["Nama Mahasiswa", "Username", "Email / Kontak", "No. Pendaftar", "Periode", "Status RPL", "Status Akun", "Aksi"].map((heading) => (
                   <th
                     key={heading}
                     style={{
-                      padding: "14px 16px",
+                      padding: "12px 16px",
                       textAlign: "left",
-                      fontSize: 11,
+                      fontSize: 11.5,
+                      fontWeight: 700,
                       textTransform: "uppercase",
+                      letterSpacing: "0.04em",
                       color: "var(--md-on-surface-variant)",
                       borderBottom: "1px solid var(--md-outline-variant)",
                     }}
@@ -261,30 +217,32 @@ export default async function StudentAccountsPage({ searchParams }: PageProps) {
                 const statusRpl = profile?.statusRpl || "-";
 
                 return (
-                  <tr className="account-table-row" key={String(user._id)}>
-                    <td style={{ padding: "15px 16px", borderBottom: "1px solid #eef2f7", fontWeight: 800 }}>
+                  <tr
+                    className="account-table-row"
+                    key={String(user._id)}
+                    style={{ borderBottom: "1px solid var(--md-outline-variant)" }}
+                  >
+                    <td style={{ padding: "14px 16px", fontWeight: 700, color: "var(--md-on-surface)" }}>
                       {displayName}
                     </td>
-                    <td style={{ padding: "15px 16px", borderBottom: "1px solid #eef2f7", color: "#475569" }}>
+                    <td style={{ padding: "14px 16px", color: "var(--md-on-surface-variant)", fontSize: 13 }}>
                       {user.username}
                     </td>
-                    <td style={{ padding: "15px 16px", borderBottom: "1px solid #eef2f7", color: "#475569" }}>
+                    <td style={{ padding: "14px 16px", color: "var(--md-on-surface-variant)", fontSize: 13 }}>
                       <div>{email}</div>
                       {contact && <small style={{ color: "var(--md-on-surface-variant)" }}>{contact}</small>}
                     </td>
-                    <td style={{ padding: "15px 16px", borderBottom: "1px solid #eef2f7", color: "#475569" }}>
+                    <td style={{ padding: "14px 16px", color: "var(--md-on-surface-variant)", fontSize: 13 }}>
                       {registrationNumber}
                     </td>
-                    <td style={{ padding: "15px 16px", borderBottom: "1px solid #eef2f7", color: "#475569" }}>
+                    <td style={{ padding: "14px 16px", color: "var(--md-on-surface-variant)", fontSize: 13 }}>
                       {period}
                     </td>
-                    <td style={{ padding: "15px 16px", borderBottom: "1px solid #eef2f7", color: "#475569" }}>
+                    <td style={{ padding: "14px 16px", color: "var(--md-on-surface-variant)", fontSize: 12.5 }}>
                       {statusRpl}
                     </td>
-                    <td style={{ padding: "15px 16px", borderBottom: "1px solid #eef2f7" }}>
-                      {statusBadge(user.status)}
-                    </td>
-                    <td style={{ padding: "15px 16px", borderBottom: "1px solid #eef2f7", minWidth: 300 }}>
+                    <td style={{ padding: "14px 16px" }}>{statusBadge(user.status)}</td>
+                    <td style={{ padding: "14px 16px", minWidth: 280 }}>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 8, marginBottom: 8 }}>
                         <form action={resetStudentPassword} style={{ display: "contents" }}>
                           <input type="hidden" name="id" value={String(user._id)} />
@@ -294,9 +252,21 @@ export default async function StudentAccountsPage({ searchParams }: PageProps) {
                             placeholder="Password baru"
                             minLength={6}
                             required
-                            style={{ ...formInputStyle, minHeight: 38, padding: "9px 10px" }}
+                            className="reksa-input"
+                            style={{ minHeight: 34, padding: "6px 10px", fontSize: 12.5 }}
                           />
-                          <button className="account-warning-button" type="submit" style={warningButtonStyle}>
+                          <button
+                            type="submit"
+                            className="reksa-btn"
+                            style={{
+                              minHeight: 34,
+                              padding: "0 12px",
+                              fontSize: 12,
+                              background: "var(--md-warning-container)",
+                              color: "var(--md-warning)",
+                              borderColor: "color-mix(in srgb, var(--md-warning) 28%, transparent)",
+                            }}
+                          >
                             Reset
                           </button>
                         </form>
@@ -308,9 +278,10 @@ export default async function StudentAccountsPage({ searchParams }: PageProps) {
                             name="confirmation"
                             placeholder="Ketik HAPUS"
                             required
-                            style={{ ...formInputStyle, minHeight: 38, padding: "9px 10px" }}
+                            className="reksa-input"
+                            style={{ minHeight: 34, padding: "6px 10px", fontSize: 12.5 }}
                           />
-                          <button className="account-danger-button" type="submit" style={dangerButtonStyle}>
+                          <button type="submit" className="reksa-btn reksa-btn-danger" style={{ minHeight: 34, padding: "0 12px", fontSize: 12 }}>
                             Hapus
                           </button>
                         </form>
@@ -321,7 +292,7 @@ export default async function StudentAccountsPage({ searchParams }: PageProps) {
               })}
               {users.length === 0 && (
                 <tr>
-                  <td colSpan={8} style={{ padding: 24, textAlign: "center", color: "var(--md-on-surface-variant)" }}>
+                  <td colSpan={8} style={{ padding: 28, textAlign: "center", color: "var(--md-on-surface-variant)" }}>
                     Tidak ada akun mahasiswa yang sesuai dengan pencarian.
                   </td>
                 </tr>

@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PageHero } from "@/components/dashboard/UIComponents";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 import { CustomSelect, CustomInput } from "@/components/dashboard/CustomSelect";
 
 type PlottingData = {
@@ -33,20 +32,18 @@ type PenilaiData = {
 };
 
 export default function PlottingF03Page() {
-  const router = useRouter();
+  const { toast, confirm } = useFeedback();
   const [dataList, setDataList] = useState<PlottingData[]>([]);
   const [klasterList, setKlasterList] = useState<KlasterData[]>([]);
   const [isSkFinal, setIsSkFinal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
-  
-  // Filters
+
   const [filterKlasterId, setFilterKlasterId] = useState("");
   const [filterStatusPlotting, setFilterStatusPlotting] = useState("Semua");
   const [search, setSearch] = useState("");
 
-  // Modal State
   const [showModal, setShowModal] = useState<PlottingData | null>(null);
   const [availablePenilai, setAvailablePenilai] = useState<PenilaiData[]>([]);
   const [loadingPenilai, setLoadingPenilai] = useState(false);
@@ -95,6 +92,7 @@ export default function PlottingF03Page() {
 
   const showSuccess = (msg: string) => {
     setMessage(msg);
+    toast.success(msg);
     setTimeout(() => setMessage(""), 5000);
     fetchData();
   };
@@ -110,7 +108,7 @@ export default function PlottingF03Page() {
       setAvailablePenilai(json.data || []);
     } catch (err) {
       console.error(err);
-      alert("Gagal memuat daftar penilai sesuai klaster.");
+      toast.error("Gagal memuat daftar penilai sesuai klaster.");
     } finally {
       setLoadingPenilai(false);
     }
@@ -125,7 +123,7 @@ export default function PlottingF03Page() {
     const catatanAdmin = formData.get("catatanAdmin");
 
     if (!penilaiId) {
-      alert("Pilih penilai terlebih dahulu.");
+      toast.warning("Pilih penilai terlebih dahulu.");
       return;
     }
 
@@ -145,109 +143,151 @@ export default function PlottingF03Page() {
       if (!res.ok) throw new Error(json.message || "Gagal menyimpan plotting");
 
       setShowModal(null);
-      showSuccess("Plotting berhasil disimpan");
+      showSuccess("Plotting berhasil disimpan.");
     } catch (err: any) {
-      alert(err.message);
+      toast.error(err.message);
     }
   };
 
   const handleAutoPlotting = async () => {
-    if (!confirm("Jalankan Auto Plotting? Sistem akan membagi rata sisa mahasiswa yang belum diplotting ke penilai yang eligible.")) return;
-    
+    const ok = await confirm({
+      title: "Jalankan Auto Plotting?",
+      message: "Sistem akan membagi rata sisa mahasiswa yang belum diplotting ke penilai yang eligible.",
+      confirmLabel: "Jalankan Auto Plotting",
+    });
+    if (!ok) return;
+
     try {
       setLoadingAuto(true);
       const res = await fetch("/api/admin/plotting-f03/auto-plot", { method: "POST" });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message || "Gagal auto plotting");
-      
+
       setAutoResult(json.data);
       fetchData();
     } catch (err: any) {
-      alert(err.message);
+      toast.error(err.message);
     } finally {
       setLoadingAuto(false);
     }
   };
 
-  const inputStyle = { padding: "10px 14px", borderRadius: 12, border: "1px solid #e2e8f0", fontSize: 13, outline: "none" };
-  const btnStyle = { padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: "pointer", border: "none" };
-  const modalOverlayStyle: React.CSSProperties = { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, zIndex: 9999, background: "rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 };
-  const modalContentStyle: React.CSSProperties = { width: "100%", maxWidth: 500, background: "#fff", borderRadius: 16, padding: 24, maxHeight: "90vh", overflowY: "auto" };
+  const modalOverlayStyle: React.CSSProperties = {
+    position: "fixed",
+    inset: 0,
+    zIndex: 9999,
+    background: "rgba(4, 15, 34, 0.56)",
+    backdropFilter: "blur(4px)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 16,
+  };
+
+  const modalContentStyle: React.CSSProperties = {
+    width: "100%",
+    maxWidth: 500,
+    background: "var(--md-surface-1)",
+    border: "1px solid var(--md-outline-variant)",
+    borderRadius: 16,
+    padding: 24,
+    maxHeight: "90vh",
+    overflowY: "auto",
+    color: "var(--md-on-surface)",
+    boxShadow: "var(--md-shadow-3)",
+  };
 
   return (
     <div style={{ width: "100%" }}>
       <PageHero
-        badgeText="Plotting F03"
         title="Plotting F03 Mahasiswa"
         subtitle="Tugaskan mahasiswa yang telah mengisi F03 kepada penilai sesuai klaster kompetensi."
         tone="warning"
       />
 
-      {message && (
-        <div style={{ padding: 16, background: "#d1fae5", color: "#065f46", borderRadius: 12, marginBottom: 20, fontWeight: 700 }}>
-          {message}
-        </div>
-      )}
-
-      {error && (
-        <div style={{ padding: 16, background: "#fee2e2", color: "#991b1b", borderRadius: 12, marginBottom: 20, fontWeight: 700 }}>
-          {error}
-        </div>
-      )}
+      {message && <AlertNotice tone="success" message={message} />}
+      {error && <AlertNotice tone="error" message={error} />}
 
       {!isSkFinal && !loading && (
-        <div style={{ padding: 16, background: "#fee2e2", color: "#991b1b", borderRadius: 12, marginBottom: 20, fontWeight: 700, display: "flex", alignItems: "center", gap: 12 }}>
-          <span>⚠️</span>
-          <span>SK Penilai RPL periode aktif belum final. Plotting manual dan auto plotting belum dapat dilakukan. Lengkapi dan Finalisasi SK Penilai RPL di menu SK Generator terlebih dahulu.</span>
-        </div>
+        <AlertNotice
+          tone="error"
+          title="SK Penilai RPL Belum Final"
+          message="Plotting manual dan auto plotting belum dapat dilakukan. Lengkapi dan finalisasi SK Penilai RPL di menu SK Generator terlebih dahulu."
+        />
       )}
 
-      {/* AUTO PLOTTING BUTTON */}
-      <div style={{ marginBottom: 20, display: "flex", gap: 16, alignItems: "center" }}>
-        <button 
-          onClick={handleAutoPlotting} 
+      {/* Auto Plotting Bar */}
+      <div style={{ marginBottom: 18, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+        <button
+          type="button"
+          onClick={handleAutoPlotting}
           disabled={!isSkFinal || loadingAuto}
-          style={{ ...btnStyle, background: (!isSkFinal || loadingAuto) ? "#cbd5e1" : "#1d4ed8", color: "#fff", padding: "12px 24px" }}
+          className="reksa-btn reksa-btn-primary"
         >
-          {loadingAuto ? "Memproses Auto Plotting..." : "⚡ Jalankan Auto Plotting"}
+          {loadingAuto ? "Memproses Auto Plotting..." : "Jalankan Auto Plotting"}
         </button>
-        <div style={{ display: "flex", gap: 12 }}>
-           <span style={{ fontSize: 13, fontWeight: 700, padding: "6px 12px", background: isSkFinal ? "#dcfce7" : "#fee2e2", color: isSkFinal ? "#166534" : "#991b1b", borderRadius: 16 }}>
-             Status SK Penilai: {isSkFinal ? "FINAL" : "Belum Final"}
-           </span>
-           <span style={{ fontSize: 13, fontWeight: 700, padding: "6px 12px", background: "#f1f5f9", color: "#475569", borderRadius: 16 }}>
-             Mahasiswa Menunggu: {dataList.filter(d => d.plottingStatus === "Belum Diplotting").length}
-           </span>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 700,
+              padding: "6px 10px",
+              background: isSkFinal ? "var(--md-success-container)" : "var(--md-error-container)",
+              color: isSkFinal ? "var(--md-success)" : "var(--md-error)",
+              borderRadius: 6,
+            }}
+          >
+            Status SK Penilai: {isSkFinal ? "FINAL" : "Belum Final"}
+          </span>
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 700,
+              padding: "6px 10px",
+              background: "var(--md-surface-2)",
+              color: "var(--md-on-surface-variant)",
+              borderRadius: 6,
+            }}
+          >
+            Menunggu Plotting: {dataList.filter((d) => d.plottingStatus === "Belum Diplotting").length}
+          </span>
         </div>
       </div>
 
-      {/* FILTERS */}
-      <div className="md-card animate-fade-up" style={{ padding: 12, marginBottom: 20, display: "grid", gap: 8, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", alignItems: "stretch" }}>
+      {/* Filters */}
+      <div
+        className="md-card"
+        style={{
+          padding: 12,
+          marginBottom: 20,
+          borderRadius: 14,
+          display: "grid",
+          gap: 10,
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+        }}
+      >
         <CustomSelect
-          icon="P"
           label="Klaster"
           value={filterKlasterId}
           onChange={setFilterKlasterId}
           options={[
             { value: "", label: "Semua Klaster" },
-            ...klasterList.map(k => ({ value: k.id, label: k.nama }))
+            ...klasterList.map((k) => ({ value: k.id, label: k.nama })),
           ]}
         />
-        
+
         <CustomSelect
-          icon="S"
           label="Status Plotting"
           value={filterStatusPlotting}
           onChange={setFilterStatusPlotting}
           options={[
             { value: "Semua", label: "Semua Status Plotting" },
             { value: "Belum Diplotting", label: "Belum Diplotting" },
-            { value: "Sudah Diplotting", label: "Sudah Diplotting" }
+            { value: "Sudah Diplotting", label: "Sudah Diplotting" },
           ]}
         />
 
         <CustomInput
-          icon="C"
           label="Pencarian"
           value={search}
           onChange={setSearch}
@@ -255,129 +295,201 @@ export default function PlottingF03Page() {
         />
       </div>
 
-      <div className="md-card" style={{ padding: 24, overflowX: "auto" }}>
+      <div className="md-card" style={{ borderRadius: 14, overflow: "hidden" }}>
         {loading ? (
-          <p>Memuat data...</p>
+          <div style={{ padding: 36, textAlign: "center", color: "var(--md-on-surface-variant)" }}>
+            Memuat data plotting...
+          </div>
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 1000 }}>
-            <thead>
-              <tr style={{ background: "#f8fafc", textAlign: "left", fontSize: 12, textTransform: "uppercase", color: "#64748b" }}>
-                <th style={{ padding: 16 }}>Mahasiswa</th>
-                <th style={{ padding: 16 }}>Klaster</th>
-                <th style={{ padding: 16 }}>Status Tes</th>
-                <th style={{ padding: 16 }}>Status F03</th>
-                <th style={{ padding: 16 }}>Status Plotting</th>
-                <th style={{ padding: 16 }}>Penilai Saat Ini</th>
-                <th style={{ padding: 16, textAlign: "right" }}>Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {dataList.map(item => (
-                <tr key={`${item.mahasiswaId}-${item.klasterId}`} style={{ borderBottom: "1px solid #e2e8f0" }}>
-                  <td style={{ padding: 16 }}>
-                    <div style={{ fontWeight: 800, fontSize: 14 }}>{item.mahasiswaNama}</div>
-                    <div style={{ fontSize: 12, color: "#64748b" }}>{item.username}</div>
-                  </td>
-                  <td style={{ padding: 16, fontWeight: 700, color: "#334155" }}>
-                    {item.klasterName}
-                  </td>
-                  <td style={{ padding: 16 }}>
-                    <span style={{ padding: "4px 8px", background: "#dcfce7", color: "#166534", borderRadius: 6, fontSize: 11, fontWeight: 700 }}>
-                      {item.assessmentStatus}
-                    </span>
-                  </td>
-                  <td style={{ padding: 16 }}>
-                    <span style={{ 
-                      padding: "4px 8px", 
-                      background: item.f03Status === "Lengkap" ? "#dcfce7" : item.f03Status === "Sebagian" ? "#fef08a" : "#f1f5f9", 
-                      color: item.f03Status === "Lengkap" ? "#166534" : item.f03Status === "Sebagian" ? "#854d0e" : "#475569", 
-                      borderRadius: 6, fontSize: 11, fontWeight: 700 
-                    }}>
-                      {item.f03Status}
-                    </span>
-                  </td>
-                  <td style={{ padding: 16 }}>
-                    <span style={{ 
-                      padding: "4px 8px", 
-                      background: item.plottingStatus === "Sudah Diplotting" ? "#dbeafe" : "#fee2e2", 
-                      color: item.plottingStatus === "Sudah Diplotting" ? "#1e40af" : "#991b1b",
-                      borderRadius: 6, fontSize: 11, fontWeight: 700 
-                    }}>
-                      {item.plottingStatus}
-                    </span>
-                  </td>
-                  <td style={{ padding: 16, fontWeight: 700, color: item.penilaiId ? "#0f172a" : "#94a3b8" }}>
-                    {item.penilaiNama}
-                  </td>
-                  <td style={{ padding: 16, textAlign: "right" }}>
-                    <button 
-                      onClick={() => openPlottingModal(item)}
-                      disabled={!isSkFinal}
-                      style={{ 
-                        ...btnStyle, 
-                        background: !isSkFinal ? "#f1f5f9" : item.plottingStatus === "Sudah Diplotting" ? "#f8fafc" : "var(--md-primary)", 
-                        color: !isSkFinal ? "#94a3b8" : item.plottingStatus === "Sudah Diplotting" ? "#475569" : "#fff",
-                        border: item.plottingStatus === "Sudah Diplotting" ? "1px solid #e2e8f0" : "none",
-                        cursor: !isSkFinal ? "not-allowed" : "pointer"
+          <div style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 960 }}>
+              <thead>
+                <tr style={{ background: "var(--md-surface-2)", borderBottom: "1px solid var(--md-outline-variant)", textAlign: "left" }}>
+                  {["Mahasiswa", "Klaster", "Status Tes", "Status F03", "Status Plotting", "Penilai Saat Ini", "Aksi"].map((h, i) => (
+                    <th
+                      key={h}
+                      style={{
+                        padding: "12px 16px",
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.04em",
+                        color: "var(--md-on-surface-variant)",
+                        textAlign: i === 6 ? "right" : "left",
                       }}
                     >
-                      {item.plottingStatus === "Sudah Diplotting" ? "Ubah Penilai" : "Plotting Penilai"}
-                    </button>
-                  </td>
+                      {h}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-              {dataList.length === 0 && (
-                <tr>
-                  <td colSpan={7} style={{ padding: 24, textAlign: "center", color: "#64748b" }}>
-                    Tidak ada data mahasiswa yang siap diplotting sesuai filter.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {dataList.map((item) => (
+                  <tr
+                    key={`${item.mahasiswaId}-${item.klasterId}`}
+                    className="account-table-row"
+                    style={{ borderBottom: "1px solid var(--md-outline-variant)" }}
+                  >
+                    <td style={{ padding: "14px 16px" }}>
+                      <div style={{ fontWeight: 700, fontSize: 13.5, color: "var(--md-on-surface)" }}>{item.mahasiswaNama}</div>
+                      <div style={{ fontSize: 12, color: "var(--md-on-surface-variant)" }}>{item.username}</div>
+                    </td>
+                    <td style={{ padding: "14px 16px", fontWeight: 600, fontSize: 13, color: "var(--md-on-surface)" }}>
+                      {item.klasterName}
+                    </td>
+                    <td style={{ padding: "14px 16px" }}>
+                      <span
+                        style={{
+                          padding: "3px 8px",
+                          background: "var(--md-success-container)",
+                          color: "var(--md-success)",
+                          borderRadius: 6,
+                          fontSize: 11,
+                          fontWeight: 700,
+                        }}
+                      >
+                        {item.assessmentStatus}
+                      </span>
+                    </td>
+                    <td style={{ padding: "14px 16px" }}>
+                      <span
+                        style={{
+                          padding: "3px 8px",
+                          background:
+                            item.f03Status === "Lengkap"
+                              ? "var(--md-success-container)"
+                              : item.f03Status === "Sebagian"
+                              ? "var(--md-warning-container)"
+                              : "var(--md-surface-2)",
+                          color:
+                            item.f03Status === "Lengkap"
+                              ? "var(--md-success)"
+                              : item.f03Status === "Sebagian"
+                              ? "var(--md-warning)"
+                              : "var(--md-on-surface-variant)",
+                          borderRadius: 6,
+                          fontSize: 11,
+                          fontWeight: 700,
+                        }}
+                      >
+                        {item.f03Status}
+                      </span>
+                    </td>
+                    <td style={{ padding: "14px 16px" }}>
+                      <span
+                        style={{
+                          padding: "3px 8px",
+                          background:
+                            item.plottingStatus === "Sudah Diplotting"
+                              ? "var(--md-primary-container)"
+                              : "var(--md-error-container)",
+                          color:
+                            item.plottingStatus === "Sudah Diplotting"
+                              ? "var(--md-on-primary-container)"
+                              : "var(--md-error)",
+                          borderRadius: 6,
+                          fontSize: 11,
+                          fontWeight: 700,
+                        }}
+                      >
+                        {item.plottingStatus}
+                      </span>
+                    </td>
+                    <td
+                      style={{
+                        padding: "14px 16px",
+                        fontWeight: 600,
+                        fontSize: 13,
+                        color: item.penilaiId ? "var(--md-on-surface)" : "var(--md-on-surface-variant)",
+                      }}
+                    >
+                      {item.penilaiNama}
+                    </td>
+                    <td style={{ padding: "14px 16px", textAlign: "right" }}>
+                      <button
+                        type="button"
+                        onClick={() => openPlottingModal(item)}
+                        disabled={!isSkFinal}
+                        className={item.plottingStatus === "Sudah Diplotting" ? "reksa-btn reksa-btn-secondary" : "reksa-btn reksa-btn-primary"}
+                        style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }}
+                      >
+                        {item.plottingStatus === "Sudah Diplotting" ? "Ubah Penilai" : "Plotting Penilai"}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {dataList.length === 0 && (
+                  <tr>
+                    <td colSpan={7} style={{ padding: 28, textAlign: "center", color: "var(--md-on-surface-variant)" }}>
+                      Tidak ada data mahasiswa yang siap diplotting sesuai filter.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
-      {/* MODAL PLOTTING */}
+      {/* Modal Plotting */}
       {showModal && (
-        <div style={modalOverlayStyle}>
-          <div style={modalContentStyle}>
-            <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 8, color: "#0f172a" }}>Plotting Penilai</h3>
-            <div style={{ padding: 12, background: "#f8fafc", borderRadius: 8, marginBottom: 16, fontSize: 13, color: "#475569" }}>
-              <p><strong>Mahasiswa:</strong> {showModal.mahasiswaNama} ({showModal.username})</p>
-              <p><strong>Klaster:</strong> {showModal.klasterName}</p>
+        <div style={modalOverlayStyle} onClick={() => setShowModal(null)}>
+          <div style={modalContentStyle} onClick={(e) => e.stopPropagation()}>
+            <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 10 }}>Plotting Penilai</h3>
+            <div
+              style={{
+                padding: 12,
+                background: "var(--md-surface-2)",
+                border: "1px solid var(--md-outline-variant)",
+                borderRadius: 10,
+                marginBottom: 16,
+                fontSize: 13,
+                color: "var(--md-on-surface-variant)",
+              }}
+            >
+              <p style={{ margin: "0 0 4px 0" }}>
+                <strong style={{ color: "var(--md-on-surface)" }}>Mahasiswa:</strong> {showModal.mahasiswaNama} ({showModal.username})
+              </p>
+              <p style={{ margin: 0 }}>
+                <strong style={{ color: "var(--md-on-surface)" }}>Klaster:</strong> {showModal.klasterName}
+              </p>
             </div>
-            
-            <form onSubmit={handlePlottingSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+
+            <form onSubmit={handlePlottingSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div>
-                <label style={{ display: "block", fontSize: 13, fontWeight: 700, marginBottom: 6, color: "#334155" }}>Pilih Penilai</label>
+                <label style={{ display: "block", fontSize: 12.5, fontWeight: 600, marginBottom: 6, color: "var(--md-on-surface-variant)" }}>
+                  Pilih Penilai
+                </label>
                 {loadingPenilai ? (
-                  <p style={{ fontSize: 13, color: "#64748b" }}>Memuat penilai...</p>
+                  <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)" }}>Memuat penilai...</p>
                 ) : availablePenilai.length > 0 ? (
-                  <select name="penilaiId" required style={{ ...inputStyle, width: "100%" }} defaultValue={showModal.penilaiId || ""}>
-                    <option value="" disabled>-- Pilih Penilai Sesuai Klaster --</option>
-                    {availablePenilai.map(p => (
-                      <option key={p._id} value={p._id}>{p.name} ({p.username})</option>
+                  <select name="penilaiId" required className="reksa-input" defaultValue={showModal.penilaiId || ""}>
+                    <option value="" disabled>Pilih Penilai Sesuai Klaster</option>
+                    {availablePenilai.map((p) => (
+                      <option key={p._id} value={p._id}>
+                        {p.name} ({p.username})
+                      </option>
                     ))}
                   </select>
                 ) : (
-                  <p style={{ fontSize: 13, color: "#dc2626", fontWeight: 600 }}>Belum ada penilai yang dimapping pada klaster ini. Silakan atur Manajemen Penilai terlebih dahulu.</p>
+                  <p style={{ fontSize: 13, color: "var(--md-error)", fontWeight: 600 }}>
+                    Belum ada penilai yang dimapping pada klaster ini. Silakan atur di Manajemen Penilai terlebih dahulu.
+                  </p>
                 )}
               </div>
-              
+
               <div>
-                <label style={{ display: "block", fontSize: 13, fontWeight: 700, marginBottom: 6, color: "#334155" }}>Catatan Admin (Opsional)</label>
-                <textarea 
-                  name="catatanAdmin" 
-                  rows={3} 
-                  style={{ ...inputStyle, width: "100%", resize: "none" }}
-                  placeholder="Catatan internal..."
-                />
+                <label style={{ display: "block", fontSize: 12.5, fontWeight: 600, marginBottom: 6, color: "var(--md-on-surface-variant)" }}>
+                  Catatan Admin (Opsional)
+                </label>
+                <textarea name="catatanAdmin" rows={3} className="reksa-input" style={{ resize: "none" }} placeholder="Catatan internal..." />
               </div>
 
-              <div style={{ display: "flex", justifyContent: "flex-end", gap: 12, marginTop: 8 }}>
-                <button type="button" onClick={() => setShowModal(null)} style={{ ...btnStyle, background: "#f1f5f9", color: "#475569" }}>Batal</button>
-                <button type="submit" disabled={availablePenilai.length === 0} style={{ ...btnStyle, background: availablePenilai.length === 0 ? "#cbd5e1" : "var(--md-primary)", color: "#fff" }}>
+              <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 6 }}>
+                <button type="button" onClick={() => setShowModal(null)} className="reksa-btn reksa-btn-secondary">
+                  Batal
+                </button>
+                <button type="submit" disabled={availablePenilai.length === 0} className="reksa-btn reksa-btn-primary">
                   Simpan Plotting
                 </button>
               </div>
@@ -386,33 +498,44 @@ export default function PlottingF03Page() {
         </div>
       )}
 
-      {/* AUTO RESULT MODAL */}
+      {/* Auto Result Modal */}
       {autoResult && (
-         <div style={modalOverlayStyle}>
-          <div style={modalContentStyle}>
-             <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 8, color: "#0f172a" }}>Laporan Auto Plotting</h3>
-             <ul style={{ fontSize: 14, marginBottom: 16, lineHeight: "1.6" }}>
-                <li><strong>Total Kandidat:</strong> {autoResult.totalCandidate} klaster</li>
-                <li><strong>Berhasil Di-Assign:</strong> {autoResult.totalAssigned} klaster</li>
-                <li><strong>Gagal / Skipped:</strong> {autoResult.totalSkipped} klaster</li>
-             </ul>
+        <div style={modalOverlayStyle} onClick={() => setAutoResult(null)}>
+          <div style={modalContentStyle} onClick={(e) => e.stopPropagation()}>
+            <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 10 }}>Laporan Auto Plotting</h3>
+            <ul style={{ fontSize: 13.5, marginBottom: 16, lineHeight: 1.7, paddingLeft: 18, color: "var(--md-on-surface)" }}>
+              <li><strong>Total Kandidat:</strong> {autoResult.totalCandidate} klaster</li>
+              <li><strong>Berhasil Di-Assign:</strong> {autoResult.totalAssigned} klaster</li>
+              <li><strong>Gagal / Skipped:</strong> {autoResult.totalSkipped} klaster</li>
+            </ul>
 
-             {autoResult.skippedDetails.length > 0 && (
-                <div style={{ background: "#fee2e2", padding: 12, borderRadius: 8, maxHeight: 200, overflowY: "auto", fontSize: 13, marginBottom: 16 }}>
-                   <p style={{ fontWeight: 700, color: "#991b1b", margin: "0 0 8px 0" }}>Rincian Gagal (Skipped):</p>
-                   <ul style={{ margin: 0, paddingLeft: 16, color: "#991b1b" }}>
-                     {autoResult.skippedDetails.map((s: any, idx: number) => (
-                       <li key={idx}>Klaster {s.klasterId} - {s.reason}</li>
-                     ))}
-                   </ul>
-                </div>
-             )}
+            {autoResult.skippedDetails.length > 0 && (
+              <div
+                style={{
+                  background: "var(--md-error-container)",
+                  padding: 12,
+                  borderRadius: 10,
+                  maxHeight: 200,
+                  overflowY: "auto",
+                  fontSize: 12.5,
+                  marginBottom: 16,
+                  color: "var(--md-error)",
+                }}
+              >
+                <p style={{ fontWeight: 700, margin: "0 0 6px 0" }}>Rincian Gagal (Skipped):</p>
+                <ul style={{ margin: 0, paddingLeft: 16 }}>
+                  {autoResult.skippedDetails.map((s: any, idx: number) => (
+                    <li key={idx}>Klaster {s.klasterId} - {s.reason}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-             <button onClick={() => setAutoResult(null)} style={{ ...btnStyle, background: "var(--md-primary)", color: "#fff", width: "100%" }}>
-                Tutup Laporan
-             </button>
+            <button type="button" onClick={() => setAutoResult(null)} className="reksa-btn reksa-btn-primary" style={{ width: "100%" }}>
+              Tutup Laporan
+            </button>
           </div>
-         </div>
+        </div>
       )}
     </div>
   );

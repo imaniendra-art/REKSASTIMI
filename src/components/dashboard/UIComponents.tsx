@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { IconAlertTriangle, IconCheckCircle, IconInfo, IconXCircle } from "./DashboardIcons";
 
 type PageHeroProps = {
   title: React.ReactNode;
@@ -9,114 +10,134 @@ type PageHeroProps = {
   badgeIcon?: string;
   rightContent?: React.ReactNode;
   tone?: "primary" | "success" | "warning" | "danger" | "info" | "dark" | "secondary" | "maroon";
+  variant?: "default" | "campus";
   withSparkles?: boolean;
   style?: React.CSSProperties;
+};
+
+const statusChipMap: Record<NonNullable<PageHeroProps["tone"]>, { bg: string; text: string; border: string }> = {
+  primary: { bg: "rgba(255,255,255,0.14)", text: "#ffffff", border: "rgba(255,255,255,0.28)" },
+  secondary: { bg: "rgba(255,255,255,0.14)", text: "#ffffff", border: "rgba(255,255,255,0.28)" },
+  maroon: { bg: "rgba(255,255,255,0.14)", text: "#ffffff", border: "rgba(255,255,255,0.28)" },
+  info: { bg: "rgba(56,189,248,0.2)", text: "#e0f2fe", border: "rgba(125,211,252,0.4)" },
+  success: { bg: "rgba(16,185,129,0.22)", text: "#d1fae5", border: "rgba(110,231,183,0.4)" },
+  warning: { bg: "rgba(245,158,11,0.22)", text: "#fef3c7", border: "rgba(252,211,77,0.42)" },
+  danger: { bg: "rgba(239,68,68,0.24)", text: "#fee2e2", border: "rgba(252,165,165,0.42)" },
+  dark: { bg: "rgba(255,255,255,0.14)", text: "#f1f5f9", border: "rgba(255,255,255,0.28)" },
 };
 
 export function PageHero({
   title,
   subtitle,
   badgeText,
-  badgeIcon,
   rightContent,
   tone = "primary",
-  withSparkles = false,
+  variant = "default",
   style,
 }: PageHeroProps) {
-  const heroGradient = {
-    primary: "linear-gradient(135deg, var(--md-primary) 0%, var(--md-secondary, var(--md-primary)) 100%)",
-    secondary: "linear-gradient(135deg, var(--md-secondary, var(--md-primary)) 0%, var(--md-primary) 100%)",
-    info: "linear-gradient(135deg, var(--md-primary) 0%, var(--md-secondary, var(--md-primary)) 100%)",
-    success: "linear-gradient(135deg, #047857 0%, #059669 58%, #10b981 100%)",
-    warning: "linear-gradient(135deg, #b45309 0%, #d97706 58%, #f59e0b 100%)",
-    danger: "linear-gradient(135deg, #b91c1c 0%, #dc2626 58%, #ef4444 100%)",
-    dark: "linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #334155 100%)",
-    maroon: "linear-gradient(135deg, var(--md-primary) 0%, var(--md-secondary, var(--md-primary)) 100%)",
-  }[tone];
+  const chip = statusChipMap[tone] ?? statusChipMap.primary;
+  const isCampus = variant === "campus";
 
   return (
     <div
-      className="flex flex-col md:flex-row items-center justify-between gap-6 w-full"
+      className="reksa-page-hero flex flex-col md:flex-row md:items-center justify-between gap-4 w-full"
       style={{
-        background: heroGradient,
-        borderRadius: 24,
-        padding: "30px 36px",
-        marginBottom: 20,
-        color: "#fff",
         position: "relative",
         overflow: "hidden",
-        boxShadow: "0 12px 36px var(--theme-glow, rgba(0,0,0,0.15))",
+        backgroundColor: "#062b66",
+        borderRadius: 12,
+        padding: isCampus ? "24px 28px" : "20px 24px",
+        marginBottom: 20,
+        border: "1px solid rgba(147, 197, 253, 0.22)",
+        color: "#ffffff",
+        boxShadow: "0 4px 16px rgba(6, 43, 102, 0.14)",
         ...style,
       }}
     >
-      {/* Decorative orbs */}
       <div
+        aria-hidden="true"
         style={{
           position: "absolute",
-          top: -60,
-          right: -20,
-          width: 300,
-          height: 300,
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%)",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 3,
+          background: "var(--md-accent-gold, #d97706)",
+          zIndex: 2,
           pointerEvents: "none",
         }}
       />
-      <div
-        style={{
-          position: "absolute",
-          bottom: -100,
-          left: "20%",
-          width: 250,
-          height: 250,
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* Left Content */}
-      <div style={{ position: "relative", zIndex: 1, maxWidth: 850, flex: 1 }}>
-        {badgeText && (
-          <div
+      {isCampus && (
+        <>
+          <img
+            src="/images/campus-stimi-yapmi.webp"
+            alt=""
+            aria-hidden="true"
             style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              background: "rgba(255,255,255,0.15)",
-              borderRadius: 999,
-              padding: "4px 14px",
-              fontSize: 10,
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center 35%",
+              opacity: 0.18,
+              pointerEvents: "none",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "linear-gradient(90deg, rgba(6, 43, 102, 0.96) 0%, rgba(6, 43, 102, 0.88) 60%, rgba(6, 43, 102, 0.78) 100%)",
+              pointerEvents: "none",
+            }}
+          />
+        </>
+      )}
+
+      <div style={{ position: "relative", zIndex: 1, minWidth: 0, flex: 1 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: subtitle ? 5 : 0 }}>
+          <h1
+            style={{
               fontWeight: 700,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              marginBottom: 16,
-              border: "1px solid rgba(255,255,255,0.2)",
+              fontSize: isCampus ? "clamp(21px, 2.2vw, 25px)" : "clamp(19px, 1.9vw, 22px)",
+              letterSpacing: "-0.02em",
+              lineHeight: 1.25,
+              margin: 0,
+              color: "#ffffff",
             }}
           >
-            {badgeIcon} {badgeText}
-          </div>
-        )}
-        <h1
-          style={{
-            fontWeight: 800,
-            fontSize: "clamp(28px, 4vw, 42px)",
-            letterSpacing: "-0.03em",
-            lineHeight: 1.15,
-            marginBottom: subtitle ? 16 : 0,
-            textShadow: "0 2px 10px rgba(0,0,0,0.1)",
-          }}
-        >
-          {title}
-        </h1>
+            {title}
+          </h1>
+          {badgeText && (
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                background: chip.bg,
+                color: chip.text,
+                border: `1px solid ${chip.border}`,
+                borderRadius: 6,
+                padding: "2px 8px",
+                fontSize: 11,
+                fontWeight: 700,
+                lineHeight: 1.4,
+                letterSpacing: "0.02em",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {badgeText}
+            </span>
+          )}
+        </div>
         {subtitle && (
           <div
             style={{
-              fontSize: 16,
-              fontWeight: 500,
-              opacity: 0.9,
-              lineHeight: 1.6,
-              color: "rgba(255, 255, 255, 0.9)",
+              fontSize: 13.5,
+              fontWeight: 400,
+              lineHeight: 1.5,
+              color: "#dbeafe",
             }}
           >
             {subtitle}
@@ -124,27 +145,11 @@ export function PageHero({
         )}
       </div>
 
-      {/* Right Content / Animation */}
-      {rightContent ? (
-        <div style={{ position: "relative", zIndex: 1 }}>{rightContent}</div>
-      ) : withSparkles ? (
-        <div className="hidden md:flex relative z-10 items-center justify-center w-32 h-32 mr-6 shrink-0">
-          <div
-            className="absolute inset-0 bg-white/20 rounded-full opacity-20"
-          ></div>
-          <div
-            className="absolute inset-0 bg-white/10 rounded-full"
-          ></div>
-          <div
-            className="relative text-[5rem]"
-            style={{
-              filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.3))",
-            }}
-          >
-            ✨
-          </div>
+      {rightContent && (
+        <div style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", flexShrink: 0 }}>
+          {rightContent}
         </div>
-      ) : null}
+      )}
     </div>
   );
 }
@@ -156,39 +161,63 @@ type AlertNoticeProps = {
   icon?: string;
 };
 
-export function AlertNotice({ title, message, tone = "info", icon }: AlertNoticeProps) {
+export function AlertNotice({ title, message, tone = "info" }: AlertNoticeProps) {
   const styles = {
-    success: { bg: "#d1fae5", border: "#34d399", text: "#065f46", defaultIcon: "✅" },
-    error: { bg: "#fee2e2", border: "#f87171", text: "#991b1b", defaultIcon: "⚠️" },
-    warning: { bg: "#fef3c7", border: "#fbbf24", text: "#92400e", defaultIcon: "⏳" },
-    info: { bg: "#e0f2fe", border: "#38bdf8", text: "#075985", defaultIcon: "ℹ️" },
-    neutral: { bg: "#f1f5f9", border: "#cbd5e1", text: "#334155", defaultIcon: "📌" },
+    success: {
+      bg: "var(--md-success-container)",
+      border: "color-mix(in srgb, var(--md-success) 26%, transparent)",
+      color: "var(--md-success)",
+      icon: <IconCheckCircle size={17} />,
+    },
+    error: {
+      bg: "var(--md-error-container)",
+      border: "color-mix(in srgb, var(--md-error) 26%, transparent)",
+      color: "var(--md-error)",
+      icon: <IconXCircle size={17} />,
+    },
+    warning: {
+      bg: "var(--md-warning-container)",
+      border: "color-mix(in srgb, var(--md-warning) 26%, transparent)",
+      color: "var(--md-warning)",
+      icon: <IconAlertTriangle size={17} />,
+    },
+    info: {
+      bg: "var(--md-info-container)",
+      border: "color-mix(in srgb, var(--md-info) 26%, transparent)",
+      color: "var(--md-info)",
+      icon: <IconInfo size={17} />,
+    },
+    neutral: {
+      bg: "var(--md-surface-2)",
+      border: "var(--md-outline-variant)",
+      color: "var(--md-on-surface-variant)",
+      icon: <IconInfo size={17} />,
+    },
   };
 
-  const { bg, border, text, defaultIcon } = styles[tone];
-  const displayIcon = icon ?? defaultIcon;
+  const { bg, border, color, icon } = styles[tone];
 
   return (
     <div
       style={{
         display: "flex",
         alignItems: "flex-start",
-        gap: 16,
+        gap: 10,
         background: bg,
-        border: `1.5px solid ${border}`,
-        borderRadius: 16,
-        padding: "16px 20px",
-        marginBottom: 20,
+        border: `1px solid ${border}`,
+        borderRadius: 10,
+        padding: "12px 14px",
+        marginBottom: 18,
       }}
     >
-      <div style={{ fontSize: 24, lineHeight: 1 }}>{displayIcon}</div>
-      <div>
+      <div style={{ color, display: "flex", marginTop: 1, flexShrink: 0 }}>{icon}</div>
+      <div style={{ minWidth: 0 }}>
         {title && (
-          <h3 style={{ fontWeight: 800, fontSize: 14, color: text, marginBottom: 4 }}>
+          <h3 style={{ fontWeight: 600, fontSize: 13.5, color: "var(--md-on-surface)", margin: 0, marginBottom: 2 }}>
             {title}
           </h3>
         )}
-        <p style={{ fontSize: 13, color: text, lineHeight: 1.5, opacity: 0.9 }}>
+        <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)", lineHeight: 1.5, margin: 0 }}>
           {message}
         </p>
       </div>

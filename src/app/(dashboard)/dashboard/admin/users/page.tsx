@@ -32,12 +32,11 @@ export default async function AccountCenterPage() {
   return (
     <div style={{ width: "100%", margin: "0 auto" }}>
       <PageHero
-        badgeText="Pusat Akun"
         title="Pusat Akun & Keamanan"
-        subtitle="Kelola pemantauan akun REKSA STIMI berdasarkan kelompok pengelola dan mahasiswa RPL. Halaman ini mengikuti pola daftar akun SIRESTI dengan tampilan dashboard REKSA."
+        subtitle="Kelola pemantauan akun pengelola dan mahasiswa RPL pada sistem REKSA STIMI YAPMI Makassar."
       />
 
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 w-full" style={{ marginBottom: 28 }}>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5 w-full" style={{ marginBottom: 24 }}>
         {stats.map((stat, index) => (
           <StatCard key={stat.label} {...stat} index={index} />
         ))}

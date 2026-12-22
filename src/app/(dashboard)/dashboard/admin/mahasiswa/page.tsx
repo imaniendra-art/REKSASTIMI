@@ -26,7 +26,6 @@ export default async function AdminMahasiswaPage() {
   return (
     <div style={{ width: "100%", margin: "0 auto" }}>
       <PageHero
-        badgeText="Manajemen Mahasiswa"
         title="Manajemen Mahasiswa RPL"
         subtitle="Ringkasan pendaftar, pengelolaan akun, berkas, dan monitoring asesmen."
         tone="primary"

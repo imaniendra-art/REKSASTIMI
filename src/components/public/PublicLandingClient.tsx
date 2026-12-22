@@ -285,19 +285,13 @@ export function PublicLandingClient() {
             >
               <img src="/logo_stimi.png" alt="Logo STIMI YAPMI Makassar" width={40} height={40} className="h-full w-full object-contain" />
             </div>
-            <div
-              className="hidden h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white p-1 sm:flex sm:h-11 sm:w-11"
-              style={{ border: "1px solid var(--md-outline-variant)" }}
-            >
-              <img src="/icon-logo-reksa.png" alt="Logo REKSA STIMI" width={40} height={40} className="h-full w-full object-contain" />
-            </div>
             <div className="min-w-0 leading-tight">
-              <div className="flex items-baseline gap-1 text-[14.5px] font-extrabold tracking-tight whitespace-nowrap sm:gap-1.5 sm:text-[19px]">
+              <div className="flex items-baseline gap-1 text-[12.5px] font-extrabold tracking-tight whitespace-nowrap sm:gap-1.5 sm:text-[18px]">
                 <span style={{ color: "var(--md-primary)" }}>REKSA</span>
-                <span style={{ color: "var(--md-on-surface)" }}>STIMI</span>
+                <span style={{ color: "var(--md-on-surface)" }}>STIMI YAPMI</span>
               </div>
-              <div className="truncate text-[9.5px] font-semibold sm:text-[11px]" style={{ color: "var(--md-on-surface-variant)" }}>
-                RPL S1 Manajemen
+              <div className="truncate text-[9.5px] font-semibold sm:text-[10.5px]" style={{ color: "var(--md-on-surface-variant)" }}>
+                Rekognisi Evaluasi dan Konversi Akademik
               </div>
             </div>
           </Link>
@@ -456,7 +450,7 @@ export function PublicLandingClient() {
                   style={{ color: "var(--md-on-surface-variant)" }}
                 >
                   Program resmi <strong>S1 Manajemen Jalur RPL Tipe A</strong> di{" "}
-                  <strong>STIMI YAPMI Makassar</strong> melalui sistem <strong>REKSA STIMI</strong>. Pengalaman kerja di
+                  <strong>STIMI YAPMI Makassar</strong> melalui sistem <strong>REKSA STIMI</strong> (Rekognisi Evaluasi dan Konversi Akademik). Pengalaman kerja di
                   bidang operasional, SDM, pemasaran, keuangan, wirausaha UMKM, hingga pengabdian ASN dan TNI/POLRI dapat
                   dinilai menjadi <strong style={{ color: "var(--md-on-surface)" }}>hingga 100 SKS sah</strong> yang
                   terdaftar di PDDikti.

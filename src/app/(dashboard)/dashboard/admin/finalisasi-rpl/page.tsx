@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PageHero } from "@/components/dashboard/UIComponents";
+import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 import Link from "next/link";
 import { CustomSelect, CustomInput } from "@/components/dashboard/CustomSelect";
+import { IconFileText } from "@/components/dashboard/DashboardIcons";
 
 type FinalisasiData = {
   _id: string;
@@ -18,6 +20,7 @@ type FinalisasiData = {
 };
 
 export default function FinalisasiRplListPage() {
+  const { toast, prompt } = useFeedback();
   const [dataList, setDataList] = useState<FinalisasiData[]>([]);
   const [loading, setLoading] = useState(true);
   const [filterStatus, setFilterStatus] = useState("Semua");
@@ -48,17 +51,23 @@ export default function FinalisasiRplListPage() {
   };
 
   const handleGenerateDraft = async () => {
-    const mahasiswaId = prompt("Masukkan ID User Mahasiswa untuk di-generate draftnya (contoh MVP):");
+    const mahasiswaId = await prompt({
+      title: "Generate Draft Finalisasi",
+      message: "Masukkan ID User Mahasiswa untuk membuat draf konversi secara manual.",
+      placeholder: "Contoh: 6789abcd...",
+      confirmLabel: "Buat Draft",
+    });
     if (!mahasiswaId) return;
 
     try {
       const res = await fetch(`/api/admin/finalisasi-rpl/${mahasiswaId}/generate-draft`, { method: "POST" });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message);
-      setMessage("Draf berhasil dibuat");
+      setMessage("Draf berhasil dibuat.");
+      toast.success("Draf finalisasi berhasil dibuat.");
       fetchData();
     } catch (e: any) {
-      alert("Gagal: " + e.message);
+      toast.error(e.message || "Gagal membuat draf.");
     }
   };
 
@@ -67,18 +76,23 @@ export default function FinalisasiRplListPage() {
       const activePeriodReq = await fetch("/api/admin/periode");
       const pJson = await activePeriodReq.json();
       const activePeriod = pJson.data?.find((p: any) => p.isActive);
-      if (!activePeriod) return alert("Tidak ada periode aktif");
+      if (!activePeriod) {
+        toast.warning("Tidak ada periode aktif saat ini.");
+        return;
+      }
 
-      const res = await fetch(`/api/admin/finalisasi-rpl/generate-ba-pleno`, { 
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ periodId: activePeriod._id })
+      const res = await fetch(`/api/admin/finalisasi-rpl/generate-ba-pleno`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ periodId: activePeriod._id }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message);
       setMessage(json.message);
+      toast.success(json.message || "Draft BA Pleno berhasil dibuat.");
       fetchData();
     } catch (e: any) {
-      alert("Gagal: " + e.message);
+      toast.error(e.message || "Gagal membuat BA Pleno.");
     }
   };
 
@@ -87,53 +101,60 @@ export default function FinalisasiRplListPage() {
       const activePeriodReq = await fetch("/api/admin/periode");
       const pJson = await activePeriodReq.json();
       const activePeriod = pJson.data?.find((p: any) => p.isActive);
-      if (!activePeriod) return alert("Tidak ada periode aktif");
+      if (!activePeriod) {
+        toast.warning("Tidak ada periode aktif saat ini.");
+        return;
+      }
 
-      const res = await fetch(`/api/admin/finalisasi-rpl/generate-sk-hasil`, { 
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ periodId: activePeriod._id })
+      const res = await fetch(`/api/admin/finalisasi-rpl/generate-sk-hasil`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ periodId: activePeriod._id }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message);
       setMessage(json.message);
+      toast.success(json.message || "Draft SK Hasil berhasil dibuat.");
       fetchData();
     } catch (e: any) {
-      alert("Gagal: " + e.message);
+      toast.error(e.message || "Gagal membuat SK Hasil.");
     }
   };
-
-  const btnStyle = { padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: "pointer", border: "none" };
 
   return (
     <div style={{ width: "100%" }}>
       <PageHero
-        badgeText="Finalisasi"
         title="Finalisasi Hasil RPL"
         subtitle="Manajemen draf konversi nilai, penanganan sanggahan, hingga pengesahan BA Pleno & SK Hasil RPL."
         tone="primary"
       />
 
-      {message && (
-        <div style={{ padding: 16, background: "#dcfce7", color: "#166534", borderRadius: 12, marginBottom: 20, fontWeight: 700 }}>
-          {message}
-        </div>
-      )}
+      {message && <AlertNotice tone="success" message={message} />}
 
-      <div style={{ display: "flex", gap: 12, marginBottom: 20, flexWrap: "wrap" }}>
-        <button onClick={handleGenerateDraft} style={{ ...btnStyle, background: "#f1f5f9", color: "#334155" }}>
+      <div style={{ display: "flex", gap: 10, marginBottom: 18, flexWrap: "wrap" }}>
+        <button type="button" onClick={handleGenerateDraft} className="reksa-btn reksa-btn-secondary">
           + Generate Draft Manual
         </button>
-        <button onClick={handleGenerateBa} style={{ ...btnStyle, background: "#dbeafe", color: "#1e40af" }}>
-          📄 Generate BA Pleno (DRAFT)
+        <button type="button" onClick={handleGenerateBa} className="reksa-btn reksa-btn-secondary">
+          <IconFileText size={15} /> Generate BA Pleno (DRAFT)
         </button>
-        <button onClick={handleGenerateSk} style={{ ...btnStyle, background: "#dbeafe", color: "#1e40af" }}>
-          📜 Generate SK Hasil (DRAFT)
+        <button type="button" onClick={handleGenerateSk} className="reksa-btn reksa-btn-primary">
+          <IconFileText size={15} /> Generate SK Hasil (DRAFT)
         </button>
       </div>
 
-      <div className="md-card animate-fade-up" style={{ padding: 12, marginBottom: 20, display: "grid", gap: 8, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))" }}>
+      <div
+        className="md-card"
+        style={{
+          padding: 12,
+          marginBottom: 20,
+          borderRadius: 14,
+          display: "grid",
+          gap: 10,
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+        }}
+      >
         <CustomSelect
-          icon="S"
           label="Respon Mahasiswa"
           value={filterStatus}
           onChange={setFilterStatus}
@@ -142,11 +163,10 @@ export default function FinalisasiRplListPage() {
             { value: "BELUM_DIKIRIM", label: "Belum Dikirim" },
             { value: "MENUNGGU_RESPON", label: "Menunggu Respon" },
             { value: "DISANGGAH", label: "Disanggah" },
-            { value: "DITERIMA", label: "Diterima" }
+            { value: "DITERIMA", label: "Diterima" },
           ]}
         />
         <CustomInput
-          icon="C"
           label="Pencarian"
           value={search}
           onChange={setSearch}
@@ -154,63 +174,121 @@ export default function FinalisasiRplListPage() {
         />
       </div>
 
-      <div className="md-card" style={{ padding: 24, overflowX: "auto" }}>
-        {loading ? <p>Memuat data...</p> : (
-          <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 1000 }}>
-            <thead>
-              <tr style={{ background: "#f8fafc", textAlign: "left", fontSize: 12, textTransform: "uppercase", color: "#64748b" }}>
-                <th style={{ padding: 16 }}>Mahasiswa</th>
-                <th style={{ padding: 16 }}>SKS Diakui</th>
-                <th style={{ padding: 16 }}>Respon Mahasiswa</th>
-                <th style={{ padding: 16 }}>Status Finalisasi</th>
-                <th style={{ padding: 16 }}>Pleno</th>
-                <th style={{ padding: 16, textAlign: "right" }}>Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {dataList.map(item => (
-                <tr key={item._id} style={{ borderBottom: "1px solid #e2e8f0" }}>
-                  <td style={{ padding: 16 }}>
-                    <div style={{ fontWeight: 800 }}>{item.mahasiswa.name}</div>
-                    <div style={{ fontSize: 12, color: "#64748b" }}>{item.mahasiswa.username}</div>
-                  </td>
-                  <td style={{ padding: 16, fontWeight: 700 }}>{item.totalSksDiakui} SKS</td>
-                  <td style={{ padding: 16 }}>
-                    <span style={{ 
-                      padding: "4px 8px", borderRadius: 6, fontSize: 11, fontWeight: 700,
-                      background: item.mahasiswaDecisionStatus === "DITERIMA" ? "#dcfce7" : 
-                                  item.mahasiswaDecisionStatus === "DISANGGAH" ? "#fee2e2" : "#f1f5f9",
-                      color: item.mahasiswaDecisionStatus === "DITERIMA" ? "#166534" : 
-                             item.mahasiswaDecisionStatus === "DISANGGAH" ? "#991b1b" : "#475569"
-                    }}>
-                      {item.mahasiswaDecisionStatus}
-                    </span>
-                    {item.statusSanggahan === "SUBMITTED" && (
-                      <div style={{ fontSize: 10, color: "#dc2626", marginTop: 4, fontWeight: 700 }}>Ada Sanggahan!</div>
-                    )}
-                  </td>
-                  <td style={{ padding: 16 }}>
-                    <span style={{ padding: "4px 8px", borderRadius: 6, fontSize: 11, fontWeight: 700, background: item.statusFinalisasi === "FINAL" ? "#dbeafe" : "#fef08a", color: item.statusFinalisasi === "FINAL" ? "#1e40af" : "#854d0e" }}>
-                      {item.statusFinalisasi}
-                    </span>
-                  </td>
-                  <td style={{ padding: 16, fontSize: 12, fontWeight: 700, color: "#334155" }}>
-                    {item.plenoStatus.replace("_", " ")}
-                  </td>
-                  <td style={{ padding: 16, textAlign: "right" }}>
-                    <Link href={`/dashboard/admin/finalisasi-rpl/${item._id}`} style={{ ...btnStyle, background: "var(--md-primary)", color: "#fff", textDecoration: "none" }}>
-                      Detail & Aksi
-                    </Link>
-                  </td>
+      <div className="md-card" style={{ borderRadius: 14, overflow: "hidden" }}>
+        {loading ? (
+          <div style={{ padding: 36, textAlign: "center", color: "var(--md-on-surface-variant)" }}>
+            Memuat data...
+          </div>
+        ) : (
+          <div style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 920 }}>
+              <thead>
+                <tr style={{ background: "var(--md-surface-2)", borderBottom: "1px solid var(--md-outline-variant)", textAlign: "left" }}>
+                  {["Mahasiswa", "SKS Diakui", "Respon Mahasiswa", "Status Finalisasi", "Pleno", "Aksi"].map((h, i) => (
+                    <th
+                      key={h}
+                      style={{
+                        padding: "12px 16px",
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.04em",
+                        color: "var(--md-on-surface-variant)",
+                        textAlign: i === 5 ? "right" : "left",
+                      }}
+                    >
+                      {h}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-              {dataList.length === 0 && (
-                <tr>
-                  <td colSpan={6} style={{ padding: 24, textAlign: "center", color: "#64748b" }}>Tidak ada draf finalisasi.</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {dataList.map((item) => (
+                  <tr
+                    key={item._id}
+                    className="account-table-row"
+                    style={{ borderBottom: "1px solid var(--md-outline-variant)" }}
+                  >
+                    <td style={{ padding: "14px 16px" }}>
+                      <div style={{ fontWeight: 700, color: "var(--md-on-surface)" }}>{item.mahasiswa.name}</div>
+                      <div style={{ fontSize: 12, color: "var(--md-on-surface-variant)" }}>{item.mahasiswa.username}</div>
+                    </td>
+                    <td style={{ padding: "14px 16px", fontWeight: 700, color: "var(--md-on-surface)", fontVariantNumeric: "tabular-nums" }}>
+                      {item.totalSksDiakui} SKS
+                    </td>
+                    <td style={{ padding: "14px 16px" }}>
+                      <span
+                        style={{
+                          padding: "3px 8px",
+                          borderRadius: 6,
+                          fontSize: 11,
+                          fontWeight: 700,
+                          background:
+                            item.mahasiswaDecisionStatus === "DITERIMA"
+                              ? "var(--md-success-container)"
+                              : item.mahasiswaDecisionStatus === "DISANGGAH"
+                              ? "var(--md-error-container)"
+                              : "var(--md-surface-2)",
+                          color:
+                            item.mahasiswaDecisionStatus === "DITERIMA"
+                              ? "var(--md-success)"
+                              : item.mahasiswaDecisionStatus === "DISANGGAH"
+                              ? "var(--md-error)"
+                              : "var(--md-on-surface-variant)",
+                        }}
+                      >
+                        {item.mahasiswaDecisionStatus}
+                      </span>
+                      {item.statusSanggahan === "SUBMITTED" && (
+                        <div style={{ fontSize: 11, color: "var(--md-error)", marginTop: 4, fontWeight: 700 }}>
+                          Ada Sanggahan
+                        </div>
+                      )}
+                    </td>
+                    <td style={{ padding: "14px 16px" }}>
+                      <span
+                        style={{
+                          padding: "3px 8px",
+                          borderRadius: 6,
+                          fontSize: 11,
+                          fontWeight: 700,
+                          background:
+                            item.statusFinalisasi === "FINAL"
+                              ? "var(--md-primary-container)"
+                              : "var(--md-warning-container)",
+                          color:
+                            item.statusFinalisasi === "FINAL"
+                              ? "var(--md-on-primary-container)"
+                              : "var(--md-warning)",
+                        }}
+                      >
+                        {item.statusFinalisasi}
+                      </span>
+                    </td>
+                    <td style={{ padding: "14px 16px", fontSize: 12.5, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>
+                      {item.plenoStatus.replace("_", " ")}
+                    </td>
+                    <td style={{ padding: "14px 16px", textAlign: "right" }}>
+                      <Link
+                        href={`/dashboard/admin/finalisasi-rpl/${item._id}`}
+                        className="reksa-btn reksa-btn-primary"
+                        style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }}
+                      >
+                        Detail & Aksi
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+                {dataList.length === 0 && (
+                  <tr>
+                    <td colSpan={6} style={{ padding: 28, textAlign: "center", color: "var(--md-on-surface-variant)" }}>
+                      Tidak ada draf finalisasi.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

@@ -2,29 +2,30 @@
 
 import Link from "next/link";
 import { PageHero } from "@/components/dashboard/UIComponents";
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
+import { IconCheckCircle, IconFolder } from "@/components/dashboard/DashboardIcons";
 import { StatusBadge } from "../_components/StatusBadge";
 import { ApplicantListFilters } from "../_components/ApplicantListFilters";
 import { ApplicantListPagination } from "../_components/ApplicantListPagination";
 import { useApplicantList } from "../_components/useApplicantList";
 
 export default function PusatDownloadPage() {
+  const { toast } = useFeedback();
   const {
     q, setQ, period, setPeriod, statusRpl, setStatusRpl, page, setPage,
-    resetToFirstPage, query
+    resetToFirstPage, query,
   } = useApplicantList();
 
   const { data, isLoading, error } = query;
-
   const TOTAL_DOCS = 5;
-  const accentColor = "#0284c7";
 
   const thStyle: React.CSSProperties = {
-    padding: "13px 16px",
+    padding: "12px 16px",
     textAlign: "left",
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: 700,
     textTransform: "uppercase",
-    letterSpacing: "0.08em",
+    letterSpacing: "0.04em",
     color: "var(--md-on-surface-variant)",
     whiteSpace: "nowrap",
     background: "var(--md-surface-2)",
@@ -33,11 +34,7 @@ export default function PusatDownloadPage() {
 
   return (
     <div style={{ width: "100%", margin: "0 auto" }}>
-
-      {/* ── Page Header ── */}
       <PageHero
-        badgeIcon="⬇️"
-        badgeText="Pusat Download"
         title="Pusat Download & Berkas"
         subtitle="Status kelengkapan dokumen fisik dan administratif mahasiswa RPL."
         tone="info"
@@ -51,7 +48,7 @@ export default function PusatDownloadPage() {
         data={data}
       />
 
-      <div className="md-card animate-fade-up stagger-2" style={{ overflow: "hidden", padding: 0 }}>
+      <div className="md-card" style={{ overflow: "hidden", padding: 0, borderRadius: 14 }}>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
@@ -67,62 +64,87 @@ export default function PusatDownloadPage() {
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: "48px 16px", textAlign: "center", color: "var(--md-on-surface-variant)" }}>
-                    <span style={{ display: "block", fontSize: 24, marginBottom: 8 }}>⏳</span>
+                  <td colSpan={6} style={{ padding: "40px 16px", textAlign: "center", color: "var(--md-on-surface-variant)" }}>
                     Memuat data...
                   </td>
                 </tr>
               ) : error ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: "48px 16px", textAlign: "center", color: "var(--md-error)", fontWeight: 700 }}>
-                    ⚠️ {error.message}
+                  <td colSpan={6} style={{ padding: "40px 16px", textAlign: "center", color: "var(--md-error)", fontWeight: 600 }}>
+                    {error.message}
                   </td>
                 </tr>
               ) : data && data.data.length > 0 ? (
                 data.data.map((item, index) => {
-                  const uploaded = item.documents.filter((d) => !!d.fileName).length;
+                  const uploaded = item.documents.filter((d) => Boolean(d.fileName)).length;
                   const pct = Math.round((uploaded / TOTAL_DOCS) * 100);
                   const complete = uploaded >= TOTAL_DOCS;
 
                   return (
                     <tr
                       key={item.id}
-                      style={{ borderBottom: "1px solid var(--md-outline-variant)", transition: "background 200ms" }}
-                      onMouseEnter={(e) => (e.currentTarget.style.background = "#f0f9ff")}
-                      onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                      className="account-table-row"
+                      style={{ borderBottom: "1px solid var(--md-outline-variant)" }}
                     >
-                      <td style={{ padding: "14px 16px", textAlign: "center", fontWeight: 700, color: "var(--md-on-surface-variant)", fontSize: 12 }}>
+                      <td style={{ padding: "14px 16px", textAlign: "center", fontWeight: 600, color: "var(--md-on-surface-variant)", fontSize: 12.5, fontVariantNumeric: "tabular-nums" }}>
                         {(page - 1) * 10 + index + 1}
                       </td>
                       <td style={{ padding: "14px 16px" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                          <div style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(135deg, #0284c7, #6366f1)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 14, flexShrink: 0 }}>
+                          <div
+                            style={{
+                              width: 36,
+                              height: 36,
+                              borderRadius: 10,
+                              background: "var(--md-info-container)",
+                              color: "var(--md-info)",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              fontWeight: 700,
+                              fontSize: 14,
+                              flexShrink: 0,
+                            }}
+                          >
                             {item.name.slice(0, 1).toUpperCase()}
                           </div>
                           <div>
-                            <p style={{ fontWeight: 700, color: "var(--md-on-surface)" }}>{item.name || "—"}</p>
-                            <p style={{ fontSize: 11, color: "var(--md-on-surface-variant)", marginTop: 2 }}>{item.email || item.contact?.email || "—"}</p>
+                            <p style={{ fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>{item.name || "-"}</p>
+                            <p style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", margin: "2px 0 0 0" }}>
+                              {item.email || item.contact?.email || "-"}
+                            </p>
                           </div>
                         </div>
                       </td>
                       <td style={{ padding: "14px 16px" }}>
-                        <p style={{ fontFamily: "monospace", fontSize: 11, fontWeight: 700, color: accentColor, marginBottom: 3 }}>
-                          {item.registrationNumber || item.nim || "—"}
+                        <p style={{ fontFamily: "monospace", fontSize: 11.5, fontWeight: 600, color: "var(--md-info)", margin: "0 0 2px 0" }}>
+                          {item.registrationNumber || item.nim || "-"}
                         </p>
-                        <p style={{ fontSize: 11, color: "var(--md-on-surface-variant)" }}>{item.periodName || "—"}</p>
+                        <p style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", margin: 0 }}>{item.periodName || "-"}</p>
                       </td>
                       <td style={{ padding: "14px 16px" }}>
-                        <p style={{ fontSize: 11, fontWeight: 700, color: complete ? "#059669" : "var(--md-on-surface-variant)", marginBottom: 6 }}>
-                          {uploaded} / {TOTAL_DOCS} Dokumen {complete ? "✅" : ""}
+                        <p
+                          style={{
+                            fontSize: 11.5,
+                            fontWeight: 700,
+                            color: complete ? "var(--md-success)" : "var(--md-on-surface-variant)",
+                            margin: "0 0 6px 0",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 5,
+                            fontVariantNumeric: "tabular-nums",
+                          }}
+                        >
+                          {uploaded} / {TOTAL_DOCS} Dokumen
+                          {complete && <IconCheckCircle size={13} />}
                         </p>
                         <div style={{ width: 120, height: 6, background: "var(--md-outline-variant)", borderRadius: 999, overflow: "hidden" }}>
                           <div
                             style={{
                               width: `${pct}%`,
                               height: "100%",
-                              background: complete ? "#059669" : accentColor,
+                              background: complete ? "var(--md-success)" : "var(--md-info)",
                               borderRadius: 999,
-                              transition: "width 0.6s ease",
                             }}
                           />
                         </div>
@@ -134,13 +156,21 @@ export default function PusatDownloadPage() {
                         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 6 }}>
                           <Link
                             href={`/dashboard/admin/mahasiswa/${item.id}#dokumen`}
-                            style={{ background: "#e0f2fe", color: "#0c4a6e", borderRadius: 999, padding: "7px 14px", fontSize: 11, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}
+                            className="reksa-btn"
+                            style={{
+                              minHeight: 30,
+                              padding: "0 11px",
+                              fontSize: 11.5,
+                              background: "var(--md-info-container)",
+                              color: "var(--md-info)",
+                            }}
                           >
                             Detail Berkas
                           </Link>
                           <button
-                            style={{ background: "var(--md-surface-2)", color: "var(--md-on-surface)", border: "1.5px solid var(--md-outline-variant)", borderRadius: 999, padding: "6px 12px", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
-                            onClick={() => alert("Fitur unduh ZIP seluruh berkas akan diimplementasikan pada tahap selanjutnya.")}
+                            className="reksa-btn reksa-btn-secondary"
+                            style={{ minHeight: 30, padding: "0 11px", fontSize: 11.5 }}
+                            onClick={() => toast.info("Fitur unduh ZIP seluruh berkas akan tersedia pada tahap selanjutnya.")}
                             type="button"
                           >
                             Download ZIP
@@ -152,10 +182,10 @@ export default function PusatDownloadPage() {
                 })
               ) : (
                 <tr>
-                  <td colSpan={6} style={{ padding: "56px 16px", textAlign: "center" }}>
-                    <p style={{ fontSize: 32, marginBottom: 10 }}>📂</p>
-                    <p style={{ fontWeight: 800, fontSize: 15, color: "var(--md-on-surface)", marginBottom: 4 }}>Belum Ada Data Berkas</p>
-                    <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)" }}>Data dokumen akan muncul setelah ada pendaftar.</p>
+                  <td colSpan={6} style={{ padding: "48px 16px", textAlign: "center", color: "var(--md-on-surface-variant)" }}>
+                    <div style={{ display: "inline-flex", marginBottom: 10, opacity: 0.6 }}><IconFolder size={28} /></div>
+                    <p style={{ fontWeight: 700, fontSize: 14.5, color: "var(--md-on-surface)", margin: "0 0 4px 0" }}>Belum Ada Data Berkas</p>
+                    <p style={{ fontSize: 13, margin: 0 }}>Data dokumen akan muncul setelah ada pendaftar.</p>
                   </td>
                 </tr>
               )}

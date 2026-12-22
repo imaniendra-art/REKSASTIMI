@@ -2,27 +2,29 @@
 
 import Link from "next/link";
 import { PageHero } from "@/components/dashboard/UIComponents";
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
+import { IconBarChart } from "@/components/dashboard/DashboardIcons";
 import { StatusBadge } from "../_components/StatusBadge";
 import { ApplicantListFilters } from "../_components/ApplicantListFilters";
 import { ApplicantListPagination } from "../_components/ApplicantListPagination";
 import { useApplicantList } from "../_components/useApplicantList";
 
 export default function NilaiAsesmenPage() {
+  const { toast } = useFeedback();
   const {
     q, setQ, period, setPeriod, statusRpl, setStatusRpl, page, setPage,
-    resetToFirstPage, query
+    resetToFirstPage, query,
   } = useApplicantList();
 
   const { data, isLoading, error } = query;
-  const accentColor = "#059669";
 
   const thStyle: React.CSSProperties = {
-    padding: "13px 16px",
+    padding: "12px 16px",
     textAlign: "left",
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: 700,
     textTransform: "uppercase",
-    letterSpacing: "0.08em",
+    letterSpacing: "0.04em",
     color: "var(--md-on-surface-variant)",
     whiteSpace: "nowrap",
     background: "var(--md-surface-2)",
@@ -31,11 +33,7 @@ export default function NilaiAsesmenPage() {
 
   return (
     <div style={{ width: "100%", margin: "0 auto" }}>
-
-      {/* ── Page Header ── */}
       <PageHero
-        badgeIcon="📊"
-        badgeText="Nilai & Asesmen"
         title="Nilai & Asesmen Mahasiswa"
         subtitle="Progres evaluasi, hasil asesmen, dan pelaporan transkrip mahasiswa RPL."
         tone="success"
@@ -49,7 +47,7 @@ export default function NilaiAsesmenPage() {
         data={data}
       />
 
-      <div className="md-card animate-fade-up stagger-2" style={{ overflow: "hidden", padding: 0 }}>
+      <div className="md-card" style={{ overflow: "hidden", padding: 0, borderRadius: 14 }}>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
@@ -64,57 +62,69 @@ export default function NilaiAsesmenPage() {
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan={5} style={{ padding: "48px 16px", textAlign: "center", color: "var(--md-on-surface-variant)" }}>
-                    <span style={{ display: "block", fontSize: 24, marginBottom: 8 }}>⏳</span>
+                  <td colSpan={5} style={{ padding: "40px 16px", textAlign: "center", color: "var(--md-on-surface-variant)" }}>
                     Memuat data...
                   </td>
                 </tr>
               ) : error ? (
                 <tr>
-                  <td colSpan={5} style={{ padding: "48px 16px", textAlign: "center", color: "var(--md-error)", fontWeight: 700 }}>
-                    ⚠️ {error.message}
+                  <td colSpan={5} style={{ padding: "40px 16px", textAlign: "center", color: "var(--md-error)", fontWeight: 600 }}>
+                    {error.message}
                   </td>
                 </tr>
               ) : data && data.data.length > 0 ? (
                 data.data.map((item, index) => (
                   <tr
                     key={item.id}
-                    style={{ borderBottom: "1px solid var(--md-outline-variant)", transition: "background 200ms" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.background = "#f0fdf4")}
-                    onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                    className="account-table-row"
+                    style={{ borderBottom: "1px solid var(--md-outline-variant)" }}
                   >
-                    <td style={{ padding: "14px 16px", textAlign: "center", fontWeight: 700, color: "var(--md-on-surface-variant)", fontSize: 12 }}>
+                    <td style={{ padding: "14px 16px", textAlign: "center", fontWeight: 600, color: "var(--md-on-surface-variant)", fontSize: 12.5, fontVariantNumeric: "tabular-nums" }}>
                       {(page - 1) * 10 + index + 1}
                     </td>
                     <td style={{ padding: "14px 16px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <div style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(135deg, #059669, #0284c7)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 14, flexShrink: 0 }}>
+                        <div
+                          style={{
+                            width: 36,
+                            height: 36,
+                            borderRadius: 10,
+                            background: "var(--md-success-container)",
+                            color: "var(--md-success)",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontWeight: 700,
+                            fontSize: 14,
+                            flexShrink: 0,
+                          }}
+                        >
                           {item.name.slice(0, 1).toUpperCase()}
                         </div>
                         <div>
-                          <p style={{ fontWeight: 700, color: "var(--md-on-surface)" }}>{item.name || "—"}</p>
-                          <p style={{ fontSize: 11, color: "var(--md-on-surface-variant)", marginTop: 2 }}>{item.periodName || "—"}</p>
+                          <p style={{ fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>{item.name || "-"}</p>
+                          <p style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", margin: "2px 0 0 0" }}>{item.periodName || "-"}</p>
                         </div>
                       </div>
                     </td>
                     <td style={{ padding: "14px 16px" }}>
-                      <p style={{ fontFamily: "monospace", fontSize: 11, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 3 }}>
-                        NIK: {item.identity?.nik || "—"}
+                      <p style={{ fontFamily: "monospace", fontSize: 11.5, fontWeight: 600, color: "var(--md-on-surface)", margin: "0 0 2px 0" }}>
+                        NIK: {item.identity?.nik || "-"}
                       </p>
-                      <p style={{ fontFamily: "monospace", fontSize: 11, fontWeight: 700, color: accentColor }}>
-                        REG: {item.registrationNumber || item.nim || "—"}
+                      <p style={{ fontFamily: "monospace", fontSize: 11.5, fontWeight: 600, color: "var(--md-success)", margin: 0 }}>
+                        REG: {item.registrationNumber || item.nim || "-"}
                       </p>
                     </td>
                     <td style={{ padding: "14px 16px" }}>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                         {[
-                          { label: "F02 (Matkul)",           val: item.progress.f02Status         },
-                          { label: "F03 (Evaluasi Diri)",    val: item.progress.f03Status         },
-                          { label: "Asesmen Kompetensi",     val: item.progress.assessmentStatus  },
-                          { label: "Hasil Pleno",            val: item.progress.resultStatus      },
+                          { label: "F02 (Matkul)", val: item.progress.f02Status },
+                          { label: "F03 (Evaluasi Diri)", val: item.progress.f03Status },
+                          { label: "Asesmen Kompetensi", val: item.progress.assessmentStatus },
+                          { label: "Hasil Pleno", val: item.progress.resultStatus },
                         ].map((prog) => (
                           <div key={prog.label}>
-                            <p style={{ fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--md-on-surface-variant)", marginBottom: 4 }}>
+                            <p style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--md-on-surface-variant)", margin: "0 0 3px 0" }}>
                               {prog.label}
                             </p>
                             <StatusBadge value={prog.val} />
@@ -126,13 +136,21 @@ export default function NilaiAsesmenPage() {
                       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 6 }}>
                         <Link
                           href={`/dashboard/admin/mahasiswa/${item.id}#asesmen`}
-                          style={{ background: "#d1fae5", color: "#064e3b", borderRadius: 999, padding: "7px 14px", fontSize: 11, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}
+                          className="reksa-btn"
+                          style={{
+                            minHeight: 30,
+                            padding: "0 11px",
+                            fontSize: 11.5,
+                            background: "var(--md-success-container)",
+                            color: "var(--md-success)",
+                          }}
                         >
                           Lihat Nilai
                         </Link>
                         <button
-                          style={{ background: "var(--md-surface-2)", color: "var(--md-on-surface)", border: "1.5px solid var(--md-outline-variant)", borderRadius: 999, padding: "6px 12px", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
-                          onClick={() => alert("Fitur cetak transkrip akan diimplementasikan pada tahap selanjutnya.")}
+                          className="reksa-btn reksa-btn-secondary"
+                          style={{ minHeight: 30, padding: "0 11px", fontSize: 11.5 }}
+                          onClick={() => toast.info("Fitur cetak transkrip akan tersedia pada tahap selanjutnya.")}
                           type="button"
                         >
                           Cetak Transkrip
@@ -143,10 +161,10 @@ export default function NilaiAsesmenPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} style={{ padding: "56px 16px", textAlign: "center" }}>
-                    <p style={{ fontSize: 32, marginBottom: 10 }}>📊</p>
-                    <p style={{ fontWeight: 800, fontSize: 15, color: "var(--md-on-surface)", marginBottom: 4 }}>Belum Ada Data Asesmen</p>
-                    <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)" }}>Data asesmen akan muncul setelah ada pendaftar.</p>
+                  <td colSpan={5} style={{ padding: "48px 16px", textAlign: "center", color: "var(--md-on-surface-variant)" }}>
+                    <div style={{ display: "inline-flex", marginBottom: 10, opacity: 0.6 }}><IconBarChart size={28} /></div>
+                    <p style={{ fontWeight: 700, fontSize: 14.5, color: "var(--md-on-surface)", margin: "0 0 4px 0" }}>Belum Ada Data Asesmen</p>
+                    <p style={{ fontSize: 13, margin: 0 }}>Data asesmen akan muncul setelah ada pendaftar.</p>
                   </td>
                 </tr>
               )}

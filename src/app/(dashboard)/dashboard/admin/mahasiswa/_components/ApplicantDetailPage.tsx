@@ -1,5 +1,6 @@
 "use client";
 
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -39,6 +40,7 @@ async function fetchApplicant(id: string) {
 }
 
 export function ApplicantDetailPage({ id }: { id: string }) {
+  const { toast } = useFeedback();
   const queryClient = useQueryClient();
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState(searchParams.get("tab") ?? "profil");
@@ -93,68 +95,78 @@ export function ApplicantDetailPage({ id }: { id: string }) {
       <div
         className="md-card"
         style={{
-          padding: "24px 26px",
-          marginBottom: 18,
-          background: "linear-gradient(135deg, var(--md-primary) 0%, var(--md-secondary) 100%)",
-          color: "#fff",
-          overflow: "hidden",
+          padding: "20px 22px",
+          marginBottom: 16,
+          borderRadius: 12,
         }}
       >
-        <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
-          <div className="flex min-w-0 items-start gap-4">
-            <div style={{ minWidth: 0 }}>
-              <p style={{ fontSize: 11, fontWeight: 900, textTransform: "uppercase", color: "#e0e7ff", marginBottom: 8 }}>
-                Detail Pendaftar Mahasiswa
-              </p>
-              <h1 style={{ fontSize: "clamp(24px, 3vw, 38px)", lineHeight: 1.12, fontWeight: 900, marginBottom: 12 }}>
-                {data.name}
-              </h1>
-              <div className="flex flex-wrap items-center gap-2">
-                <StatusBadge value={data.statusRpl} />
-                <span style={{ borderRadius: 999, padding: "6px 11px", background: "rgba(255,255,255,0.14)", fontSize: 11, fontWeight: 900 }}>
-                  {data.userStatus === "aktif" ? "AKUN AKTIF" : "AKUN NONAKTIF"}
-                </span>
-              </div>
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <div style={{ minWidth: 0 }}>
+            <h1 style={{ fontSize: "clamp(20px, 2.2vw, 24px)", lineHeight: 1.25, fontWeight: 700, margin: "0 0 10px 0", color: "var(--md-on-surface)" }}>
+              {data.name}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusBadge value={data.statusRpl} />
+              <span
+                style={{
+                  borderRadius: 6,
+                  padding: "3px 9px",
+                  background: data.userStatus === "aktif" ? "var(--md-success-container)" : "var(--md-error-container)",
+                  color: data.userStatus === "aktif" ? "var(--md-success)" : "var(--md-error)",
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                }}
+              >
+                {data.userStatus === "aktif" ? "AKUN AKTIF" : "AKUN NONAKTIF"}
+              </span>
             </div>
           </div>
 
-          <button style={{ ...buttonStyle, background: "#fff", color: "var(--md-primary)" }} onClick={() => setEditing((value) => !value)} type="button">
+          <button className="reksa-btn reksa-btn-primary" onClick={() => setEditing((value) => !value)} type="button">
             {editing ? "Tutup Edit" : "Edit Biodata Dasar"}
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" style={{ marginTop: 22 }}>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" style={{ marginTop: 18 }}>
           {summary.map(([label, value]) => (
-            <div key={label} style={{ borderRadius: 16, background: "rgba(255,255,255,0.12)", padding: "13px 14px", border: "1px solid rgba(255,255,255,0.16)" }}>
-              <p style={{ fontSize: 10, fontWeight: 900, textTransform: "uppercase", color: "#e0e7ff" }}>{label}</p>
-              <p style={{ marginTop: 6, fontSize: 13, fontWeight: 900, color: "#fff", wordBreak: "break-word" }}>{value}</p>
+            <div
+              key={label}
+              style={{
+                borderRadius: 10,
+                background: "var(--md-surface-2)",
+                padding: "11px 14px",
+                border: "1px solid var(--md-outline-variant)",
+              }}
+            >
+              <p style={{ fontSize: 10.5, fontWeight: 600, textTransform: "uppercase", color: "var(--md-on-surface-variant)", margin: 0 }}>{label}</p>
+              <p style={{ marginTop: 4, marginBottom: 0, fontSize: 13, fontWeight: 700, color: "var(--md-on-surface)", wordBreak: "break-word" }}>{value}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="md-card" style={{ padding: 10, marginBottom: 18, overflowX: "auto" }}>
-        <div style={{ display: "flex", gap: 8, minWidth: "max-content" }}>
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              type="button"
-              style={{
-                border: "1px solid var(--md-outline-variant)",
-                borderRadius: 999,
-                padding: "10px 14px",
-                background: activeTab === tab.id ? "var(--md-primary)" : "#fff",
-                color: activeTab === tab.id ? "#fff" : "var(--md-on-surface-variant)",
-                fontSize: 11,
-                fontWeight: 900,
-                textTransform: "uppercase",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {tab.label}
-            </button>
-          ))}
+      <div className="md-card" style={{ padding: 8, marginBottom: 18, borderRadius: 12, overflowX: "auto" }}>
+        <div style={{ display: "flex", gap: 6, minWidth: "max-content" }}>
+          {tabs.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                type="button"
+                className={active ? "reksa-btn reksa-btn-primary" : "reksa-btn reksa-btn-secondary"}
+                style={{
+                  minHeight: 34,
+                  padding: "0 12px",
+                  fontSize: 12,
+                  borderColor: active ? "var(--md-primary)" : "transparent",
+                  background: active ? "var(--md-primary)" : "transparent",
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -344,35 +356,22 @@ function DocumentsTab({ applicant }: { applicant: Applicant }) {
         {docTypes.map((type) => {
           const found = applicant.documents.find((doc) => doc.type === type);
           return (
-            <div className="md-card" style={{ padding: 16, background: "#f8fafc", boxShadow: "none" }} key={type}>
-              <p style={{ fontSize: 12, fontWeight: 900, textTransform: "uppercase", color: "var(--md-on-surface)" }}>{docLabels[type] || type}</p>
-              <p style={{ marginTop: 8, fontSize: 12, lineHeight: 1.5, fontWeight: 700, color: "var(--md-on-surface-variant)", wordBreak: "break-all" }}>
+            <div className="md-card" style={{ padding: 16, background: "var(--md-surface-2)", boxShadow: "none", borderRadius: 12 }} key={type}>
+              <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--md-on-surface)", margin: 0 }}>{docLabels[type] || type}</p>
+              <p style={{ marginTop: 6, fontSize: 12.5, lineHeight: 1.5, fontWeight: 500, color: "var(--md-on-surface-variant)", wordBreak: "break-all" }}>
                 {found?.fileName ?? "Belum ada dokumen."}
               </p>
-              <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <StatusBadge value={found ? found.validationStatus?.toUpperCase() ?? "MENUNGGU" : "BELUM"} />
                 {found?.fileUrl && (
                   <a
                     href={found.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 4,
-                      padding: "5px 12px",
-                      fontSize: 11,
-                      fontWeight: 800,
-                      color: "var(--md-primary)",
-                      background: "#eff6ff",
-                      border: "1.5px solid #93c5fd",
-                      borderRadius: 8,
-                      textDecoration: "none",
-                      cursor: "pointer",
-                      transition: "background 150ms",
-                    }}
+                    className="reksa-btn reksa-btn-secondary"
+                    style={{ minHeight: 28, padding: "0 10px", fontSize: 11.5 }}
                   >
-                    📂 Lihat File
+                    Lihat File
                   </a>
                 )}
               </div>
@@ -396,20 +395,20 @@ function DataSection({
   columns: Array<[string, string, string?]>;
 }) {
   return (
-    <div style={{ border: "1px solid var(--md-outline-variant)", borderRadius: 18, padding: 18, background: "#fff" }}>
+    <div style={{ border: "1px solid var(--md-outline-variant)", borderRadius: 14, padding: 18, background: "var(--md-surface-1)" }}>
       <SectionTitle title={title} />
       {rows.length ? (
         <div style={{ display: "grid", gap: 12 }}>
           {rows.map((row, index) => (
-            <div key={index} style={{ border: "1px solid #e2e8f0", borderRadius: 14, padding: 14, background: "#f8fafc" }}>
-              <p style={{ marginBottom: 12, fontSize: 11, fontWeight: 900, color: "var(--md-primary)", textTransform: "uppercase" }}>
+            <div key={index} style={{ border: "1px solid var(--md-outline-variant)", borderRadius: 12, padding: 14, background: "var(--md-surface-2)" }}>
+              <p style={{ marginBottom: 10, fontSize: 11, fontWeight: 700, color: "var(--md-primary)", textTransform: "uppercase" }}>
                 Data {index + 1}
               </p>
               <dl style={{ display: "grid", gap: 9 }}>
                 {columns.map(([label, key, fallbackKey]) => (
                   <div key={`${label}-${key}`} style={{ display: "grid", gap: 4 }}>
-                    <dt style={{ fontSize: 10, fontWeight: 900, textTransform: "uppercase", color: "var(--md-on-surface-variant)" }}>{label}</dt>
-                    <dd style={{ fontSize: 13, fontWeight: 800, color: "var(--md-on-surface)", lineHeight: 1.5, wordBreak: "break-word" }}>
+                    <dt style={{ fontSize: 10.5, fontWeight: 600, textTransform: "uppercase", color: "var(--md-on-surface-variant)" }}>{label}</dt>
+                    <dd style={{ fontSize: 13, fontWeight: 600, color: "var(--md-on-surface)", lineHeight: 1.5, wordBreak: "break-word" }}>
                       {text(row[key] || (fallbackKey ? row[fallbackKey] : ""))}
                     </dd>
                   </div>
@@ -419,7 +418,7 @@ function DataSection({
           ))}
         </div>
       ) : (
-        <p style={{ borderRadius: 14, background: "#f8fafc", border: "1px dashed #cbd5e1", padding: 16, fontSize: 13, fontWeight: 800, color: "var(--md-on-surface-variant)" }}>
+        <p style={{ borderRadius: 12, background: "var(--md-surface-2)", border: "1px dashed var(--md-outline)", padding: 16, fontSize: 13, fontWeight: 500, color: "var(--md-on-surface-variant)" }}>
           {emptyText}
         </p>
       )}
@@ -454,7 +453,7 @@ function text(value: unknown) {
 
 function InfoCard({ title, rows }: { title: string; rows: Array<[string, string]> }) {
   return (
-    <div style={{ border: "1px solid var(--md-outline-variant)", borderRadius: 18, padding: 18, background: "#fff" }}>
+    <div style={{ border: "1px solid var(--md-outline-variant)", borderRadius: 14, padding: 18, background: "var(--md-surface-1)" }}>
       <SectionTitle title={title} />
       <dl style={{ display: "grid", gap: 10 }}>
         {rows.map(([label, value]) => (
@@ -464,8 +463,8 @@ function InfoCard({ title, rows }: { title: string; rows: Array<[string, string]
               display: "grid",
               gridTemplateColumns: "minmax(130px, 180px) 1fr",
               gap: 12,
-              padding: "11px 0",
-              borderBottom: "1px solid #eef2f7",
+              padding: "10px 0",
+              borderBottom: "1px solid var(--md-outline-variant)",
             }}
           >
             <dt style={{ fontSize: 11, fontWeight: 900, textTransform: "uppercase", color: "var(--md-on-surface-variant)" }}>{label}</dt>

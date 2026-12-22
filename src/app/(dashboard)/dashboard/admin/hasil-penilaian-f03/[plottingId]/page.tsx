@@ -1,13 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import Link from "next/link";
+import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
+import { IconAlertTriangle, IconCheckCircle, IconChevronLeft, IconFileText } from "@/components/dashboard/DashboardIcons";
 
 export default function AdminDetailHasilPenilaianPage() {
   const { plottingId } = useParams();
-  const router = useRouter();
-  
+  const { toast } = useFeedback();
+
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -27,7 +30,7 @@ export default function AdminDetailHasilPenilaianPage() {
         const json = await res.json();
         setData(json.data);
         if (json.data?.konfirmasi?.catatanAdmin) {
-            setCatatanAdmin(json.data.konfirmasi.catatanAdmin);
+          setCatatanAdmin(json.data.konfirmasi.catatanAdmin);
         }
       } else {
         setErrorMsg("Gagal memuat data detail.");
@@ -48,19 +51,23 @@ export default function AdminDetailHasilPenilaianPage() {
       const res = await fetch(`/api/admin/hasil-penilaian-f03/${plottingId}/konfirmasi`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, catatanAdmin })
+        body: JSON.stringify({ action, catatanAdmin }),
       });
       const json = await res.json();
 
       if (!res.ok) {
-        setErrorMsg(json.message || "Gagal memproses permintaan.");
+        const msg = json.message || "Gagal memproses permintaan.";
+        setErrorMsg(msg);
+        toast.error(msg);
       } else {
         setSuccessMsg(json.message);
-        await fetchData(); // Reload data to show updated confirmation status
+        toast.success(json.message);
+        await fetchData();
       }
     } catch (error) {
       console.error("Error:", error);
       setErrorMsg("Terjadi kesalahan saat menyimpan konfirmasi.");
+      toast.error("Terjadi kesalahan saat menyimpan konfirmasi.");
     } finally {
       setSubmitting(false);
     }
@@ -68,22 +75,18 @@ export default function AdminDetailHasilPenilaianPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <span className="text-4xl animate-pulse text-blue-500 mb-4">⏳</span>
-        <p className="text-slate-500">Memuat detail hasil penilaian...</p>
+      <div style={{ padding: 48, textAlign: "center", color: "var(--md-on-surface-variant)" }}>
+        Memuat detail hasil penilaian...
       </div>
     );
   }
 
   if (!data) {
     return (
-      <div className="p-6">
-        <div className="bg-red-50 text-red-600 p-4 rounded-lg flex items-center gap-2">
-            <span>⚠️</span>
-            <p>Data tidak ditemukan. Silakan kembali ke halaman sebelumnya.</p>
-        </div>
-        <Link href="/dashboard/admin/hasil-penilaian-f03" className="mt-4 inline-flex items-center text-blue-600 hover:underline">
-            ← Kembali ke Daftar
+      <div>
+        <AlertNotice tone="error" message="Data tidak ditemukan. Silakan kembali ke halaman sebelumnya." />
+        <Link href="/dashboard/admin/hasil-penilaian-f03" className="reksa-btn reksa-btn-secondary">
+          <IconChevronLeft size={14} /> Kembali ke Daftar
         </Link>
       </div>
     );
@@ -94,263 +97,500 @@ export default function AdminDetailHasilPenilaianPage() {
   const isDikonfirmasi = konfirmasi?.status === "Dikonfirmasi";
 
   return (
-    <div className="p-6 max-w-7xl mx-auto pb-24">
-      <div className="mb-6 flex items-center gap-4">
-        <Link href="/dashboard/admin/hasil-penilaian-f03" className="p-2 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-600 transition-colors text-xl leading-none">
-          ←
+    <div style={{ width: "100%", paddingBottom: 48 }}>
+      <div style={{ marginBottom: 14 }}>
+        <Link
+          href="/dashboard/admin/hasil-penilaian-f03"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            fontSize: 13,
+            fontWeight: 600,
+            color: "var(--md-on-surface-variant)",
+            textDecoration: "none",
+          }}
+        >
+          <IconChevronLeft size={15} /> Kembali ke Daftar Hasil F03
         </Link>
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-3">
-            Detail Hasil Penilaian F03
-            {isDikonfirmasi && (
-                <span className="px-3 py-1 bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs rounded-full flex items-center gap-1.5 font-medium">
-                    ✓ Telah Dikonfirmasi
-                </span>
-            )}
-            {konfirmasi?.status === "Dikembalikan" && (
-                <span className="px-3 py-1 bg-rose-100 text-rose-700 border border-rose-200 text-xs rounded-full flex items-center gap-1.5 font-medium">
-                    ⚠️ Dikembalikan ke Penilai
-                </span>
-            )}
-          </h1>
-          <p className="text-slate-500 mt-1">Review hasil evaluasi VATM dan nilai huruf yang telah diinput oleh Penilai.</p>
-        </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        <div className="lg:col-span-2 space-y-6">
+      <PageHero
+        badgeText={isDikonfirmasi ? "Telah Dikonfirmasi" : konfirmasi?.status === "Dikembalikan" ? "Dikembalikan ke Penilai" : "Menunggu Konfirmasi"}
+        title="Detail Hasil Penilaian F03"
+        subtitle="Review hasil evaluasi VATM dan nilai huruf yang telah diinput oleh penilai."
+        tone={isDikonfirmasi ? "success" : konfirmasi?.status === "Dikembalikan" ? "danger" : "primary"}
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5" style={{ marginBottom: 24 }}>
+        <div className="lg:col-span-2" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           {/* Info Card */}
-          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row md:items-center gap-6 justify-between">
-            <div className="space-y-4">
-                <div>
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Calon Asesi / Mahasiswa</p>
-                    <p className="font-bold text-lg text-slate-800">{student.name}</p>
-                    <p className="text-slate-600 text-sm">{student.username} • {student.concentration}</p>
-                </div>
-                <div>
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Klaster Kompetensi</p>
-                    <p className="font-medium text-slate-800">{klaster.name}</p>
-                </div>
+          <div className="md-card" style={{ padding: 20, borderRadius: 14, display: "flex", flexWrap: "wrap", gap: 20, justifyContent: "space-between" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div>
+                <p style={{ fontSize: 11, fontWeight: 700, color: "var(--md-on-surface-variant)", textTransform: "uppercase", letterSpacing: "0.04em", margin: "0 0 3px 0" }}>
+                  Calon Asesi / Mahasiswa
+                </p>
+                <p style={{ fontWeight: 700, fontSize: 16, color: "var(--md-on-surface)", margin: 0 }}>{student.name}</p>
+                <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)", margin: "2px 0 0 0" }}>
+                  {student.username} · {student.concentration}
+                </p>
+              </div>
+              <div>
+                <p style={{ fontSize: 11, fontWeight: 700, color: "var(--md-on-surface-variant)", textTransform: "uppercase", letterSpacing: "0.04em", margin: "0 0 3px 0" }}>
+                  Klaster Kompetensi
+                </p>
+                <p style={{ fontWeight: 600, fontSize: 13.5, color: "var(--md-on-surface)", margin: 0 }}>{klaster.name}</p>
+              </div>
             </div>
-            <div className="h-full w-px bg-slate-200 hidden md:block"></div>
-            <div className="space-y-4">
-                <div>
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Ditugaskan Kepada Penilai</p>
-                    <p className="font-bold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg inline-block border border-blue-100">{penilai.name}</p>
-                    <p className="text-slate-500 text-xs mt-2 flex items-center gap-1.5">🕒 Sejak {new Date(plotting.assignedAt).toLocaleDateString('id-ID')}</p>
-                </div>
+            <div>
+              <p style={{ fontSize: 11, fontWeight: 700, color: "var(--md-on-surface-variant)", textTransform: "uppercase", letterSpacing: "0.04em", margin: "0 0 6px 0" }}>
+                Ditugaskan Kepada Penilai
+              </p>
+              <p
+                style={{
+                  fontWeight: 700,
+                  fontSize: 13.5,
+                  color: "var(--md-on-primary-container)",
+                  background: "var(--md-primary-container)",
+                  padding: "6px 12px",
+                  borderRadius: 8,
+                  display: "inline-block",
+                  margin: 0,
+                }}
+              >
+                {penilai.name}
+              </p>
+              <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", margin: "8px 0 0 0" }}>
+                Sejak {new Date(plotting.assignedAt).toLocaleDateString("id-ID")}
+              </p>
             </div>
           </div>
 
           {/* Progress Card */}
-          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-            <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-slate-800">Progress Penilaian</h3>
-                <span className={`px-3 py-1 rounded-full text-xs font-bold ${isLengkap ? "bg-emerald-100 text-emerald-700" : "bg-orange-100 text-orange-700"}`}>
-                    {isLengkap ? "LENGKAP" : "BELUM LENGKAP"}
-                </span>
+          <div className="md-card" style={{ padding: 20, borderRadius: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+              <h3 style={{ fontWeight: 700, fontSize: 15, color: "var(--md-on-surface)", margin: 0 }}>Progress Penilaian</h3>
+              <span
+                style={{
+                  padding: "3px 9px",
+                  borderRadius: 6,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  background: isLengkap ? "var(--md-success-container)" : "var(--md-warning-container)",
+                  color: isLengkap ? "var(--md-success)" : "var(--md-warning)",
+                }}
+              >
+                {isLengkap ? "LENGKAP" : "BELUM LENGKAP"}
+              </span>
             </div>
-            
-            <div className="w-full bg-slate-100 rounded-full h-3 mb-3 border border-slate-200 overflow-hidden">
-                <div 
-                    className={`h-3 rounded-full transition-all duration-500 ${isLengkap ? "bg-emerald-500" : "bg-blue-500"}`} 
-                    style={{ width: `${progress.percentage}%` }}
-                ></div>
+
+            <div style={{ width: "100%", height: 10, background: "var(--md-surface-2)", borderRadius: 999, overflow: "hidden", marginBottom: 10 }}>
+              <div
+                style={{
+                  height: "100%",
+                  width: `${progress.percentage}%`,
+                  background: isLengkap ? "var(--md-success)" : "var(--md-primary)",
+                }}
+              />
             </div>
-            
-            <div className="flex justify-between text-sm">
-                <div className="text-slate-600"><strong className="text-slate-800">{progress.totalSudahDinilai}</strong> dari {progress.totalMatkul} Mata Kuliah telah dinilai.</div>
-                <div className="font-bold text-slate-800">{progress.percentage}%</div>
+
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
+              <span style={{ color: "var(--md-on-surface-variant)" }}>
+                <strong style={{ color: "var(--md-on-surface)" }}>{progress.totalSudahDinilai}</strong> dari {progress.totalMatkul} Mata Kuliah telah dinilai.
+              </span>
+              <strong style={{ color: "var(--md-on-surface)", fontVariantNumeric: "tabular-nums" }}>{progress.percentage}%</strong>
             </div>
           </div>
         </div>
 
         {/* Panel Konfirmasi */}
-        <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sticky top-6">
-                <h3 className="font-bold text-slate-800 mb-4 pb-3 border-b border-slate-100 flex items-center gap-2">
-                    ✓ Konfirmasi Hasil
-                </h3>
-                
-                {errorMsg && (
-                    <div className="bg-red-50 border border-red-200 text-red-600 text-sm p-3 rounded-lg mb-4">
-                        {errorMsg}
-                    </div>
-                )}
-                {successMsg && (
-                    <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm p-3 rounded-lg mb-4">
-                        {successMsg}
-                    </div>
-                )}
+        <div>
+          <div className="md-card" style={{ padding: 20, borderRadius: 14, position: "sticky", top: 80 }}>
+            <h3
+              style={{
+                fontWeight: 700,
+                fontSize: 15,
+                color: "var(--md-on-surface)",
+                margin: "0 0 14px 0",
+                paddingBottom: 10,
+                borderBottom: "1px solid var(--md-outline-variant)",
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+              }}
+            >
+              <IconCheckCircle size={17} style={{ color: "var(--md-success)" }} />
+              Konfirmasi Hasil
+            </h3>
 
-                {!isLengkap && !isDikonfirmasi && (
-                    <div className="bg-amber-50 border border-amber-200 text-amber-700 text-sm p-3 rounded-lg mb-4 flex gap-2">
-                        <span className="shrink-0 text-lg leading-none">⚠️</span>
-                        <p>Penilaian belum lengkap. Anda belum dapat mengonfirmasi hasil ini sebelum seluruh mata kuliah diberi nilai oleh Penilai.</p>
-                    </div>
-                )}
+            {errorMsg && <AlertNotice tone="error" message={errorMsg} />}
+            {successMsg && <AlertNotice tone="success" message={successMsg} />}
 
-                <div className="space-y-4">
-                    <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1">Catatan Admin (Opsional)</label>
-                        <textarea
-                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px] resize-y"
-                            placeholder="Tambahkan catatan jika diperlukan..."
-                            value={catatanAdmin}
-                            onChange={(e) => setCatatanAdmin(e.target.value)}
-                            disabled={isDikonfirmasi || submitting}
-                        ></textarea>
-                    </div>
+            {!isLengkap && !isDikonfirmasi && (
+              <div
+                style={{
+                  background: "var(--md-warning-container)",
+                  color: "var(--md-warning)",
+                  fontSize: 12.5,
+                  padding: 12,
+                  borderRadius: 10,
+                  marginBottom: 14,
+                  display: "flex",
+                  gap: 8,
+                  alignItems: "flex-start",
+                }}
+              >
+                <IconAlertTriangle size={15} style={{ flexShrink: 0, marginTop: 1 }} />
+                <span>Penilaian belum lengkap. Seluruh mata kuliah harus diberi nilai sebelum dapat dikonfirmasi.</span>
+              </div>
+            )}
 
-                    {!isDikonfirmasi ? (
-                        <div className="flex flex-col gap-3">
-                            <button
-                                onClick={() => handleAction("konfirmasi")}
-                                disabled={!isLengkap || submitting}
-                                className={`w-full py-2.5 rounded-lg text-sm font-bold flex items-center justify-center transition-all ${
-                                    !isLengkap 
-                                    ? "bg-slate-100 text-slate-400 cursor-not-allowed" 
-                                    : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm hover:shadow"
-                                }`}
-                            >
-                                {submitting ? "⏳ " : "✓ "}
-                                Konfirmasi Hasil
-                            </button>
-                            <button
-                                onClick={() => handleAction("kembalikan")}
-                                disabled={submitting}
-                                className="w-full py-2 bg-white border border-rose-300 text-rose-600 hover:bg-rose-50 rounded-lg text-sm font-bold transition-all"
-                            >
-                                Kembalikan ke Penilai
-                            </button>
-                        </div>
-                    ) : (
-                        <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-                            <p className="text-sm font-medium text-slate-800 mb-1">Telah Dikonfirmasi Oleh</p>
-                            <p className="text-sm text-slate-600 flex items-center gap-2">
-                                <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">{konfirmasi.confirmedByName.charAt(0)}</span>
-                                {konfirmasi.confirmedByName}
-                            </p>
-                            <p className="text-xs text-slate-400 mt-2">Pada: {new Date(konfirmasi.confirmedAt).toLocaleString('id-ID')}</p>
-                        </div>
-                    )}
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div>
+                <label style={{ display: "block", fontSize: 12.5, fontWeight: 600, color: "var(--md-on-surface-variant)", marginBottom: 6 }}>
+                  Catatan Admin (Opsional)
+                </label>
+                <textarea
+                  className="reksa-input"
+                  style={{ minHeight: 96, resize: "vertical" }}
+                  placeholder="Tambahkan catatan jika diperlukan..."
+                  value={catatanAdmin}
+                  onChange={(e) => setCatatanAdmin(e.target.value)}
+                  disabled={isDikonfirmasi || submitting}
+                />
+              </div>
+
+              {!isDikonfirmasi ? (
+                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  <button
+                    type="button"
+                    onClick={() => handleAction("konfirmasi")}
+                    disabled={!isLengkap || submitting}
+                    className="reksa-btn"
+                    style={{
+                      width: "100%",
+                      background: "var(--md-success)",
+                      color: "#ffffff",
+                      opacity: !isLengkap || submitting ? 0.5 : 1,
+                    }}
+                  >
+                    {submitting ? "Memproses..." : "Konfirmasi Hasil"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleAction("kembalikan")}
+                    disabled={submitting}
+                    className="reksa-btn reksa-btn-danger"
+                    style={{ width: "100%" }}
+                  >
+                    Kembalikan ke Penilai
+                  </button>
                 </div>
+              ) : (
+                <div style={{ background: "var(--md-surface-2)", padding: 14, borderRadius: 10, border: "1px solid var(--md-outline-variant)" }}>
+                  <p style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)", margin: "0 0 6px 0" }}>
+                    Telah Dikonfirmasi Oleh
+                  </p>
+                  <p style={{ fontSize: 13.5, fontWeight: 700, color: "var(--md-on-surface)", margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
+                    <span
+                      style={{
+                        width: 26,
+                        height: 26,
+                        borderRadius: 8,
+                        background: "var(--md-primary-container)",
+                        color: "var(--md-on-primary-container)",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 12,
+                      }}
+                    >
+                      {konfirmasi.confirmedByName.charAt(0)}
+                    </span>
+                    {konfirmasi.confirmedByName}
+                  </p>
+                  <p style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", margin: "8px 0 0 0" }}>
+                    Pada: {new Date(konfirmasi.confirmedAt).toLocaleString("id-ID")}
+                  </p>
+                </div>
+              )}
             </div>
+          </div>
         </div>
       </div>
 
       {/* Rincian Evaluasi */}
-      <h2 className="text-lg font-bold text-slate-800 mb-4 border-b border-slate-200 pb-2">Rincian Evaluasi per Mata Kuliah</h2>
-      <div className="space-y-6">
+      <h2
+        style={{
+          fontSize: 16,
+          fontWeight: 700,
+          color: "var(--md-on-surface)",
+          margin: "0 0 14px 0",
+          paddingBottom: 8,
+          borderBottom: "1px solid var(--md-outline-variant)",
+        }}
+      >
+        Rincian Evaluasi per Mata Kuliah
+      </h2>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {courses.map((course: any, idx: number) => {
-            const hasVatm = course.statusValidasi && course.statusValidasi.length > 0;
-            const hasNilai = !!course.nilaiHuruf;
-            const isAssessed = hasVatm && hasNilai;
-            
-            return (
-                <div key={idx} className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col md:flex-row">
-                    {/* Course Info */}
-                    <div className="w-full md:w-1/3 bg-slate-50 p-5 border-r border-slate-200">
-                        <div className="flex items-center gap-2 mb-2">
-                            <span className="bg-slate-200 text-slate-700 text-xs font-bold px-2 py-1 rounded">
-                                {course.kode}
-                            </span>
-                            <span className="text-xs font-medium text-slate-500">{course.sks} SKS</span>
-                        </div>
-                        <h4 className="font-bold text-slate-800 mb-2">{course.nama}</h4>
-                        <div className="text-xs text-slate-600 space-y-2 mb-4">
-                            <p><strong>Deskripsi:</strong><br/>{course.deskripsiMatkul}</p>
-                            <div>
-                                <strong>CPL / CPMK:</strong>
-                                <div style={{ whiteSpace: "pre-wrap", marginTop: 2 }}>{course.cplCpmk}</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    {/* Assessment Info */}
-                    <div className="w-full md:w-2/3 p-5 flex flex-col">
-                        <div className="flex justify-between items-start mb-4">
-                            <h5 className="font-bold text-sm text-slate-700 uppercase tracking-wider">Hasil Validasi Penilai</h5>
-                            <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${
-                                isAssessed ? "bg-emerald-100 text-emerald-700" :
-                                (hasVatm || course.catatanPenilai) ? "bg-orange-100 text-orange-700" :
-                                "bg-slate-100 text-slate-500"
-                            }`}>
-                                {course.status}
-                            </span>
-                        </div>
+          const hasVatm = course.statusValidasi && course.statusValidasi.length > 0;
+          const hasNilai = Boolean(course.nilaiHuruf);
+          const isAssessed = hasVatm && hasNilai;
 
-                        {/* Mahasiswa Claim & Proof */}
-                        <div className="bg-blue-50/50 p-4 rounded-lg border border-blue-100 mb-4 flex flex-col md:flex-row gap-4">
-                            <div className="flex-1">
-                                <p className="text-xs text-slate-500 mb-1">Klaim Kemampuan (Isian Mahasiswa):</p>
-                                <p className="font-medium text-slate-800 text-sm capitalize">{course.tingkatKemampuan || "-"}</p>
-                            </div>
-                            <div className="flex-1">
-                                <p className="text-xs text-slate-500 mb-1">Bukti Portofolio (VATM):</p>
-                                {course.buktiFileUrl ? (
-                                    <a href={course.buktiFileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 bg-white border border-blue-200 px-3 py-1.5 rounded-md hover:border-blue-400 transition-colors">
-                                        📄 Lihat Dokumen Bukti
-                                    </a>
-                                ) : (
-                                    <span className="text-sm text-slate-400 italic">Tidak ada file</span>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* VATM & Nilai */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                            <div className="border border-slate-200 p-4 rounded-lg bg-white">
-                                <p className="text-xs text-slate-500 mb-2 font-medium uppercase">Validasi VATM</p>
-                                <div className="flex gap-2">
-                                    {['V', 'A', 'T', 'M'].map(letter => {
-                                        const isChecked = course.statusValidasi?.includes(letter);
-                                        return (
-                                            <div key={letter} className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-sm ${isChecked ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-400 border border-slate-200'}`}>
-                                                {letter}
-                                            </div>
-                                        )
-                                    })}
-                                </div>
-                                {(!course.statusValidasi || course.statusValidasi.length === 0) && (
-                                    <p className="text-xs text-amber-600 mt-2 flex items-center gap-1">⚠️ Penilai belum melakukan validasi VATM</p>
-                                )}
-                            </div>
-                            
-                            <div className="border border-slate-200 p-4 rounded-lg bg-white flex flex-col justify-center items-center text-center">
-                                <p className="text-xs text-slate-500 mb-2 font-medium uppercase">Nilai Huruf</p>
-                                {course.nilaiHuruf ? (
-                                    <div className="w-16 h-16 rounded-full bg-slate-800 text-white flex items-center justify-center text-2xl font-black shadow-md">
-                                        {course.nilaiHuruf}
-                                    </div>
-                                ) : (
-                                    <div className="w-16 h-16 rounded-full bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 flex items-center justify-center text-xl font-bold">
-                                        ?
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Catatan */}
-                        <div className="border border-slate-200 p-4 rounded-lg bg-orange-50/30">
-                            <p className="text-xs text-slate-500 mb-1 font-medium uppercase">Catatan / Justifikasi Penilai</p>
-                            <p className="text-sm text-slate-800 italic">
-                                {course.catatanPenilai ? `"${course.catatanPenilai}"` : <span className="text-slate-400">Belum ada catatan dari penilai.</span>}
-                            </p>
-                            
-                            {/* Schedule info if exists */}
-                            {(course.tanggalPenilaian || course.lokasiPenilaian) && (
-                                <div className="mt-3 pt-3 border-t border-slate-200 flex flex-wrap gap-4 text-xs text-slate-500">
-                                    {course.tanggalPenilaian && <div><strong>Tgl:</strong> {new Date(course.tanggalPenilaian).toLocaleDateString('id-ID')} {course.waktuPenilaian}</div>}
-                                    {course.lokasiPenilaian && <div><strong>Lokasi:</strong> {course.lokasiPenilaian}</div>}
-                                    {course.penilai1 && <div><strong>Penilai:</strong> {course.penilai1} {course.penilai2 ? `& ${course.penilai2}` : ''}</div>}
-                                </div>
-                            )}
-                        </div>
-
-                    </div>
+          return (
+            <div key={idx} className="md-card flex flex-col md:flex-row" style={{ borderRadius: 14, overflow: "hidden" }}>
+              {/* Course Info */}
+              <div
+                className="w-full md:w-1/3"
+                style={{
+                  background: "var(--md-surface-2)",
+                  padding: 18,
+                  borderRight: "1px solid var(--md-outline-variant)",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                  <span
+                    style={{
+                      background: "var(--md-surface-1)",
+                      border: "1px solid var(--md-outline-variant)",
+                      color: "var(--md-on-surface)",
+                      fontSize: 11.5,
+                      fontWeight: 700,
+                      padding: "2px 8px",
+                      borderRadius: 6,
+                    }}
+                  >
+                    {course.kode}
+                  </span>
+                  <span style={{ fontSize: 12, color: "var(--md-on-surface-variant)", fontWeight: 500 }}>
+                    {course.sks} SKS
+                  </span>
                 </div>
-            )
+                <h4 style={{ fontWeight: 700, fontSize: 14.5, color: "var(--md-on-surface)", margin: "0 0 10px 0" }}>
+                  {course.nama}
+                </h4>
+                <div style={{ fontSize: 12, color: "var(--md-on-surface-variant)", display: "flex", flexDirection: "column", gap: 8 }}>
+                  <div>
+                    <strong style={{ color: "var(--md-on-surface)" }}>Deskripsi:</strong>
+                    <br />
+                    {course.deskripsiMatkul}
+                  </div>
+                  <div>
+                    <strong style={{ color: "var(--md-on-surface)" }}>CPL / CPMK:</strong>
+                    <div style={{ whiteSpace: "pre-wrap", marginTop: 2 }}>{course.cplCpmk}</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Assessment Info */}
+              <div className="w-full md:w-2/3" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <h5 style={{ fontWeight: 700, fontSize: 12, textTransform: "uppercase", letterSpacing: "0.04em", color: "var(--md-on-surface-variant)", margin: 0 }}>
+                    Hasil Validasi Penilai
+                  </h5>
+                  <span
+                    style={{
+                      padding: "3px 9px",
+                      borderRadius: 6,
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      textTransform: "uppercase",
+                      background: isAssessed
+                        ? "var(--md-success-container)"
+                        : hasVatm || course.catatanPenilai
+                        ? "var(--md-warning-container)"
+                        : "var(--md-surface-2)",
+                      color: isAssessed
+                        ? "var(--md-success)"
+                        : hasVatm || course.catatanPenilai
+                        ? "var(--md-warning)"
+                        : "var(--md-on-surface-variant)",
+                    }}
+                  >
+                    {course.status}
+                  </span>
+                </div>
+
+                {/* Claim & Proof */}
+                <div
+                  className="flex flex-col md:flex-row gap-4"
+                  style={{
+                    background: "var(--md-surface-2)",
+                    padding: 14,
+                    borderRadius: 10,
+                    border: "1px solid var(--md-outline-variant)",
+                  }}
+                >
+                  <div style={{ flex: 1 }}>
+                    <p style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", margin: "0 0 3px 0" }}>
+                      Klaim Kemampuan (Isian Mahasiswa):
+                    </p>
+                    <p style={{ fontWeight: 600, fontSize: 13.5, color: "var(--md-on-surface)", margin: 0, textTransform: "capitalize" }}>
+                      {course.tingkatKemampuan || "-"}
+                    </p>
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <p style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", margin: "0 0 5px 0" }}>
+                      Bukti Portofolio (VATM):
+                    </p>
+                    {course.buktiFileUrl ? (
+                      <a
+                        href={course.buktiFileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="reksa-btn reksa-btn-secondary"
+                        style={{ minHeight: 32, padding: "0 11px", fontSize: 12 }}
+                      >
+                        <IconFileText size={14} /> Lihat Dokumen Bukti
+                      </a>
+                    ) : (
+                      <span style={{ fontSize: 13, color: "var(--md-on-surface-variant)", fontStyle: "italic" }}>
+                        Tidak ada file
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* VATM & Nilai */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div style={{ border: "1px solid var(--md-outline-variant)", padding: 14, borderRadius: 10 }}>
+                    <p style={{ fontSize: 11, color: "var(--md-on-surface-variant)", fontWeight: 600, textTransform: "uppercase", margin: "0 0 8px 0" }}>
+                      Validasi VATM
+                    </p>
+                    <div style={{ display: "flex", gap: 8 }}>
+                      {["V", "A", "T", "M"].map((letter) => {
+                        const isChecked = course.statusValidasi?.includes(letter);
+                        return (
+                          <div
+                            key={letter}
+                            style={{
+                              width: 38,
+                              height: 38,
+                              borderRadius: 8,
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              fontWeight: 700,
+                              fontSize: 13,
+                              background: isChecked ? "var(--md-primary)" : "var(--md-surface-2)",
+                              color: isChecked ? "var(--md-on-primary)" : "var(--md-on-surface-variant)",
+                              border: `1px solid ${isChecked ? "var(--md-primary)" : "var(--md-outline-variant)"}`,
+                            }}
+                          >
+                            {letter}
+                          </div>
+                        );
+                      })}
+                    </div>
+                    {!hasVatm && (
+                      <p style={{ fontSize: 12, color: "var(--md-warning)", marginTop: 8, marginBottom: 0, display: "flex", alignItems: "center", gap: 5 }}>
+                        <IconAlertTriangle size={13} /> Penilai belum melakukan validasi VATM
+                      </p>
+                    )}
+                  </div>
+
+                  <div
+                    style={{
+                      border: "1px solid var(--md-outline-variant)",
+                      padding: 14,
+                      borderRadius: 10,
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      textAlign: "center",
+                    }}
+                  >
+                    <p style={{ fontSize: 11, color: "var(--md-on-surface-variant)", fontWeight: 600, textTransform: "uppercase", margin: "0 0 8px 0" }}>
+                      Nilai Huruf
+                    </p>
+                    {course.nilaiHuruf ? (
+                      <div
+                        style={{
+                          width: 52,
+                          height: 52,
+                          borderRadius: 12,
+                          background: "var(--md-primary-container)",
+                          color: "var(--md-on-primary-container)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: 22,
+                          fontWeight: 800,
+                        }}
+                      >
+                        {course.nilaiHuruf}
+                      </div>
+                    ) : (
+                      <div
+                        style={{
+                          width: 52,
+                          height: 52,
+                          borderRadius: 12,
+                          background: "var(--md-surface-2)",
+                          border: "1px dashed var(--md-outline)",
+                          color: "var(--md-on-surface-variant)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: 18,
+                          fontWeight: 700,
+                        }}
+                      >
+                        ?
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Catatan */}
+                <div
+                  style={{
+                    border: "1px solid var(--md-outline-variant)",
+                    padding: 14,
+                    borderRadius: 10,
+                    background: "var(--md-surface-2)",
+                  }}
+                >
+                  <p style={{ fontSize: 11, color: "var(--md-on-surface-variant)", fontWeight: 600, textTransform: "uppercase", margin: "0 0 4px 0" }}>
+                    Catatan / Justifikasi Penilai
+                  </p>
+                  <p style={{ fontSize: 13, color: "var(--md-on-surface)", fontStyle: "italic", margin: 0 }}>
+                    {course.catatanPenilai ? `"${course.catatanPenilai}"` : <span style={{ color: "var(--md-on-surface-variant)" }}>Belum ada catatan dari penilai.</span>}
+                  </p>
+                  {(course.tanggalPenilaian || course.lokasiPenilaian) && (
+                    <div
+                      style={{
+                        marginTop: 10,
+                        paddingTop: 10,
+                        borderTop: "1px solid var(--md-outline-variant)",
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: 14,
+                        fontSize: 12,
+                        color: "var(--md-on-surface-variant)",
+                      }}
+                    >
+                      {course.tanggalPenilaian && (
+                        <div>
+                          <strong>Tgl:</strong> {new Date(course.tanggalPenilaian).toLocaleDateString("id-ID")} {course.waktuPenilaian}
+                        </div>
+                      )}
+                      {course.lokasiPenilaian && <div><strong>Lokasi:</strong> {course.lokasiPenilaian}</div>}
+                      {course.penilai1 && (
+                        <div>
+                          <strong>Penilai:</strong> {course.penilai1} {course.penilai2 ? `& ${course.penilai2}` : ""}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
         })}
       </div>
     </div>

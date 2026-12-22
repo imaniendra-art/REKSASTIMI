@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties, useRef, useEffect } from "react";
+import { IconChevronDown, IconFilter, IconSearch } from "./DashboardIcons";
 
 type CustomSelectProps = {
   icon?: string;
@@ -13,7 +14,6 @@ type CustomSelectProps = {
 };
 
 export function CustomSelect({
-  icon = "S",
   label = "Filter",
   value,
   options,
@@ -26,39 +26,57 @@ export function CustomSelect({
 
   const selected = options.find((option) => option.value === value) || (placeholder ? null : options[0]);
 
-  // Click outside to close
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setOpen(false);
       }
     };
+    const handleEsc = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
   }, []);
 
   return (
     <div ref={containerRef} style={{ position: "relative", ...style }}>
       <button
         type="button"
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
         style={{
           ...controlShellStyle,
           width: "100%",
           cursor: "pointer",
           borderColor: open ? "var(--md-primary)" : "var(--md-outline-variant)",
-          boxShadow: open ? "0 0 0 3px rgba(26,86,219,0.12)" : controlShellStyle.boxShadow,
-          background: open ? "#fff" : controlShellStyle.background,
+          boxShadow: open ? "0 0 0 3px var(--theme-ring)" : "none",
           textAlign: "left",
           fontFamily: "inherit",
         }}
       >
-        {icon && <span style={iconStyle}>{icon}</span>}
+        <span style={iconBoxStyle}>
+          <IconFilter size={14} />
+        </span>
         <span style={{ minWidth: 0, flex: 1 }}>
           {label && <span style={controlLabelStyle}>{label}</span>}
           <span style={selectedValueStyle}>{selected ? selected.label : placeholder || ""}</span>
         </span>
-        <span style={{ ...chevronStyle, transform: open ? "rotate(180deg)" : "rotate(0deg)" }}>v</span>
+        <span
+          style={{
+            display: "flex",
+            color: "var(--md-on-surface-variant)",
+            transform: open ? "rotate(180deg)" : "rotate(0deg)",
+            transition: "transform 160ms ease",
+            flexShrink: 0,
+          }}
+        >
+          <IconChevronDown size={15} />
+        </span>
       </button>
 
       {open && (
@@ -75,15 +93,14 @@ export function CustomSelect({
                 }}
                 style={{
                   ...dropdownOptionStyle,
-                  background: active ? "#eff6ff" : "transparent",
-                  color: active ? "var(--md-primary)" : "var(--md-on-surface)",
-                  borderColor: active ? "#bfdbfe" : "transparent",
+                  background: active ? "var(--md-primary-container)" : "transparent",
+                  color: active ? "var(--md-on-primary-container)" : "var(--md-on-surface)",
                 }}
               >
                 <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {option.label}
                 </span>
-                {active ? <span style={activeDotStyle} /> : null}
+                {active && <span style={activeDotStyle} />}
               </button>
             );
           })}
@@ -94,7 +111,6 @@ export function CustomSelect({
 }
 
 export function CustomInput({
-  icon = "C",
   label = "Pencarian",
   value,
   onChange,
@@ -108,9 +124,20 @@ export function CustomInput({
   placeholder?: string;
   style?: CSSProperties;
 }) {
+  const [focused, setFocused] = useState(false);
+
   return (
-    <div style={{ ...controlShellStyle, ...style }}>
-      {icon && <span style={iconStyle}>{icon}</span>}
+    <div
+      style={{
+        ...controlShellStyle,
+        borderColor: focused ? "var(--md-primary)" : "var(--md-outline-variant)",
+        boxShadow: focused ? "0 0 0 3px var(--theme-ring)" : "none",
+        ...style,
+      }}
+    >
+      <span style={iconBoxStyle}>
+        <IconSearch size={14} />
+      </span>
       <div style={{ minWidth: 0, flex: 1 }}>
         {label && <label style={controlLabelStyle}>{label}</label>}
         <input
@@ -118,8 +145,8 @@ export function CustomInput({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           value={value}
-          onFocus={(e) => focusShell(e.currentTarget.parentElement?.parentElement)}
-          onBlur={(e) => blurShell(e.currentTarget.parentElement?.parentElement)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
         />
       </div>
     </div>
@@ -130,69 +157,46 @@ const controlShellStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: 10,
-  minHeight: 54,
-  borderRadius: 18,
+  minHeight: 48,
+  borderRadius: 10,
   border: "1px solid var(--md-outline-variant)",
-  background: "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
-  padding: "8px 12px",
-  boxShadow: "0 1px 2px rgba(15,23,42,0.04)",
-  transition: "border-color 180ms, box-shadow 180ms, background 180ms",
+  background: "var(--md-surface-1)",
+  padding: "6px 12px",
+  transition: "border-color 150ms ease, box-shadow 150ms ease",
 };
 
-const iconStyle: CSSProperties = {
+const iconBoxStyle: CSSProperties = {
   width: 28,
   height: 28,
-  borderRadius: 999,
+  borderRadius: 8,
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
-  background: "#eff6ff",
-  color: "var(--md-primary)",
-  fontSize: 10,
-  fontWeight: 950,
+  background: "var(--md-surface-2)",
+  color: "var(--md-on-surface-variant)",
   flexShrink: 0,
 };
 
 const controlLabelStyle: CSSProperties = {
   display: "block",
-  marginBottom: 2,
-  fontSize: 9,
-  fontWeight: 950,
-  color: "#94a3b8",
+  marginBottom: 1,
+  fontSize: 10,
+  fontWeight: 700,
+  color: "var(--md-on-surface-variant)",
   textTransform: "uppercase",
-  letterSpacing: "0.09em",
+  letterSpacing: "0.05em",
 };
 
-const fieldBaseStyle: CSSProperties = {
+const inputStyle: CSSProperties = {
   width: "100%",
   border: "none",
   background: "transparent",
   padding: 0,
-  fontSize: 12,
-  fontWeight: 800,
+  fontSize: 13,
+  fontWeight: 600,
   color: "var(--md-on-surface)",
   outline: "none",
   fontFamily: "inherit",
-};
-
-const inputStyle: CSSProperties = {
-  ...fieldBaseStyle,
-};
-
-const chevronStyle: CSSProperties = {
-  width: 22,
-  height: 22,
-  borderRadius: 999,
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  background: "#fff",
-  border: "1px solid var(--md-outline-variant)",
-  color: "#64748b",
-  fontSize: 10,
-  fontWeight: 950,
-  flexShrink: 0,
-  transition: "transform 160ms",
 };
 
 const selectedValueStyle: CSSProperties = {
@@ -200,61 +204,46 @@ const selectedValueStyle: CSSProperties = {
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
-  fontSize: 12,
-  fontWeight: 850,
+  fontSize: 13,
+  fontWeight: 600,
   color: "var(--md-on-surface)",
 };
 
 const dropdownPanelStyle: CSSProperties = {
   position: "absolute",
-  zIndex: 30,
-  top: "calc(100% + 8px)",
+  zIndex: 35,
+  top: "calc(100% + 6px)",
   left: 0,
   right: 0,
   maxHeight: 260,
   overflowY: "auto",
-  borderRadius: 18,
+  borderRadius: 12,
   border: "1px solid var(--md-outline-variant)",
-  background: "#fff",
-  boxShadow: "0 18px 40px rgba(15,23,42,0.16)",
+  background: "var(--md-surface-1)",
+  boxShadow: "var(--md-shadow-3)",
   padding: 6,
 };
 
 const dropdownOptionStyle: CSSProperties = {
   width: "100%",
   minHeight: 36,
-  borderRadius: 12,
-  border: "1px solid transparent",
+  borderRadius: 8,
+  border: "none",
   padding: "8px 10px",
   display: "flex",
   alignItems: "center",
   gap: 8,
-  fontSize: 12,
-  fontWeight: 850,
+  fontSize: 13,
+  fontWeight: 600,
   textAlign: "left",
   cursor: "pointer",
   fontFamily: "inherit",
 };
 
 const activeDotStyle: CSSProperties = {
-  width: 8,
-  height: 8,
-  borderRadius: 999,
+  width: 7,
+  height: 7,
+  borderRadius: "50%",
   background: "var(--md-primary)",
-  boxShadow: "0 0 0 3px rgba(26,86,219,0.12)",
   flexShrink: 0,
 };
-
-function focusShell(element?: Element | null) {
-  if (!(element instanceof HTMLElement)) return;
-  element.style.borderColor = "var(--md-primary)";
-  element.style.boxShadow = "0 0 0 3px rgba(26,86,219,0.12)";
-  element.style.background = "#fff";
-}
-
-function blurShell(element?: Element | null) {
-  if (!(element instanceof HTMLElement)) return;
-  element.style.borderColor = "var(--md-outline-variant)";
-  element.style.boxShadow = "0 1px 2px rgba(15,23,42,0.04)";
-  element.style.background = "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)";
-}

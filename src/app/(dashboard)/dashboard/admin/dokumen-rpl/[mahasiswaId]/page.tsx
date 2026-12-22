@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState, use } from "react";
-import { PageHero } from "@/components/dashboard/UIComponents";
+import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
+import { IconAlertTriangle, IconChevronLeft } from "@/components/dashboard/DashboardIcons";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 type DocDetail = {
   documentType: string;
@@ -27,14 +28,13 @@ type DetailData = {
 };
 
 export default function DetailPusatDokumenPage({ params }: { params: Promise<{ mahasiswaId: string }> }) {
-  const router = useRouter();
   const { mahasiswaId } = use(params);
-  
+  const { toast, confirm } = useFeedback();
+
   const [data, setData] = useState<DetailData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
-
   const [processingDoc, setProcessingDoc] = useState<string | null>(null);
 
   const fetchData = async () => {
@@ -56,7 +56,12 @@ export default function DetailPusatDokumenPage({ params }: { params: Promise<{ m
   }, [mahasiswaId]);
 
   const handleGenerateMetadata = async (documentType: string) => {
-    if (!confirm(`Generate metadata untuk dokumen ${documentType}? Ini akan menandai dokumen sebagai Siap Cetak dan membuat nomor dokumen otomatis.`)) return;
+    const ok = await confirm({
+      title: "Generate Metadata Dokumen",
+      message: `Generate metadata untuk dokumen ${documentType}? Ini akan menandai dokumen sebagai Siap Cetak dan membuat nomor dokumen otomatis.`,
+      confirmLabel: "Generate",
+    });
+    if (!ok) return;
 
     try {
       setProcessingDoc(documentType);
@@ -66,202 +71,251 @@ export default function DetailPusatDokumenPage({ params }: { params: Promise<{ m
       const res = await fetch(`/api/admin/dokumen-rpl/${mahasiswaId}/generate-metadata`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ documentType })
+        body: JSON.stringify({ documentType }),
       });
 
       const json = await res.json();
       if (!res.ok) throw new Error(json.message || "Gagal generate metadata");
 
-      setMessage(`Metadata ${documentType} berhasil dibuat! Nomor: ${json.documentNumber}`);
-      fetchData(); // Refresh data
-
+      const msg = `Metadata ${documentType} berhasil dibuat. Nomor: ${json.documentNumber}`;
+      setMessage(msg);
+      toast.success(msg);
+      fetchData();
     } catch (err: any) {
       setError(err.message);
+      toast.error(err.message);
     } finally {
       setProcessingDoc(null);
     }
   };
 
-  if (loading) return <div style={{ padding: 40, textAlign: "center" }}>Memuat detail dokumen...</div>;
-  if (error && !data) return (
-    <div style={{ padding: 24 }}>
-      <div style={{ padding: 16, background: "#fee2e2", color: "#991b1b", borderRadius: 12, fontWeight: 700 }}>{error}</div>
-      <Link href="/dashboard/admin/dokumen-rpl" style={{ display: "inline-block", marginTop: 16, color: "var(--md-primary)" }}>&larr; Kembali</Link>
-    </div>
-  );
+  if (loading) {
+    return (
+      <div style={{ padding: 40, textAlign: "center", color: "var(--md-on-surface-variant)" }}>
+        Memuat detail dokumen...
+      </div>
+    );
+  }
+  if (error && !data) {
+    return (
+      <div style={{ padding: 12 }}>
+        <AlertNotice tone="error" message={error} />
+        <Link href="/dashboard/admin/dokumen-rpl" className="reksa-btn reksa-btn-secondary">
+          <IconChevronLeft size={14} /> Kembali ke Daftar Dokumen
+        </Link>
+      </div>
+    );
+  }
 
   if (!data) return null;
 
   return (
-    <div style={{ width: "100%", paddingBottom: 60 }}>
-      <div style={{ marginBottom: 20 }}>
-        <Link href="/dashboard/admin/dokumen-rpl" style={{ fontSize: 13, fontWeight: 700, color: "#64748b", textDecoration: "none" }}>&larr; Kembali ke Daftar Dokumen</Link>
+    <div style={{ width: "100%", paddingBottom: 40 }}>
+      <div style={{ marginBottom: 14 }}>
+        <Link
+          href="/dashboard/admin/dokumen-rpl"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            fontSize: 13,
+            fontWeight: 600,
+            color: "var(--md-on-surface-variant)",
+            textDecoration: "none",
+          }}
+        >
+          <IconChevronLeft size={15} /> Kembali ke Daftar Dokumen
+        </Link>
       </div>
 
       <PageHero
-        badgeText="Detail Mahasiswa"
         title="Manajemen Dokumen RPL"
         subtitle={`Atur metadata, nomor dokumen, dan kesiapan cetak untuk mahasiswa ${data.student.name}.`}
-        tone="primary"
       />
 
-      {message && (
-        <div style={{ padding: 16, background: "#dcfce7", color: "#166534", borderRadius: 12, marginBottom: 20, fontWeight: 700 }}>
-          {message}
-        </div>
-      )}
-
-      {error && (
-        <div style={{ padding: 16, background: "#fee2e2", color: "#991b1b", borderRadius: 12, marginBottom: 20, fontWeight: 700 }}>
-          {error}
-        </div>
-      )}
+      {message && <AlertNotice tone="success" message={message} />}
+      {error && <AlertNotice tone="error" message={error} />}
 
       {/* Info Mahasiswa */}
-      <div className="md-card" style={{ padding: 24, marginBottom: 24, display: "flex", flexWrap: "wrap", gap: 24 }}>
-        <div style={{ flex: "1 1 300px" }}>
-          <h3 style={{ fontSize: 14, fontWeight: 800, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 12 }}>Informasi Mahasiswa</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "120px 1fr", gap: 8, fontSize: 14 }}>
-            <div style={{ color: "#64748b", fontWeight: 600 }}>Nama:</div>
-            <div style={{ fontWeight: 800, color: "#0f172a" }}>{data.student.name}</div>
-            <div style={{ color: "#64748b", fontWeight: 600 }}>No Reg/NIM:</div>
-            <div style={{ fontWeight: 800, color: "#0f172a" }}>{data.student.username}</div>
-            <div style={{ color: "#64748b", fontWeight: 600 }}>Periode:</div>
-            <div style={{ fontWeight: 800, color: "#0f172a" }}>{data.period?.name || "-"}</div>
-            <div style={{ color: "#64748b", fontWeight: 600 }}>Status RPL:</div>
-            <div style={{ fontWeight: 800, color: "var(--md-primary)" }}>{data.profile?.statusRpl || "-"}</div>
+      <div className="md-card" style={{ padding: 20, marginBottom: 20, borderRadius: 14, display: "flex", flexWrap: "wrap", gap: 20 }}>
+        <div style={{ flex: "1 1 280px" }}>
+          <h3 style={{ fontSize: 12, fontWeight: 700, color: "var(--md-on-surface-variant)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 12 }}>
+            Informasi Mahasiswa
+          </h3>
+          <div style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 8, fontSize: 13.5 }}>
+            <div style={{ color: "var(--md-on-surface-variant)", fontWeight: 500 }}>Nama:</div>
+            <div style={{ fontWeight: 700, color: "var(--md-on-surface)" }}>{data.student.name}</div>
+            <div style={{ color: "var(--md-on-surface-variant)", fontWeight: 500 }}>No Reg / NIM:</div>
+            <div style={{ fontWeight: 700, color: "var(--md-on-surface)" }}>{data.student.username}</div>
+            <div style={{ color: "var(--md-on-surface-variant)", fontWeight: 500 }}>Periode:</div>
+            <div style={{ fontWeight: 700, color: "var(--md-on-surface)" }}>{data.period?.name || "-"}</div>
+            <div style={{ color: "var(--md-on-surface-variant)", fontWeight: 500 }}>Status RPL:</div>
+            <div style={{ fontWeight: 700, color: "var(--md-primary)" }}>{data.profile?.statusRpl || "-"}</div>
           </div>
         </div>
 
-        <div style={{ flex: "1 1 300px", background: "#f8fafc", padding: 16, borderRadius: 12, border: "1px solid #e2e8f0" }}>
-          <h3 style={{ fontSize: 12, fontWeight: 800, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 12 }}>Ringkasan Kesiapan (Prerequisite)</h3>
+        <div
+          style={{
+            flex: "1 1 280px",
+            background: "var(--md-surface-2)",
+            padding: 16,
+            borderRadius: 12,
+            border: "1px solid var(--md-outline-variant)",
+          }}
+        >
+          <h3 style={{ fontSize: 12, fontWeight: 700, color: "var(--md-on-surface-variant)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 12 }}>
+            Ringkasan Kesiapan (Prerequisite)
+          </h3>
           <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
-            <li style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "#64748b" }}>Data F02</span>
-              <span style={{ fontWeight: 800, color: data.summary.f02Exists ? "#166534" : "#991b1b" }}>{data.summary.f02Exists ? "Ada" : "Tidak Ada"}</span>
-            </li>
-            <li style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "#64748b" }}>Konfirmasi F03</span>
-              <span style={{ fontWeight: 800, color: data.summary.isF03Confirmed ? "#166534" : "#991b1b" }}>{data.summary.isF03Confirmed ? "Sudah" : "Belum"}</span>
-            </li>
-            <li style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "#64748b" }}>Profil Penilai</span>
-              <span style={{ fontWeight: 800, color: data.summary.penilaiProfilesExist ? "#166534" : "#991b1b" }}>{data.summary.penilaiProfilesExist ? "Lengkap" : "Tidak Lengkap"}</span>
-            </li>
-            <li style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "#64748b" }}>Sanggahan Mahasiswa</span>
-              <span style={{ fontWeight: 800, color: data.summary.sanggahanAccepted ? "#166534" : "#991b1b" }}>{data.summary.sanggahanAccepted ? "Diterima" : "Belum Ada"}</span>
-            </li>
-            <li style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "#64748b" }}>Hasil Konversi Final</span>
-              <span style={{ fontWeight: 800, color: data.summary.finalResultStatus === "FINAL" ? "#166534" : "#991b1b" }}>{data.summary.finalResultStatus === "FINAL" ? "FINAL" : "Belum Final"}</span>
-            </li>
+            {[
+              { label: "Data F02", ok: Boolean(data.summary.f02Exists), yes: "Ada", no: "Tidak Ada" },
+              { label: "Konfirmasi F03", ok: Boolean(data.summary.isF03Confirmed), yes: "Sudah", no: "Belum" },
+              { label: "Profil Penilai", ok: Boolean(data.summary.penilaiProfilesExist), yes: "Lengkap", no: "Tidak Lengkap" },
+              { label: "Sanggahan Mahasiswa", ok: Boolean(data.summary.sanggahanAccepted), yes: "Diterima", no: "Belum Ada" },
+              { label: "Hasil Konversi Final", ok: data.summary.finalResultStatus === "FINAL", yes: "FINAL", no: "Belum Final" },
+            ].map((row) => (
+              <li key={row.label} style={{ display: "flex", justifyContent: "space-between" }}>
+                <span style={{ color: "var(--md-on-surface-variant)" }}>{row.label}</span>
+                <span style={{ fontWeight: 700, color: row.ok ? "var(--md-success)" : "var(--md-error)" }}>
+                  {row.ok ? row.yes : row.no}
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
 
       {/* Daftar Dokumen */}
-      <h3 style={{ fontSize: 18, fontWeight: 800, color: "#0f172a", marginBottom: 16 }}>Daftar Dokumen Output</h3>
-      
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <h3 style={{ fontSize: 15.5, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 12 }}>
+        Daftar Dokumen Output
+      </h3>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {data.documents.map((doc) => {
           const isBundle = doc.documentType === "BUNDLE";
+
           return (
-            <div key={doc.documentType} className="md-card" style={{ 
-              padding: 20, 
-              borderLeft: `4px solid ${doc.status === "Siap Cetak" ? "#3b82f6" : doc.status === "Sudah Dicetak" ? "#10b981" : "#cbd5e1"}`,
-              background: isBundle ? "#f8fafc" : "#fff"
-            }}>
-              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: 16 }}>
-                
-                <div style={{ flex: 1, minWidth: 300 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
-                    <h4 style={{ fontSize: 16, fontWeight: 800, color: "#0f172a", margin: 0 }}>{doc.label}</h4>
-                    <span style={{ 
-                      fontSize: 11, fontWeight: 800, padding: "4px 8px", borderRadius: 16,
-                      background: doc.status === "Siap Cetak" ? "#dbeafe" : doc.status === "Sudah Dicetak" ? "#dcfce7" : "#fee2e2",
-                      color: doc.status === "Siap Cetak" ? "#1d4ed8" : doc.status === "Sudah Dicetak" ? "#166534" : "#991b1b"
-                    }}>
+            <div
+              key={doc.documentType}
+              className="md-card"
+              style={{
+                padding: 18,
+                borderRadius: 12,
+                background: isBundle ? "var(--md-surface-2)" : "var(--md-surface-1)",
+              }}
+            >
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: 14 }}>
+                <div style={{ flex: 1, minWidth: 260 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6, flexWrap: "wrap" }}>
+                    <h4 style={{ fontSize: 15, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
+                      {doc.label}
+                    </h4>
+                    <span
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 700,
+                        padding: "3px 8px",
+                        borderRadius: 6,
+                        background:
+                          doc.status === "Siap Cetak"
+                            ? "var(--md-primary-container)"
+                            : doc.status === "Sudah Dicetak"
+                            ? "var(--md-success-container)"
+                            : "var(--md-error-container)",
+                        color:
+                          doc.status === "Siap Cetak"
+                            ? "var(--md-on-primary-container)"
+                            : doc.status === "Sudah Dicetak"
+                            ? "var(--md-success)"
+                            : "var(--md-error)",
+                      }}
+                    >
                       {doc.status}
                     </span>
                   </div>
-                  
+
                   {doc.documentNumber ? (
-                    <div style={{ fontSize: 13, color: "#334155", marginBottom: 4, fontWeight: 600 }}>
-                      No: <span style={{ fontFamily: "monospace", fontSize: 14 }}>{doc.documentNumber}</span>
-                      {doc.manualNumberOverride && <span style={{ marginLeft: 8, fontSize: 10, color: "#d97706", background: "#fef3c7", padding: "2px 6px", borderRadius: 4 }}>Manual Override</span>}
+                    <div style={{ fontSize: 13, color: "var(--md-on-surface-variant)", marginBottom: 4, fontWeight: 500 }}>
+                      No: <span style={{ fontFamily: "monospace", fontSize: 13.5, color: "var(--md-on-surface)" }}>{doc.documentNumber}</span>
+                      {doc.manualNumberOverride && (
+                        <span
+                          style={{
+                            marginLeft: 8,
+                            fontSize: 10.5,
+                            color: "var(--md-warning)",
+                            background: "var(--md-warning-container)",
+                            padding: "2px 6px",
+                            borderRadius: 4,
+                            fontWeight: 700,
+                          }}
+                        >
+                          Manual Override
+                        </span>
+                      )}
                     </div>
                   ) : (
-                    <div style={{ fontSize: 13, color: "#94a3b8", fontStyle: "italic", marginBottom: 4 }}>Nomor dokumen belum di-generate</div>
+                    <div style={{ fontSize: 12.5, color: "var(--md-on-surface-variant)", fontStyle: "italic", marginBottom: 4 }}>
+                      Nomor dokumen belum di-generate
+                    </div>
                   )}
 
                   {!doc.readiness && (
-                    <div style={{ fontSize: 12, color: "#b91c1c", marginTop: 8, display: "flex", alignItems: "flex-start", gap: 6 }}>
-                      <span>⚠️</span> <span>{doc.reason}</span>
+                    <div style={{ fontSize: 12, color: "var(--md-error)", marginTop: 6, display: "flex", alignItems: "flex-start", gap: 6 }}>
+                      <IconAlertTriangle size={14} style={{ flexShrink: 0, marginTop: 1 }} />
+                      <span>{doc.reason}</span>
                     </div>
                   )}
                   {doc.readiness && doc.status === "Belum Siap" && (
-                    <div style={{ fontSize: 12, color: "#64748b", marginTop: 8 }}>
+                    <div style={{ fontSize: 12, color: "var(--md-on-surface-variant)", marginTop: 6 }}>
                       Persyaratan lengkap. Silakan generate metadata untuk menyiapkan dokumen.
                     </div>
                   )}
                 </div>
 
-                <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-                  {/* Generate Metadata Button */}
+                <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                   {doc.readiness && doc.status === "Belum Siap" && (
-                    <button 
+                    <button
+                      type="button"
                       onClick={() => handleGenerateMetadata(doc.documentType)}
                       disabled={processingDoc === doc.documentType}
-                      style={{ 
-                        padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 700, 
-                        background: "#f1f5f9", color: "#0f172a", border: "1px solid #cbd5e1", cursor: "pointer"
-                      }}
+                      className="reksa-btn reksa-btn-secondary"
                     >
                       {processingDoc === doc.documentType ? "Generating..." : "Generate Metadata"}
                     </button>
                   )}
 
-                  {/* Preview/Print Actions */}
                   {isBundle ? (
-                    <div style={{ display: "flex", gap: 12 }}>
-                      <Link 
-                        href={`/dashboard/admin/dokumen-rpl/${mahasiswaId}/bundle`} 
-                        style={{ 
-                          padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 700, 
-                          background: doc.canPreview ? "#eff6ff" : "#f1f5f9", 
-                          color: doc.canPreview ? "#1d4ed8" : "#94a3b8", 
-                          textDecoration: "none", cursor: doc.canPreview ? "pointer" : "not-allowed",
-                          pointerEvents: doc.canPreview ? "auto" : "none"
-                        }}
-                      >
-                        Lihat Bundle
-                      </Link>
-                    </div>
+                    <Link
+                      href={doc.canPreview ? `/dashboard/admin/dokumen-rpl/${mahasiswaId}/bundle` : "#"}
+                      onClick={(e) => {
+                        if (!doc.canPreview) {
+                          e.preventDefault();
+                          toast.warning("Bundle belum siap dipratinjau.");
+                        }
+                      }}
+                      className={doc.canPreview ? "reksa-btn reksa-btn-primary" : "reksa-btn reksa-btn-secondary"}
+                      style={{ opacity: doc.canPreview ? 1 : 0.55 }}
+                    >
+                      Lihat Bundle
+                    </Link>
                   ) : (
-                    <>
-                      <button 
-                        disabled={!doc.canPreview}
-                        style={{ 
-                          padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 700, 
-                          background: doc.canPreview ? "#eff6ff" : "#f1f5f9", 
-                          color: doc.canPreview ? "#1d4ed8" : "#94a3b8", 
-                          border: "none", cursor: doc.canPreview ? "pointer" : "not-allowed"
-                        }}
-                        onClick={() => alert(`Cetak individual belum tersedia untuk ${doc.label}. Gunakan Cetak Bundle PDF.`)}
-                      >
-                        Preview Individual
-                      </button>
-                    </>
+                    <button
+                      type="button"
+                      disabled={!doc.canPreview}
+                      className="reksa-btn reksa-btn-secondary"
+                      onClick={() =>
+                        toast.info(`Cetak individual belum tersedia untuk ${doc.label}. Gunakan Cetak Bundle PDF.`)
+                      }
+                    >
+                      Preview Individual
+                    </button>
                   )}
                 </div>
-
               </div>
             </div>
           );
         })}
       </div>
-
     </div>
   );
 }
