@@ -191,12 +191,12 @@ const applicantProfileSchema = new Schema(
       },
       f02Status: {
         type: String,
-        enum: ["BELUM", "DRAFT", "SUBMITTED"],
+        enum: ["BELUM", "DRAFT", "SUBMITTED", "SELESAI"],
         default: "BELUM"
       },
       f03Status: {
         type: String,
-        enum: ["BELUM", "DRAFT", "SUBMITTED", "DINILAI"],
+        enum: ["BELUM", "DRAFT", "SUBMITTED", "SELESAI", "DINILAI"],
         default: "BELUM"
       },
       assessmentStatus: {

@@ -178,10 +178,11 @@ export function SertifikatClient({ klasterId }: { klasterId: string }) {
           top: 52%;
           left: 50%;
           transform: translate(-50%, -50%);
-          width: 112mm;
-          height: 112mm;
+          width: 148mm;
+          height: auto;
           object-fit: contain;
-          opacity: 0.045;
+          opacity: 0.055;
+          mix-blend-mode: multiply;
           pointer-events: none;
           user-select: none;
         }
@@ -210,8 +211,17 @@ export function SertifikatClient({ klasterId }: { klasterId: string }) {
           gap: 12px;
         }
         .p1-emblem {
-          width: 52px;
-          height: 52px;
+          height: 58px;
+          width: auto;
+          object-fit: contain;
+          mix-blend-mode: multiply;
+          flex-shrink: 0;
+        }
+        .p2-emblem {
+          height: 44px;
+          width: auto;
+          object-fit: contain;
+          mix-blend-mode: multiply;
           flex-shrink: 0;
         }
         .p1-logo {
@@ -664,20 +674,19 @@ export function SertifikatClient({ klasterId }: { klasterId: string }) {
           <div className="accent-stripe-bottom" />
           <div className="cert-frame-outer" />
           <div className="cert-frame-inner" />
-          <img src="/logo_stimi.png" alt="" className="cert-watermark" />
+          <img src="/logo_sinergi.jpg" alt="" className="cert-watermark" />
 
           <div className="page1-content">
             <header className="p1-header">
               <div className="p1-partner">
-                <svg className="p1-emblem" viewBox="0 0 64 64" fill="none" aria-label="Logo PT. Sinergi Manajemen & Teknologi Digital">
-                  <rect x="2" y="2" width="60" height="60" rx="12" fill="#062b66" stroke="#c59b27" strokeWidth="2.5" />
-                  <path d="M16 42L26 22L36 36L42 26L48 42H16Z" fill="#0066cc" fillOpacity="0.35" stroke="#c59b27" strokeWidth="2" strokeLinejoin="round" />
-                  <circle cx="48" cy="18" r="4" fill="#c59b27" />
-                  <text x="32" y="53" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800" fontFamily="Inter, sans-serif" letterSpacing="1.2">SMTD</text>
-                </svg>
+                <img
+                  src="/logo_sinergi.jpg"
+                  alt="Logo PT. Sinergi Manajemen Teknologi Digital"
+                  className="p1-emblem"
+                />
                 <div className="p1-inst">
                   <h1 className="p1-inst-name">
-                    PT. SINERGI MANAJEMEN &amp; TEKNOLOGI DIGITAL
+                    PT. SINERGI MANAJEMEN TEKNOLOGI DIGITAL
                   </h1>
                   <div className="p1-inst-sub">
                     Lembaga Pelatihan &amp; Uji Kompetensi (Penyelenggara)
@@ -718,7 +727,7 @@ export function SertifikatClient({ klasterId }: { klasterId: string }) {
               <p className="p1-desc">
                 Telah menyelesaikan seluruh materi pembelajaran dan dinyatakan <strong>lulus</strong> dalam uji kompetensi
                 klaster <strong>{klaster.namaKlaster}</strong> yang diselenggarakan oleh{" "}
-                <strong>PT. Sinergi Manajemen &amp; Teknologi Digital</strong> bekerja sama dengan{" "}
+                <strong>PT. Sinergi Manajemen Teknologi Digital</strong> bekerja sama dengan{" "}
                 <strong>TIM REKSA RPL STIMI YAPMI Makassar</strong>.
                 <br />
                 Daftar nilai terperinci tercantum pada halaman lampiran yang menjadi bagian tidak terpisahkan dari sertifikat ini.
@@ -748,7 +757,7 @@ export function SertifikatClient({ klasterId }: { klasterId: string }) {
               <div className="p1-issue-info">
                 <div className="p1-issue-date">Makassar, {formattedDate}</div>
                 <div className="p1-issue-title">
-                  PT. Sinergi Manajemen &amp; Teknologi Digital · Mitra STIMI YAPMI Makassar
+                  PT. Sinergi Manajemen Teknologi Digital · Mitra STIMI YAPMI Makassar
                 </div>
                 <div className="p1-issue-note">
                   Diterbitkan secara elektronik atas kerja sama resmi penyelenggara uji kompetensi dan
@@ -777,22 +786,21 @@ export function SertifikatClient({ klasterId }: { klasterId: string }) {
           <div className="accent-stripe-bottom" />
           <div className="cert-frame-outer" />
           <div className="cert-frame-inner" />
-          <img src="/logo_stimi.png" alt="" className="cert-watermark" />
+          <img src="/logo_sinergi.jpg" alt="" className="cert-watermark" />
 
           <div className="page2-content">
             <div>
               <header className="p2-header">
                 <div className="p2-header-left">
-                  <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-label="Logo SMTD">
-                    <rect x="2" y="2" width="60" height="60" rx="12" fill="#062b66" stroke="#c59b27" strokeWidth="2.5" />
-                    <path d="M16 42L26 22L36 36L42 26L48 42H16Z" fill="#0066cc" fillOpacity="0.35" stroke="#c59b27" strokeWidth="2" strokeLinejoin="round" />
-                    <circle cx="48" cy="18" r="4" fill="#c59b27" />
-                    <text x="32" y="53" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800" fontFamily="Inter, sans-serif" letterSpacing="1.2">SMTD</text>
-                  </svg>
+                  <img
+                    src="/logo_sinergi.jpg"
+                    alt="Logo PT. Sinergi Manajemen Teknologi Digital"
+                    className="p2-emblem"
+                  />
                   <img src="/logo_stimi.png" alt="Logo STIMI YAPMI Makassar" className="p2-logo" />
                   <div>
                     <div className="p2-inst-name">
-                      PT. SINERGI MANAJEMEN &amp; TEKNOLOGI DIGITAL
+                      PT. SINERGI MANAJEMEN TEKNOLOGI DIGITAL
                     </div>
                     <div className="p2-inst-sub">
                       Bekerja Sama Dengan TIM REKSA RPL · STIMI YAPMI Makassar
@@ -882,7 +890,7 @@ export function SertifikatClient({ klasterId }: { klasterId: string }) {
                 <div className="p2-sig-col">
                   <div className="p2-sig-lead">Makassar, {formattedDate}</div>
                   <div className="p2-sig-role">Lembaga Pelatihan &amp; Uji Kompetensi</div>
-                  <div className="p2-sig-org">PT. Sinergi Manajemen &amp; Teknologi Digital</div>
+                  <div className="p2-sig-org">PT. Sinergi Manajemen Teknologi Digital</div>
                   <div className="p2-sig-space" />
                   <div className="p2-sig-line">Tanda Tangan &amp; Stempel</div>
                 </div>

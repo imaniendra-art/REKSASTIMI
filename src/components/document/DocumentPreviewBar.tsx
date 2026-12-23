@@ -48,7 +48,7 @@ export function DocumentPreviewBar({
           style={{
             fontSize: 10,
             fontWeight: 900,
-            background: "var(--md-primary, #0d9488)",
+            background: "var(--md-primary, #0066cc)",
             color: "#ffffff",
             padding: "3px 8px",
             borderRadius: 6,
@@ -75,7 +75,7 @@ export function DocumentPreviewBar({
             {title}
           </p>
           <p style={{ margin: "1px 0 0", fontSize: 10.5, color: "#64748b", whiteSpace: "nowrap" }}>
-            {studentName ? studentName : "MAHASISWA RPL"} • <span style={{ color: "var(--md-primary, #0d9488)", fontWeight: 800 }}>A4</span>
+            {studentName ? studentName : "MAHASISWA RPL"} • <span style={{ color: "var(--md-primary, #0066cc)", fontWeight: 800 }}>A4</span>
           </p>
         </div>
       </div>
@@ -90,7 +90,7 @@ export function DocumentPreviewBar({
           onClick={handlePrint}
           title="Cetak Dokumen atau Simpan sebagai PDF"
           style={{
-            background: "var(--md-primary, #0d9488)",
+            background: "var(--md-primary, #0066cc)",
             color: "#ffffff",
             border: "none",
             borderRadius: 999,
@@ -101,7 +101,7 @@ export function DocumentPreviewBar({
             display: "inline-flex",
             alignItems: "center",
             gap: 6,
-            boxShadow: "0 2px 8px var(--theme-glow, rgba(13, 148, 136, 0.25))",
+            boxShadow: "0 2px 8px var(--theme-glow, rgba(0, 102, 204, 0.25))",
             transition: "all 0.16s ease",
             letterSpacing: "0.02em",
           }}

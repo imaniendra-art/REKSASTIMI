@@ -24,7 +24,6 @@ import {
 } from "@/components/dashboard/DashboardIcons";
 
 export default async function MahasiswaDashboardPage() {
-  await connectMongoDB();
   const session = await getSession();
 
   if (!session || session.role !== "mahasiswa") {
@@ -80,14 +79,15 @@ export default async function MahasiswaDashboardPage() {
     );
   }
 
-  if (currentStatus === "EVALUASI_F03") {
-    const advancedToAsesor = await syncProfileToEvaluasiAsesorWhenF03Complete(session.id);
-    if (advancedToAsesor) {
-      currentStatus = "EVALUASI_ASESOR";
-    }
+  const [advancedToAsesor, allAssessmentsCompleted] = await Promise.all([
+    currentStatus === "EVALUASI_F03"
+      ? syncProfileToEvaluasiAsesorWhenF03Complete(session.id)
+      : Promise.resolve(false),
+    hasCompletedAllClaimedAssessments(session.id),
+  ]);
+  if (advancedToAsesor) {
+    currentStatus = "EVALUASI_ASESOR";
   }
-
-  const allAssessmentsCompleted = await hasCompletedAllClaimedAssessments(session.id);
 
   const normalizedStatus = currentStatus.replace(/_/g, " ").replace("ASESOR", "PENILAI");
   let currentIndex = workflowSteps.indexOf(normalizedStatus as (typeof workflowSteps)[number]);

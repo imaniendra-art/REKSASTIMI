@@ -178,18 +178,19 @@ export async function POST(req: Request) {
       statusVerifikasi: "Proses",
     });
 
-    // 5. Update ApplicantProfile documents & status
+    // 5. Update ApplicantProfile documents & status (updateOne aman dari cache enum Mongoose)
     if (profile) {
-      profile.documents = currentDocs as any;
-      profile.markModified("documents");
-      if (isPendaftaran && (!profile.statusPembayaran || profile.statusPembayaran === "BELUM_BAYAR" || profile.statusPembayaran === "DITOLAK")) {
-        profile.statusPembayaran = "PROSES";
-        (profile as any).progress = {
-          ...((profile as any).progress || {}),
-          paymentStatus: "PROSES",
-        };
+      const updateSet: Record<string, unknown> = {};
+      if (docItems.some((item) => item.file && item.file.size > 0)) {
+        updateSet.documents = currentDocs;
       }
-      await profile.save();
+      if (isPendaftaran && (!profile.statusPembayaran || profile.statusPembayaran === "BELUM_BAYAR" || profile.statusPembayaran === "DITOLAK")) {
+        updateSet.statusPembayaran = "PROSES";
+        updateSet["progress.paymentStatus"] = "PROSES";
+      }
+      if (Object.keys(updateSet).length > 0) {
+        await ApplicantProfile.updateOne({ _id: profile._id }, { $set: updateSet });
+      }
     }
 
     revalidatePath("/dashboard/mahasiswa/keuangan");

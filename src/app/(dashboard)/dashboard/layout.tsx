@@ -2,10 +2,7 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { getSession } from "@/lib/session";
-import { connectMongoDB } from "@/lib/mongodb";
-import { REGISTRATION_PAYMENT_REGEX } from "@/lib/payment-types";
-import { Payment } from "@/models/Payment";
-import mongoose from "mongoose";
+import { isRegistrationPaymentAccepted } from "@/lib/payment-guard";
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const session = await getSession();
@@ -14,20 +11,10 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     redirect("/login");
   }
 
-  let isPaymentLocked = false;
-  if (session.role === "mahasiswa") {
-    await connectMongoDB();
-    const isObjectId = mongoose.Types.ObjectId.isValid(session.id);
-    const acceptedPayment = await Payment.exists({
-      $or: [
-        { userId: session.id },
-        ...(isObjectId ? [{ userId: new mongoose.Types.ObjectId(session.id) }] : [])
-      ],
-      statusVerifikasi: "Diterima",
-      jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
-    });
-    isPaymentLocked = !acceptedPayment;
-  }
+  const isPaymentLocked =
+    session.role === "mahasiswa"
+      ? !(await isRegistrationPaymentAccepted(session.id))
+      : false;
 
   return (
     <DashboardShell

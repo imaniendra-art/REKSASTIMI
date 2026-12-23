@@ -90,6 +90,8 @@ const klasterSchema = new Schema(
   }
 );
 
+klasterSchema.index({ isActive: 1, namaKlaster: 1 });
+
 export type KlasterDocument = InferSchemaType<typeof klasterSchema> & { _id: string; createdAt: Date; updatedAt: Date };
 
 export const Klaster =

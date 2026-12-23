@@ -1,34 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 import Link from "next/link";
 
 export default function MahasiswaHasilRplPage() {
   const { toast, confirm, prompt } = useFeedback();
-  const [results, setResults] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const res = await fetch(`/api/mahasiswa/hasil-rpl`);
+  const { data: results = [], isLoading: loading } = useQuery({
+    queryKey: ["mahasiswa_hasil_rpl"],
+    queryFn: async () => {
+      const res = await fetch("/api/mahasiswa/hasil-rpl");
+      if (!res.ok) throw new Error("Gagal mengambil draf hasil RPL.");
       const json = await res.json();
-      if (res.ok) {
-        setResults(json.data || []);
-      }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  };
+      return (json.data || []) as any[];
+    },
+  });
+
+  const fetchData = () => queryClient.invalidateQueries({ queryKey: ["mahasiswa_hasil_rpl"] });
 
   const showMsg = (msg: string) => {
     setMessage(msg);

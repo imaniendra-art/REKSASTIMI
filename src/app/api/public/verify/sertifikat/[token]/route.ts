@@ -34,7 +34,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ token: s
       success: true,
       data: {
         statusValiditas: "VALID",
-        message: "Sertifikat uji kompetensi ini sah, diterbitkan oleh PT. Sinergi Manajemen & Teknologi Digital bekerja sama dengan STIMI YAPMI Makassar.",
+        message: "Sertifikat uji kompetensi ini sah, diterbitkan oleh PT. Sinergi Manajemen Teknologi Digital bekerja sama dengan STIMI YAPMI Makassar.",
         certificateNumber: attempt.certificateNumber || "-",
         klasterName: attempt.klasterId?.namaKlaster || "-",
         mahasiswaName: attempt.userId?.name || "-",

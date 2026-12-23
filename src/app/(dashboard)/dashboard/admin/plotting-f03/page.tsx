@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 import { CustomSelect, CustomInput } from "@/components/dashboard/CustomSelect";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 
 type PlottingData = {
   plottingId: string | null;
@@ -33,16 +35,13 @@ type PenilaiData = {
 
 export default function PlottingF03Page() {
   const { toast, confirm } = useFeedback();
-  const [dataList, setDataList] = useState<PlottingData[]>([]);
-  const [klasterList, setKlasterList] = useState<KlasterData[]>([]);
-  const [isSkFinal, setIsSkFinal] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const queryClient = useQueryClient();
   const [message, setMessage] = useState("");
 
   const [filterKlasterId, setFilterKlasterId] = useState("");
   const [filterStatusPlotting, setFilterStatusPlotting] = useState("Semua");
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
 
   const [showModal, setShowModal] = useState<PlottingData | null>(null);
   const [availablePenilai, setAvailablePenilai] = useState<PenilaiData[]>([]);
@@ -50,45 +49,40 @@ export default function PlottingF03Page() {
   const [loadingAuto, setLoadingAuto] = useState(false);
   const [autoResult, setAutoResult] = useState<any>(null);
 
-  useEffect(() => {
-    fetchKlasters();
-  }, []);
-
-  useEffect(() => {
-    fetchData();
-  }, [filterKlasterId, filterStatusPlotting, search]);
-
-  const fetchKlasters = async () => {
-    try {
+  const { data: klasterList = [] } = useQuery({
+    queryKey: ["akademik_klaster_list"],
+    queryFn: async () => {
       const res = await fetch("/api/akademik/klaster");
-      if (res.ok) {
-        const json = await res.json();
-        setKlasterList(json || []);
-      }
-    } catch (err) {
-      console.error("Gagal mengambil klaster", err);
-    }
-  };
+      if (!res.ok) throw new Error("Gagal mengambil klaster");
+      const json = await res.json();
+      return (json || []) as KlasterData[];
+    },
+    staleTime: 5 * 60_000,
+  });
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
+  const {
+    data: plottingResponse,
+    isLoading: loading,
+    error: queryError,
+  } = useQuery({
+    queryKey: ["admin_plotting_f03", filterKlasterId, filterStatusPlotting, debouncedSearch],
+    queryFn: async () => {
       const params = new URLSearchParams();
       if (filterKlasterId) params.append("klasterId", filterKlasterId);
       if (filterStatusPlotting !== "Semua") params.append("statusPlotting", filterStatusPlotting);
-      if (search) params.append("search", search);
+      if (debouncedSearch) params.append("search", debouncedSearch);
 
       const res = await fetch(`/api/admin/plotting-f03?${params.toString()}`);
       if (!res.ok) throw new Error("Gagal mengambil data plotting");
-      const json = await res.json();
-      setDataList(json.data || []);
-      setIsSkFinal(json.isSkFinal || false);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+      return res.json() as Promise<{ data?: PlottingData[]; isSkFinal?: boolean }>;
+    },
+    placeholderData: (prev) => prev,
+  });
+
+  const dataList = plottingResponse?.data || [];
+  const isSkFinal = plottingResponse?.isSkFinal || false;
+  const error = queryError instanceof Error ? queryError.message : "";
+  const fetchData = () => queryClient.invalidateQueries({ queryKey: ["admin_plotting_f03"] });
 
   const showSuccess = (msg: string) => {
     setMessage(msg);

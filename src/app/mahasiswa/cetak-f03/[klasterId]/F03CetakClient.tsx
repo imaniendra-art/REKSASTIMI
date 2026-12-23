@@ -334,8 +334,9 @@ export default function F03CetakClient({ data }: { data: any }) {
 
 const printCss = `
 :root {
-  --blue-header: #f0fdfa;
-  --blue-dark: #0f766e;
+  --blue-header: #eaf1fb;
+  --blue-dark: #062b66;
+  --gold-accent: #c59b27;
   --slate-border: #e2e8f0;
   --ghost-white: #f8fafc;
 }
@@ -472,18 +473,19 @@ html, body, body:not(.dark), .dark body, [data-mode="dark"] body {
 }
 
 .section-title {
-  background-color: #bae6fd !important;
-  color: var(--blue-dark);
+  background: linear-gradient(to right, #eaf1fb, #f5f7fb) !important;
+  color: #062b66;
   font-weight: 800;
-  padding: 8px 15px;
-  border-bottom: 2px solid var(--blue-dark);
-  font-size: 11pt;
-  margin-top: 25px;
+  padding: 10px 18px;
+  border-left: 5px solid #062b66;
+  border-bottom: 2.5px solid #c59b27;
+  font-size: 11.5pt;
+  margin-top: 28px;
   margin-bottom: 15px;
   text-transform: uppercase;
   letter-spacing: 1px;
   display: block;
-  border-radius: 4px 4px 0 0;
+  border-radius: 4px 10px 0 0;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -492,8 +494,8 @@ html, body, body:not(.dark), .dark body, [data-mode="dark"] body {
   content: "";
   display: block;
   height: 1px;
-  background: rgba(3, 105, 161, 0.2);
-  margin-top: 2px;
+  background: rgba(6, 43, 102, 0.16);
+  margin-top: 4px;
 }
 
 .data-table {

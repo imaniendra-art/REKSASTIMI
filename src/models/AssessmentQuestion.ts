@@ -59,6 +59,8 @@ const assessmentQuestionSchema = new Schema(
   }
 );
 
+assessmentQuestionSchema.index({ klaster: 1, isActive: 1, order: 1 });
+
 export type AssessmentQuestionDocument = InferSchemaType<typeof assessmentQuestionSchema> & { _id: string; createdAt: Date; updatedAt: Date };
 
 export const AssessmentQuestion =

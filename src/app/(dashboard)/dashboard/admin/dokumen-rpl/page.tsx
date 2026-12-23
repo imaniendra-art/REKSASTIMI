@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 import { IconDownload, IconPrinter } from "@/components/dashboard/DashboardIcons";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import Link from "next/link";
 
 type DokumenListItem = {
@@ -19,55 +21,42 @@ type DokumenListItem = {
 
 export default function PusatDokumenRplPage() {
   const { toast } = useFeedback();
-  const [data, setData] = useState<DokumenListItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
   const [search, setSearch] = useState("");
   const [filterBundle, setFilterBundle] = useState("");
-  const [periods, setPeriods] = useState<any[]>([]);
   const [selectedPeriod, setSelectedPeriod] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 350);
 
-  useEffect(() => {
-    const fetchPeriods = async () => {
-      try {
-        const res = await fetch("/api/admin/periode");
-        if (res.ok) {
-          const json = await res.json();
-          setPeriods(json.data || []);
-        }
-      } catch (err) {
-        console.error(err);
-      }
-    };
-    fetchPeriods();
-  }, []);
+  const { data: periods = [] } = useQuery({
+    queryKey: ["admin_periode_list"],
+    queryFn: async () => {
+      const res = await fetch("/api/admin/periode");
+      if (!res.ok) throw new Error("Gagal mengambil daftar periode");
+      const json = await res.json();
+      return (json.data || []) as any[];
+    },
+    staleTime: 5 * 60_000,
+  });
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const url = new URL("/api/admin/dokumen-rpl", window.location.origin);
-      if (search) url.searchParams.set("search", search);
-      if (filterBundle) url.searchParams.set("statusBundle", filterBundle);
-      if (selectedPeriod) url.searchParams.set("periodId", selectedPeriod);
+  const {
+    data = [],
+    isLoading: loading,
+    error: queryError,
+  } = useQuery({
+    queryKey: ["admin_dokumen_rpl", debouncedSearch, filterBundle, selectedPeriod],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (debouncedSearch) params.set("search", debouncedSearch);
+      if (filterBundle) params.set("statusBundle", filterBundle);
+      if (selectedPeriod) params.set("periodId", selectedPeriod);
 
-      const res = await fetch(url.toString());
+      const res = await fetch(`/api/admin/dokumen-rpl?${params.toString()}`);
       if (!res.ok) throw new Error("Gagal mengambil data pusat dokumen");
       const json = await res.json();
-      setData(json.data || []);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    const delay = setTimeout(() => {
-      fetchData();
-    }, 400);
-    return () => clearTimeout(delay);
-  }, [search, filterBundle, selectedPeriod]);
+      return (json.data || []) as DokumenListItem[];
+    },
+    placeholderData: (prev) => prev,
+  });
+  const error = queryError instanceof Error ? queryError.message : "";
 
   const totalMahasiswa = data.length;
   const siapBundle = data.filter((d) => d.statusBundle === "Siap Cetak").length;

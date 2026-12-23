@@ -45,6 +45,9 @@ const paymentSchema = new Schema(
   }
 );
 
+paymentSchema.index({ userId: 1, statusVerifikasi: 1, jenisPembayaran: 1 });
+paymentSchema.index({ createdAt: -1 });
+
 export type PaymentDocument = InferSchemaType<typeof paymentSchema> & { _id: string; createdAt: Date; updatedAt: Date; };
 
 export const Payment = (models.Payment as Model<PaymentDocument>) || model<PaymentDocument>("Payment", paymentSchema);

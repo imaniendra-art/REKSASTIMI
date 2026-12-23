@@ -1,40 +1,33 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { PageHero } from "@/components/dashboard/UIComponents";
 import { IconSearch } from "@/components/dashboard/DashboardIcons";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 
 export default function AdminHasilPenilaianPage() {
-  const [data, setData] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [konfirmasiFilter, setKonfirmasiFilter] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
+  const { data = [], isLoading: loading } = useQuery({
+    queryKey: ["admin_hasil_penilaian_f03", debouncedSearch, statusFilter, konfirmasiFilter],
+    queryFn: async () => {
       const query = new URLSearchParams();
-      if (search) query.append("search", search);
+      if (debouncedSearch) query.append("search", debouncedSearch);
       if (statusFilter) query.append("statusPenilaian", statusFilter);
       if (konfirmasiFilter) query.append("statusKonfirmasi", konfirmasiFilter);
 
       const res = await fetch(`/api/admin/hasil-penilaian-f03?${query.toString()}`);
-      if (res.ok) {
-        const json = await res.json();
-        setData(json.data || []);
-      }
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, [search, statusFilter, konfirmasiFilter]);
+      if (!res.ok) throw new Error("Gagal mengambil data hasil penilaian");
+      const json = await res.json();
+      return (json.data || []) as any[];
+    },
+    placeholderData: (prev) => prev,
+  });
 
   const stats = {
     total: data.length,

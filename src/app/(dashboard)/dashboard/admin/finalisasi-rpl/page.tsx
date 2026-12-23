@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 import Link from "next/link";
 import { CustomSelect, CustomInput } from "@/components/dashboard/CustomSelect";
 import { IconFileText } from "@/components/dashboard/DashboardIcons";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 
 type FinalisasiData = {
   _id: string;
@@ -21,34 +23,28 @@ type FinalisasiData = {
 
 export default function FinalisasiRplListPage() {
   const { toast, prompt } = useFeedback();
-  const [dataList, setDataList] = useState<FinalisasiData[]>([]);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
   const [filterStatus, setFilterStatus] = useState("Semua");
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
 
-  useEffect(() => {
-    fetchData();
-  }, [filterStatus, search]);
-
-  const fetchData = async () => {
-    try {
-      setLoading(true);
+  const { data: dataList = [], isLoading: loading } = useQuery({
+    queryKey: ["admin_finalisasi_rpl", filterStatus, debouncedSearch],
+    queryFn: async () => {
       const params = new URLSearchParams();
       if (filterStatus !== "Semua") params.append("mahasiswaDecisionStatus", filterStatus);
-      if (search) params.append("search", search);
+      if (debouncedSearch) params.append("search", debouncedSearch);
 
       const res = await fetch(`/api/admin/finalisasi-rpl?${params.toString()}`);
-      if (res.ok) {
-        const json = await res.json();
-        setDataList(json.data || []);
-      }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  };
+      if (!res.ok) throw new Error("Gagal mengambil data finalisasi RPL");
+      const json = await res.json();
+      return (json.data || []) as FinalisasiData[];
+    },
+    placeholderData: (prev) => prev,
+  });
+
+  const fetchData = () => queryClient.invalidateQueries({ queryKey: ["admin_finalisasi_rpl"] });
 
   const handleGenerateDraft = async () => {
     const mahasiswaId = await prompt({

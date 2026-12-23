@@ -352,8 +352,9 @@ const printCss = `
 
   .kwitansi-amount {
     display: inline-block;
-    background: #0369a1;
+    background: #062b66;
     color: #ffffff;
+    border-bottom: 2.5px solid #c59b27;
     font-size: 20px;
     font-weight: 900;
     padding: 10px 24px;

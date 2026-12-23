@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { PageHero } from "@/components/dashboard/UIComponents";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import Link from "next/link";
 import { CustomSelect, CustomInput } from "@/components/dashboard/CustomSelect";
 
@@ -23,36 +25,31 @@ type DashboardData = {
 };
 
 export default function PenilaiDashboardPage() {
-  const [dataList, setDataList] = useState<DashboardData[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [activePeriod, setActivePeriod] = useState("");
-
   const [filterStatus, setFilterStatus] = useState("Semua");
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
 
-  useEffect(() => {
-    fetchData();
-  }, [filterStatus, search]);
-
-  const fetchData = async () => {
-    try {
-      setLoading(true);
+  const {
+    data: response,
+    isLoading: loading,
+    error: queryError,
+  } = useQuery({
+    queryKey: ["penilai_dashboard", filterStatus, debouncedSearch],
+    queryFn: async () => {
       const params = new URLSearchParams();
       if (filterStatus !== "Semua") params.append("status", filterStatus);
-      if (search) params.append("search", search);
+      if (debouncedSearch) params.append("search", debouncedSearch);
 
       const res = await fetch(`/api/penilai/dashboard?${params.toString()}`);
       if (!res.ok) throw new Error("Gagal mengambil data penugasan");
-      const json = await res.json();
-      setDataList(json.data || []);
-      setActivePeriod(json.activePeriod || "");
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+      return res.json() as Promise<{ data?: DashboardData[]; activePeriod?: string }>;
+    },
+    placeholderData: (prev) => prev,
+  });
+
+  const dataList = response?.data || [];
+  const activePeriod = response?.activePeriod || "";
+  const error = queryError instanceof Error ? queryError.message : "";
 
   const totalPenugasan = dataList.length;
   const menunggu = dataList.filter(d => d.evaluationProgress === "Menunggu Penilaian").length;

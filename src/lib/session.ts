@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { isValidObjectId } from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
@@ -41,7 +42,7 @@ export async function clearAdminReturnSession() {
   cookieStore.delete(adminReturnCookieName);
 }
 
-export async function getAdminReturnSession(): Promise<SessionUser | null> {
+export const getAdminReturnSession = cache(async (): Promise<SessionUser | null> => {
   const cookieStore = await cookies();
   const raw = cookieStore.get(adminReturnCookieName)?.value;
   const verified = await verifySessionToken(raw);
@@ -64,9 +65,9 @@ export async function getAdminReturnSession(): Promise<SessionUser | null> {
     username: dbUser.username,
     role: "admin"
   };
-}
+});
 
-export async function getSession(): Promise<SessionUser | null> {
+export const getSession = cache(async (): Promise<SessionUser | null> => {
   const cookieStore = await cookies();
   const raw = cookieStore.get(sessionCookieName)?.value;
 
@@ -90,6 +91,6 @@ export async function getSession(): Promise<SessionUser | null> {
     username: dbUser.username,
     role: dbUser.role
   };
-}
+});
 
 export type { SessionUser };

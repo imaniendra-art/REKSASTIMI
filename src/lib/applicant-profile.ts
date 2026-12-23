@@ -4,10 +4,13 @@ import { Payment } from "@/models/Payment";
 import { Period } from "@/models/Period";
 import { formatRplRegistrationNumber, generateRplIdentityNumber } from "@/lib/rpl-registration";
 import { REGISTRATION_PAYMENT_REGEX } from "@/lib/payment-types";
+import { buildPaymentUserFilter, isRegistrationPaymentAccepted } from "@/lib/payment-guard";
 import type { SessionUser } from "@/lib/session";
 import fs from "fs";
 import path from "path";
 import mongoose from "mongoose";
+
+const CORE_DOC_TYPES = ["ktp", "kk", "akta", "ijazah"] as const;
 
 function hasCompleteCv(profile: any): boolean {
   const formalEducation = Array.isArray(profile?.cv?.formalEducation) ? profile.cv.formalEducation : [];
@@ -26,27 +29,26 @@ function hasCompleteCv(profile: any): boolean {
 export async function getOrCreateApplicantProfile(session: SessionUser) {
   await connectMongoDB();
 
-  // 1. Check verified registration payment (support both string and ObjectId)
   const isObjectId = mongoose.Types.ObjectId.isValid(session.id);
-  const userIdFilter = isObjectId
-    ? { $or: [{ userId: session.id }, { userId: new mongoose.Types.ObjectId(session.id) }] }
-    : { userId: session.id };
+  const userIdFilter = buildPaymentUserFilter(session.id);
 
-  const acceptedPayment = await Payment.exists({
-    ...userIdFilter,
-    statusVerifikasi: "Diterima",
-    jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
-  });
-  const hasAcceptedPayment = Boolean(acceptedPayment);
+  // Run cached payment verification and profile fetch concurrently
+  const [hasAcceptedPayment, existingProfile] = await Promise.all([
+    isRegistrationPaymentAccepted(session.id),
+    ApplicantProfile.findOne(userIdFilter),
+  ]);
 
-  const pendingPayment = !hasAcceptedPayment
-    ? await Payment.exists({
-        ...userIdFilter,
-        statusVerifikasi: "Proses",
-        jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
-      })
-    : null;
-  const hasPendingPayment = Boolean(pendingPayment);
+  let profile = existingProfile;
+
+  const hasPendingPayment = !hasAcceptedPayment
+    ? Boolean(
+        await Payment.exists({
+          ...userIdFilter,
+          statusVerifikasi: "Proses",
+          jenisPembayaran: REGISTRATION_PAYMENT_REGEX,
+        })
+      )
+    : false;
 
   // Helper to discover documents uploaded to public/uploads/[userId]
   const scanDiskDocs = () => {
@@ -91,14 +93,6 @@ export async function getOrCreateApplicantProfile(session: SessionUser) {
     return diskDocs;
   };
 
-  // 2. Find or create ApplicantProfile
-  let profile = await ApplicantProfile.findOne({
-    $or: [
-      { userId: session.id },
-      ...(isObjectId ? [{ userId: new mongoose.Types.ObjectId(session.id) }] : [])
-    ]
-  });
-
   if (!profile) {
     const activePeriod = await Period.findOne({ isActive: true }).lean();
     let nim: string | undefined = undefined;
@@ -112,7 +106,7 @@ export async function getOrCreateApplicantProfile(session: SessionUser) {
     const diskDocs = scanDiskDocs();
 
     profile = await ApplicantProfile.create({
-      userId: session.id,
+      userId: isObjectId ? new mongoose.Types.ObjectId(session.id) : session.id,
       periodId: activePeriod?._id,
       periodName: activePeriod?.namaPeriode || "2025/2026 Ganjil",
       program: "S1 Manajemen",
@@ -160,8 +154,6 @@ export async function getOrCreateApplicantProfile(session: SessionUser) {
       }
     }
 
-    // Merge disk docs into profile documents if missing
-    const diskDocs = scanDiskDocs();
     const currentDocs = ((profile.documents || []) as any[]).map((d) => ({
       type: d.type,
       fileName: d.fileName,
@@ -171,15 +163,23 @@ export async function getOrCreateApplicantProfile(session: SessionUser) {
       uploadedAt: d.uploadedAt,
     }));
 
-    for (const diskDoc of diskDocs) {
-      const existingIdx = currentDocs.findIndex((d) => d.type === diskDoc.type);
-      if (existingIdx === -1) {
-        currentDocs.push(diskDoc);
-        shouldUpdate = true;
-      } else if (!currentDocs[existingIdx].fileUrl) {
-        currentDocs[existingIdx].fileUrl = diskDoc.fileUrl;
-        currentDocs[existingIdx].fileName = diskDoc.fileName;
-        shouldUpdate = true;
+    const hasAllCoreDocsInDb = CORE_DOC_TYPES.every((t) =>
+      currentDocs.some((d) => d.type === t && d.fileUrl && d.fileUrl.trim().length > 0)
+    );
+
+    // Skip synchronous disk scan once all 4 core legal documents are synced in DB
+    if (!hasAllCoreDocsInDb) {
+      const diskDocs = scanDiskDocs();
+      for (const diskDoc of diskDocs) {
+        const existingIdx = currentDocs.findIndex((d) => d.type === diskDoc.type);
+        if (existingIdx === -1) {
+          currentDocs.push(diskDoc);
+          shouldUpdate = true;
+        } else if (!currentDocs[existingIdx].fileUrl) {
+          currentDocs[existingIdx].fileUrl = diskDoc.fileUrl;
+          currentDocs[existingIdx].fileName = diskDoc.fileName;
+          shouldUpdate = true;
+        }
       }
     }
 

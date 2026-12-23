@@ -1,6 +1,8 @@
+import { cache } from "react";
 import { AssessmentAttempt } from "@/models/AssessmentAttempt";
 import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { F02Pengajuan } from "@/models/F02Pengajuan";
+import { F03Evaluasi } from "@/models/F03Evaluasi";
 import { Klaster } from "@/models/Klaster";
 import { KlasterMatkul } from "@/models/KlasterMatkul";
 import { isAttemptCompleted } from "@/lib/f03";
@@ -24,26 +26,41 @@ function isBeforeStatus(currentStatus: string | undefined, targetStatus: string)
   return currentIndex === -1 || (targetIndex !== -1 && currentIndex < targetIndex);
 }
 
-export async function getClaimedActiveKlasterIds(userId: string) {
-  const f02Claims = await F02Pengajuan.find({ userId }).lean();
-  if (!f02Claims || f02Claims.length === 0) return [];
-
+const getClaimedContext = cache(async (userId: string) => {
+  const f02Claims = await F02Pengajuan.find({ userId }).select("matkulId").lean();
   const matkulIds = f02Claims
-    .filter((claim: any) => claim.matkulId)
-    .map((claim: any) => claim.matkulId);
+    .map((claim: any) => claim.matkulId)
+    .filter(Boolean);
 
-  if (matkulIds.length === 0) return [];
+  if (matkulIds.length === 0) {
+    return { claimedMatkulIdSet: new Set<string>(), klasterIds: [] as string[] };
+  }
 
-  const klasterMatkuls = await KlasterMatkul.find({ matkulId: { $in: matkulIds } }).lean();
-  const klasterIds = [...new Set(klasterMatkuls.map((km: any) => km.klasterId?.toString()).filter(Boolean))];
-  if (klasterIds.length === 0) return [];
+  const klasterMatkuls = await KlasterMatkul.find({ matkulId: { $in: matkulIds } })
+    .select("klasterId matkulId")
+    .lean();
+  const candidateKlasterIds = [...new Set(klasterMatkuls.map((km: any) => km.klasterId?.toString()).filter(Boolean))];
+  if (candidateKlasterIds.length === 0) {
+    return {
+      claimedMatkulIdSet: new Set(matkulIds.map((id: any) => id.toString())),
+      klasterIds: [] as string[],
+    };
+  }
 
   const activeKlasters = await Klaster.find({
-    _id: { $in: klasterIds },
+    _id: { $in: candidateKlasterIds },
     isActive: { $ne: false }
   }).select("_id").lean();
 
-  return activeKlasters.map((klaster: any) => klaster._id.toString());
+  return {
+    claimedMatkulIdSet: new Set(matkulIds.map((id: any) => id.toString())),
+    klasterIds: activeKlasters.map((klaster: any) => klaster._id.toString()),
+  };
+});
+
+export async function getClaimedActiveKlasterIds(userId: string) {
+  const { klasterIds } = await getClaimedContext(userId);
+  return klasterIds;
 }
 
 export async function hasCompletedAllClaimedAssessments(userId: string) {
@@ -53,7 +70,7 @@ export async function hasCompletedAllClaimedAssessments(userId: string) {
   const attempts = await AssessmentAttempt.find({
     userId,
     klasterId: { $in: klasterIds }
-  }).lean();
+  }).select("klasterId status submittedAt").lean();
 
   const attemptsMap = new Map();
   attempts.forEach((attempt: any) => {
@@ -64,10 +81,11 @@ export async function hasCompletedAllClaimedAssessments(userId: string) {
 }
 
 export async function syncProfileToF03WhenAssessmentsComplete(userId: string) {
-  const allAssessmentsCompleted = await hasCompletedAllClaimedAssessments(userId);
+  const [allAssessmentsCompleted, profile] = await Promise.all([
+    hasCompletedAllClaimedAssessments(userId),
+    ApplicantProfile.findOne({ userId }).select("statusRpl progress").lean() as Promise<any>,
+  ]);
   if (!allAssessmentsCompleted) return false;
-
-  const profile = await ApplicantProfile.findOne({ userId }).select("statusRpl progress").lean() as any;
   if (!profile || !isBeforeStatus(profile.statusRpl, "EVALUASI_F03")) return false;
 
   await ApplicantProfile.updateOne(
@@ -85,42 +103,62 @@ export async function syncProfileToF03WhenAssessmentsComplete(userId: string) {
 
   return true;
 }
+
 export async function syncProfileToEvaluasiAsesorWhenF03Complete(userId: string) {
-  const klasterIds = await getClaimedActiveKlasterIds(userId);
+  const { claimedMatkulIdSet, klasterIds } = await getClaimedContext(userId);
   if (klasterIds.length === 0) return false;
 
-  const F03Evaluasi = (await import("@/models/F03Evaluasi")).F03Evaluasi;
-
-  let allSubmitted = true;
-
-  for (const klasterId of klasterIds) {
-    const f02Claims = await F02Pengajuan.find({ userId }).lean();
-    const claimedMatkulIds = f02Claims.map((c: any) => c.matkulId?.toString()).filter(Boolean);
-
-    const klasterMatkuls = await KlasterMatkul.find({ klasterId }).lean();
-    const validMatkulIds = klasterMatkuls
-      .filter((km: any) => claimedMatkulIds.includes(km.matkulId?.toString()))
-      .map((km: any) => km.matkulId?.toString());
-
-    if (validMatkulIds.length === 0) continue;
-
-    const submittedF03s = await F03Evaluasi.countDocuments({
+  // Batch all klaster-matkul, submitted F03, and profile lookups concurrently (replaces N+1 loop)
+  const [allKlasterMatkuls, submittedF03Docs, profile] = await Promise.all([
+    KlasterMatkul.find({ klasterId: { $in: klasterIds } }).select("klasterId matkulId").lean(),
+    F03Evaluasi.find({
       userId,
-      klasterId,
-      courseId: { $in: validMatkulIds },
-      isSubmitted: true
-    });
+      klasterId: { $in: klasterIds },
+      isSubmitted: true,
+    }).select("klasterId courseId").lean(),
+    ApplicantProfile.findOne({ userId }).select("statusRpl progress").lean() as Promise<any>,
+  ]);
 
-    if (submittedF03s < validMatkulIds.length) {
-      allSubmitted = false;
-      break;
+  if (!profile || !isBeforeStatus(profile.statusRpl, "EVALUASI_ASESOR")) return false;
+
+  const validByKlaster = new Map<string, Set<string>>();
+  for (const km of allKlasterMatkuls as any[]) {
+    const kId = km.klasterId?.toString();
+    const mId = km.matkulId?.toString();
+    if (!kId || !mId || !claimedMatkulIdSet.has(mId)) continue;
+    let set = validByKlaster.get(kId);
+    if (!set) {
+      set = new Set<string>();
+      validByKlaster.set(kId, set);
     }
+    set.add(mId);
   }
 
-  if (!allSubmitted) return false;
+  const submittedByKlaster = new Map<string, Set<string>>();
+  for (const doc of submittedF03Docs as any[]) {
+    const kId = doc.klasterId?.toString();
+    const cId = doc.courseId?.toString();
+    if (!kId || !cId) continue;
+    let set = submittedByKlaster.get(kId);
+    if (!set) {
+      set = new Set<string>();
+      submittedByKlaster.set(kId, set);
+    }
+    set.add(cId);
+  }
 
-  const profile = await ApplicantProfile.findOne({ userId }).select("statusRpl progress").lean() as any;
-  if (!profile || !isBeforeStatus(profile.statusRpl, "EVALUASI_ASESOR")) return false;
+  const allSubmitted = klasterIds.every((klasterId) => {
+    const validMatkulIds = validByKlaster.get(klasterId);
+    if (!validMatkulIds || validMatkulIds.size === 0) return true;
+    const submittedSet = submittedByKlaster.get(klasterId);
+    if (!submittedSet) return false;
+    for (const mId of validMatkulIds) {
+      if (!submittedSet.has(mId)) return false;
+    }
+    return true;
+  });
+
+  if (!allSubmitted) return false;
 
   await ApplicantProfile.updateOne(
     { userId },

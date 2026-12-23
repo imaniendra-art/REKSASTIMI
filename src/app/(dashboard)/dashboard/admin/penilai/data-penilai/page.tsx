@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 
@@ -24,10 +25,7 @@ type KlasterData = {
 
 export default function ManajemenPenilaiPage() {
   const { toast, confirm } = useFeedback();
-  const [penilaiList, setPenilaiList] = useState<PenilaiData[]>([]);
-  const [klasterList, setKlasterList] = useState<KlasterData[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const queryClient = useQueryClient();
   const [message, setMessage] = useState("");
 
   const [showAddModal, setShowAddModal] = useState(false);
@@ -35,36 +33,33 @@ export default function ManajemenPenilaiPage() {
   const [showMappingModal, setShowMappingModal] = useState<PenilaiData | null>(null);
   const [activeTab, setActiveTab] = useState("dasar");
 
-  useEffect(() => {
-    fetchData();
-    fetchKlasters();
-  }, []);
-
-  const fetchData = async () => {
-    try {
-      setLoading(true);
+  const {
+    data: penilaiList = [],
+    isLoading: loading,
+    error: queryError,
+  } = useQuery({
+    queryKey: ["admin_penilai_list"],
+    queryFn: async () => {
       const res = await fetch("/api/admin/penilai");
       if (!res.ok) throw new Error("Gagal mengambil data penilai");
       const json = await res.json();
-      setPenilaiList(json.data || []);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+      return (json.data || []) as PenilaiData[];
+    },
+  });
 
-  const fetchKlasters = async () => {
-    try {
+  const { data: klasterList = [] } = useQuery({
+    queryKey: ["akademik_klaster_list"],
+    queryFn: async () => {
       const res = await fetch("/api/akademik/klaster");
-      if (res.ok) {
-        const json = await res.json();
-        setKlasterList(json || []);
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  };
+      if (!res.ok) throw new Error("Gagal mengambil daftar klaster");
+      const json = await res.json();
+      return (json || []) as KlasterData[];
+    },
+    staleTime: 5 * 60_000,
+  });
+
+  const error = queryError instanceof Error ? queryError.message : "";
+  const fetchData = () => queryClient.invalidateQueries({ queryKey: ["admin_penilai_list"] });
 
   const showSuccess = (msg: string) => {
     setMessage(msg);

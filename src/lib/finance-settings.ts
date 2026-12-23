@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { connectMongoDB } from "@/lib/mongodb";
 import { FinanceSetting } from "@/models/FinanceSetting";
 
@@ -21,7 +22,7 @@ export const defaultFinanceSettings: FinanceSettingsData = {
   institutionName: "STIMI YAPMI Makassar",
 };
 
-export async function getFinanceSettings(): Promise<FinanceSettingsData> {
+export const getFinanceSettings = cache(async (): Promise<FinanceSettingsData> => {
   await connectMongoDB();
   const setting = await FinanceSetting.findOne().lean();
   if (!setting) {
@@ -36,7 +37,7 @@ export async function getFinanceSettings(): Promise<FinanceSettingsData> {
     treasurerName: setting.treasurerName ?? defaultFinanceSettings.treasurerName,
     institutionName: setting.institutionName ?? defaultFinanceSettings.institutionName,
   };
-}
+});
 
 export async function saveFinanceSettings(data: Partial<FinanceSettingsData>): Promise<FinanceSettingsData> {
   await connectMongoDB();

@@ -54,7 +54,7 @@ export default function VerifySertifikatPage({ params }: { params: Promise<{ tok
     <div className="min-h-screen bg-[#f5f7fb] py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-xl mx-auto">
         <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-[#062b66]">PT. Sinergi Manajemen &amp; Teknologi Digital</h2>
+          <h2 className="text-2xl font-bold text-[#062b66]">PT. Sinergi Manajemen Teknologi Digital</h2>
           <p className="text-[#3b5578] text-sm mt-1">Verifikasi Resmi Sertifikat Uji Kompetensi · Mitra REKSA STIMI YAPMI Makassar</p>
         </div>
 

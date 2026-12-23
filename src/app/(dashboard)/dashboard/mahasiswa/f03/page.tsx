@@ -1,29 +1,27 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import Link from "next/link";
 
 export default function F03ListPage() {
   const router = useRouter();
-  const [data, setData] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    fetch(`/api/mahasiswa/f03?t=${new Date().getTime()}`, { cache: "no-store" })
-      .then((res) => res.json())
-      .then((json) => {
-        setData(json.data || []);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error(err);
-        setError("Gagal mengambil data klaster portofolio.");
-        setLoading(false);
-      });
-  }, []);
+  const {
+    data = [],
+    isLoading: loading,
+    isError,
+  } = useQuery({
+    queryKey: ["mahasiswa_f03"],
+    queryFn: async () => {
+      const res = await fetch("/api/mahasiswa/f03");
+      if (!res.ok) throw new Error("Gagal mengambil data klaster portofolio.");
+      const json = await res.json();
+      return (json.data || []) as any[];
+    },
+  });
+  const error = isError ? "Gagal mengambil data klaster portofolio." : "";
 
   return (
     <div style={{ width: "100%", paddingBottom: 40 }}>

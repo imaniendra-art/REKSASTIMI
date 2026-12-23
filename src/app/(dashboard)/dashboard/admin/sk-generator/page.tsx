@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 import { IconArrowRight } from "@/components/dashboard/DashboardIcons";
@@ -9,28 +10,24 @@ import { SK_LABELS, CHECKLIST_AWAL_PERIODE, SkType } from "@/lib/rpl-sk";
 
 export default function SkGeneratorPage() {
   const { toast } = useFeedback();
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const queryClient = useQueryClient();
   const [processingType, setProcessingType] = useState<string | null>(null);
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
+  const {
+    data = null,
+    isLoading: loading,
+    error: queryError,
+  } = useQuery({
+    queryKey: ["admin_sk_generator"],
+    queryFn: async () => {
       const res = await fetch("/api/admin/sk-generator");
       if (!res.ok) throw new Error("Gagal mengambil data SK. Pastikan ada periode aktif.");
       const json = await res.json();
-      setData(json.data);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
+      return json.data as any;
+    },
+  });
+  const error = queryError instanceof Error ? queryError.message : "";
+  const fetchData = () => queryClient.invalidateQueries({ queryKey: ["admin_sk_generator"] });
 
   const handleGenerateDraft = async (skType: string) => {
     try {

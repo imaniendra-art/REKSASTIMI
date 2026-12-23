@@ -286,8 +286,9 @@ function renderRows(matkul: Array<{ id: string; semester: number; kode: string; 
 
 const printCss = `
 :root {
-  --blue-header: #f0fdfa;
-  --blue-dark: #0f766e;
+  --blue-header: #eaf1fb;
+  --blue-dark: #062b66;
+  --gold-accent: #c59b27;
   --slate-border: #e2e8f0;
   --ghost-white: #f8fafc;
 }
@@ -424,17 +425,17 @@ html, body, body:not(.dark), .dark body, [data-mode="dark"] body {
 }
 
 .section-title {
-  background: linear-gradient(to right, #ccfbf1, #f0fdfa) !important;
-  color: #0f766e;
-  font-weight: 900;
+  background: linear-gradient(to right, #eaf1fb, #f5f7fb) !important;
+  color: #062b66;
+  font-weight: 800;
   padding: 10px 18px;
-  border-left: 5px solid #0d9488;
-  border-bottom: 2px solid #0d9488;
+  border-left: 5px solid #062b66;
+  border-bottom: 2.5px solid #c59b27;
   font-size: 11.5pt;
   margin-top: 30px;
   margin-bottom: 15px;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
   display: block;
   border-radius: 4px 10px 0 0;
   -webkit-print-color-adjust: exact;
@@ -444,9 +445,9 @@ html, body, body:not(.dark), .dark body, [data-mode="dark"] body {
 .section-title::after {
   content: "";
   display: block;
-  height: 1.5px;
-  background: rgba(3, 105, 161, 0.4);
-  margin-top: 3px;
+  height: 1px;
+  background: rgba(6, 43, 102, 0.16);
+  margin-top: 4px;
 }
 
 .content {
@@ -480,8 +481,8 @@ html, body, body:not(.dark), .dark body, [data-mode="dark"] body {
 }
 
 .table-matkul th {
-  background-color: #f0f9ff !important;
-  color: #0f766e;
+  background-color: #eaf1fb !important;
+  color: #062b66;
   text-align: center;
   font-weight: 800;
   border: 1.5px solid #334155 !important;
