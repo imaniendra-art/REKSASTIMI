@@ -1,0 +1,596 @@
+{
+  "klasterId": "6b2a8048a29b8c3fb1ea1958",
+  "namaKlaster": "Entrepreneurship & Innovation",
+  "deskripsi": "Klaster kewirausahaan dan inovasi yang membekali mahasiswa kemampuan merancang ide serta model bisnis kompetitif, mengelola talenta kreatif, dan mengevaluasi kinerja organisasi secara digital.",
+  "lmsDeskripsi": "Klaster Entrepreneurship & Innovation mencakup empat mata kuliah inti: Entrepreneurship and Business Ideation, Entrepreneurship Business Creation, Manajemen Talent: Kreativitas dan Inovasi, serta Evaluasi Kinerja (E-Kinerja). Pelajari setiap ringkasan materi dan video pembelajaran pada masing-masing unit, kerjakan latihan awal unit untuk memetakan pemahaman, lalu selesaikan uji kompetensi akhir.",
+  "kkmScore": 70,
+  "maxAttempts": 2,
+  "learningMaterials": [
+    {
+      "title": "Ideasi Bisnis Kreatif, Design Thinking, dan Pemasaran Awal Startup",
+      "courseId": "6ade350c87a20a0fc0c50d54",
+      "courseName": "Entrepreneurship and Business Ideation",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f80",
+        "6b2a7e1d9309a9a79e8e3f81",
+        "6b2a7e1d9309a9a79e8e3f82",
+        "6b2a7e1d9309a9a79e8e3f83",
+        "6b2a7e1d9309a9a79e8e3f84"
+      ],
+      "description": "Unit ini membahas fondasi kewirausahaan beretika dan proses sistematis mengubah masalah nyata di pasar menjadi ide bisnis inovatif melalui pendekatan Design Thinking.\n\nPoin pembelajaran utama:\n1. Nilai moral, etika akademik, dan integritas islami dalam merintis usaha yang jujur dan berkelanjutan.\n2. Penggalian passion, peluang berbasis masalah pelanggan, serta pengembangan kreativitas dan inovasi bernilai tambah.\n3. Lima tahapan Design Thinking (Empathize, Define, Ideate, Prototype, Test) untuk merumuskan solusi yang logis, kritis, dan sistematis.\n4. Identifikasi bauran promosi dan penempatan strategi pemasaran tahap awal untuk memperkenalkan produk rintisan kepada segmen pengguna pertama.",
+      "videoUrl": "https://www.youtube.com/embed/QTnwp9PQqdU",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 1,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Tahap pertama dalam pendekatan Design Thinking yang bertujuan memahami kebutuhan, kebiasaan, dan kendala calon pelanggan secara mendalam adalah...",
+          "options": [
+            { "label": "A", "text": "Empathize" },
+            { "label": "B", "text": "Prototype" },
+            { "label": "C", "text": "Test" },
+            { "label": "D", "text": "Scaling" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Sikap seorang perintis usaha yang mencerminkan integritas moral dan etika bisnis yang baik saat menawarkan produk baru adalah...",
+          "options": [
+            { "label": "A", "text": "Menuliskan klaim manfaat produk secara berlebihan agar cepat menarik pembeli" },
+            { "label": "B", "text": "Menyampaikan informasi kualitas, harga, dan risiko produk secara jujur kepada konsumen" },
+            { "label": "C", "text": "Meniru identitas merek pesaing tanpa izin demi menghemat biaya promosi" },
+            { "label": "D", "text": "Menyembunyikan cacat produksi hingga pelanggan mengajukan keluhan resmi" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Alasan utama perusahaan rintisan (startup) perlu membuat prototipe sederhana sebelum memproduksi massal adalah...",
+          "options": [
+            { "label": "A", "text": "Menghindari kewajiban mendengarkan umpan balik dari calon pengguna" },
+            { "label": "B", "text": "Menutup kemungkinan terjadinya perubahan desain produk di masa depan" },
+            { "label": "C", "text": "Menguji kelayakan solusi dengan biaya dan risiko kegagalan yang lebih rendah" },
+            { "label": "D", "text": "Mengganti seluruh kegiatan riset pasar dan segmentasi pelanggan" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Kegiatan promosi tahap awal yang paling efektif bagi usaha rintisan dengan anggaran terbatas untuk membangun kepercayaan calon pelanggan adalah...",
+          "options": [
+            { "label": "A", "text": "Memasang iklan papan reklame di seluruh kota besar sejak hari pertama" },
+            { "label": "B", "text": "Membagikan diskon besar terus-menerus tanpa menghitung biaya produksi" },
+            { "label": "C", "text": "Menunggu konsumen datang sendiri tanpa menyusun pesan nilai produk" },
+            { "label": "D", "text": "Memanfaatkan konten edukatif media sosial dan uji coba terbatas bagi segmen sasaran awal" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Perancangan Model Bisnis (BMC), Peluncuran, dan Operasional Usaha",
+      "courseId": "6ade350c87a20a0fc0c50d64",
+      "courseName": "Entrepreneurship Business Creation",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f9c",
+        "6b2a7e1d9309a9a79e8e3f9d",
+        "6b2a7e1d9309a9a79e8e3f9e",
+        "6b2a7e1d9309a9a79e8e3f9f",
+        "6b2a7e1d9309a9a79e8e3fa0"
+      ],
+      "description": "Unit ini mengkaji langkah praktis merancang, meluncurkan, dan menjalankan bisnis baru secara terstruktur menggunakan Business Model Canvas (BMC) serta manajemen operasional dasar.\n\nPoin pembelajaran utama:\n1. Pengantar kewirausahaan berlandaskan nilai religius dan kemandirian dalam membangun usaha yang memberi manfaat luas.\n2. Pemetaan sembilan elemen Business Model Canvas (BMC) dari segmen pelanggan, proposisi nilai, kanal, hingga struktur biaya dan arus pendapatan.\n3. Karakteristik pemasaran jasa dan kesiapan mengelola bisnis menghadapi persaingan berskala global.\n4. Identifikasi peluang pasar, penyusunan rencana pelaksanaan operasional, dan pengendalian tim pada fase awal pendirian usaha.",
+      "videoUrl": "https://www.youtube.com/embed/8Y9j0DiG2yg",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 2,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Dalam Business Model Canvas (BMC), blok yang menjelaskan manfaat unik atau solusi utama yang membuat pelanggan memilih produk kita dibanding pesaing disebut...",
+          "options": [
+            { "label": "A", "text": "Key Partnerships" },
+            { "label": "B", "text": "Value Propositions" },
+            { "label": "C", "text": "Cost Structure" },
+            { "label": "D", "text": "Key Resources" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Salah satu karakteristik utama jasa yang membedakannya dari barang fisik dalam pemasaran jasa adalah sifat tidak berwujud (intangibility), yang berarti jasa...",
+          "options": [
+            { "label": "A", "text": "Tidak dapat dilihat, diraba, atau dicoba bentuk fisiknya sebelum dibeli dan dirasakan pelanggan" },
+            { "label": "B", "text": "Selalu dapat disimpan dalam gudang untuk dijual kembali pada musim berikutnya" },
+            { "label": "C", "text": "Tidak memerlukan keterlibatan sumber daya manusia saat disampaikan" },
+            { "label": "D", "text": "Memiliki standar hasil yang selalu identik tanpa dipengaruhi interaksi pemberi layanan" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Contoh komponen yang tepat untuk dicatat pada blok Cost Structure dalam Business Model Canvas adalah...",
+          "options": [
+            { "label": "A", "text": "Komisi penjualan dari mitra agen" },
+            { "label": "B", "text": "Pendapatan langganan bulanan pelanggan" },
+            { "label": "C", "text": "Biaya sewa tempat produksi, gaji tenaga operasional, dan bahan baku" },
+            { "label": "D", "text": "Daftar komunitas pelanggan loyal di daerah pemasaran" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Langkah strategis yang paling tepat dilakukan wirausaha sebelum meluncurkan operasional penuh pada peluang bisnis baru adalah...",
+          "options": [
+            { "label": "A", "text": "Menyewa fasilitas kantor terbesar meski belum ada validasi permintaan" },
+            { "label": "B", "text": "Mengabaikan standar prosedur operasional agar setiap karyawan bebas berkreasi" },
+            { "label": "C", "text": "Mengandalkan satu pemasok tunggal tanpa rencana cadangan" },
+            { "label": "D", "text": "Menyusun rencana operasional terukur, proyeksi arus kas awal, dan pembagian tugas tim yang jelas" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Siklus Manajemen Talenta, Ekosistem Kreativitas, dan Kepemimpinan Inovatif",
+      "courseId": "6ade350d87a20a0fc0c50d6f",
+      "courseName": "Manajemen Talent: Kreativitas dan Inovasi",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fb7",
+        "6b2a7e1d9309a9a79e8e3fb8",
+        "6b2a7e1d9309a9a79e8e3fb9"
+      ],
+      "description": "Unit ini mengintegrasikan strategi pengelolaan sumber daya manusia unggul (talent management) dengan penciptaan budaya kerja yang mendorong kreativitas dan inovasi organisasi.\n\nPoin pembelajaran utama:\n1. Siklus manajemen talenta mulai dari identifikasi posisi kunci, akuisisi, onboarding, pengembangan kompetensi, retensi, hingga perencanaan suksesi.\n2. Penciptaan ekosistem kerja aman secara psikologis (psychological safety) yang merangsang ide baru dan kolaborasi lintas fungsi.\n3. Evaluasi strategi penarikan, pengembangan karier, serta skema kompensasi dan penghargaan bagi talenta kreatif.\n4. Peran kepemimpinan inovatif dalam mengarahkan eksperimen terukur dan menjaga keberlanjutan nilai tambah perusahaan.",
+      "videoUrl": "https://www.youtube.com/embed/NoA411Uhcsw",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 3,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Perbedaan mendasar antara kreativitas dan inovasi dalam lingkungan organisasi bisnis adalah...",
+          "options": [
+            { "label": "A", "text": "Kreativitas hanya dimiliki direksi, sedangkan inovasi menjadi tugas staf administrasi" },
+            { "label": "B", "text": "Kreativitas selalu menghasilkan laba langsung tanpa perlu pengujian pasar" },
+            { "label": "C", "text": "Kreativitas berfokus pada penciptaan gagasan baru, sedangkan inovasi adalah penerapan gagasan tersebut menjadi nilai tambah nyata" },
+            { "label": "D", "text": "Inovasi tidak memerlukan dukungan budaya kerja maupun manajemen talenta" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Kondisi 'psychological safety' di dalam tim kerja penting bagi tumbuhnya inovasi karena membuat anggota tim...",
+          "options": [
+            { "label": "A", "text": "Berani menyampaikan ide berbeda dan belajar dari kegagalan eksperimen tanpa takut dipermalukan" },
+            { "label": "B", "text": "Bebas mengabaikan target kinerja dan tanggung jawab pekerjaan harian" },
+            { "label": "C", "text": "Selalu menyetujui pendapat atasan agar tidak muncul perdebatan" },
+            { "label": "D", "text": "Menghindari evaluasi berkala terhadap kualitas hasil proyek" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Salah satu strategi retensi talenta kreatif yang efektif selain pemberian gaji kompetitif adalah...",
+          "options": [
+            { "label": "A", "text": "Membatasi akses pelatihan agar karyawan tidak memiliki keahlian baru" },
+            { "label": "B", "text": "Memberikan otonomi kerja terarah, ruang pengembangan karier, dan apresiasi atas kontribusi inovatif" },
+            { "label": "C", "text": "Menerapkan pengawasan mikro pada setiap rincian kecil pekerjaan kreatif" },
+            { "label": "D", "text": "Menutup jalur komunikasi antara tim pelaksana dan pimpinan perusahaan" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam siklus manajemen talenta, upaya menyiapkan kader internal yang siap mengisi jabatan strategis ketika pejabat saat ini pensiun atau promosi disebut...",
+          "options": [
+            { "label": "A", "text": "Job description" },
+            { "label": "B", "text": "Rekrutmen massal" },
+            { "label": "C", "text": "Outsourcing" },
+            { "label": "D", "text": "Perencanaan suksesi (succession planning)" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Manajemen Kinerja, Perumusan IKU, dan Transformasi Evaluasi E-Kinerja",
+      "courseId": "6ade350f87a20a0fc0c50d8f",
+      "courseName": "Evaluasi Kinerja (E-Kinerja)",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fcc",
+        "6b2a7e1d9309a9a79e8e3fcd",
+        "6b2a7e1d9309a9a79e8e3fce"
+      ],
+      "description": "Unit ini mengulas prinsip manajemen kinerja modern, perumusan Indikator Kinerja Utama (IKU/KPI) yang terukur, serta pemanfaatan sistem evaluasi kinerja berbasis digital (E-Kinerja).\n\nPoin pembelajaran utama:\n1. Siklus manajemen kinerja mulai dari perencanaan target, pemantauan berkala, penilaian, hingga umpan balik pengembangan.\n2. Perumusan Indikator Kinerja Utama (IKU) menggunakan kriteria SMART agar selaras dengan sasaran strategis organisasi.\n3. Keunggulan transparansi, efisiensi, dan jejak bukti pada platform E-Kinerja dibandingkan penilaian manual.\n4. Identifikasi dan mitigasi bias psikologis penilai (halo effect, recency bias, leniency/severity) serta perancangan tindak lanjut manajerial berbasis data.",
+      "videoUrl": "https://www.youtube.com/embed/Cl4QZ_sMf1g",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 4,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Manfaat utama penerapan platform E-Kinerja dibanding formulir penilaian kertas manual dalam organisasi adalah...",
+          "options": [
+            { "label": "A", "text": "Menghapus kebutuhan dialog umpan balik antara atasan dan bawahan" },
+            { "label": "B", "text": "Menjamin seluruh pegawai otomatis memperoleh nilai tertinggi" },
+            { "label": "C", "text": "Menghilangkan kewajiban menetapkan target kinerja pada awal periode" },
+            { "label": "D", "text": "Meningkatkan transparansi pencatatan capaian, akurasi rekam data, dan kecepatan evaluasi manajerial" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Seorang manajer menilai seluruh aspek kinerja stafnya 'sangat baik' semata-mata karena terkesan oleh kemampuan presentasi staf tersebut pada satu rapat. Bias penilaian ini disebut...",
+          "options": [
+            { "label": "A", "text": "Halo effect" },
+            { "label": "B", "text": "Central tendency" },
+            { "label": "C", "text": "Recency bias" },
+            { "label": "D", "text": "Contrast error" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam kriteria SMART untuk merumuskan Indikator Kinerja Utama (IKU), huruf 'M' (Measurable) menegaskan bahwa indikator harus...",
+          "options": [
+            { "label": "A", "text": "Dirumuskan secara umum agar mudah ditafsirkan berbeda oleh setiap unit" },
+            { "label": "B", "text": "Memiliki ukuran kuantitatif atau kriteria objektif yang dapat diverifikasi" },
+            { "label": "C", "text": "Ditentukan tanpa memperhatikan batas waktu penyelesaian" },
+            { "label": "D", "text": "Disamakan untuk semua jabatan tanpa melihat peran masing-masing" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Tindak lanjut manajerial yang paling tepat ketika data E-Kinerja menunjukkan seorang karyawan memiliki kompetensi baik namun capaian targetnya menurun akibat perubahan perangkat kerja adalah...",
+          "options": [
+            { "label": "A", "text": "Langsung menjatuhkan pemutusan hubungan kerja tanpa klarifikasi" },
+            { "label": "B", "text": "Mengabaikan laporan sistem hingga tahun penilaian berikutnya" },
+            { "label": "C", "text": "Memberikan pelatihan teknis, coaching terarah, dan penyesuaian dukungan kerja yang diperlukan" },
+            { "label": "D", "text": "Menurunkan seluruh target divisi secara permanen tanpa analisis akar masalah" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "courseId": "6ade350c87a20a0fc0c50d54",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f80"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pendiri usaha kuliner mendapati pemasok bahan baku menawarkan bahan mendekati kedaluwarsa dengan harga sangat murah sehingga margin laba naik 30%. Berdasarkan nilai moral, etika akademik, dan prinsip kewirausahaan islami, keputusan yang paling tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Menolak penawaran tersebut dan tetap menggunakan bahan baku layak serta aman demi tanggung jawab kepada konsumen" },
+        { "label": "B", "text": "Menerima tawaran lalu mencampur bahan tersebut agar tidak terlihat berbeda oleh pembeli" },
+        { "label": "C", "text": "Menggunakannya khusus pada pesanan pelanggan daring yang sulit mengembalikan barang" },
+        { "label": "D", "text": "Menerima penawaran sambil menghapus label tanggal kedaluwarsa pada kemasan" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d54",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f81"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Ketika produk pertama sebuah tim mahasiswa kurang diminati pembeli di bulan peluncuran, respons yang mencerminkan semangat kemandirian dan kejuangan wirausaha adalah...",
+      "options": [
+        { "label": "A", "text": "Menutup usaha seketika dan menyalahkan rendahnya daya beli masyarakat" },
+        { "label": "B", "text": "Mengevaluasi umpan balik pelanggan, memperbaiki kelemahan produk, dan menguji ulang penawaran secara bertahap" },
+        { "label": "C", "text": "Memaksa kerabat membeli seluruh stok tanpa meninjau kesesuaian produk dengan pasar" },
+        { "label": "D", "text": "Menunggu bantuan modal eksternal sebelum bersedia melakukan evaluasi sederhana" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d54",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f82"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sumber ide bisnis yang umumnya memiliki tingkat relevansi pasar paling kuat bagi seorang wirausaha pemula adalah...",
+      "options": [
+        { "label": "A", "text": "Membeli lisensi produk populer di luar negeri tanpa mengamati budaya konsumen lokal" },
+        { "label": "B", "text": "Mengikuti tren sesaat semata karena banyak dibicarakan di media sosial" },
+        { "label": "C", "text": "Mengidentifikasi masalah berulang (pain points) pelanggan nyata dan merancang solusi yang bernilai tambah" },
+        { "label": "D", "text": "Meniru seluruh model usaha pesaing terdekat dengan harga sedikit lebih rendah" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d54",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f83"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam rangkaian proses Design Thinking, urutan tahapan logis yang digunakan untuk merumuskan ide inovatif hingga teruji di pengguna adalah...",
+      "options": [
+        { "label": "A", "text": "Prototype – Define – Test – Ideate – Empathize" },
+        { "label": "B", "text": "Test – Prototype – Empathize – Ideate – Define" },
+        { "label": "C", "text": "Ideate – Empathize – Test – Define – Prototype" },
+        { "label": "D", "text": "Empathize – Define – Ideate – Prototype – Test" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d54",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f84"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perusahaan rintisan aplikasi katering sehat untuk pekerja kantor baru diluncurkan. Penempatan peran manajemen pemasaran yang paling tepat pada tahap awal tersebut adalah...",
+      "options": [
+        { "label": "A", "text": "Memvalidasi segmen pelanggan utama, merumuskan proposisi nilai yang jelas, dan menguji kanal promosi digital yang terukur" },
+        { "label": "B", "text": "Membeli ruang iklan televisi nasional sebelum fitur pemesanan di aplikasi stabil" },
+        { "label": "C", "text": "Menghapus pencatatan sumber datangnya pelanggan karena fokus hanya pada jumlah unggahan" },
+        { "label": "D", "text": "Menetapkan harga tanpa membandingkan daya beli sasaran pasar maupun biaya bahan baku" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d64",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f9c"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Implementasi nilai religius dan kemandirian dalam menjalankan bisnis baru secara berkelanjutan diwujudkan melalui praktik...",
+      "options": [
+        { "label": "A", "text": "Menetapkan upah pekerja jauh di bawah kesepakatan demi memperbesar laba pemilik" },
+        { "label": "B", "text": "Menjaga amanah terhadap modal mitra, menepati janji kualitas kepada pelanggan, dan berusaha secara jujur" },
+        { "label": "C", "text": "Memanfaatkan celah kontrak untuk merugikan pemasok kecil" },
+        { "label": "D", "text": "Menunda pembayaran hak pekerja tanpa alasan yang sah meski arus kas tersedia" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d64",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f9d"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah usaha kedai kopi menggabungkan layanan berlangganan bulanan bagi pekerja sekitar dengan kemitraan toko roti lokal. Dalam Business Model Canvas, pola kerja sama dengan toko roti dan skema langganan tersebut masing-masing masuk pada blok...",
+      "options": [
+        { "label": "A", "text": "Customer Segments dan Channels" },
+        { "label": "B", "text": "Key Activities dan Cost Structure" },
+        { "label": "C", "text": "Key Partnerships dan Revenue Streams" },
+        { "label": "D", "text": "Customer Relationships dan Key Resources" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d64",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f9e"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pelaku usaha jasa pengiriman dan logistik yang ingin bersaing di pasar regional maupun global perlu mengelola empat karakteristik utama jasa (IHIP), yaitu...",
+      "options": [
+        { "label": "A", "text": "Inventory, Hierarchy, Integration, dan Pricing" },
+        { "label": "B", "text": "Innovation, Harmony, Investment, dan Profit" },
+        { "label": "C", "text": "Intensity, Homogeneity, Independence, dan Permanence" },
+        { "label": "D", "text": "Intangibility, Inseparability, Heterogeneity (Variability), dan Perishability" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d64",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f9f"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Fungsi utama Standar Prosedur Operasional (SOP) pada fase pelaksanaan operasional bisnis baru adalah...",
+      "options": [
+        { "label": "A", "text": "Menjaga konsistensi kualitas layanan, memperjelas tanggung jawab tim, dan memudahkan pengendalian kesalahan kerja" },
+        { "label": "B", "text": "Menghilangkan komunikasi tatap muka antaranggota tim produksi" },
+        { "label": "C", "text": "Menambah biaya administrasi agar struktur organisasi terlihat besar" },
+        { "label": "D", "text": "Menjamin tidak pernah ada perubahan metode kerja meskipun teknologi berkembang" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d64",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa0"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Manakah kombinasi indikator yang paling tepat untuk menilai apakah sebuah ide bisnis merupakan peluang pasar yang layak dijalankan?",
+      "options": [
+        { "label": "A", "text": "Belum ada kompetitor sama sekali dan hanya disukai oleh pendiri usaha" },
+        { "label": "B", "text": "Ada permintaan nyata dengan daya beli memadai, solusi bernilai lebih baik dari alternatif ada, dan ekonomis secara biaya" },
+        { "label": "C", "text": "Memiliki kemasan mewah meskipun biaya produksi melampaui harga jual pasar" },
+        { "label": "D", "text": "Mengandalkan tren viral satu minggu tanpa potensi pembelian berulang" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb7"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Urutan siklus manajemen talenta yang terintegrasi dalam membangun keunggulan kompetitif perusahaan adalah...",
+      "options": [
+        { "label": "A", "text": "Pemutusan hubungan kerja – Rekrutmen – Evaluasi – Perencanaan" },
+        { "label": "B", "text": "Kompensasi – Seleksi – Perencanaan tenaga kerja – Retensi" },
+        { "label": "C", "text": "Identifikasi kebutuhan & akuisisi – Pengembangan kompetensi – Pengelolaan kinerja & retensi – Perencanaan suksesi" },
+        { "label": "D", "text": "Promosi otomatis – Pelatihan dasar – Audit biaya – Akuisisi" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb7"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Ciri ekosistem kerja yang terbukti menghambat kreativitas karyawan dalam sebuah organisasi adalah...",
+      "options": [
+        { "label": "A", "text": "Kolaborasi terbuka antarunit kerja dalam memecahkan masalah pelanggan" },
+        { "label": "B", "text": "Alokasi waktu terencana untuk eksplorasi ide perbaikan proses" },
+        { "label": "C", "text": "Apresiasi atas inisiatif baru meskipun masih memerlukan penyempurnaan" },
+        { "label": "D", "text": "Budaya menyalahkan secara personal setiap kali percobaan ide belum mencapai target" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb8"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah perusahaan teknologi kreatif kesulitan mempertahankan desainer dan analis data terbaiknya meski gaji pokok setara pasar. Evaluasi yang paling relevan terhadap strategi penarikan dan kompensasi talenta kreatif adalah...",
+      "options": [
+        { "label": "A", "text": "Melengkapi kompensasi dengan insentif berbasis dampak inovasi, fleksibilitas kerja terukur, dan jalur karier berbasis keahlian" },
+        { "label": "B", "text": "Menaikkan jam lembur wajib agar proyek selesai lebih cepat" },
+        { "label": "C", "text": "Menghapus program pelatihan internal karena dinilai berisiko membuat karyawan pindah" },
+        { "label": "D", "text": "Memberlakukan aturan denda keterlambatan ketat tanpa mengevaluasi beban proyek" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb9"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam pemetaan matriks 9-Box Grid untuk program manajemen talenta, karyawan dengan kategori 'high potential' dan 'high performance' (bintang) sebaiknya diprioritaskan pada program...",
+      "options": [
+        { "label": "A", "text": "Penurunan tanggung jawab kerja agar tekanan proyek berkurang" },
+        { "label": "B", "text": "Pengembangan kepemimpinan strategis, mentoring eksekutif, dan penugasan proyek lintas fungsi sebagai calon suksesor" },
+        { "label": "C", "text": "Pelatihan orientasi dasar ulang selama satu tahun penuh" },
+        { "label": "D", "text": "Pembekuan jenjang karier selama lima tahun berturut-turut" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb9"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perilaku seorang pemimpin inovatif yang paling mendukung pelaksanaan program inovasi tim adalah...",
+      "options": [
+        { "label": "A", "text": "Menetapkan seluruh solusi teknis sendiri tanpa melibatkan tim pelaksana" },
+        { "label": "B", "text": "Melarang anggota tim berdiskusi dengan divisi pemasaran maupun layanan pelanggan" },
+        { "label": "C", "text": "Merumuskan visi tantangan yang jelas, memfasilitasi eksperimen terkendali, dan menjadi teladan keterbukaan terhadap umpan balik" },
+        { "label": "D", "text": "Menunda setiap keputusan perubahan hingga seluruh pesaing melakukannya terlebih dahulu" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d8f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fcc"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Manakah contoh rumusan Indikator Kinerja Utama (IKU) bagi staf layanan pelanggan yang paling memenuhi kaidah SMART?",
+      "options": [
+        { "label": "A", "text": "Bekerja lebih rajin dan ramah kepada setiap pelanggan" },
+        { "label": "B", "text": "Meningkatkan kepuasan konsumen secara drastis di masa depan" },
+        { "label": "C", "text": "Menyelesaikan seluruh keluhan pelanggan tanpa batas waktu tertentu" },
+        { "label": "D", "text": "Menurunkan rata-rata waktu respons keluhan pelanggan dari 6 jam menjadi maksimal 2 jam dalam kurun kuartal III" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d8f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fcc"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Salah satu risiko operasional terbesar ketika organisasi bertransformasi dari penilaian manual ke platform E-Kinerja tanpa persiapan memadai adalah...",
+      "options": [
+        { "label": "A", "text": "Resistensi pengguna dan kualitas data rendah akibat kurangnya sosialisasi, pelatihan, dan penyelarasan IKU" },
+        { "label": "B", "text": "Berkurangnya ruang penyimpanan arsip kertas di gudang perusahaan" },
+        { "label": "C", "text": "Meningkatnya kemudahan atasan menelusuri riwayat pencapaian kuartalan" },
+        { "label": "D", "text": "Menurunnya waktu yang dibutuhkan untuk merekap laporan kinerja akhir tahun" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d8f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fcd"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Seorang pegawai mencapai target penjualan sangat baik dari bulan Januari hingga Oktober, namun meleset pada bulan November. Saat evaluasi tahunan, atasan hanya memberi nilai rendah berdasarkan kejadian November saja. Bias ini disebut...",
+      "options": [
+        { "label": "A", "text": "Halo effect" },
+        { "label": "B", "text": "Recency bias" },
+        { "label": "C", "text": "Leniency bias" },
+        { "label": "D", "text": "Similarity error" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d8f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fcd"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Langkah kalibrasi yang paling efektif untuk memitigasi bias psikologis (leniency/severity maupun central tendency) pada evaluasi E-Kinerja lintas departemen adalah...",
+      "options": [
+        { "label": "A", "text": "Menghapus seluruh rubrik penilaian sehingga atasan bebas memberi angka subjektif" },
+        { "label": "B", "text": "Menyeragamkan semua nilai pegawai menjadi sama rata tanpa melihat bukti kerja" },
+        { "label": "C", "text": "Menggunakan rubrik perilaku terukur berbasis bukti kerja terdokumentasi dan forum kalibrasi antarpenilai" },
+        { "label": "D", "text": "Meminta pegawai menilai diri sendiri sebagai satu-satunya dasar pemberian bonus" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d8f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fce"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Data E-Kinerja menunjukkan satu divisi konsisten melampaui target efisiensi tetapi tingkat perputaran (turnover) pegawainya melonjak tinggi. Keputusan tindak lanjut manajerial berbasis data yang paling tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Menaikkan target efisiensi sebesar 40% lagi pada kuartal berikutnya" },
+        { "label": "B", "text": "Menghentikan seluruh proses evaluasi kinerja di divisi tersebut" },
+        { "label": "C", "text": "Memotong anggaran pelatihan divisi karena target dianggap sudah tercapai" },
+        { "label": "D", "text": "Menyelidiki beban kerja, kesehatan tim, serta keseimbangan insentif untuk menyusun rencana perbaikan yang berkelanjutan" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 5
+    }
+  ]
+}

@@ -1,0 +1,744 @@
+{
+  "klasterId": "6b2a8049a29b8c3fb1ea195c",
+  "namaKlaster": "Strategic & Operational Management",
+  "deskripsi": "Klaster penguasaan manajemen pemasaran, tata kelola BUMDes, manajemen risiko, manajemen mutu industri halal, dan manajemen strategis untuk daya saing organisasi berkelanjutan.",
+  "lmsDeskripsi": "Klaster Strategic & Operational Management mencakup lima mata kuliah inti: Manajemen Pemasaran, Manajemen BUMDES, Manajemen Resiko, Manajemen Mutu Industri Halal, dan Manajemen Strategi. Pelajari setiap materi dan video pembelajaran pada masing-masing unit, kerjakan latihan pengantar, lalu lanjutkan ke evaluasi kompetensi klaster.",
+  "kkmScore": 70,
+  "maxAttempts": 2,
+  "learningMaterials": [
+    {
+      "title": "Strategi Pemasaran, Bauran 4P/7P, Harga, dan Saluran Distribusi",
+      "courseId": "6ade350c87a20a0fc0c50d5d",
+      "courseName": "Manajemen Pemasaran",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f6f",
+        "6b2a7e1d9309a9a79e8e3f70",
+        "6b2a7e1d9309a9a79e8e3f71",
+        "6b2a7e1d9309a9a79e8e3f72",
+        "6b2a7e1d9309a9a79e8e3f73",
+        "6b2a7e1d9309a9a79e8e3f74"
+      ],
+      "description": "Unit ini menguraikan peran dan proses manajemen pemasaran yang beretika dalam menciptakan nilai bagi pelanggan dan pertumbuhan jangka panjang perusahaan.\n\nPoin pembelajaran utama:\n1. Etika pemasaran, segmentasi pasar, penentuan target, dan positioning (STP).\n2. Pengembangan produk serta bauran pemasaran barang (4P) dan pemasaran jasa (7P) di pasar domestik maupun global.\n3. Komunikasi pemasaran terpadu: periklanan, promosi penjualan, dan hubungan masyarakat.\n4. Strategi penetapan harga serta pengelolaan saluran pemasaran dan rantai pasokan.",
+      "videoUrl": "https://www.youtube.com/embed/dul0lYcRYE4",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 1,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Proses membagi pasar yang heterogen menjadi kelompok-kelompok konsumen dengan kebutuhan dan karakteristik serupa disebut...",
+          "options": [
+            { "label": "A", "text": "Segmentasi pasar (segmenting)" },
+            { "label": "B", "text": "Penetapan harga penetrasi" },
+            { "label": "C", "text": "Distribusi intensif" },
+            { "label": "D", "text": "Hubungan masyarakat" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Empat unsur klasik dalam bauran pemasaran (marketing mix 4P) terdiri atas...",
+          "options": [
+            { "label": "A", "text": "Profit, People, Planning, dan Process" },
+            { "label": "B", "text": "Product, Price, Place, dan Promotion" },
+            { "label": "C", "text": "Policy, Pricing, Productivity, dan Positioning" },
+            { "label": "D", "text": "Purchasing, Packaging, Publicity, dan Performance" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Aktivitas membangun citra positif perusahaan dan hubungan baik dengan publik melalui publikasi atau kegiatan sosial disebut...",
+          "options": [
+            { "label": "A", "text": "Diskon musiman" },
+            { "label": "B", "text": "Penjualan langsung (personal selling)" },
+            { "label": "C", "text": "Hubungan masyarakat (public relations)" },
+            { "label": "D", "text": "Distribusi eksklusif" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Alasan utama perusahaan jasa menambahkan elemen People, Process, dan Physical Evidence dalam bauran pemasaran adalah karena jasa memiliki sifat...",
+          "options": [
+            { "label": "A", "text": "Dapat disimpan dalam gudang bertahun-tahun" },
+            { "label": "B", "text": "Selalu seragam tanpa interaksi manusia" },
+            { "label": "C", "text": "Tidak memerlukan kualitas layanan" },
+            { "label": "D", "text": "Tidak berwujud (intangible) serta diproduksi dan dikonsumsi bersamaan" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Tata Kelola, Analisis Pasar, dan Pengembangan Usaha BUMDes",
+      "courseId": "6ade350d87a20a0fc0c50d6a",
+      "courseName": "Manajemen BUMDES",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fa5",
+        "6b2a7e1d9309a9a79e8e3fa6",
+        "6b2a7e1d9309a9a79e8e3fa7",
+        "6b2a7e1d9309a9a79e8e3fa8",
+        "6b2a7e1d9309a9a79e8e3fa9",
+        "6b2a7e1d9309a9a79e8e3faa"
+      ],
+      "description": "Unit ini membahas urgensi pembentukan, struktur tata kelola, serta pengelolaan operasional Badan Usaha Milik Desa (BUMDes) secara akuntabel dan berdaya saing.\n\nPoin pembelajaran utama:\n1. Dasar pemikiran pembentukan dan bentuk unit usaha milik desa berbasis potensi lokal.\n2. Pemetaan faktor internal (sumber daya dan SDM desa) serta faktor eksternal (regulasi, permintaan pasar, dan kemitraan).\n3. Prinsip tata kelola BUMDes melalui Musyawarah Desa, pelaksana operasional, dan pengawasan yang transparan.\n4. Pencatatan transaksi usaha desa sederhana dan analisis pasar untuk keberlanjutan usaha.",
+      "videoUrl": "https://www.youtube.com/embed/5WndXxyI1_0",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 2,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Salah satu ciri khas kepemilikan modal Badan Usaha Milik Desa (BUMDes) adalah...",
+          "options": [
+            { "label": "A", "text": "Seluruh sahamnya wajib diperdagangkan di bursa efek" },
+            { "label": "B", "text": "Mayoritas atau seluruh modalnya berasal dari kekayaan desa yang dipisahkan" },
+            { "label": "C", "text": "Dimiliki secara pribadi oleh kepala desa selama menjabat" },
+            { "label": "D", "text": "Dilarang menjalin kerja sama usaha dengan pihak ketiga" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Tujuan sosial sekaligus ekonomi dari pengelolaan BUMDes yang sehat adalah...",
+          "options": [
+            { "label": "A", "text": "Menggerakkan ekonomi masyarakat desa sekaligus berkontribusi pada Pendapatan Asli Desa (PADes)" },
+            { "label": "B", "text": "Menghentikan seluruh usaha milik warga agar tidak ada persaingan" },
+            { "label": "C", "text": "Menghabiskan dana desa tanpa evaluasi kinerja tahunan" },
+            { "label": "D", "text": "Menghindari pencatatan transaksi keuangan usaha" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Contoh faktor internal yang perlu dinilai saat merintis unit usaha baru di BUMDes adalah...",
+          "options": [
+            { "label": "A", "text": "Suku bunga acuan internasional" },
+            { "label": "B", "text": "Kebijakan impor negara tetangga" },
+            { "label": "C", "text": "Kompetensi pengelola desa, ketersediaan modal awal, dan potensi komoditas lokal" },
+            { "label": "D", "text": "Perubahan iklim di benua lain" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Manfaat utama pencatatan transaksi keuangan secara rapi dan rutin pada unit usaha BUMDes adalah...",
+          "options": [
+            { "label": "A", "text": "Menghilangkan kebutuhan pelaporan dalam Musyawarah Desa" },
+            { "label": "B", "text": "Menyulitkan pengawasan internal agar informasi terbatas" },
+            { "label": "C", "text": "Menjamin setiap produk selalu terjual habis tanpa promosi" },
+            { "label": "D", "text": "Mendukung akuntabilitas, evaluasi keuntungan, dan dasar pengambilan keputusan usaha" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Identifikasi, Pengukuran, dan Pengendalian Risiko Usaha",
+      "courseId": "6ade350d87a20a0fc0c50d6d",
+      "courseName": "Manajemen Resiko",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fba",
+        "6b2a7e1d9309a9a79e8e3fbb",
+        "6b2a7e1d9309a9a79e8e3fbc",
+        "6b2a7e1d9309a9a79e8e3fbd"
+      ],
+      "description": "Unit ini membekali pemahaman sistematis tentang pengelolaan ketidakpastian dan potensi deviasi kerugian dalam aktivitas organisasi berdasarkan kerangka manajemen risiko modern.\n\nPoin pembelajaran utama:\n1. Konsep dasar risiko dan prinsip manajemen risiko berbasis standar ISO 31000.\n2. Identifikasi risiko pada aktivitas operasional dan pengelolaan sumber daya manusia (SDM).\n3. Pengukuran tingkat risiko menggunakan matriks kemungkinan (likelihood) dan dampak (impact).\n4. Strategi penanganan risiko (menghindari, mengurangi, mengalihkan, dan menerima risiko) serta budaya integritas pelaporan.",
+      "videoUrl": "https://www.youtube.com/embed/ujyCsnkaEyo",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 3,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Tujuan utama penerapan manajemen risiko di perusahaan adalah...",
+          "options": [
+            { "label": "A", "text": "Menghilangkan seluruh ketidakpastian bisnis hingga nol persen" },
+            { "label": "B", "text": "Menunda semua proyek inovasi baru" },
+            { "label": "C", "text": "Melindungi dan menciptakan nilai organisasi dengan mengelola risiko secara terukur" },
+            { "label": "D", "text": "Mengalihkan seluruh tanggung jawab operasional kepada konsultan luar" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Dua dimensi utama yang dinilai dalam memetakan tingkat keparahan risiko adalah...",
+          "options": [
+            { "label": "A", "text": "Kemungkinan terjadinya (likelihood) dan besarnya dampak (impact)" },
+            { "label": "B", "text": "Jumlah karyawan dan warna gedung kantor" },
+            { "label": "C", "text": "Lama berdirinya perusahaan dan jumlah cabang" },
+            { "label": "D", "text": "Nominal anggaran iklan dan tarif pajak daerah" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Pemasangan alat pemadam api ringan (APAR) dan pelatihan evakuasi rutin di gudang termasuk strategi penanganan risiko berupa...",
+          "options": [
+            { "label": "A", "text": "Menghindari risiko (risk avoidance)" },
+            { "label": "B", "text": "Mitigasi atau pengurangan risiko (risk reduction)" },
+            { "label": "C", "text": "Pengalihan risiko (risk transfer)" },
+            { "label": "D", "text": "Penerimaan pasif tanpa tindakan" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Tahap pertama yang dilakukan dalam proses inti asesmen risiko sebelum analisis dan evaluasi adalah...",
+          "options": [
+            { "label": "A", "text": "Membeli polis asuransi menyeluruh" },
+            { "label": "B", "text": "Menutup lini bisnis utama" },
+            { "label": "C", "text": "Mengumumkan dividen tahunan" },
+            { "label": "D", "text": "Identifikasi sumber dan potensi kejadian risiko" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Sistem Jaminan Produk Halal (SJPH) dan Audit Halal Internal",
+      "courseId": "6ade350d87a20a0fc0c50d6b",
+      "courseName": "Manajemen Mutu Industri Halal",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fbe",
+        "6b2a7e1d9309a9a79e8e3fbf",
+        "6b2a7e1d9309a9a79e8e3fc0"
+      ],
+      "description": "Unit ini mengkaji standar mutu dan tata kelola kehalalan produk di sepanjang rantai pasok industri untuk memenuhi kebutuhan pasar domestik dan global.\n\nPoin pembelajaran utama:\n1. Konsep dasar Jaminan Produk Halal (JPH) dan integrasinya dengan manajemen mutu terpadu.\n2. Penyusunan manual dan kriteria Sistem Jaminan Produk Halal (SJPH), termasuk pengelolaan daftar bahan halal.\n3. Pengendalian titik kritis dan pencegahan kontaminasi silang dari pengadaan bahan hingga distribusi.\n4. Perencanaan audit halal internal dan tindak lanjut perbaikan berkelanjutan.",
+      "videoUrl": "https://www.youtube.com/embed/kvkI9fCq4nM",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 4,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Prinsip halalan thayyiban dalam manajemen mutu industri halal mengandung makna produk yang...",
+          "options": [
+            { "label": "A", "text": "Harganya paling murah tanpa memperhatikan sanitasi" },
+            { "label": "B", "text": "Diimpor dari luar negeri dengan kemasan mewah" },
+            { "label": "C", "text": "Hanya diproduksi oleh perusahaan berskala besar" },
+            { "label": "D", "text": "Sah dikonsumsi menurut syariat sekaligus bersih, aman, dan bermutu baik" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Dokumen panduan internal yang merinci komitmen kebijakan, prosedur, serta pengendalian kehalalan di perusahaan disebut...",
+          "options": [
+            { "label": "A", "text": "Katalog Promosi Tahunan" },
+            { "label": "B", "text": "Manual Sistem Jaminan Produk Halal (SJPH)" },
+            { "label": "C", "text": "Anggaran Kas Bulanan" },
+            { "label": "D", "text": "Surat Penawaran Kredit" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Tindakan menyimpan bahan baku halal terpisah dari bahan tidak halal atau najis di gudang bertujuan untuk mencegah...",
+          "options": [
+            { "label": "A", "text": "Kontaminasi silang" },
+            { "label": "B", "text": "Kenaikan tarif listrik" },
+            { "label": "C", "text": "Persaingan harga pasar" },
+            { "label": "D", "text": "Keterlambatan laporan pajak" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Pihak internal yang bertugas membantu perusahaan merencanakan, mengawasi, dan menjaga konsistensi implementasi SJPH disebut...",
+          "options": [
+            { "label": "A", "text": "Tim Humas Eksternal" },
+            { "label": "B", "text": "Petugas Kebersihan Umum" },
+            { "label": "C", "text": "Penyelia Halal atau Tim Manajemen Halal" },
+            { "label": "D", "text": "Agen Distribusi Regional" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Formulasi, Implementasi, dan Pengendalian Strategi",
+      "courseId": "6ade350e87a20a0fc0c50d7c",
+      "courseName": "Manajemen Strategi",
+      "cpmkIds": [
+        "6b2a81a21c8c3063e9833053",
+        "6b2a81a21c8c3063e9833054",
+        "6b2a81a21c8c3063e9833055"
+      ],
+      "description": "Unit ini membahas proses manajemen strategis secara utuh mulai dari perumusan arah organisasi hingga evaluasi kinerja dan inovasi menghadapi perubahan lingkungan bisnis.\n\nPoin pembelajaran utama:\n1. Tinjauan manajemen strategis, perumusan visi, misi, dan tujuan jangka panjang organisasi.\n2. Analisis lingkungan internal dan eksternal menggunakan kerangka SWOT serta strategi kompetitif Porter.\n3. Penerjemahan strategi ke dalam rencana operasional, implementasi lintas unit, dan pengendalian berbasis Balanced Scorecard.\n4. Peran tanggung jawab sosial perusahaan (CSR) dan inovasi strategis dalam menghadapi krisis global.",
+      "videoUrl": "https://www.youtube.com/embed/ozKYKc-J2MY",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 5,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Dalam analisis SWOT, komponen Strengths (kekuatan) dan Weaknesses (kelemahan) berasal dari...",
+          "options": [
+            { "label": "A", "text": "Lingkungan internal perusahaan" },
+            { "label": "B", "text": "Kebijakan fiskal pemerintah pusat" },
+            { "label": "C", "text": "Strategi promosi kompetitor asing" },
+            { "label": "D", "text": "Tren makroekonomi global" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Pernyataan yang menggambarkan cita-cita jangka panjang atau gambaran masa depan yang ingin diwujudkan organisasi disebut...",
+          "options": [
+            { "label": "A", "text": "Prosedur operasional standar" },
+            { "label": "B", "text": "Visi" },
+            { "label": "C", "text": "Laporan laba rugi" },
+            { "label": "D", "text": "Jadwal lembur karyawan" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Perubahan regulasi baru yang dapat menekan margin keuntungan industri merupakan contoh faktor...",
+          "options": [
+            { "label": "A", "text": "Kekuatan internal (Strength)" },
+            { "label": "B", "text": "Kelemahan internal (Weakness)" },
+            { "label": "C", "text": "Ancaman eksternal (Threat)" },
+            { "label": "D", "text": "Peluang internal" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Manfaat utama tahap evaluasi dan pengendalian strategi dalam siklus manajemen strategis adalah...",
+          "options": [
+            { "label": "A", "text": "Memastikan rencana awal tidak pernah boleh diperbarui" },
+            { "label": "B", "text": "Menghapus kebutuhan pengukuran indikator kinerja" },
+            { "label": "C", "text": "Membatasi inovasi produk selama lima tahun" },
+            { "label": "D", "text": "Memantau kesesuaian realisasi dengan target serta melakukan tindakan korektif tepat waktu" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5d",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f6f"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Penerapan sikap religius dan etika dalam kegiatan pemasaran modern paling tepat tercermin melalui praktik...",
+      "options": [
+        { "label": "A", "text": "Menyembunyikan kelemahan produk agar tingkat penjualan bulan ini naik cepat" },
+        { "label": "B", "text": "Menyampaikan informasi manfaat, komposisi, dan batasan produk secara jujur tanpa klaim manipulatif" },
+        { "label": "C", "text": "Menggunakan perbandingan yang menjatuhkan pesaing tanpa bukti objektif" },
+        { "label": "D", "text": "Menetapkan harga tersembunyi yang baru diberitahukan setelah pelanggan membayar" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5d",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f70"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam rangkaian strategi STP (Segmenting, Targeting, Positioning), tujuan utama tahap positioning bagi suatu produk adalah...",
+      "options": [
+        { "label": "A", "text": "Menentukan lokasi pabrik bahan baku terdekat" },
+        { "label": "B", "text": "Menghitung titik impas penjualan per bulan" },
+        { "label": "C", "text": "Membangun citra dan pembeda yang jelas di benak konsumen dibandingkan produk pesaing" },
+        { "label": "D", "text": "Menghapus seluruh perbedaan kualitas antarvarian produk" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5d",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f71"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pada konsep pemasaran jasa (7P), tiga elemen tambahan yang melengkapi bauran pemasaran barang 4P adalah...",
+      "options": [
+        { "label": "A", "text": "Purchasing, Packaging, dan Publicity" },
+        { "label": "B", "text": "Profit, Policy, dan Partnership" },
+        { "label": "C", "text": "Production, Pricing, dan Patent" },
+        { "label": "D", "text": "People, Process, dan Physical Evidence" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5d",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f72"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perbedaan utama antara promosi penjualan (sales promotion) dan periklanan (advertising) dalam bauran komunikasi pemasaran adalah promosi penjualan menekankan pada...",
+      "options": [
+        { "label": "A", "text": "Pemberian insentif jangka pendek seperti potongan harga atau kupon untuk mendorong pembelian segera" },
+        { "label": "B", "text": "Pembentukan reputasi jangka panjang tanpa target transaksi" },
+        { "label": "C", "text": "Pengelolaan pasokan bahan baku dari distributor utama" },
+        { "label": "D", "text": "Pemberitaan media gratis yang tidak berbayar" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5d",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f73", "6b2a7e1d9309a9a79e8e3f74"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah kedai kopi menetapkan harga jual lebih tinggi dibanding rata-rata pasar karena menonjolkan biji kopi single origin dan kenyamanan ruang kerja, sekaligus bermitra langsung dengan koperasi petani kopi untuk menjaga mutu pasokan. Kombinasi strategi tersebut adalah...",
+      "options": [
+        { "label": "A", "text": "Penetration pricing dan distribusi eksklusif" },
+        { "label": "B", "text": "Value-based pricing dan integrasi rantai pasokan hulu" },
+        { "label": "C", "text": "Loss-leader pricing dan pemasaran massal" },
+        { "label": "D", "text": "Dumping harga dan penghentian kemitraan lokal" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6a",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa5"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Alasan strategis utama pentingnya pengelolaan BUMDes secara profesional bagi pembangunan pedesaan adalah...",
+      "options": [
+        { "label": "A", "text": "Menggantikan seluruh fungsi pelayanan administrasi pemerintah desa" },
+        { "label": "B", "text": "Memusatkan seluruh peluang ekonomi hanya pada satu keluarga pengelola" },
+        { "label": "C", "text": "Mengoptimalkan potensi ekonomi lokal untuk kesejahteraan warga serta memperkuat Pendapatan Asli Desa (PADes)" },
+        { "label": "D", "text": "Menghindari kewajiban transparansi laporan keuangan kepada masyarakat" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6a",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa6"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pemilihan jenis unit usaha milik desa oleh BUMDes paling tepat didasarkan pada pertimbangan...",
+      "options": [
+        { "label": "A", "text": "Meniru secara persis unit usaha desa lain tanpa memeriksa kondisi setempat" },
+        { "label": "B", "text": "Mengikuti tren sesaat tanpa analisis kelayakan biaya dan manfaat" },
+        { "label": "C", "text": "Memilih sektor yang paling jauh dari keahlian masyarakat desa" },
+        { "label": "D", "text": "Memanfaatkan sumber daya lokal unggulan seperti wisata desa, pengolahan hasil tani, atau layanan kebutuhan warga" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6a",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa7"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Kelompok faktor eksternal yang perlu ditafsirkan pengelola BUMDes ketika menyusun rencana pengembangan usaha adalah...",
+      "options": [
+        { "label": "A", "text": "Perubahan selera wisatawan, persaingan pasar regional, dan dukungan regulasi pemerintah daerah" },
+        { "label": "B", "text": "Kedisiplinan absensi harian pelaksana operasional" },
+        { "label": "C", "text": "Kualitas pencatatan kas kecil di kantor BUMDes" },
+        { "label": "D", "text": "Struktur pembagian tugas internal pengurus" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6a",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa8"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam struktur tata kelola BUMDes, forum tertinggi yang berwenang menetapkan arah kebijakan, mengangkat pelaksana operasional, dan mengesahkan laporan pertanggungjawaban tahunan adalah...",
+      "options": [
+        { "label": "A", "text": "Rapat mingguan tenaga penjualan" },
+        { "label": "B", "text": "Musyawarah Desa (Musdes)" },
+        { "label": "C", "text": "Rapat pemilik modal swasta eksternal" },
+        { "label": "D", "text": "Pertemuan informal antarpedagang pasar" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6a",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa9", "6b2a7e1d9309a9a79e8e3faa"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Unit wisata BUMDes mencatat pendapatan Rp15.000.000 dan beban operasional Rp9.000.000 dalam sebulan, tetapi tingkat kunjungan menurun drastis pada hari kerja. Kesimpulan analisis transaksi dan pasar yang paling tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Unit usaha mengalami kerugian Rp6.000.000 sehingga harus segera dibubarkan" },
+        { "label": "B", "text": "Surplus sudah tinggi sehingga promosi hari kerja tidak diperlukan lagi" },
+        { "label": "C", "text": "Surplus operasional Rp6.000.000 perlu didukung riset pasar untuk merancang paket promo hari kerja" },
+        { "label": "D", "text": "Harga tiket harus langsung dinaikkan dua kali lipat tanpa perbaikan layanan" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6d",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fba"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Berdasarkan standar manajemen risiko ISO 31000:2018, definisi risiko yang tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Kerugian tunai yang pasti terjadi pada setiap akhir tahun buku" },
+        { "label": "B", "text": "Kesalahan pencatatan akuntansi akibat perangkat lunak rusak" },
+        { "label": "C", "text": "Bencana alam yang berada di luar pengamatan manusia" },
+        { "label": "D", "text": "Efek ketidakpastian terhadap pencapaian sasaran organisasi" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6d",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fbb"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Contoh risiko operasional yang bersumber dari aktivitas sumber daya manusia (SDM) adalah...",
+      "options": [
+        { "label": "A", "text": "Tingginya turnover pegawai kunci tanpa dokumentasi alih pengetahuan dan pelatihan pengganti" },
+        { "label": "B", "text": "Fluktuasi nilai tukar mata uang asing di pasar global" },
+        { "label": "C", "text": "Kenaikan tarif cukai dari pemerintah pusat" },
+        { "label": "D", "text": "Kerusakan jalan tol umum menuju pelabuhan" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6d",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fbc"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perwujudan karakter jujur, peduli, dan bertanggung jawab dalam budaya manajemen risiko di lingkungan kerja adalah...",
+      "options": [
+        { "label": "A", "text": "Menutupi insiden kecil agar skor kinerja divisi tetap tampak sempurna" },
+        { "label": "B", "text": "Melaporkan potensi bahaya atau kejadian nyaris celaka (near-miss) secara transparan agar dapat segera dimitigasi" },
+        { "label": "C", "text": "Menyalahkan unit kerja lain setiap terjadi penyimpangan prosedur" },
+        { "label": "D", "text": "Mengabaikan SOP keselamatan demi mengejar kecepatan produksi" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6d",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fbd"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pada matriks risiko (risk matrix), penetapan prioritas risiko tinggi dibandingkan risiko rendah didasarkan pada hasil perkalian atau pemetaan antara...",
+      "options": [
+        { "label": "A", "text": "Jumlah aset tetap dan usia perusahaan" },
+        { "label": "B", "text": "Biaya promosi dan jumlah pelanggan loyal" },
+        { "label": "C", "text": "Probabilitas kejadian (likelihood) dan tingkat keparahan dampak (impact)" },
+        { "label": "D", "text": "Laba kotor dan rasio utang jangka panjang" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6d",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fbd"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah perusahaan distribusi membeli polis asuransi kebakaran untuk melindungi nilai persediaan barang di gudang utamanya. Strategi penanganan risiko yang digunakan adalah...",
+      "options": [
+        { "label": "A", "text": "Penghindaran risiko (risk avoidance)" },
+        { "label": "B", "text": "Retensi risiko penuh (risk retention)" },
+        { "label": "C", "text": "Penghapusan operasional gudang" },
+        { "label": "D", "text": "Pengalihan risiko (risk transfer)" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6b",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fbe"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Keterkaitan utama antara Jaminan Produk Halal (JPH) dan manajemen mutu terpadu (Total Quality Management) terletak pada...",
+      "options": [
+        { "label": "A", "text": "Fokus pada konsistensi proses, dokumentasi baku, dan kepuasan pelanggan melalui produk yang halal serta aman" },
+        { "label": "B", "text": "Upaya menurunkan biaya bahan baku dengan mengabaikan standar keamanan pangan" },
+        { "label": "C", "text": "Fokus semata pada desain label tanpa mengendalikan proses produksi" },
+        { "label": "D", "text": "Penggantian seluruh inspeksi kualitas dengan kegiatan promosi digital" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6b",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fbf"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Tujuan utama penyusunan Daftar Bahan Halal (matriks bahan) dalam implementasi kriteria SJPH adalah...",
+      "options": [
+        { "label": "A", "text": "Menetapkan diskon khusus bagi pemasok terbesar" },
+        { "label": "B", "text": "Memastikan seluruh bahan baku, bahan tambahan, dan bahan penolong memiliki dokumen pendukung kehalalan yang valid" },
+        { "label": "C", "text": "Mengurangi jumlah varian produk yang dijual kepada konsumen" },
+        { "label": "D", "text": "Menghapus kewajiban memeriksa fasilitas penyimpanan gudang" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6b",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fbf"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Evaluasi penerapan kriteria SJPH sepanjang rantai pasok perlu mencakup pencegahan kontaminasi silang secara menyeluruh pada tahap...",
+      "options": [
+        { "label": "A", "text": "Hanya pada saat produk dipajang di rak toko" },
+        { "label": "B", "text": "Hanya pada saat proses penagihan faktur penjualan" },
+        { "label": "C", "text": "Pengadaan bahan, penyimpanan gudang, proses produksi, hingga distribusi ke konsumen" },
+        { "label": "D", "text": "Hanya pada tahap pemotretan katalog iklan" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6b",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc0"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sasaran utama pelaksanaan audit halal internal secara berkala sesuai rencana audit perusahaan adalah...",
+      "options": [
+        { "label": "A", "text": "Menggantikan seluruh fungsi lembaga pemeriksa eksternal" },
+        { "label": "B", "text": "Meningkatkan target penjualan bulanan tim pemasaran" },
+        { "label": "C", "text": "Menentukan bonus akhir tahun seluruh manajer" },
+        { "label": "D", "text": "Mengevaluasi kesesuaian operasional aktual terhadap manual SJPH serta merumuskan tindakan perbaikan" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6b",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc0"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Jika audit halal internal menemukan bahan penyedap baru digunakan di lini produksi sebelum masuk dalam daftar bahan yang disetujui, tindakan perbaikan berkelanjutan (CAPA) yang tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Menghentikan sementara penggunaan bahan baru hingga dokumen kehalalannya diverifikasi dan disetujui sesuai prosedur SJPH" },
+        { "label": "B", "text": "Melanjutkan produksi tanpa perubahan agar jadwal pengiriman tidak terganggu" },
+        { "label": "C", "text": "Menghapus temuan tersebut dari laporan audit internal" },
+        { "label": "D", "text": "Mengganti nama bahan pada label tanpa memeriksa asal-usulnya" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350e87a20a0fc0c50d7c",
+      "cpmkIds": ["6b2a81a21c8c3063e9833053"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Tiga tahapan utama yang saling berurutan dalam proses manajemen strategis adalah...",
+      "options": [
+        { "label": "A", "text": "Evaluasi, rekrutmen, dan pemasaran" },
+        { "label": "B", "text": "Formulasi strategi, implementasi strategi, dan evaluasi/pengendalian strategi" },
+        { "label": "C", "text": "Implementasi, likuidasi, dan audit eksternal" },
+        { "label": "D", "text": "Promosi, produksi, dan penghematan kas" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350e87a20a0fc0c50d7c",
+      "cpmkIds": ["6b2a81a21c8c3063e9833054"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam matriks SWOT, perpaduan antara kekuatan internal perusahaan (Strengths) dan peluang pasar eksternal (Opportunities) menghasilkan arahan...",
+      "options": [
+        { "label": "A", "text": "Strategi defensif untuk menutup seluruh unit bisnis" },
+        { "label": "B", "text": "Strategi turnaround untuk mengurangi utang macet" },
+        { "label": "C", "text": "Strategi SO (agresif/pertumbuhan) yang memanfaatkan kekuatan guna menangkap peluang pasar" },
+        { "label": "D", "text": "Strategi pasif tanpa inovasi produk" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350e87a20a0fc0c50d7c",
+      "cpmkIds": ["6b2a81a21c8c3063e9833054"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Menurut strategi generik Michael Porter, perusahaan yang memusatkan perhatian pada segmen pasar khusus dengan menawarkan keunikan layanan premium menerapkan strategi...",
+      "options": [
+        { "label": "A", "text": "Keunggulan biaya menyeluruh (cost leadership)" },
+        { "label": "B", "text": "Integrasi horizontal massal" },
+        { "label": "C", "text": "Diversifikasi tidak terkait" },
+        { "label": "D", "text": "Diferensiasi terfokus (focused differentiation)" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350e87a20a0fc0c50d7c",
+      "cpmkIds": ["6b2a81a21c8c3063e9833055"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Instrumen pengendalian strategis yang menerjemahkan visi dan strategi ke dalam sasaran terukur melalui empat perspektif (keuangan, pelanggan, proses bisnis internal, serta pembelajaran dan pertumbuhan) adalah...",
+      "options": [
+        { "label": "A", "text": "Balanced Scorecard (BSC)" },
+        { "label": "B", "text": "Neraca Saldo Penutup" },
+        { "label": "C", "text": "Daftar Hadir Karyawan" },
+        { "label": "D", "text": "Faktur Pajak Masukan" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350e87a20a0fc0c50d7c",
+      "cpmkIds": ["6b2a81a21c8c3063e9833055"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Ketika menghadapi krisis ekonomi global yang menekan permintaan, langkah strategis berkelanjutan yang sejalan dengan prinsip CSR dan upaya menghindari PHK massal adalah...",
+      "options": [
+        { "label": "A", "text": "Langsung menghentikan seluruh operasional tanpa analisis ulang biaya" },
+        { "label": "B", "text": "Melakukan efisiensi biaya non-produktif, diversifikasi saluran digital, dan pelatihan ulang (reskilling) karyawan" },
+        { "label": "C", "text": "Menghapus program pelatihan dan mengabaikan kepuasan pelanggan" },
+        { "label": "D", "text": "Memotong standar mutu produk secara diam-diam" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 5
+    }
+  ]
+}

@@ -32,14 +32,35 @@ const klasterSchema = new Schema(
       type: Boolean,
       default: false
     },
+    kkmScore: {
+      type: Number,
+      default: 70,
+      min: 0,
+      max: 100
+    },
+    maxAttempts: {
+      type: Number,
+      default: 2,
+      min: 1,
+      max: 5
+    },
+    examDurationMinutes: {
+      type: Number,
+      default: null
+    },
     learningMaterials: {
       type: [{
         title: { type: String, trim: true, default: "" },
         description: { type: String, trim: true, default: "" },
         videoUrl: { type: String, trim: true, default: "" },
         pdfUrl: { type: String, trim: true, default: "" },
+        pdfSourceType: { type: String, enum: ["UPLOAD", "URL"], default: "URL" },
         courseId: { type: Schema.Types.ObjectId, ref: "MataKuliah", default: null },
         courseName: { type: String, trim: true, default: "" },
+        cpmkIds: {
+          type: [{ type: Schema.Types.ObjectId, ref: "MatkulCpmk" }],
+          default: []
+        },
         order: { type: Number, default: 0 },
         isActive: { type: Boolean, default: true },
         pretestQuestions: {
@@ -50,7 +71,7 @@ const klasterSchema = new Schema(
               text: String
             }],
             correctAnswer: String,
-            score: { type: Number, default: 0 },
+            score: { type: Number, default: 10 },
             order: { type: Number, default: 0 },
             isActive: { type: Boolean, default: true }
           }],

@@ -212,7 +212,10 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
             const hasActiveChild = Boolean(
               item.children?.some((child) => pathname === child.href || pathname.startsWith(`${child.href}/`))
             );
-            const isExpanded = expandedMenus[item.label] ?? (hasActiveChild || isExactActive);
+            const isItemActive =
+              isExactActive ||
+              (!hasChildren && !currentChildMenu && currentTopMenu?.href === item.href);
+            const isExpanded = expandedMenus[item.label] ?? (hasActiveChild || isItemActive);
 
             const isLocked = Boolean(
               user.role === "mahasiswa" &&
@@ -261,7 +264,7 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
                         if (!hasChildren && isMobile) setIsMobileDrawerOpen(false);
                       }}
                       title={item.label}
-                      className={isExactActive ? undefined : "dashboard-nav-item"}
+                      className={isItemActive ? undefined : "dashboard-nav-item"}
                       style={{
                         flex: 1,
                         minWidth: 0,
@@ -271,17 +274,17 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
                         padding: collapsed ? "10px" : "9px 12px",
                         borderRadius: 10,
                         textDecoration: "none",
-                        background: isExactActive
+                        background: isItemActive
                           ? "var(--md-primary)"
                           : hasActiveChild
                           ? "var(--md-primary-container)"
                           : "transparent",
-                        color: isExactActive
+                        color: isItemActive
                           ? "var(--md-on-primary)"
                           : hasActiveChild
                           ? "var(--md-on-primary-container)"
                           : "var(--md-on-surface-variant)",
-                        fontWeight: isExactActive ? 700 : hasActiveChild ? 700 : 600,
+                        fontWeight: isItemActive ? 700 : hasActiveChild ? 700 : 600,
                         fontSize: 13,
                         transition: "background-color 150ms ease, color 150ms ease",
                       }}

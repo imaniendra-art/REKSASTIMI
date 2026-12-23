@@ -1,18 +1,23 @@
+const BARE_YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+
 export function extractYoutubeVideoId(input: string): string | null {
   if (!input) return null;
   const url = input.trim();
   if (!url) return null;
 
+  if (BARE_YOUTUBE_ID.test(url)) {
+    return url;
+  }
+
   try {
     let targetUrl = url;
-    // Check if input is an iframe string
-    const iframeMatch = url.match(/<iframe.*?src=["'](.*?)["']/i);
+    const iframeMatch = url.match(/<iframe[^>]*src=["']([^"']+)["']/i);
     if (iframeMatch && iframeMatch[1]) {
-      targetUrl = iframeMatch[1];
+      targetUrl = iframeMatch[1].trim();
     }
 
     const parsedUrl = new URL(targetUrl);
-    const hostname = parsedUrl.hostname.replace(/^www\./, "").replace(/^m\./, "");
+    const hostname = parsedUrl.hostname.replace(/^www\./, "").replace(/^m\./, "").replace(/^music\./, "");
     const parts = parsedUrl.pathname.split("/").filter(Boolean);
 
     let videoId: string | null = null;
@@ -26,8 +31,10 @@ export function extractYoutubeVideoId(input: string): string | null {
     }
 
     if (videoId) {
-      // Strip out query params from videoId if any sneak in (though parsedUrl handles most)
       videoId = videoId.split("?")[0].split("&")[0];
+      if (!BARE_YOUTUBE_ID.test(videoId)) {
+        return null;
+      }
     }
 
     return videoId || null;
@@ -44,5 +51,5 @@ export function normalizeYoutubeUrl(input: string): string | null {
 
 export function getYoutubeEmbedUrl(rawUrl: string): string {
   const normalized = normalizeYoutubeUrl(rawUrl);
-  return normalized || rawUrl;
+  return normalized || "";
 }

@@ -18,6 +18,7 @@ type Material = {
   description: string;
   videoUrl: string;
   pdfUrl: string;
+  courseCode?: string;
   courseName?: string;
   pretestQuestions: PretestQuestion[];
 };
@@ -60,6 +61,9 @@ export function LearningStepper({
   const [showSuccessMessage, setShowSuccessMessage] = useState(isCompleted);
   const [isRetaking, setIsRetaking] = useState(false);
 
+  const hasPretests = (activeMaterial?.pretestQuestions?.length || 0) > 0;
+  const activeEmbedUrl = activeMaterial?.videoUrl ? getYoutubeEmbedUrl(activeMaterial.videoUrl) : "";
+
   const markWatchedMutation = useMutation({
     mutationFn: async () => {
       const res = await fetch(`/api/mahasiswa/asesmen/${klasterId}/pretest`, {
@@ -70,9 +74,15 @@ export function LearningStepper({
       if (!res.ok) throw new Error("Gagal menyimpan progres");
       return res.json();
     },
-    onSuccess: () => {
+    onSuccess: (json) => {
       queryClient.invalidateQueries({ queryKey: ["mahasiswa_tes", klasterId] });
-      setShowPretest(true);
+      if (json?.data?.hasPretests === false || !hasPretests) {
+        setShowPretest(false);
+        setShowSuccessMessage(true);
+        toast.success("Materi ditandai selesai.");
+      } else {
+        setShowPretest(true);
+      }
     },
     onError: (err) => {
       console.error(err);
@@ -135,43 +145,53 @@ export function LearningStepper({
   return (
     <div style={{ marginTop: 32 }}>
       {/* Stepper Progress */}
-      <div style={{ display: "flex", gap: 8, marginBottom: 24, overflowX: "auto", paddingBottom: 8 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 24, alignItems: "center" }}>
         {materials.map((m, idx) => {
-          const isClickable = progress.find(p => p.materialId === m.id)?.isWatched || 
-                              progress.find(p => p.materialId === m.id)?.isCompleted || 
-                              idx === 0 || 
+          const prog = progress.find(p => p.materialId === m.id);
+          const isCurrent = m.id === activeMaterialId;
+          const isClickable = prog?.isWatched ||
+                              prog?.isCompleted ||
+                              idx === 0 ||
                               progress.find(p => p.materialId === materials[idx - 1].id)?.isCompleted;
+          const stepLabel = m.courseCode && m.courseName
+            ? `${m.courseCode} · ${m.courseName}`
+            : m.courseName || m.title;
           return (
-          <div 
-            key={m.id} 
+          <div
+            key={m.id}
             onClick={() => {
               if (isClickable) {
                 setActiveMaterialId(m.id);
-                const nextProg = progress.find(p => p.materialId === m.id);
-                setShowPretest(nextProg?.isWatched && !nextProg?.isCompleted ? true : false);
-                setShowSuccessMessage(nextProg?.isCompleted ? true : false);
+                setShowPretest(prog?.isWatched && !prog?.isCompleted ? true : false);
+                setShowSuccessMessage(prog?.isCompleted ? true : false);
                 setIsRetaking(false);
                 setAnswers({});
               }
             }}
-            style={{ 
-              display: "flex", alignItems: "center", gap: 8, 
-              opacity: getStatusColor(m) === "var(--md-outline)" ? 0.6 : 1,
-              cursor: isClickable ? "pointer" : "not-allowed"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "7px 12px 7px 8px",
+              borderRadius: 999,
+              border: `1px solid ${isCurrent ? "var(--md-primary)" : prog?.isCompleted ? "var(--md-success)" : "var(--md-outline-variant)"}`,
+              background: isCurrent ? "var(--md-primary-container)" : prog?.isCompleted ? "var(--md-success-container)" : "var(--md-surface-1)",
+              opacity: !isClickable && !isCurrent && !prog?.isCompleted ? 0.65 : 1,
+              cursor: isClickable ? "pointer" : "not-allowed",
+              transition: "all 150ms ease",
             }}
           >
             <div style={{
               width: 24, height: 24, borderRadius: "50%",
               background: getStatusColor(m), color: getStatusColor(m) === "var(--md-outline)" ? "var(--md-on-surface-variant)" : "#fff",
               display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 12, fontWeight: 700
+              fontSize: 12, fontWeight: 700, flexShrink: 0,
             }}>
-              {progress.find(p => p.materialId === m.id)?.isCompleted ? "✓" : (idx + 1)}
+              {prog?.isCompleted ? "✓" : (idx + 1)}
             </div>
-            <span style={{ fontSize: 13, fontWeight: 700, color: getStatusColor(m) !== "var(--md-outline)" ? "var(--md-on-surface)" : "var(--md-on-surface-variant)", whiteSpace: "nowrap" }}>
-              {m.title}
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: isCurrent || prog?.isCompleted ? "var(--md-on-surface)" : "var(--md-on-surface-variant)", whiteSpace: "nowrap" }}>
+              {stepLabel}
             </span>
-            {idx < materials.length - 1 && <div style={{ width: 20, height: 2, background: "var(--md-outline-variant)" }} />}
           </div>
         )})}
       </div>
@@ -181,10 +201,10 @@ export function LearningStepper({
 
         {/* Kolom Kiri: Video & Deskripsi */}
         <div style={{ background: "var(--md-surface-2)", border: "1px solid var(--md-outline-variant)", borderRadius: 12, overflow: "hidden" }}>
-          {activeMaterial?.videoUrl ? (
+          {activeEmbedUrl ? (
             <iframe
-              src={getYoutubeEmbedUrl(activeMaterial.videoUrl)}
-              title={activeMaterial.title || "Video Pembelajaran"}
+              src={activeEmbedUrl}
+              title={activeMaterial?.title || "Video Pembelajaran"}
               className="w-full aspect-video border-b"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -244,24 +264,37 @@ export function LearningStepper({
 
             {(showSuccessMessage || isCompleted) && !isRetaking ? (
               <div style={{ textAlign: "center", padding: "16px 0" }}>
-                <div style={{ display: "flex", justifyContent: "center", marginBottom: 10, color: "var(--md-primary)" }}>
-                  <IconBarChart size={34} />
+                <div style={{ display: "flex", justifyContent: "center", marginBottom: 10, color: hasPretests ? "var(--md-primary)" : "var(--md-success)" }}>
+                  {hasPretests ? <IconBarChart size={34} /> : <IconCheckCircle size={34} />}
                 </div>
-                <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>
-                  Nilai Pretest Anda: {activeProgress?.pretestScore !== undefined ? activeProgress.pretestScore : "?"}
-                </h3>
-                <p style={{ color: "var(--md-on-surface-variant)", fontSize: 14, marginBottom: 16 }}>
-                  Jawaban benar: {activeProgress?.pretestAnswers?.filter((a: any) => a.isCorrect).length || 0} dari {activeMaterial?.pretestQuestions?.length || 0} soal
-                </p>
-                <div style={{ padding: "12px 16px", borderRadius: 8, background: activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80 ? "var(--md-success-container)" : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60 ? "var(--md-warning-container)" : "var(--md-error-container)", marginBottom: 20 }}>
-                  <p style={{ color: activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80 ? "var(--md-success)" : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60 ? "var(--md-warning)" : "var(--md-error)", fontWeight: 700, fontSize: 14, lineHeight: 1.5, margin: 0 }}>
-                    {activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80
-                      ? "Sangat baik. Anda dapat melanjutkan ke materi berikutnya."
-                      : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60
-                        ? "Cukup baik. Anda dapat melanjutkan, namun disarankan menonton ulang materi."
-                        : "Perlu penguatan. Silakan menonton ulang video atau membaca modul sebelum melanjutkan."}
-                  </p>
-                </div>
+                {hasPretests ? (
+                  <>
+                    <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>
+                      Nilai Pretest Anda: {activeProgress?.pretestScore !== undefined ? activeProgress.pretestScore : "?"}
+                    </h3>
+                    <p style={{ color: "var(--md-on-surface-variant)", fontSize: 14, marginBottom: 16 }}>
+                      Jawaban benar: {activeProgress?.pretestAnswers?.filter((a: any) => a.isCorrect).length || 0} dari {activeMaterial?.pretestQuestions?.length || 0} soal
+                    </p>
+                    <div style={{ padding: "12px 16px", borderRadius: 8, background: activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80 ? "var(--md-success-container)" : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60 ? "var(--md-warning-container)" : "var(--md-error-container)", marginBottom: 20 }}>
+                      <p style={{ color: activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80 ? "var(--md-success)" : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60 ? "var(--md-warning)" : "var(--md-error)", fontWeight: 700, fontSize: 14, lineHeight: 1.5, margin: 0 }}>
+                        {activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 80
+                          ? "Sangat baik. Anda dapat melanjutkan ke materi berikutnya."
+                          : activeProgress?.pretestScore !== undefined && activeProgress.pretestScore >= 60
+                            ? "Cukup baik. Anda dapat melanjutkan, namun disarankan menonton ulang materi."
+                            : "Perlu penguatan. Silakan menonton ulang video atau membaca modul sebelum melanjutkan."}
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8, color: "var(--md-success)" }}>
+                      Materi Selesai Dipelajari
+                    </h3>
+                    <p style={{ color: "var(--md-on-surface-variant)", fontSize: 13.5, marginBottom: 20 }}>
+                      Unit ini tidak memiliki latihan pretest. Silakan lanjutkan ke tahap berikutnya.
+                    </p>
+                  </>
+                )}
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   {materials.findIndex(m => m.id === activeMaterialId) === materials.length - 1 ? (
@@ -309,7 +342,7 @@ export function LearningStepper({
                       </button>
                     </>
                   )}
-                  {activeProgress?.pretestScore !== undefined && activeProgress.pretestScore < 100 && (
+                  {hasPretests && activeProgress?.pretestScore !== undefined && activeProgress.pretestScore < 100 && (
                     <button
                       onClick={() => {
                         setIsRetaking(true);
@@ -369,7 +402,11 @@ export function LearningStepper({
                   disabled={markWatchedMutation.isPending}
                   style={{ background: "var(--md-primary)", color: "var(--md-on-primary)", border: "none", padding: "12px", borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: "pointer", width: "100%" }}
                 >
-                  {markWatchedMutation.isPending ? "Memproses..." : "Saya sudah menonton, lanjut pretest"}
+                  {markWatchedMutation.isPending
+                    ? "Memproses..."
+                    : hasPretests
+                      ? "Saya sudah mempelajari, lanjut pretest"
+                      : "Tandai selesai & lanjutkan"}
                 </button>
               </div>
             )}

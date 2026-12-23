@@ -1,0 +1,592 @@
+{
+  "klasterId": "6b2a8049a29b8c3fb1ea1959",
+  "namaKlaster": "Economic & Business Foundations",
+  "deskripsi": "Klaster landasan ekonomi dan kuantitatif bisnis yang mencakup ilmu ekonomi mikro-makro, matematika ekonomi dan bisnis, statistika bisnis, serta metodologi riset manajemen.",
+  "lmsDeskripsi": "Klaster Economic & Business Foundations mencakup empat mata kuliah inti: Pengantar Ilmu Ekonomi, Matematika Ekonomi dan Bisnis, Statistik Bisnis, serta Metode Riset Bisnis dan Organisasi. Pelajari setiap ringkasan materi dan video pembelajaran di tiap unit, kerjakan latihan awal unit untuk memeriksa pemahaman konsep dan hitungan dasar, lalu lanjutkan ke uji kompetensi akhir.",
+  "kkmScore": 70,
+  "maxAttempts": 2,
+  "learningMaterials": [
+    {
+      "title": "Prinsip Ekonomi Mikro, Mekanisme Pasar, dan Dasar Ekonomi Makro",
+      "courseId": "6ade350c87a20a0fc0c50d5a",
+      "courseName": "Pengantar Ilmu Ekonomi",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f42",
+        "6b2a7e1d9309a9a79e8e3f43",
+        "6b2a7e1d9309a9a79e8e3f44",
+        "6b2a7e1d9309a9a79e8e3f45",
+        "6b2a7e1d9309a9a79e8e3f46",
+        "6b2a7e1d9309a9a79e8e3f47",
+        "6b2a7e1d9309a9a79e8e3f48"
+      ],
+      "description": "Unit ini meninjau kerangka dasar ilmu ekonomi dalam memahami kelangkaan, biaya peluang, interaksi permintaan-penawaran, perilaku agen ekonomi, hingga dinamika makroekonomi dan perdagangan global.\n\nPoin pembelajaran utama:\n1. Masalah pokok ekonomi (kelangkaan, pilihan, dan biaya peluang) dalam pengambilan keputusan rasional.\n2. Hukum permintaan dan penawaran, terbentuknya harga keseimbangan pasar, serta faktor pergeseran kurva.\n3. Perilaku konsumen (utilitas dan elastisitas) serta perilaku produsen (biaya dan maksimisasi laba).\n4. Karakteristik struktur pasar (persaingan sempurna, monopoli, monopolistik, dan oligopoli).\n5. Indikator ekonomi makro (inflasi, pengangguran, pertumbuhan PDB) serta dampaknya pada ekonomi global.",
+      "videoUrl": "https://www.youtube.com/embed/jy-vgwqb9_U",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 1,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Dalam ilmu ekonomi, nilai dari alternatif terbaik yang dikorbankan ketika seseorang atau perusahaan memilih satu keputusan tertentu disebut...",
+          "options": [
+            { "label": "A", "text": "Biaya peluang (opportunity cost)" },
+            { "label": "B", "text": "Biaya tetap (fixed cost)" },
+            { "label": "C", "text": "Pendapatan marginal (marginal revenue)" },
+            { "label": "D", "text": "Surplus produsen" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Sesuai hukum permintaan (ceteris paribus), apabila harga suatu barang normal mengalami kenaikan, maka...",
+          "options": [
+            { "label": "A", "text": "Jumlah barang yang diminta meningkat" },
+            { "label": "B", "text": "Jumlah barang yang diminta menurun" },
+            { "label": "C", "text": "Kurva penawaran otomatis hilang dari pasar" },
+            { "label": "D", "text": "Pendapatan konsumen otomatis ikut meningkat" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Struktur pasar yang ditandai oleh sangat banyak penjual dan pembeli, produk homogen, serta kebebasan keluar-masuk pasar adalah...",
+          "options": [
+            { "label": "A", "text": "Monopoli" },
+            { "label": "B", "text": "Oligopoli" },
+            { "label": "C", "text": "Persaingan sempurna" },
+            { "label": "D", "text": "Monopsoni" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Indikator utama dalam ekonomi makro yang mengukur kenaikan harga barang dan jasa secara umum dan terus-menerus dalam periode tertentu adalah...",
+          "options": [
+            { "label": "A", "text": "Devaluasi" },
+            { "label": "B", "text": "Deflasi" },
+            { "label": "C", "text": "Depresiasi" },
+            { "label": "D", "text": "Inflasi" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Fungsi Linear, Analisis Break Even Point (BEP), dan Optimasi Bisnis",
+      "courseId": "6ade350c87a20a0fc0c50d5f",
+      "courseName": "Matematika Ekonomi dan Bisnis",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f66",
+        "6b2a7e1d9309a9a79e8e3f67",
+        "6b2a7e1d9309a9a79e8e3f68",
+        "6b2a7e1d9309a9a79e8e3f69"
+      ],
+      "description": "Unit ini membahas penerapan matematika terapan untuk memodelkan dan menyelesaikan persoalan keputusan ekonomi serta bisnis secara sistematis.\n\nPoin pembelajaran utama:\n1. Baris, deret, serta penerapan fungsi linear pada persamaan permintaan, penawaran, dan keseimbangan pasar.\n2. Pemodelan biaya total (TC = FC + VC·Q), penerimaan total (TR = P·Q), dan analisis titik impas (Break Even Point / BEP).\n3. Penerapan turunan (diferensial) untuk menentukan biaya marginal, penerimaan marginal, dan laba maksimum.\n4. Penggunaan perangkat lunak pengolah angka (spreadsheet) untuk simulasi perhitungan dan evaluasi sensitivitas bisnis.",
+      "videoUrl": "https://www.youtube.com/embed/DOpU4qBAyOo",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 2,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Kondisi titik impas (Break Even Point / BEP) suatu usaha tercapai apabila...",
+          "options": [
+            { "label": "A", "text": "Penerimaan total lebih kecil dari biaya variabel total" },
+            { "label": "B", "text": "Penerimaan total sama dengan biaya total (TR = TC) sehingga laba sama dengan nol" },
+            { "label": "C", "text": "Biaya tetap perusahaan sama dengan nol" },
+            { "label": "D", "text": "Harga jual per unit lebih rendah daripada biaya variabel per unit" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Sebuah UMKM memiliki biaya tetap (FC) Rp20.000.000, harga jual (P) Rp50.000/unit, dan biaya variabel (VC) Rp30.000/unit. Jumlah unit yang harus terjual agar mencapai BEP adalah...",
+          "options": [
+            { "label": "A", "text": "1.000 unit" },
+            { "label": "B", "text": "400 unit" },
+            { "label": "C", "text": "667 unit" },
+            { "label": "D", "text": "2.000 unit" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Selisih antara harga jual per unit (P) dan biaya variabel per unit (VC) dalam analisis BEP disebut...",
+          "options": [
+            { "label": "A", "text": "Biaya tetap rata-rata" },
+            { "label": "B", "text": "Laba bersih operasi" },
+            { "label": "C", "text": "Margin kontribusi per unit" },
+            { "label": "D", "text": "Rasio likuiditas" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Pada pemodelan fungsi biaya total TC(Q) = 5.000.000 + 25.000Q, turunan pertama dTC/dQ menggambarkan nilai...",
+          "options": [
+            { "label": "A", "text": "Biaya tetap rata-rata" },
+            { "label": "B", "text": "Total penerimaan kotor" },
+            { "label": "C", "text": "Jumlah titik impas dalam rupiah" },
+            { "label": "D", "text": "Biaya marginal (MC) sebesar 25.000 per tambahan satu unit produksi" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Statistika Deskriptif, Ukuran Pemusatan Data, dan Dasar Inferensial",
+      "courseId": "6ade350d87a20a0fc0c50d69",
+      "courseName": "Statistik Bisnis",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f7f"],
+      "description": "Unit ini mengulas penggunaan statistika deskriptif dan inferensial sebagai landasan pengolahan data bisnis dan pengambilan keputusan berbasis bukti.\n\nPoin pembelajaran utama:\n1. Perbedaan populasi dan sampel serta prinsip dasar teknik pengambilan sampel yang representatif.\n2. Perhitungan dan interpretasi ukuran pemusatan data (mean, median, modus) untuk data tunggal maupun data berkelompok.\n3. Konsep dasar probabilitas dan ukuran penyebaran data (jangkauan, varians, simpangan baku).\n4. Pengantar statistika inferensial dan logika pengujian hipotesis (H₀, H₁, taraf signifikansi α, dan p-value) pada kasus bisnis.",
+      "videoUrl": "https://www.youtube.com/embed/A7KYDWc_xks",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 3,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Data jumlah penjualan harian suatu produk selama 5 hari berturut-turut adalah 12, 15, 18, 20, dan 25 unit. Nilai rata-rata hitung (mean) penjualan harian tersebut adalah...",
+          "options": [
+            { "label": "A", "text": "15 unit" },
+            { "label": "B", "text": "16 unit" },
+            { "label": "C", "text": "18 unit" },
+            { "label": "D", "text": "20 unit" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Langkah wajib pertama sebelum menentukan nilai median dari sekumpulan data tunggal adalah...",
+          "options": [
+            { "label": "A", "text": "Mengurutkan data dari nilai terkecil hingga terbesar (atau sebaliknya)" },
+            { "label": "B", "text": "Mengalikan setiap data dengan frekuensi terbesar" },
+            { "label": "C", "text": "Menghapus data yang paling sering muncul" },
+            { "label": "D", "text": "Membagi nilai tertinggi langsung dengan angka dua" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Cabang statistika yang digunakan untuk menarik kesimpulan atau generalisasi mengenai suatu populasi berdasarkan data sampel yang dianalisis disebut...",
+          "options": [
+            { "label": "A", "text": "Statistika deskriptif" },
+            { "label": "B", "text": "Statistika inferensial" },
+            { "label": "C", "text": "Tabulasi silang" },
+            { "label": "D", "text": "Klasifikasi data nominal" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Apabila sekumpulan data pendapatan karyawan memiliki satu nilai ekstrem (outlier) yang sangat tinggi dibanding lainnya, ukuran pemusatan data yang paling tahan terhadap distorsi adalah...",
+          "options": [
+            { "label": "A", "text": "Mean" },
+            { "label": "B", "text": "Jangkauan (range)" },
+            { "label": "C", "text": "Total penjumlahan" },
+            { "label": "D", "text": "Median" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Konsep Riset Bisnis, Perumusan Masalah, dan Penyusunan Proposal Penelitian",
+      "courseId": "6ade350d87a20a0fc0c50d70",
+      "courseName": "Metode Riset Bisnis dan Organisasi",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fc5",
+        "6b2a7e1d9309a9a79e8e3fc6"
+      ],
+      "description": "Unit ini membekali peserta tahapan ilmiah dalam merancang penelitian bisnis dan organisasi yang sistematis sebagai bekal penyusunan proposal maupun tugas akhir (skripsi).\n\nPoin pembelajaran utama:\n1. Identifikasi fenomena bisnis, perumusan masalah yang tajam, serta penetapan tujuan penelitian yang selaras.\n2. Penyusunan tinjauan pustaka, kerangka konseptual, identifikasi variabel (independen, dependen, mediasi/moderasi), dan perumusan hipotesis.\n3. Perbedaan karakteristik pendekatan penelitian kuantitatif, kualitatif, dan metode campuran (mixed methods).\n4. Validitas, reliabilitas instrumen pengumpulan data, serta struktur standar proposal penelitian manajemen.",
+      "videoUrl": "https://www.youtube.com/embed/t5WIqPQSQw8",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 4,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Dalam penelitian yang berjudul 'Pengaruh Kualitas Layanan terhadap Kepuasan Pelanggan', kedudukan variabel 'Kepuasan Pelanggan' adalah sebagai...",
+          "options": [
+            { "label": "A", "text": "Variabel independen (bebas)" },
+            { "label": "B", "text": "Variabel pengganggu acak" },
+            { "label": "C", "text": "Konstanta penelitian" },
+            { "label": "D", "text": "Variabel dependen (terikat)" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Uji instrumen kuesioner yang bertujuan memastikan apakah butir pertanyaan benar-benar mengukur konsep atau variabel yang seharusnya diukur disebut uji...",
+          "options": [
+            { "label": "A", "text": "Validitas" },
+            { "label": "B", "text": "Normalitas" },
+            { "label": "C", "text": "Multikolinearitas" },
+            { "label": "D", "text": "Heteroskedastisitas" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Ciri utama penelitian dengan pendekatan kualitatif pada kajian manajemen dan organisasi adalah...",
+          "options": [
+            { "label": "A", "text": "Selalu mewajibkan sampel acak minimal 500 responden" },
+            { "label": "B", "text": "Berfokus pada pendalaman makna, konteks, dan narasi melalui wawancara atau observasi mendalam" },
+            { "label": "C", "text": "Hanya menguji persamaan regresi linier berganda" },
+            { "label": "D", "text": "Tidak memerlukan dokumentasi maupun verifikasi sumber informasi" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Manakah contoh sumber data sekunder yang tepat dalam penyusunan proposal penelitian bisnis?",
+          "options": [
+            { "label": "A", "text": "Kuesioner yang dibagikan langsung oleh peneliti kepada pembeli hari ini" },
+            { "label": "B", "text": "Hasil wawancara mendalam peneliti bersama manajer toko" },
+            { "label": "C", "text": "Laporan keuangan publikasi resmi perusahaan dan data statistik dari BPS" },
+            { "label": "D", "text": "Catatan observasi langsung peneliti di antrean kasir" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5a",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f42", "6b2a7e1d9309a9a79e8e3f43"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam kondisi kelangkaan sumber daya, seorang manajer produksi harus memilih antara menggunakan mesin untuk memproduksi Produk A (estimasi laba Rp40 juta) atau Produk B (estimasi laba Rp55 juta). Jika perusahaan memutuskan memproduksi Produk B, maka biaya peluang (opportunity cost) yang timbul adalah...",
+      "options": [
+        { "label": "A", "text": "Rp40 juta, yaitu estimasi laba dari Produk A yang tidak jadi dipilih" },
+        { "label": "B", "text": "Rp55 juta, yaitu estimasi laba dari Produk B yang dijalankan" },
+        { "label": "C", "text": "Rp95 juta, yaitu gabungan estimasi laba kedua produk" },
+        { "label": "D", "text": "Rp15 juta, yaitu selisih laba antara Produk B dan Produk A" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5a",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f44"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah produk minuman kemasan memiliki koefisien elastisitas harga permintaan sebesar |Ed| = 2,0 (elastis). Apabila produsen menaikkan harga jual sebesar 10% (ceteris paribus), maka dampak terhadap jumlah yang diminta dan total penerimaan adalah...",
+      "options": [
+        { "label": "A", "text": "Jumlah diminta turun 5% dan total penerimaan meningkat" },
+        { "label": "B", "text": "Jumlah diminta turun 20% dan total penerimaan menurun" },
+        { "label": "C", "text": "Jumlah diminta tetap sama dan total penerimaan meningkat 10%" },
+        { "label": "D", "text": "Jumlah diminta turun 10% dan total penerimaan selalu tetap" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5a",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f45"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam teori perilaku produsen jangka pendek, kondisi maksimisasi laba suatu perusahaan kompetitif tercapai pada tingkat output ketika...",
+      "options": [
+        { "label": "A", "text": "Biaya total (TC) bernilai paling besar" },
+        { "label": "B", "text": "Biaya tetap (FC) sama dengan penerimaan rata-rata" },
+        { "label": "C", "text": "Penerimaan marginal sama dengan biaya marginal (MR = MC) dengan kurva MC sedang naik" },
+        { "label": "D", "text": "Jumlah tenaga kerja ditambah terus tanpa batas" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5a",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f46"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pasar layanan operator seluler nasional yang didominasi oleh beberapa perusahaan besar yang saling memengaruhi kebijakan tarif dan memiliki hambatan masuk tinggi termasuk struktur pasar...",
+      "options": [
+        { "label": "A", "text": "Persaingan sempurna" },
+        { "label": "B", "text": "Monopoli murni" },
+        { "label": "C", "text": "Persaingan monopolistik" },
+        { "label": "D", "text": "Oligopoli" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5a",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f47", "6b2a7e1d9309a9a79e8e3f48"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Ketika tingkat inflasi domestik melonjak tinggi melampaui target, kebijakan moneter kontraktif yang lazim ditempuh bank sentral untuk menjaga stabilitas harga adalah...",
+      "options": [
+        { "label": "A", "text": "Menaikkan suku bunga acuan guna mengendalikan jumlah uang beredar" },
+        { "label": "B", "text": "Menurunkan giro wajib minimum secara drastis agar kredit meluas" },
+        { "label": "C", "text": "Membeli surat berharga pemerintah dalam jumlah besar untuk menambah likuiditas" },
+        { "label": "D", "text": "Menurunkan suku bunga acuan hingga mendekati nol persen" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f67"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Diketahui fungsi permintaan suatu barang adalah Qd = 100 − 2P dan fungsi penawarannya Qs = −20 + 4P. Harga keseimbangan (P*) dan kuantitas keseimbangan (Q*) di pasar tersebut adalah...",
+      "options": [
+        { "label": "A", "text": "P* = 15 dan Q* = 70" },
+        { "label": "B", "text": "P* = 20 dan Q* = 60" },
+        { "label": "C", "text": "P* = 25 dan Q* = 50" },
+        { "label": "D", "text": "P* = 30 dan Q* = 40" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f69"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah usaha konveksi menanggung biaya tetap (FC) Rp36.000.000 per bulan. Harga jual per potong produk (P) sebesar Rp80.000 dan biaya variabel per potong (VC) sebesar Rp50.000. Titik impas (BEP) dalam unit dan rupiah adalah...",
+      "options": [
+        { "label": "A", "text": "720 unit dan Rp57.600.000" },
+        { "label": "B", "text": "900 unit dan Rp72.000.000" },
+        { "label": "C", "text": "1.200 unit dan Rp96.000.000" },
+        { "label": "D", "text": "1.800 unit dan Rp144.000.000" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f69"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah perusahaan minuman memiliki biaya tetap Rp15.000.000, harga jual Rp60.000/unit, dan biaya variabel Rp40.000/unit. Apabila perusahaan menargetkan laba bersih sebesar Rp10.000.000, maka volume penjualan yang harus dicapai adalah...",
+      "options": [
+        { "label": "A", "text": "750 unit" },
+        { "label": "B", "text": "1.000 unit" },
+        { "label": "C", "text": "1.100 unit" },
+        { "label": "D", "text": "1.250 unit" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f67", "6b2a7e1d9309a9a79e8e3f69"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Apabila fungsi laba sebuah perusahaan dinyatakan sebagai π(Q) = −2Q² + 80Q − 200, maka jumlah output (Q) yang menghasilkan laba maksimum adalah...",
+      "options": [
+        { "label": "A", "text": "20 unit" },
+        { "label": "B", "text": "10 unit" },
+        { "label": "C", "text": "40 unit" },
+        { "label": "D", "text": "80 unit" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5f",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f66", "6b2a7e1d9309a9a79e8e3f68"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Saat memodelkan perhitungan BEP dan simulasi harga di aplikasi spreadsheet (seperti Excel), keunggulan utama penggunaan rumus berbasis referensi sel absolut (misal $B$2) dibandingkan mengetik angka tetap secara manual adalah...",
+      "options": [
+        { "label": "A", "text": "Menghapus kebutuhan memverifikasi kebenaran rumus ekonomi yang dipakai" },
+        { "label": "B", "text": "Memudahkan penyalinan rumus dan pembaruan skenario sensitivitas secara akurat tanpa mengubah satu per satu sel" },
+        { "label": "C", "text": "Membuat ukuran berkas menjadi terenkripsi otomatis" },
+        { "label": "D", "text": "Mengubah data biaya tetap menjadi nol saat harga jual diturunkan" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d69",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f7f"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pendapatan harian (dalam juta rupiah) dari 7 gerai ritel adalah: 4, 5, 5, 6, 7, 8, dan 28. Nilai rata-rata hitung (mean) dan median pendapatan harian ketujuh gerai tersebut berturut-turut adalah...",
+      "options": [
+        { "label": "A", "text": "Mean = 6 juta rupiah; Median = 9 juta rupiah" },
+        { "label": "B", "text": "Mean = 9 juta rupiah; Median = 5 juta rupiah" },
+        { "label": "C", "text": "Mean = 9 juta rupiah; Median = 6 juta rupiah" },
+        { "label": "D", "text": "Mean = 10,5 juta rupiah; Median = 7 juta rupiah" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d69",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f7f"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Skor kepuasan pelanggan (skala 100) dari 8 responden tercatat sebagai berikut: 88, 72, 94, 80, 68, 90, 76, dan 84. Nilai median dari data kepuasan tersebut adalah...",
+      "options": [
+        { "label": "A", "text": "78" },
+        { "label": "B", "text": "80" },
+        { "label": "C", "text": "84" },
+        { "label": "D", "text": "82" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d69",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f7f"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pada pengujian hipotesis perbedaan rata-rata penjualan sebelum dan sesudah kampanye promosi digunakan taraf signifikansi α = 0,05. Apabila hasil pengolahan data menunjukkan p-value = 0,018, maka keputusan statistik yang tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Tolak H₀, karena terdapat bukti signifikan secara statistik bahwa rata-rata penjualan berubah" },
+        { "label": "B", "text": "Gagal menolak H₀, karena nilai p-value masih di bawah 0,05" },
+        { "label": "C", "text": "Menaikkan nilai α menjadi 0,10 agar hasil menjadi tidak signifikan" },
+        { "label": "D", "text": "Menghapus separuh sampel hingga p-value melampaui 0,05" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d69",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f7f"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah cabang toko memiliki rata-rata penjualan harian 100 unit dengan simpangan baku 5 unit, sedangkan cabang lain rata-ratanya juga 100 unit tetapi simpangan bakunya 28 unit. Interpretasi bisnis yang paling tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Penjualan kedua cabang memiliki kestabilan yang persis sama" },
+        { "label": "B", "text": "Penjualan cabang pertama jauh lebih stabil dan konsisten dibanding cabang kedua" },
+        { "label": "C", "text": "Cabang kedua pasti selalu menghasilkan total penjualan tahunan lebih besar" },
+        { "label": "D", "text": "Simpangan baku yang besar menunjukkan kesalahan penjumlahan rata-rata" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d69",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f7f"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Seorang analis pemasaran ingin menyimpulkan preferensi seluruh nasabah bank (50.000 orang) dengan survei pada 400 nasabah. Jika ia ingin setiap anggota populasi memiliki peluang yang sama untuk terpilih sebagai responden, maka teknik yang tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Convenience sampling" },
+        { "label": "B", "text": "Snowball sampling" },
+        { "label": "C", "text": "Simple random sampling" },
+        { "label": "D", "text": "Purposive sampling" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d70",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc5"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Keterkaitan yang benar antara latar belakang, rumusan masalah, tujuan penelitian, dan simpulan dalam penelitian tugas akhir adalah...",
+      "options": [
+        { "label": "A", "text": "Rumusan masalah disusun terpisah dari fenomena pada latar belakang" },
+        { "label": "B", "text": "Simpulan berisi teori umum baru tanpa menjawab rumusan masalah" },
+        { "label": "C", "text": "Tujuan penelitian ditetapkan terakhir setelah pengolahan data selesai" },
+        { "label": "D", "text": "Keempatnya harus saling selaras secara logis: fenomena melandasi masalah, masalah dijawab tujuan dan dibuktikan pada simpulan" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d70",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc5"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pada model penelitian 'Pengaruh Beban Kerja terhadap Kinerja Karyawan dengan Stres Kerja sebagai Variabel Mediasi', peran variabel Stres Kerja adalah...",
+      "options": [
+        { "label": "A", "text": "Variabel perantara (intervening) yang menjelaskan mekanisme bagaimana beban kerja memengaruhi kinerja karyawan" },
+        { "label": "B", "text": "Variabel terikat akhir yang menjadi satu-satunya tujuan perusahaan" },
+        { "label": "C", "text": "Konstanta demografis yang tidak boleh diukur" },
+        { "label": "D", "text": "Data sekunder yang tidak berkaitan dengan responden" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d70",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc5"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam uji reliabilitas kuesioner skala Likert menggunakan nilai Cronbach's Alpha, suatu instrumen umumnya dinyatakan reliabel (konsisten secara internal) apabila memenuhi ambang batas...",
+      "options": [
+        { "label": "A", "text": "Nilai α di bawah 0,30" },
+        { "label": "B", "text": "Nilai α minimal 0,60 atau lebih (lazim pula ≥ 0,70 pada riset konfirmatori)" },
+        { "label": "C", "text": "Nilai α bernilai negatif" },
+        { "label": "D", "text": "Nilai α tepat sama dengan 0,00" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d70",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc6"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Manakah contoh rumusan masalah deskriptif-asosiatif yang layak dan spesifik untuk proposal skripsi bidang manajemen?",
+      "options": [
+        { "label": "A", "text": "Mengapa semua toko di dunia perlu meningkatkan penjualannya?" },
+        { "label": "B", "text": "Bagaimana caranya agar perusahaan cepat terkenal tanpa usaha?" },
+        { "label": "C", "text": "Apakah kualitas layanan dan harga berpengaruh signifikan terhadap keputusan pembelian ulang pelanggan pada Kedai Kopi X di Makassar?" },
+        { "label": "D", "text": "Apakah pemasaran itu penting?" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d70",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc6"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Fungsi utama penyusunan tinjauan pustaka dan penelitian terdahulu yang relevan dalam proposal skripsi adalah...",
+      "options": [
+        { "label": "A", "text": "Memperbanyak jumlah halaman proposal tanpa perlu disintesis" },
+        { "label": "B", "text": "Menyalin kesimpulan penulis sebelumnya untuk menggantikan pengumpulan data sendiri" },
+        { "label": "C", "text": "Menghindari penggunaan metode analisis data pada bab berikutnya" },
+        { "label": "D", "text": "Membangun landasan teori, menemukan celah penelitian (research gap), dan merumuskan hipotesis secara ilmiah" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 5
+    }
+  ]
+}

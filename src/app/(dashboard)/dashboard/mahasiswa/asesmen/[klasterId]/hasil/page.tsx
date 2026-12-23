@@ -16,8 +16,15 @@ export default async function MahasiswaHasilAsesmenPage({ params }: { params: Pr
   const resolvedParams = await params;
   await connectMongoDB();
 
-  const klaster = (await Klaster.findById(resolvedParams.klasterId).lean()) as { namaKlaster?: string } | null;
-  const attempt = (await AssessmentAttempt.findOne({ userId: session.id, klasterId: resolvedParams.klasterId }).lean()) as {
+  const klaster = (await Klaster.findById(resolvedParams.klasterId).lean()) as {
+    namaKlaster?: string;
+    kkmScore?: number;
+  } | null;
+  const attempt = (await AssessmentAttempt.findOne({ userId: session.id, klasterId: resolvedParams.klasterId })
+    .select("status attemptCount submittedAt matkulResults")
+    .lean()) as {
+    status: string;
+    attemptCount?: number;
     submittedAt: string | Date;
     matkulResults?: Array<{ matkulId: unknown; matkulName: string; finalScore: number; finalGrade: string }>;
   } | null;
@@ -27,13 +34,19 @@ export default async function MahasiswaHasilAsesmenPage({ params }: { params: Pr
   }
 
   const matkulResults = attempt.matkulResults || [];
+  const isCompleted = attempt.status === "Completed" || attempt.status === "Submitted";
+  const kkmScore = typeof klaster.kkmScore === "number" ? klaster.kkmScore : 70;
 
   return (
     <div style={{ width: "100%", paddingBottom: 32 }}>
       <PageHero
         tone="primary"
-        title={klaster.namaKlaster || "Hasil Asesmen"}
-        subtitle="Rincian hasil evaluasi kemampuan untuk rumpun ilmu ini."
+        title={klaster.namaKlaster || "Hasil Uji Kompetensi"}
+        subtitle={
+          isCompleted
+            ? "Rincian nilai akhir uji kompetensi untuk rumpun ilmu ini."
+            : "Nilai belum memenuhi batas kelulusan. Silakan pelajari kembali materi dan ulangi uji kompetensi."
+        }
         rightContent={
           <Link href="/dashboard/mahasiswa/asesmen" className="reksa-btn reksa-btn-secondary">
             Kembali ke Asesmen
@@ -50,13 +63,13 @@ export default async function MahasiswaHasilAsesmenPage({ params }: { params: Pr
             style={{
               fontSize: 12,
               fontWeight: 700,
-              background: "var(--md-success-container)",
-              color: "var(--md-success)",
+              background: isCompleted ? "var(--md-success-container)" : "var(--md-warning-container)",
+              color: isCompleted ? "var(--md-success)" : "var(--md-warning)",
               padding: "5px 12px",
               borderRadius: 6,
             }}
           >
-            Selesai pada{" "}
+            {isCompleted ? "Lulus · " : "Perlu Mengulang · "}
             {new Date(attempt.submittedAt).toLocaleDateString("id-ID", {
               day: "numeric",
               month: "long",
@@ -87,18 +100,21 @@ export default async function MahasiswaHasilAsesmenPage({ params }: { params: Pr
                 <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
                   {res.matkulName}
                 </h3>
+                <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", margin: "4px 0 0" }}>
+                  Status: {res.finalScore >= kkmScore ? "Memenuhi Standar" : "Belum Memenuhi Standar"}
+                </p>
               </div>
 
               <div style={{ textAlign: "right" }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 6, justifyContent: "flex-end" }}>
-                  <span style={{ fontSize: 28, fontWeight: 700, color: "var(--md-primary)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+                  <span style={{ fontSize: 28, fontWeight: 700, color: res.finalScore >= kkmScore ? "var(--md-primary)" : "var(--md-warning)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
                     {res.finalScore}
                   </span>
                   <span style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface-variant)" }}>
                     ({res.finalGrade})
                   </span>
                 </div>
-                <p style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)", margin: "4px 0 0", textTransform: "uppercase" }}>
+                <p style={{ fontSize: 11, fontWeight: 600, color: "var(--md-on-surface-variant)", margin: "4px 0 0", textTransform: "uppercase" }}>
                   Nilai Akhir
                 </p>
               </div>
@@ -107,17 +123,26 @@ export default async function MahasiswaHasilAsesmenPage({ params }: { params: Pr
         </div>
 
         <div style={{ marginTop: 28, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <Link href="/dashboard/mahasiswa/asesmen" className="reksa-btn reksa-btn-secondary">
-            Kembali ke Asesmen
+          <Link href={`/dashboard/mahasiswa/asesmen/${resolvedParams.klasterId}`} className="reksa-btn reksa-btn-secondary">
+            Tinjau Materi
           </Link>
-          <Link
-            href={`/mahasiswa/cetak-sertifikat/${resolvedParams.klasterId}`}
-            target="_blank"
-            className="reksa-btn reksa-btn-primary"
-          >
-            <IconPrinter size={15} />
-            <span>Lihat & Cetak Sertifikat</span>
-          </Link>
+          {isCompleted ? (
+            <Link
+              href={`/mahasiswa/cetak-sertifikat/${resolvedParams.klasterId}`}
+              target="_blank"
+              className="reksa-btn reksa-btn-primary"
+            >
+              <IconPrinter size={15} />
+              <span>Lihat & Cetak Sertifikat</span>
+            </Link>
+          ) : (
+            <Link
+              href={`/dashboard/mahasiswa/asesmen/${resolvedParams.klasterId}/ujian`}
+              className="reksa-btn reksa-btn-primary"
+            >
+              Ulangi Uji Kompetensi &rarr;
+            </Link>
+          )}
         </div>
       </div>
     </div>

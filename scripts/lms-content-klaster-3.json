@@ -1,0 +1,448 @@
+{
+  "klasterId": "6b2a8048a29b8c3fb1ea1957",
+  "namaKlaster": "Digital Business & Technology",
+  "deskripsi": "Klaster penguasaan literasi teknologi komputer, transformasi model bisnis digital, dan pemanfaatan sistem informasi manajemen untuk mendukung keunggulan kompetitif organisasi.",
+  "lmsDeskripsi": "Klaster Digital Business & Technology mencakup tiga mata kuliah: Literasi Teknologi Komputer, Manajemen dan Bisnis Digital, serta Sistem Informasi Manajemen. Pelajari setiap unit materi beserta video pembelajaran di bawah ini, kerjakan latihan singkat pada masing-masing unit, lalu lanjutkan ke evaluasi kompetensi.",
+  "kkmScore": 70,
+  "maxAttempts": 2,
+  "learningMaterials": [
+    {
+      "title": "Fondasi Perangkat Komputer, Sistem Operasi, Pengolah Angka, dan Literasi Informasi",
+      "courseId": "6ade350c87a20a0fc0c50d55",
+      "courseName": "Literasi Teknologi Komputer",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f5a",
+        "6b2a7e1d9309a9a79e8e3f5b",
+        "6b2a7e1d9309a9a79e8e3f5c",
+        "6b2a7e1d9309a9a79e8e3f5d",
+        "6b2a7e1d9309a9a79e8e3f5e"
+      ],
+      "description": "Unit ini membekali pemahaman dasar mengenai evolusi dan arsitektur komputer serta kecakapan praktis aplikasi perkantoran dan penelusuran informasi untuk mendukung pekerjaan administrasi dan manajemen.\n\nPoin pembelajaran utama:\n1. Sejarah generasi perkembangan komputer dari era tabung vakum hingga komputasi awan modern.\n2. Komponen dasar komputer: perangkat keras (CPU, memori, penyimpanan, input/output), perangkat lunak, dan pengguna.\n3. Peran sistem operasi (operating system) dalam mengelola sumber daya perangkat keras serta contoh evolusinya.\n4. Pengolahan data dan tabel bisnis menggunakan aplikasi pengolah angka (rumus SUM, AVERAGE, IF, referensi sel, serta grafik).\n5. Strategi pencarian informasi ilmiah dan bisnis secara efisien, verifikasi kredibilitas sumber, serta pengelolaan sitasi menggunakan Mendeley.",
+      "videoUrl": "https://www.youtube.com/embed/BJ2fd746sTU",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 1,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Komponen perangkat keras komputer yang berfungsi mengeksekusi instruksi logika dan aritmetika disebut...",
+          "options": [
+            { "label": "A", "text": "Central Processing Unit (CPU)" },
+            { "label": "B", "text": "Monitor LCD" },
+            { "label": "C", "text": "Printer laser" },
+            { "label": "D", "text": "Mouse optik" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Fungsi utama sistem operasi (operating system) seperti Windows, macOS, atau Linux pada komputer adalah...",
+          "options": [
+            { "label": "A", "text": "Menggantikan kabel listrik utama perangkat" },
+            { "label": "B", "text": "Mengelola sumber daya perangkat keras dan menjembatani interaksi pengguna dengan aplikasi" },
+            { "label": "C", "text": "Menghapus seluruh dokumen kerja setiap komputer dimatikan" },
+            { "label": "D", "text": "Mencetak laporan keuangan secara fisik tanpa printer" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Pada Microsoft Excel, fungsi yang paling tepat untuk menghitung nilai rata-rata penjualan dari rentang sel B2 hingga B13 adalah...",
+          "options": [
+            { "label": "A", "text": "=COUNT(B2:B13)" },
+            { "label": "B", "text": "=MAX(B2:B13)" },
+            { "label": "C", "text": "=AVERAGE(B2:B13)" },
+            { "label": "D", "text": "=CONCAT(B2:B13)" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Untuk menemukan jurnal atau literatur akademik yang kredibel saat mencari referensi di internet, langkah yang paling efektif adalah...",
+          "options": [
+            { "label": "A", "text": "Mengambil kutipan pertama dari forum anonim tanpa memeriksa penulisnya" },
+            { "label": "B", "text": "Menyalin tulisan blog pribadi tanpa tanggal terbit" },
+            { "label": "C", "text": "Menggunakan kata kunci acak tanpa filter tahun atau jenis publikasi" },
+            { "label": "D", "text": "Menggunakan kata kunci spesifik pada basis data ilmiah (seperti Google Scholar) dan memverifikasi penulis serta penerbitnya" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Model Bisnis Digital, Keputusan Integratif, dan Entrepreneurial Leadership",
+      "courseId": "6ade350c87a20a0fc0c50d56",
+      "courseName": "Manajemen dan Bisnis Digital",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f4c",
+        "6b2a7e1d9309a9a79e8e3f4d"
+      ],
+      "description": "Unit ini membahas transformasi organisasi konvensional menuju bisnis digital melalui pendekatan manajerial yang integratif.\n\nPoin pembelajaran utama:\n1. Telaah teori bisnis inti dan pergeseran penciptaan nilai di era digital (marketplace, subscription, freemium, dan platform digital).\n2. Keterkaitan lintas fungsi dalam keputusan manajemen digital: strategi, pemasaran, keuangan, rantai pasokan, operasi, SDM, dan sistem informasi.\n3. Perumusan rencana bisnis digital yang komprehensif dan adaptif terhadap perubahan perilaku konsumen.\n4. Penguatan kepemimpinan kewirausahaan (entrepreneurial leadership) dalam memimpin inovasi dan perubahan organisasi.",
+      "videoUrl": "https://www.youtube.com/embed/428SaT0iw60",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 2,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Contoh model bisnis digital berbasis platform yang mempertemukan penjual dan pembeli tanpa harus memproduksi sendiri barang yang dijual adalah...",
+          "options": [
+            { "label": "A", "text": "Toko kelontong tanpa kanal daring" },
+            { "label": "B", "text": "Marketplace digital" },
+            { "label": "C", "text": "Pabrik tekstil tradisional" },
+            { "label": "D", "text": "Percetakan koran lokal" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Model bisnis berlangganan (subscription) dalam layanan digital memberikan keunggulan utama berupa...",
+          "options": [
+            { "label": "A", "text": "Menghapus kebutuhan pemeliharaan sistem" },
+            { "label": "B", "text": "Menjamin tidak adanya pesaing di pasar" },
+            { "label": "C", "text": "Arus pendapatan berulang (recurring revenue) yang lebih mudah diproyeksikan" },
+            { "label": "D", "text": "Menghilangkan biaya layanan pelanggan sepenuhnya" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Ciri kepemimpinan kewirausahaan (entrepreneurial leadership) saat menavigasi transformasi bisnis digital adalah...",
+          "options": [
+            { "label": "A", "text": "Menolak eksperimen baru hingga seluruh pesaing berubah lebih dahulu" },
+            { "label": "B", "text": "Memisahkan keputusan pemasaran dari kesiapan operasional dan keuangan" },
+            { "label": "C", "text": "Menghindari evaluasi berbasis data pelanggan" },
+            { "label": "D", "text": "Proaktif mengenali peluang, berani mengambil risiko terukur, dan mendorong inovasi lintas tim" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Mengapa rencana bisnis digital perlu disusun dengan pendekatan integratif?",
+          "options": [
+            { "label": "A", "text": "Karena keputusan strategi digital memengaruhi pemasaran, operasi, rantai pasokan, keuangan, SDM, dan sistem informasi sekaligus" },
+            { "label": "B", "text": "Karena bisnis digital hanya membutuhkan tim desain grafis" },
+            { "label": "C", "text": "Agar setiap divisi bekerja sendiri tanpa berbagi data" },
+            { "label": "D", "text": "Untuk menghindari penyusunan target pendapatan yang terukur" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Peran Strategis SIM, Sistem Enterprise, Pengembangan Sistem, dan Keamanan Data",
+      "courseId": "6ade350c87a20a0fc0c50d61",
+      "courseName": "Sistem Informasi Manajemen",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f5f",
+        "6b2a7e1d9309a9a79e8e3f60",
+        "6b2a7e1d9309a9a79e8e3f61"
+      ],
+      "description": "Unit ini mengkaji pemanfaatan Sistem Informasi Manajemen (SIM) sebagai penopang proses bisnis, pengambilan keputusan manajerial, dan keunggulan bersaing.\n\nPoin pembelajaran utama:\n1. Peran strategis SIM dalam mengubah data operasional menjadi informasi bermakna untuk keputusan taktis maupun strategis.\n2. Infrastruktur teknologi informasi, tata kelola basis data (database), serta integrasi sistem enterprise: ERP, CRM, dan SCM.\n3. Tahapan metodologis pengembangan sistem informasi (SDLC: analisis kebutuhan, perancangan, implementasi, pengujian, dan pemeliharaan).\n4. Evaluasi isu keamanan informasi, privasi data pelanggan, dan etika sosial dalam operasional bisnis digital.",
+      "videoUrl": "https://www.youtube.com/embed/pd3X9pdjwTs",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 3,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Sistem enterprise yang dirancang khusus untuk mengintegrasikan proses inti lintas departemen seperti keuangan, akuntansi, SDM, dan produksi dalam satu basis data terpadu adalah...",
+          "options": [
+            { "label": "A", "text": "Word Processor" },
+            { "label": "B", "text": "Browser Web" },
+            { "label": "C", "text": "Enterprise Resource Planning (ERP)" },
+            { "label": "D", "text": "Media Player" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Tujuan utama penerapan Customer Relationship Management (CRM) di perusahaan adalah...",
+          "options": [
+            { "label": "A", "text": "Mengatur jadwal perawatan mesin pabrik secara terpisah dari tim penjualan" },
+            { "label": "B", "text": "Mengganti seluruh karyawan layanan pelanggan tanpa pengawasan" },
+            { "label": "C", "text": "Memotong jalur distribusi bahan baku ke pemasok luar negeri" },
+            { "label": "D", "text": "Mengelola interaksi dan riwayat pelanggan untuk meningkatkan retensi serta layanan" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam manajemen risiko keamanan informasi, tindakan menjual data pribadi pelanggan tanpa persetujuan termasuk pelanggaran terhadap aspek...",
+          "options": [
+            { "label": "A", "text": "Privasi data dan etika pengelolaan informasi" },
+            { "label": "B", "text": "Kecepatan akses jaringan lokal" },
+            { "label": "C", "text": "Kapasitas penyimpanan hard disk" },
+            { "label": "D", "text": "Resolusi tampilan antarmuka aplikasi" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Perbedaan mendasar antara data dan informasi dalam konteks Sistem Informasi Manajemen adalah...",
+          "options": [
+            { "label": "A", "text": "Data selalu berwujud cetak, sedangkan informasi selalu berwujud suara" },
+            { "label": "B", "text": "Data adalah fakta mentah, sedangkan informasi adalah data yang telah diolah sehingga bermakna bagi pengambilan keputusan" },
+            { "label": "C", "text": "Informasi tidak memerlukan pengolahan apa pun dari transaksi harian" },
+            { "label": "D", "text": "Data hanya digunakan oleh direksi, sedangkan informasi hanya oleh kasir" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "courseId": "6ade350c87a20a0fc0c50d55",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f5a"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perkembangan komputer dari generasi awal hingga modern secara umum ditandai oleh perubahan utama berupa...",
+      "options": [
+        { "label": "A", "text": "Ukuran perangkat semakin ringkas, efisiensi energi meningkat, dan kecepatan pemrosesan jauh lebih tinggi" },
+        { "label": "B", "text": "Ukuran perangkat semakin besar memenuhi ruangan dengan kapasitas memori semakin kecil" },
+        { "label": "C", "text": "Konsumsi daya listrik terus berlipat ganda untuk melakukan perhitungan dasar" },
+        { "label": "D", "text": "Menghilangnya kemampuan perangkat lunak menyimpan data dalam bentuk digital" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d55",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f5b"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perbedaan fungsi utama antara RAM dan media penyimpanan permanen (SSD/HDD) pada komputer adalah...",
+      "options": [
+        { "label": "A", "text": "RAM menyimpan dokumen permanen tanpa listrik, sedangkan SSD hanya bekerja saat layar menyala" },
+        { "label": "B", "text": "RAM menyimpan data kerja sementara yang sedang diproses secara cepat, sedangkan SSD/HDD menyimpan berkas secara permanen" },
+        { "label": "C", "text": "RAM berfungsi sebagai perangkat input seperti keyboard, sedangkan SSD sebagai perangkat output" },
+        { "label": "D", "text": "Keduanya hanya digunakan untuk menghubungkan komputer ke jaringan Wi-Fi" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d55",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f5c"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Manakah kelompok yang seluruhnya merupakan contoh sistem operasi (operating system)?",
+      "options": [
+        { "label": "A", "text": "Microsoft Word, Excel, dan PowerPoint" },
+        { "label": "B", "text": "Google Chrome, Mendeley, dan Zoom" },
+        { "label": "C", "text": "Windows, macOS, dan Linux" },
+        { "label": "D", "text": "Adobe Reader, Canva, dan VLC" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d55",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f5d"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam menyusun rekapitulasi bonus karyawan di Excel, Anda ingin menampilkan tulisan \"Bonus\" jika omzet pada sel C2 minimal Rp10.000.000, dan \"Belum\" jika kurang dari itu. Penulisan rumus yang tepat adalah...",
+      "options": [
+        { "label": "A", "text": "=SUM(C2>=10000000,\"Bonus\",\"Belum\")" },
+        { "label": "B", "text": "=AVERAGE(C2>=10000000,\"Bonus\",\"Belum\")" },
+        { "label": "C", "text": "=COUNTIF(C2,\"Bonus\",\"Belum\")" },
+        { "label": "D", "text": "=IF(C2>=10000000,\"Bonus\",\"Belum\")" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d55",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f5e"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Saat menggunakan teknik pencarian informasi daring untuk mencari frasa eksak \"manajemen rantai pasokan\" pada dokumen PDF, penulisan query yang tepat adalah...",
+      "options": [
+        { "label": "A", "text": "\"manajemen rantai pasokan\" filetype:pdf" },
+        { "label": "B", "text": "manajemen-rantai-pasokan without:pdf" },
+        { "label": "C", "text": "manajemen OR rantai OR pasokan" },
+        { "label": "D", "text": "delete:pdf manajemen rantai pasokan" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d56",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f4c"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam teori model bisnis digital, strategi menawarkan fitur dasar secara gratis untuk menarik pengguna luas lalu mengenakan biaya pada fitur lanjutan disebut...",
+      "options": [
+        { "label": "A", "text": "Dropshipping" },
+        { "label": "B", "text": "Freemium" },
+        { "label": "C", "text": "Franchising" },
+        { "label": "D", "text": "Consignment" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d56",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f4c"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah UMKM ritel beralih ke omnichannel dengan mengintegrasikan stok toko fisik, situs web, dan marketplace. Manfaat strategis utamanya adalah...",
+      "options": [
+        { "label": "A", "text": "Meningkatkan pencatatan ganda antar gudang secara sengaja" },
+        { "label": "B", "text": "Membatasi pilihan pembayaran hanya pada uang tunai di toko" },
+        { "label": "C", "text": "Memberikan pengalaman belanja yang konsisten sekaligus menjaga akurasi persediaan lintas kanal" },
+        { "label": "D", "text": "Menghapus kebutuhan promosi bagi pelanggan baru" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d56",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f4d"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebelum melakukan peluncuran penuh sebuah aplikasi layanan baru, langkah validasi paling bijak dalam perencanaan bisnis digital adalah...",
+      "options": [
+        { "label": "A", "text": "Menghabiskan seluruh modal awal untuk iklan nasional sebelum menguji produk" },
+        { "label": "B", "text": "Menolak masukan pengguna awal agar rancangan tidak berubah" },
+        { "label": "C", "text": "Menghilangkan proyeksi biaya operasional dan arus kas" },
+        { "label": "D", "text": "Meluncurkan Minimum Viable Product (MVP) untuk menguji minat pasar dan memperoleh umpan balik nyata" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d56",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f4d"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Tantangan utama transformasi digital di perusahaan mapan sering kali bukan hanya soal teknologi, melainkan...",
+      "options": [
+        { "label": "A", "text": "Kesiapan budaya kerja, kompetensi SDM, serta keselarasan kepemimpinan dalam mengelola perubahan" },
+        { "label": "B", "text": "Ketersediaan warna logo perusahaan di media sosial" },
+        { "label": "C", "text": "Kelebihan jumlah ruang rapat di kantor pusat" },
+        { "label": "D", "text": "Kurangnya variasi alat tulis kantor" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d56",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f4c", "6b2a7e1d9309a9a79e8e3f4d"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam menilai keberlanjutan unit ekonomi (unit economics) pada bisnis digital, perbandingan antara Customer Lifetime Value (CLV) dan Customer Acquisition Cost (CAC) yang sehat menunjukkan bahwa...",
+      "options": [
+        { "label": "A", "text": "Biaya akuisisi pelanggan selalu lebih besar daripada nilai transaksi sepanjang masa pelanggan" },
+        { "label": "B", "text": "Nilai yang diperoleh dari pelanggan selama bermitra melampaui biaya untuk mendapatkannya" },
+        { "label": "C", "text": "Pendapatan usaha tidak perlu dibandingkan dengan biaya pemasaran" },
+        { "label": "D", "text": "Perusahaan sebaiknya tidak pernah menghitung retensi pelanggan" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d61",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f5f"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Bagaimana Sistem Informasi Manajemen (SIM) membantu perusahaan mencapai keunggulan kompetitif?",
+      "options": [
+        { "label": "A", "text": "Dengan menunda distribusi laporan penjualan hingga akhir tahun buku" },
+        { "label": "B", "text": "Dengan menggandakan pekerjaan administrasi manual pada setiap divisi" },
+        { "label": "C", "text": "Dengan menyajikan informasi akurat dan tepat waktu untuk menekan biaya, mempercepat layanan, dan mendukung keputusan strategis" },
+        { "label": "D", "text": "Dengan memutus akses manajemen puncak terhadap indikator kinerja operasional" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d61",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f60"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam siklus hidup pengembangan sistem informasi (SDLC), tahap yang bertujuan memetakan kebutuhan pengguna dan kendala proses bisnis sebelum sistem dirancang disebut...",
+      "options": [
+        { "label": "A", "text": "Pemeliharaan rutin (maintenance)" },
+        { "label": "B", "text": "Penghentian sistem (retirement)" },
+        { "label": "C", "text": "Pengarsipan perangkat keras lama" },
+        { "label": "D", "text": "Analisis kebutuhan sistem (requirements analysis)" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d61",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f60"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Praktik keamanan informasi yang paling tepat untuk meminimalkan risiko kebocoran akses pada sistem perusahaan adalah...",
+      "options": [
+        { "label": "A", "text": "Menerapkan kontrol akses berbasis peran (RBAC), autentikasi multi-faktor, dan pencadangan data berkala" },
+        { "label": "B", "text": "Membagikan satu kata sandi administrator kepada seluruh karyawan dan magang" },
+        { "label": "C", "text": "Menonaktifkan seluruh pembaruan keamanan agar server tidak perlu dimulai ulang" },
+        { "label": "D", "text": "Menyimpan data rahasia pelanggan pada tautan publik tanpa perlindungan" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d61",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f61"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sistem enterprise yang berfokus mengoordinasikan aliran bahan baku, informasi persediaan, dan pengiriman dari pemasok hingga ke konsumen akhir disebut...",
+      "options": [
+        { "label": "A", "text": "Human Resource Information System (HRIS)" },
+        { "label": "B", "text": "Supply Chain Management (SCM)" },
+        { "label": "C", "text": "Document Management System (DMS)" },
+        { "label": "D", "text": "Content Management System (CMS)" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d61",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f61"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Manfaat utama menggunakan basis data relasional terpusat dibandingkan menyimpan berkas spreadsheet terpisah di setiap komputer pegawai adalah...",
+      "options": [
+        { "label": "A", "text": "Memperbesar kemungkinan perbedaan versi data antarbagian" },
+        { "label": "B", "text": "Menghapus kemampuan pencarian dan pelaporan terstruktur" },
+        { "label": "C", "text": "Mengurangi redundansi data, menjaga konsistensi informasi, dan memudahkan integrasi lintas unit" },
+        { "label": "D", "text": "Membuat setiap departemen tidak dapat bertukar data operasional" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 5
+    }
+  ]
+}

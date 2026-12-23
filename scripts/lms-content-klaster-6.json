@@ -1,0 +1,887 @@
+{
+  "klasterId": "6b2a8049a29b8c3fb1ea195a",
+  "namaKlaster": "Human Capital & Leadership",
+  "deskripsi": "Klaster pengelolaan sumber daya manusia, perilaku organisasi, kepemimpinan, manajemen konflik dan negosiasi, serta pengambilan keputusan manajerial.",
+  "lmsDeskripsi": "Klaster Human Capital & Leadership mencakup enam mata kuliah inti: Manajemen SDM dan Organisasi, Perilaku Organisasi, Manajemen SDM Internasional, Manajemen Kepemimpinan Bisnis dan Organisasi, Manajemen Konflik dan Negosiasi, serta Teori Pengambilan Keputusan. Pelajari setiap unit materi dan video pembelajaran secara berurutan, selesaikan latihan pemahaman pada masing-masing unit, lalu lanjutkan ke uji kompetensi.",
+  "kkmScore": 70,
+  "maxAttempts": 2,
+  "learningMaterials": [
+    {
+      "title": "Fungsi Manajemen SDM, Keputusan Kepegawaian, dan Sistem Informasi SDM",
+      "courseId": "6ade350c87a20a0fc0c50d5e",
+      "courseName": "Manajemen SDM dan Organisasi",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f62",
+        "6b2a7e1d9309a9a79e8e3f63",
+        "6b2a7e1d9309a9a79e8e3f64",
+        "6b2a7e1d9309a9a79e8e3f65"
+      ],
+      "description": "Unit ini membahas pengelolaan sumber daya manusia secara menyeluruh dalam organisasi, mulai dari perencanaan kebutuhan tenaga kerja hingga proses pascakerja, dengan menekankan akuntabilitas pemimpin serta pemanfaatan teknologi informasi kepegawaian.\n\nPoin pembelajaran utama:\n1. Tanggung jawab etis dan profesional manajer maupun pemimpin dalam mengelola tim dan mematuhi regulasi ketenagakerjaan.\n2. Substansi dan siklus fungsi manajemen SDM: analisis jabatan, rekrutmen, seleksi, pelatihan dan pengembangan, penilaian kinerja, kompensasi, hingga pemutusan hubungan kerja.\n3. Kerangka pengambilan keputusan manajerial yang objektif untuk menyelesaikan permasalahan pengelolaan karyawan dan hubungan industrial.\n4. Pemanfaatan Human Resource Information System (HRIS) untuk integrasi data kepegawaian, presensi, penggajian, serta pelaporan kinerja.",
+      "videoUrl": "https://www.youtube.com/embed/cj9pxOeOa44",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 1,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Dokumen hasil analisis jabatan yang memuat daftar tugas, tanggung jawab, wewenang, dan kondisi kerja pada suatu posisi disebut...",
+          "options": [
+            { "label": "A", "text": "Spesifikasi jabatan (job specification)" },
+            { "label": "B", "text": "Uraian jabatan (job description)" },
+            { "label": "C", "text": "Evaluasi jabatan (job evaluation)" },
+            { "label": "D", "text": "Rancangan jabatan (job enrichment)" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Salah satu bentuk tanggung jawab utama seorang manajer lini dalam pelaksanaan fungsi manajemen SDM adalah...",
+          "options": [
+            { "label": "A", "text": "Membimbing, menilai kinerja secara objektif, dan memastikan keselamatan kerja anggota timnya" },
+            { "label": "B", "text": "Menyerahkan seluruh pembinaan disiplin karyawan kepada staf administrasi penggajian" },
+            { "label": "C", "text": "Menetapkan kebijakan upah lembur secara lisan tanpa merujuk peraturan perusahaan" },
+            { "label": "D", "text": "Memprioritaskan kedekatan personal saat mengusulkan promosi jabatan" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Manfaat strategis utama penerapan Human Resource Information System (HRIS) bagi divisi SDM adalah...",
+          "options": [
+            { "label": "A", "text": "Menghilangkan kebutuhan wawancara saat merekrut kandidat manajerial" },
+            { "label": "B", "text": "Memastikan tingkat perputaran karyawan selalu nol persen setiap tahun" },
+            { "label": "C", "text": "Mengintegrasikan data kepegawaian, presensi, dan kompensasi sehingga keputusan SDM lebih akurat dan efisien" },
+            { "label": "D", "text": "Menggantikan peran pemimpin unit dalam memberikan umpan balik kinerja" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Sebelum memutuskan pemutusan hubungan kerja (PHK) akibat penurunan performa individu, langkah awal yang paling tepat secara manajerial adalah...",
+          "options": [
+            { "label": "A", "text": "Langsung memotong seluruh tunjangan tanpa pemberitahuan tertulis" },
+            { "label": "B", "text": "Mengalihkan seluruh beban kerja karyawan tersebut tanpa diskusi" },
+            { "label": "C", "text": "Menunda evaluasi hingga kontrak berakhir agar tidak terjadi konflik" },
+            { "label": "D", "text": "Mengidentifikasi akar masalah kinerja, memberikan pembinaan terukur, serta mendokumentasikan proses sesuai aturan ketenagakerjaan" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Perilaku Individu, Persepsi, Motivasi, dan Kepuasan Kerja dalam Organisasi",
+      "courseId": "6ade350d87a20a0fc0c50d67",
+      "courseName": "Perilaku Organisasi",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f98",
+        "6b2a7e1d9309a9a79e8e3f99",
+        "6b2a7e1d9309a9a79e8e3f9a",
+        "6b2a7e1d9309a9a79e8e3f9b"
+      ],
+      "description": "Unit ini mengkaji determinan perilaku individu dan kelompok di tempat kerja, dinamika persepsi, pembentukan sikap serta kepuasan kerja, hingga pengelolaan motivasi dan stres kerja.\n\nPoin pembelajaran utama:\n1. Fondasi pembentuk perilaku individu: karakteristik biografis, kemampuan intelektual dan fisik, kepribadian, serta proses belajar.\n2. Proses dan dimensi persepsi individu beserta distorsi umum seperti halo effect, stereotip, dan proyeksi.\n3. Komponen sikap kerja, faktor pendorong kepuasan kerja, dan kaitannya dengan komitmen organisasi serta produktivitas.\n4. Konsep motivasi kerja, dinamika kelompok, identifikasi sumber stres kerja, dan strategi penanganan konflik di organisasi.",
+      "videoUrl": "https://www.youtube.com/embed/zmYtR4l9dts",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 2,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Dalam teori perilaku organisasi, kesalahan persepsi ketika penilai membentuk kesan menyeluruh seseorang hanya berdasarkan satu sifat menonjol disebut...",
+          "options": [
+            { "label": "A", "text": "Stereotyping" },
+            { "label": "B", "text": "Selective perception" },
+            { "label": "C", "text": "Halo effect" },
+            { "label": "D", "text": "Contrast effect" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Komponen sikap kerja yang merujuk pada keyakinan atau penilaian faktual seseorang terhadap pekerjaannya disebut komponen...",
+          "options": [
+            { "label": "A", "text": "Afektif" },
+            { "label": "B", "text": "Kognitif" },
+            { "label": "C", "text": "Behavioral" },
+            { "label": "D", "text": "Motivational" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam kerangka teori dua faktor Herzberg, manakah contoh faktor higienis (hygiene factor) yang ketidakcukupannya dapat memicu ketidakpuasan kerja?",
+          "options": [
+            { "label": "A", "text": "Pencapaian prestasi pada proyek strategis" },
+            { "label": "B", "text": "Pengakuan terbuka atas inovasi kerja" },
+            { "label": "C", "text": "Peluang pengembangan tanggung jawab baru" },
+            { "label": "D", "text": "Kebijakan perusahaan dan kondisi lingkungan kerja fisik" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Perilaku individu di dalam organisasi terbentuk oleh interaksi antara karakteristik internal seseorang dan...",
+          "options": [
+            { "label": "A", "text": "Lingkungan kerja, pengalaman belajar, serta konteks situasi organisasi" },
+            { "label": "B", "text": "Latar belakang pendidikan formal semata tanpa pengaruh lingkungan" },
+            { "label": "C", "text": "Struktur kepemilikan saham pemegang modal mayoritas" },
+            { "label": "D", "text": "Harga produk perusahaan di pasar domestik" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "MSDM Internasional, Globalisasi, dan Jaringan Pengetahuan Global",
+      "courseId": "6ade350d87a20a0fc0c50d6e",
+      "courseName": "Manajemen SDM Internasional",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fab",
+        "6b2a7e1d9309a9a79e8e3fac",
+        "6b2a7e1d9309a9a79e8e3fad",
+        "6b2a7e1d9309a9a79e8e3fae",
+        "6b2a7e1d9309a9a79e8e3faf",
+        "6b2a7e1d9309a9a79e8e3fb0"
+      ],
+      "description": "Unit ini mengulas kompleksitas pengelolaan sumber daya manusia lintas negara pada perusahaan multinasional, pengaruh globalisasi dan teknologi digital, serta penguatan kapabilitas organisasi melalui manajemen pengetahuan global.\n\nPoin pembelajaran utama:\n1. Perbedaan lingkup MSDM domestik dan MSDM internasional, termasuk kategori karyawan PCN, HCN, dan TCN.\n2. Dampak globalisasi, regulasi lintas negara, dan perbedaan budaya terhadap kebijakan ketenagakerjaan.\n3. Peran perusahaan multinasional dan organisasi penggerak globalisasi dalam membentuk mobilitas talenta.\n4. Pemanfaatan teknologi digital, kolaborasi jarak jauh, dan sistem manajemen pengetahuan untuk membangun jaringan keahlian global.\n5. Strategi employer branding dan manajemen bakat global guna menarik serta mempertahankan talenta kunci.",
+      "videoUrl": "https://www.youtube.com/embed/MPq5NpQ-H-Q",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 3,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Salah satu pembeda utama antara MSDM internasional dan MSDM domestik adalah...",
+          "options": [
+            { "label": "A", "text": "Keterlibatan aktivitas lintas batas negara, keragaman budaya, serta pengelolaan kelompok karyawan dari berbagai kebangsaan" },
+            { "label": "B", "text": "Ketiadaan kewajiban mematuhi regulasi ketenagakerjaan setempat" },
+            { "label": "C", "text": "Fokus eksklusif pada penggajian karyawan paruh waktu di kantor pusat" },
+            { "label": "D", "text": "Tidak diperlukannya pelatihan sebelum penempatan pegawai" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Karyawan perusahaan multinasional yang berasal dari negara ketiga—bukan dari negara asal kantor pusat maupun negara lokasi anak perusahaan—disebut...",
+          "options": [
+            { "label": "A", "text": "Parent-Country Nationals (PCN)" },
+            { "label": "B", "text": "Host-Country Nationals (HCN)" },
+            { "label": "C", "text": "Local-Contract Employees (LCE)" },
+            { "label": "D", "text": "Third-Country Nationals (TCN)" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Dampak nyata perkembangan teknologi digital terhadap praktik MSDM global adalah...",
+          "options": [
+            { "label": "A", "text": "Menghapus kebutuhan adaptasi lintas budaya di dalam tim internasional" },
+            { "label": "B", "text": "Memungkinkan rekrutmen, koordinasi tim lintas zona waktu, serta berbagi pengetahuan melalui platform digital terintegrasi" },
+            { "label": "C", "text": "Menurunkan standar keamanan data pribadi karyawan lintas negara" },
+            { "label": "D", "text": "Mewajibkan seluruh pelatihan hanya dilakukan secara tatap muka di kantor pusat" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Upaya perusahaan membangun reputasi positif sebagai tempat kerja pilihan di pasar tenaga kerja internasional dikenal dengan istilah...",
+          "options": [
+            { "label": "A", "text": "Job rotation" },
+            { "label": "B", "text": "Offshoring" },
+            { "label": "C", "text": "Employer branding" },
+            { "label": "D", "text": "Benchmarking keuangan" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Teori Kepemimpinan, Kekuasaan, dan Motivasi Tim dalam Bisnis",
+      "courseId": "6ade350f87a20a0fc0c50d94",
+      "courseName": "Manajemen Kepemimpinan Bisnis dan Organisasi",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fcf",
+        "6b2a7e1d9309a9a79e8e3fd0"
+      ],
+      "description": "Unit ini menelaah perkembangan teori dan gaya kepemimpinan dalam konteks bisnis modern, perbedaan strategis peran pemimpin dan manajer, serta penggunaan sumber kekuasaan secara etis untuk menggerakkan tim.\n\nPoin pembelajaran utama:\n1. Perbandingan peran pemimpin (arah visi, perubahan, dan inspirasi) dengan manajer (perencanaan, pengorganisasian, dan pengendalian).\n2. Evolusi teori kepemimpinan: sifat, perilaku, kontingensi/situasional, transaksional, dan transformasional.\n3. Sumber kekuasaan dalam organisasi (legitimate, reward, coercive, expert, dan referent) serta implikasinya terhadap komitmen tim.\n4. Pendekatan resolusi konflik dan pemberian motivasi untuk mempertahankan efektivitas tim di lingkungan bisnis yang dinamis.",
+      "videoUrl": "https://www.youtube.com/embed/0kNQ_w1GCQ8",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 4,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Perbedaan fokus utama antara fungsi seorang pemimpin dan fungsi seorang manajer dalam organisasi adalah...",
+          "options": [
+            { "label": "A", "text": "Pemimpin hanya menyusun anggaran, sedangkan manajer menentukan budaya perusahaan" },
+            { "label": "B", "text": "Pemimpin bertugas mengawasi absensi, sedangkan manajer merumuskan visi jangka panjang" },
+            { "label": "C", "text": "Manajer tidak berinteraksi dengan bawahan, sedangkan pemimpin tidak terlibat evaluasi" },
+            { "label": "D", "text": "Pemimpin menekankan arah visi, inspirasi, dan perubahan, sedangkan manajer menekankan keteraturan, perencanaan, dan pengendalian" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Gaya kepemimpinan yang berfokus pada pemberian inspirasi, pengembangan potensi anggota, dan penyelarasan nilai individu dengan visi bersama adalah kepemimpinan...",
+          "options": [
+            { "label": "A", "text": "Laissez-faire" },
+            { "label": "B", "text": "Otokratis" },
+            { "label": "C", "text": "Transformasional" },
+            { "label": "D", "text": "Birokratis" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Kekuasaan seorang pemimpin yang bersumber dari penguasaan kompetensi teknis, pengalaman, dan keahlian khusus disebut...",
+          "options": [
+            { "label": "A", "text": "Expert power" },
+            { "label": "B", "text": "Coercive power" },
+            { "label": "C", "text": "Reward power" },
+            { "label": "D", "text": "Legitimate power" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Penggunaan coercive power (ancaman sanksi) secara berlebihan dalam memimpin tim cenderung menghasilkan...",
+          "options": [
+            { "label": "A", "text": "Peningkatan inisiatif kreatif jangka panjang" },
+            { "label": "B", "text": "Kepatuhan semu yang disertai rendahnya loyalitas dan tingginya ketakutan" },
+            { "label": "C", "text": "Komitmen emosional yang kuat terhadap visi organisasi" },
+            { "label": "D", "text": "Terbangunnya kepercayaan terbuka antaranggota tim" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Dinamika Konflik Organisasi dan Strategi Negosiasi Konstruktif",
+      "courseId": "6ade350c87a20a0fc0c50d66",
+      "courseName": "Manajemen Konflik dan Negosiasi",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f92",
+        "6b2a7e1d9309a9a79e8e3f93",
+        "6b2a7e1d9309a9a79e8e3f94"
+      ],
+      "description": "Unit ini membekali pemahaman analitis untuk mengidentifikasi sumber konflik di organisasi, berpikir objektif dan sistematis dalam membedah masalah bisnis, serta menerapkan strategi negosiasi guna mengubah ketegangan menjadi solusi produktif.\n\nPoin pembelajaran utama:\n1. Tipologi konflik fungsional dan disfungsional beserta sumber umumnya (komunikasi, keterbatasan sumber daya, struktur peran, dan perbedaan nilai).\n2. Lima gaya penanganan konflik Thomas-Kilmann: competing, collaborating, compromising, avoiding, dan accommodating.\n3. Perbedaan negosiasi distributif (win-lose) dan negosiasi integratif (win-win) dalam konteks hubungan bisnis.\n4. Tahapan proses negosiasi terstruktur, peran BATNA (Best Alternative to a Negotiated Agreement), dan peran mediasi.",
+      "videoUrl": "https://www.youtube.com/embed/VIHfU8gA9OA",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 5,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Konflik dalam tim yang mendorong evaluasi ulang asumsi lama dan menghasilkan inovasi proses kerja dikategorikan sebagai konflik...",
+          "options": [
+            { "label": "A", "text": "Disfungsional" },
+            { "label": "B", "text": "Fungsional" },
+            { "label": "C", "text": "Personal destruktif" },
+            { "label": "D", "text": "Laten berisiko" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam strategi negosiasi, singkatan BATNA (Best Alternative to a Negotiated Agreement) berfungsi sebagai...",
+          "options": [
+            { "label": "A", "text": "Taktik menekan lawan bicara dengan batas waktu semu" },
+            { "label": "B", "text": "Daftar tuntutan maksimal yang tidak boleh diubah" },
+            { "label": "C", "text": "Dokumen kontrak akhir setelah negosiasi ditandatangani" },
+            { "label": "D", "text": "Standar pembanding atau opsi terbaik apabila kesepakatan gagal tercapai" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Pendekatan negosiasi integratif lebih dianjurkan dalam kerja sama jangka panjang dengan pemasok strategis karena...",
+          "options": [
+            { "label": "A", "text": "Berorientasi pada penciptaan nilai bersama (win-win) dan menjaga hubungan baik kedua pihak" },
+            { "label": "B", "text": "Menargetkan satu pihak meraih seluruh keuntungan dalam transaksi tunggal" },
+            { "label": "C", "text": "Menghindari pertukaran informasi mengenai kebutuhan masing-masing pihak" },
+            { "label": "D", "text": "Memaksa pihak lain menerima syarat awal tanpa diskusi" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Gaya penanganan konflik yang tepat ketika isu yang dihadapi bersifat sepele dan pihak lain jauh lebih memprioritaskan hasil tersebut adalah...",
+          "options": [
+            { "label": "A", "text": "Competing" },
+            { "label": "B", "text": "Escalating" },
+            { "label": "C", "text": "Accommodating" },
+            { "label": "D", "text": "Litigation" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Proses, Model Risiko, Bias Psikologis, dan Analisis Kuantitatif Keputusan",
+      "courseId": "6ade350e87a20a0fc0c50d85",
+      "courseName": "Teori Pengambilan Keputusan",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fd4",
+        "6b2a7e1d9309a9a79e8e3fd5",
+        "6b2a7e1d9309a9a79e8e3fd6",
+        "6b2a7e1d9309a9a79e8e3fd7"
+      ],
+      "description": "Unit ini menguraikan tahapan sistematis pengambilan keputusan manajerial, pendekatan analitis dalam kondisi kepastian, risiko, dan ketidakpastian, serta pertimbangan bias psikologis dan etika bisnis.\n\nPoin pembelajaran utama:\n1. Tipe keputusan terprogram dan tidak terprogram beserta tahapan proses pengambilan keputusan rasional.\n2. Pengambilan keputusan dalam kondisi berisiko (nilai harapan/Expected Monetary Value) dan kondisi tidak pasti (Maximax, Maximin, Minimax Regret).\n3. Pengaruh bias kognitif seperti confirmation bias, anchoring, dan bounded rationality serta aspek etika dalam penetapan keputusan.\n4. Penggunaan alat analisis kuantitatif seperti pohon keputusan (decision tree) dan matriks payoff untuk merumuskan alternatif strategi optimal.",
+      "videoUrl": "https://www.youtube.com/embed/6vOcHxzO7ZE",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 6,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Keputusan rutin seperti persetujuan pembelian ulang alat tulis kantor ketika stok mencapai batas minimum tergolong sebagai keputusan...",
+          "options": [
+            { "label": "A", "text": "Strategis tidak terstruktur" },
+            { "label": "B", "text": "Tidak terprogram (non-programmed)" },
+            { "label": "C", "text": "Terprogram (programmed)" },
+            { "label": "D", "text": "Kritis darurat" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam kondisi ketidakpastian, kriteria pengambilan keputusan yang memilih alternatif dengan hasil terburuk terbaik (konservatif/pesimis) disebut...",
+          "options": [
+            { "label": "A", "text": "Maximin" },
+            { "label": "B", "text": "Maximax" },
+            { "label": "C", "text": "Expected Monetary Value (EMV)" },
+            { "label": "D", "text": "Laplace" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Kecenderungan seorang pengambil keputusan untuk hanya mencari dan mempercayai data yang membenarkan keyakinan awalnya disebut...",
+          "options": [
+            { "label": "A", "text": "Sunk cost fallacy" },
+            { "label": "B", "text": "Availability heuristic" },
+            { "label": "C", "text": "Framing effect" },
+            { "label": "D", "text": "Confirmation bias" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Alat analisis kuantitatif berbentuk diagram bercabang yang menghubungkan simpul keputusan, simpul kejadian acak berprobabilitas, dan nilai hasil disebut...",
+          "options": [
+            { "label": "A", "text": "Diagram tulang ikan (fishbone)" },
+            { "label": "B", "text": "Pohon keputusan (decision tree)" },
+            { "label": "C", "text": "Matriks BCG" },
+            { "label": "D", "text": "Bagan alir penggajian" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f62"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah cabang ritel mengalami lonjakan lembur yang memicu kelelahan karyawan dan potensi pelanggaran batas jam kerja. Sebagai kepala cabang yang bertanggung jawab, langkah paling tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Meninjau ulang penjadwalan shift, memverifikasi beban kerja aktual, dan mengajukan penyesuaian kebutuhan staf sesuai regulasi ketenagakerjaan" },
+        { "label": "B", "text": "Menghapus pencatatan jam lembur di laporan bulanan agar biaya operasional terlihat efisien" },
+        { "label": "C", "text": "Menyuruh karyawan tetap lembur tanpa kompensasi hingga target penjualan bulanan tercapai" },
+        { "label": "D", "text": "Menyerahkan seluruh keputusan penjadwalan kepada tim administrasi tanpa pengawasan manajerial" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f63"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam rangkaian proses rekrutmen dan seleksi, alasan utama perusahaan menyusun uraian jabatan (job description) dan spesifikasi jabatan (job specification) sebelum memasang lowongan adalah...",
+      "options": [
+        { "label": "A", "text": "Menambah tahapan birokrasi agar durasi pengisian posisi menjadi lebih lama" },
+        { "label": "B", "text": "Memastikan kriteria seleksi, wawancara, dan penempatan kandidat relevan dengan kebutuhan nyata posisi tersebut" },
+        { "label": "C", "text": "Menggantikan kebutuhan peninjauan kontrak kerja setelah kandidat diterima" },
+        { "label": "D", "text": "Menyeragamkan gaji pokok seluruh jabatan di perusahaan tanpa membedakan tanggung jawab" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f64"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perusahaan distribusi mencatat tingkat perputaran (turnover) staf gudang mencapai 30% dalam enam bulan terakhir. Keputusan pemecahan masalah SDM yang paling sistematis adalah...",
+      "options": [
+        { "label": "A", "text": "Menghentikan seluruh proses evaluasi kinerja agar karyawan tidak merasa tertekan" },
+        { "label": "B", "text": "Menaikkan biaya iklan lowongan secara besar-besaran tanpa menganalisis penyebab keluarnya staf" },
+        { "label": "C", "text": "Melakukan analisis exit interview, membandingkan beban kerja serta daya saing upah, lalu merancang program retensi yang terukur" },
+        { "label": "D", "text": "Menerapkan denda pengunduran diri tanpa dasar kesepakatan kerja yang sah" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f65"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah perusahaan dengan 250 karyawan masih mengelola data cuti, presensi, dan riwayat pelatihan menggunakan berkas spreadsheet terpisah di tiap divisi. Penerapan HRIS paling berdampak dalam hal...",
+      "options": [
+        { "label": "A", "text": "Menghilangkan kebutuhan penyusunan SOP kepegawaian perusahaan" },
+        { "label": "B", "text": "Mengganti seluruh keputusan promosi dengan undian otomatis" },
+        { "label": "C", "text": "Menutup akses karyawan terhadap slip gaji dan saldo cuti pribadinya" },
+        { "label": "D", "text": "Menyediakan basis data terpusat yang mengurangi kesalahan input dan mempercepat pelaporan untuk manajemen" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f63", "6b2a7e1d9309a9a79e8e3f64"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Setelah evaluasi tahunan, ditemukan bahwa staf layanan pelanggan baru kerap gagal menangani keluhan teknis. Intervensi manajemen SDM yang paling tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Merancang pelatihan berbasis analisis kebutuhan kompetensi (training needs analysis) diikuti pendampingan di tempat kerja" },
+        { "label": "B", "text": "Menurunkan target layanan pelanggan secara permanen agar angka keluhan berkurang" },
+        { "label": "C", "text": "Memberikan pelatihan kepemimpinan eksekutif yang tidak terkait tugas layanan pelanggan" },
+        { "label": "D", "text": "Memindahkan semua staf baru ke divisi keuangan tanpa asesmen kompetensi" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d67",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f98"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah tim pemasaran mengalami penurunan semangat kerja dan meningkatnya konflik kecil akibat target berubah mendadak setiap pekan. Pendekatan perilaku organisasi yang tepat untuk memulihkan motivasi adalah...",
+      "options": [
+        { "label": "A", "text": "Menambah jam rapat harian tanpa agenda yang jelas agar tim terlihat sibuk" },
+        { "label": "B", "text": "Mengklarifikasi prioritas tujuan secara partisipatif, menyeimbangkan beban kerja, serta memberi umpan balik apresiatif atas capaian" },
+        { "label": "C", "text": "Membiarkan stres kerja berlarut agar karyawan terbiasa dengan tekanan tinggi" },
+        { "label": "D", "text": "Membatasi komunikasi antaranggota tim hanya melalui surat tertulis" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d67",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f99"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dua karyawan baru dengan usia dan masa kerja yang sama menunjukkan respons berbeda saat menghadapi tugas kompleks. Dalam kajian perilaku organisasi, perbedaan tersebut terutama dipengaruhi oleh...",
+      "options": [
+        { "label": "A", "text": "Kesamaan warna seragam dan tata letak gedung kantor" },
+        { "label": "B", "text": "Jumlah kompetitor industri di tingkat nasional" },
+        { "label": "C", "text": "Kombinasi kepribadian, kemampuan, nilai pribadi, dan pengalaman belajar sebelumnya" },
+        { "label": "D", "text": "Besaran modal dasar perusahaan saat didirikan" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d67",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f9a"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Seorang manajer menilai karyawan X pasti memiliki kinerja buruk semata-mata karena ia lulusan perguruan tinggi tertentu yang tidak ia kenal. Distorsi persepsi yang terjadi adalah...",
+      "options": [
+        { "label": "A", "text": "Self-serving bias" },
+        { "label": "B", "text": "Recency effect" },
+        { "label": "C", "text": "Central tendency" },
+        { "label": "D", "text": "Stereotyping" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d67",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f9b"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Hasil survei menunjukkan kepuasan kerja karyawan tetap rendah meskipun gaji telah dinaikkan setahun lalu. Berdasarkan faktor penentu kepuasan kerja, hal lain yang paling perlu dievaluasi manajemen adalah...",
+      "options": [
+        { "label": "A", "text": "Kebermaknaan pekerjaan, dukungan atasan, hubungan rekan kerja, serta keadilan peluang promosi" },
+        { "label": "B", "text": "Frekuensi penggantian logo perusahaan pada media sosial" },
+        { "label": "C", "text": "Durasi jeda makan siang yang dipersingkat agar jam pulang lebih awal" },
+        { "label": "D", "text": "Pengurangan akses karyawan terhadap informasi perkembangan proyek" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d67",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f98"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Ketika karyawan merasakan gejala stres kerja berat akibat ketidakjelasan peran (role ambiguity), tindakan manajerial yang paling efektif adalah...",
+      "options": [
+        { "label": "A", "text": "Memberikan target tambahan agar karyawan lebih fokus bekerja" },
+        { "label": "B", "text": "Memperjelas ruang lingkup tugas, standar prioritas, serta kewenangan pengambilan keputusan bersama karyawan" },
+        { "label": "C", "text": "Memindahkan tanggung jawab komunikasi kepada rekan sejawat tanpa struktur" },
+        { "label": "D", "text": "Menganggap stres sebagai hal pribadi yang sama sekali tidak berkaitan dengan manajemen" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fab", "6b2a7e1d9309a9a79e8e3fac"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah perusahaan Indonesia berekspansi membuka pabrik di Vietnam. Mengapa kebijakan MSDM dari kantor pusat tidak dapat diterapkan secara identik tanpa penyesuaian?",
+      "options": [
+        { "label": "A", "text": "Karena karyawan lokal tidak membutuhkan pelatihan keselamatan kerja" },
+        { "label": "B", "text": "Karena prinsip manajemen kinerja hanya berlaku di negara maju" },
+        { "label": "C", "text": "Karena terdapat perbedaan regulasi ketenagakerjaan, norma budaya, sistem upah, serta ekspektasi hubungan kerja setempat" },
+        { "label": "D", "text": "Karena perusahaan multinasional dilarang mempekerjakan warga negara tuan rumah" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fad"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Manakah pendekatan penugasan staf internasional (staffing approach) yang cenderung menempatkan warga negara tuan rumah (HCN) untuk memimpin anak perusahaan guna menekan biaya ekspatriasi dan memperkuat pemahaman pasar lokal?",
+      "options": [
+        { "label": "A", "text": "Etnosentris" },
+        { "label": "B", "text": "Geosentris murni tanpa batasan" },
+        { "label": "C", "text": "Sentralisasi penuh kantor pusat" },
+        { "label": "D", "text": "Polisentris" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fae"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perusahaan teknologi mengelola tim rekayasa lintas negara (Indonesia, India, dan Jerman). Pemanfaatan teknologi MSDM global yang paling tepat untuk menjaga keselarasan kerja adalah...",
+      "options": [
+        { "label": "A", "text": "Mengintegrasikan platform kolaborasi cloud, evaluasi kinerja berbasis sasaran yang transparan, dan jadwal rapat yang mempertimbangkan zona waktu" },
+        { "label": "B", "text": "Mewajibkan seluruh anggota tim menghadiri rapat pukul 02.00 dini hari waktu lokal setiap hari" },
+        { "label": "C", "text": "Menggunakan sistem absensi sidik jari manual di masing-masing negara tanpa pelaporan bersama" },
+        { "label": "D", "text": "Menghindari dokumentasi tertulis agar keputusan lebih cepat berubah" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3faf"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Tujuan strategis manajemen pengetahuan (knowledge management) dan jaringan keahlian global pada perusahaan multinasional adalah...",
+      "options": [
+        { "label": "A", "text": "Membatasi inovasi produk hanya pada kantor pusat negara asal" },
+        { "label": "B", "text": "Mentransfer praktik terbaik dan keahlian lintas cabang sehingga seluruh unit belajar lebih cepat dan responsif" },
+        { "label": "C", "text": "Menyimpan data proyek penting secara eksklusif pada perangkat pribadi ekspatriat" },
+        { "label": "D", "text": "Mencegah rotasi karyawan antarnegara untuk menjaga kerahasiaan internal" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb0"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Agar strategi employer branding efektif menarik talenta global di tengah persaingan ketat, proposisi nilai pemberi kerja (employee value proposition) harus mencerminkan...",
+      "options": [
+        { "label": "A", "text": "Janji fasilitas berlebihan yang tidak sesuai realitas lingkungan kerja" },
+        { "label": "B", "text": "Fokus tunggal pada jam kerja lembur tinggi sebagai tolok ukur loyalitas" },
+        { "label": "C", "text": "Budaya inklusif, peluang pengembangan karier lintas batas, dan keselarasan pengalaman nyata karyawan" },
+        { "label": "D", "text": "Penutupan informasi gaji dan jenjang karier hingga hari pertama bekerja" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d94",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fcf"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam teori kepemimpinan situasional Hersey-Blanchard, gaya kepemimpinan yang paling sesuai untuk anggota tim yang sudah kompeten sekaligus memiliki motivasi dan komitmen tinggi adalah...",
+      "options": [
+        { "label": "A", "text": "Directing (instruksi sangat rinci dengan pengawasan ketat)" },
+        { "label": "B", "text": "Selling (memberikan arahan teknis lengkap berulang kali)" },
+        { "label": "C", "text": "Micromanaging (mengambil alih seluruh tugas rutin staf)" },
+        { "label": "D", "text": "Delegating (memberikan otonomi dan tanggung jawab penuh sesuai sasaran)" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d94",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fcf"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Saat perusahaan melakukan transformasi bisnis besar, kombinasi peran pemimpin dan manajer yang ideal terlihat ketika...",
+      "options": [
+        { "label": "A", "text": "Pemimpin merumuskan visi perubahan dan menyelaraskan komitmen tim, sementara proses manajerial memastikan jadwal, anggaran, dan mutu eksekusi terkendali" },
+        { "label": "B", "text": "Perusahaan meniadakan perencanaan operasional agar seluruh karyawan bebas berimprovisasi tanpa target" },
+        { "label": "C", "text": "Manajer hanya mengulang prosedur lama tanpa mendukung arah perubahan" },
+        { "label": "D", "text": "Pemimpin fokus menyusun laporan kas harian dan menunda komunikasi visi kepada staf" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d94",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd0"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Seorang pemimpin proyek dihormati oleh tim lintas divisi karena integritas pribadi, keteladanan, dan kemampuan membangun kepercayaan meskipun tidak memiliki wewenang struktural langsung. Sumber kekuasaan yang paling dominan adalah...",
+      "options": [
+        { "label": "A", "text": "Legitimate power" },
+        { "label": "B", "text": "Referent power" },
+        { "label": "C", "text": "Coercive power" },
+        { "label": "D", "text": "Reward power" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d94",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd0"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Terjadi perselisihan tajam antara divisi penjualan dan divisi produksi terkait tenggat pengiriman pesanan besar. Langkah resolusi konflik oleh pemimpin agar motivasi kedua tim tetap terjaga adalah...",
+      "options": [
+        { "label": "A", "text": "Memenangkan divisi penjualan secara sepihak karena berhadapan langsung dengan pelanggan" },
+        { "label": "B", "text": "Menunda penyelesaian hingga salah satu manajer mengundurkan diri" },
+        { "label": "C", "text": "Memfasilitasi dialog berbasis data kapasitas produksi dan komitmen pelanggan untuk merumuskan jadwal pengiriman realistis" },
+        { "label": "D", "text": "Mengancam pemotongan bonus kedua divisi bila rapat tidak selesai dalam sepuluh menit" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d94",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd0"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dibandingkan kepemimpinan transaksional, kepemimpinan transformasional lebih efektif mendorong inovasi tim ketika organisasi menghadapi perubahan cepat karena...",
+      "options": [
+        { "label": "A", "text": "Hanya mengandalkan sanksi finansial terhadap setiap kekeliruan kecil" },
+        { "label": "B", "text": "Membatasi keterlibatan staf dalam memberikan usulan perbaikan kerja" },
+        { "label": "C", "text": "Menghindari evaluasi terhadap pencapaian target organisasi" },
+        { "label": "D", "text": "Mendorong stimulasi intelektual, memberikan otonomi terarah, dan menumbuhkan rasa kepemilikan terhadap visi bersama" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d66",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f92"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sikap objektif, kritis, dan sistematis dalam menghadapi konflik antarunit kerja paling tepat ditunjukkan dengan...",
+      "options": [
+        { "label": "A", "text": "Memisahkan fakta masalah dari emosi pribadi, mengidentifikasi akar penyebab, lalu menilai opsi solusi berdasarkan dampak organisasi" },
+        { "label": "B", "text": "Mempercayai versi cerita pertama dari rekan yang paling dekat secara personal" },
+        { "label": "C", "text": "Mencari siapa yang paling layak disalahkan di forum rapat terbuka" },
+        { "label": "D", "text": "Menutup seluruh saluran komunikasi hingga ketegangan hilang dengan sendirinya" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d66",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f93"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam negosiasi kontrak pasokan bahan baku jangka panjang, perbedaan mendasar antara zona kesepakatan (ZOPA) dan harga reservasi (reservation price) adalah...",
+      "options": [
+        { "label": "A", "text": "Harga reservasi hanya berlaku bagi pihak penjual, sedangkan ZOPA hanya milik pembeli" },
+        { "label": "B", "text": "Harga reservasi adalah batas akhir yang masih dapat diterima satu pihak, sedangkan ZOPA adalah irisan rentang kesepakatan antara kedua pihak" },
+        { "label": "C", "text": "ZOPA merupakan nilai penalti hukum apabila kontrak dibatalkan sepihak" },
+        { "label": "D", "text": "Harga reservasi selalu sama dengan harga penawaran pembuka di awal rapat" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d66",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f94"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dua divisi berebut alokasi anggaran tahunan untuk proyek strategis yang sama pentingnya bagi perusahaan. Gaya penanganan konflik yang paling sesuai untuk merumuskan solusi jangka panjang adalah...",
+      "options": [
+        { "label": "A", "text": "Avoiding dengan mengembalikan seluruh anggaran ke kas umum" },
+        { "label": "B", "text": "Competing hingga salah satu divisi menghentikan program utamanya" },
+        { "label": "C", "text": "Collaborating untuk menyusun prioritas bertahap dan berbagi sumber daya sesuai kontribusi strategis" },
+        { "label": "D", "text": "Accommodating tanpa mempertimbangkan kebutuhan operasional divisi sendiri" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d66",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f94"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Apabila negosiasi antara manajemen dan serikat pekerja mengalami kebuntuan, keterlibatan pihak ketiga yang netral untuk memfasilitasi komunikasi tanpa memaksakan putusan mengikat disebut...",
+      "options": [
+        { "label": "A", "text": "Arbitrase wajib" },
+        { "label": "B", "text": "Litigasi pengadilan" },
+        { "label": "C", "text": "Negosiasi distributif" },
+        { "label": "D", "text": "Mediasi" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d66",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f93", "6b2a7e1d9309a9a79e8e3f94"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebelum memasuki meja negosiasi sewa gudang, seorang manajer operasional telah memperoleh penawaran alternatif yang kompetitif dari lokasi lain. Implikasi posisi tawar tersebut adalah...",
+      "options": [
+        { "label": "A", "text": "Memaksa manajer harus menerima tarif awal pemilik gudang pertama" },
+        { "label": "B", "text": "Memperkuat BATNA sehingga posisi tawar menjadi lebih kokoh dan tidak terdesak menerima syarat merugikan" },
+        { "label": "C", "text": "Menghilangkan kebutuhan memverifikasi fasilitas dan klausul kontrak" },
+        { "label": "D", "text": "Membuat proses negosiasi wajib berakhir tanpa kesepakatan" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350e87a20a0fc0c50d85",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd4"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Tahapan awal yang paling menentukan kualitas keseluruhan dalam proses pengambilan keputusan manajerial yang sistematis adalah...",
+      "options": [
+        { "label": "A", "text": "Segera mengeksekusi solusi yang paling cepat tanpa konsultasi" },
+        { "label": "B", "text": "Menentukan sanksi bagi divisi yang gagal menjalankan keputusan" },
+        { "label": "C", "text": "Mengidentifikasi dan merumuskan akar masalah serta tujuan keputusan secara akurat" },
+        { "label": "D", "text": "Membatasi alternatif solusi hanya menjadi satu pilihan sejak awal" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350e87a20a0fc0c50d85",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd5"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah usaha mempertimbangkan dua alternatif peluncuran produk di tengah ketidakpastian pasar tanpa data probabilitas. Jika manajemen menganut pendekatan optimis penuh untuk mengejar potensi laba tertinggi, kriteria yang digunakan adalah...",
+      "options": [
+        { "label": "A", "text": "Maximin" },
+        { "label": "B", "text": "Minimax regret" },
+        { "label": "C", "text": "Expected Monetary Value (EMV)" },
+        { "label": "D", "text": "Maximax" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350e87a20a0fc0c50d85",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd6"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Seorang direktur tetap mengucurkan dana pada lini bisnis yang terus merugi selama tiga tahun semata-mata karena merasa sayang atas investasi awal yang sudah besar. Bias psikologis yang memengaruhi keputusan tersebut adalah...",
+      "options": [
+        { "label": "A", "text": "Sunk cost fallacy (escalation of commitment)" },
+        { "label": "B", "text": "Anchoring pada harga pesaing" },
+        { "label": "C", "text": "Halo effect terhadap manajer lini" },
+        { "label": "D", "text": "Optimism bias terhadap pasar baru" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350e87a20a0fc0c50d85",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd7"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam evaluasi proyek menggunakan Expected Monetary Value (EMV), Proyek A memiliki peluang 0,6 menghasilkan laba Rp200 juta dan peluang 0,4 mengalami rugi Rp50 juta. Nilai EMV Proyek A adalah...",
+      "options": [
+        { "label": "A", "text": "Rp120 juta" },
+        { "label": "B", "text": "Rp100 juta" },
+        { "label": "C", "text": "Rp150 juta" },
+        { "label": "D", "text": "Rp75 juta" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350e87a20a0fc0c50d85",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd6", "6b2a7e1d9309a9a79e8e3fd7"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam merumuskan keputusan investasi bisnis secara bertanggung jawab, mengapa hasil analisis kuantitatif tetap perlu dilengkapi pertimbangan etika dan dampak pemangku kepentingan?",
+      "options": [
+        { "label": "A", "text": "Karena angka proyeksi mungkin mengabaikan risiko hukum, reputasi, serta dampak sosial dan lingkungan jangka panjang" },
+        { "label": "B", "text": "Karena perhitungan matematis selalu menghasilkan keputusan yang bertentangan dengan profitabilitas" },
+        { "label": "C", "text": "Karena pertimbangan etika bertujuan menghapus kebutuhan perhitungan arus kas" },
+        { "label": "D", "text": "Karena keputusan manajerial modern tidak lagi membutuhkan data kuantitatif" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    }
+  ]
+}

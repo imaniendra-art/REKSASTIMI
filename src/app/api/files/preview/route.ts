@@ -53,9 +53,11 @@ export async function GET(req: NextRequest) {
     }
 
     const ownFolderPrefix = path.resolve(uploadsRoot, session.id) + path.sep;
+    const lmsFolderPrefix = path.resolve(uploadsRoot, "lms") + path.sep;
     const isInsideOwnFolder = resolvedPath.startsWith(ownFolderPrefix);
+    const isLmsMaterial = resolvedPath.startsWith(lmsFolderPrefix);
 
-    if (!isInsideOwnFolder) {
+    if (!isInsideOwnFolder && !isLmsMaterial) {
       await connectMongoDB();
       const ownsPayment = await Payment.exists({
         userId: session.id,

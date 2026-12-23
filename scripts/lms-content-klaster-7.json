@@ -1,0 +1,746 @@
+{
+  "klasterId": "6b2a8049a29b8c3fb1ea195b",
+  "namaKlaster": "Accounting & Financial Management",
+  "deskripsi": "Klaster penguasaan akuntansi keuangan, manajemen keuangan, akuntansi biaya, perpajakan, dan manajemen perbankan untuk mendukung pengambilan keputusan bisnis berbasis data.",
+  "lmsDeskripsi": "Klaster Accounting & Financial Management mencakup lima mata kuliah inti: Pengantar Akuntansi, Manajemen Keuangan, Akuntansi Biaya, Perpajakan, dan Manajemen Perbankan. Pelajari setiap materi dan video pembelajaran pada masing-masing unit, kerjakan latihan pengantar, lalu lanjutkan ke evaluasi kompetensi klaster.",
+  "kkmScore": 70,
+  "maxAttempts": 2,
+  "learningMaterials": [
+    {
+      "title": "Siklus Akuntansi Perusahaan Jasa dan Dagang",
+      "courseId": "6ade350c87a20a0fc0c50d59",
+      "courseName": "Pengantar Akuntansi",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f49",
+        "6b2a7e1d9309a9a79e8e3f4a",
+        "6b2a7e1d9309a9a79e8e3f4b"
+      ],
+      "description": "Unit ini membahas fondasi pencatatan keuangan mulai dari persamaan dasar akuntansi hingga penyusunan laporan keuangan pada perusahaan jasa dan dagang.\n\nPoin pembelajaran utama:\n1. Analisis transaksi, jurnal umum, buku besar, dan neraca saldo sebelum penyesuaian.\n2. Penyusunan jurnal penyesuaian, kertas kerja, laporan keuangan, jurnal penutup, dan jurnal pembalik pada perusahaan jasa.\n3. Perbedaan pencatatan persediaan barang dagang dengan pendekatan periodik dan perpetual.\n4. Penyusunan laporan laba rugi bertahap dan perhitungan Harga Pokok Penjualan (HPP) pada perusahaan dagang.",
+      "videoUrl": "https://www.youtube.com/embed/Un65OvzrsnA",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 1,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Persamaan dasar akuntansi yang benar dalam mencatat posisi keuangan perusahaan adalah...",
+          "options": [
+            { "label": "A", "text": "Aset = Liabilitas + Ekuitas" },
+            { "label": "B", "text": "Aset + Liabilitas = Ekuitas" },
+            { "label": "C", "text": "Liabilitas = Aset + Ekuitas" },
+            { "label": "D", "text": "Ekuitas = Pendapatan + Beban" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Perusahaan jasa membeli perlengkapan kantor secara kredit sebesar Rp3.500.000. Pengaruh transaksi tersebut terhadap persamaan dasar akuntansi adalah...",
+          "options": [
+            { "label": "A", "text": "Aset bertambah dan ekuitas bertambah Rp3.500.000" },
+            { "label": "B", "text": "Aset (Perlengkapan) bertambah dan liabilitas (Utang Usaha) bertambah Rp3.500.000" },
+            { "label": "C", "text": "Kas berkurang dan beban perlengkapan bertambah Rp3.500.000" },
+            { "label": "D", "text": "Liabilitas berkurang dan ekuitas bertambah Rp3.500.000" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam perusahaan dagang yang menggunakan sistem pencatatan perpetual, setiap terjadi penjualan barang dagang secara tunai akan dicatat menggunakan...",
+          "options": [
+            { "label": "A", "text": "Satu jurnal yang hanya mencatat penerimaan kas" },
+            { "label": "B", "text": "Jurnal penyesuaian pada akhir tahun buku saja" },
+            { "label": "C", "text": "Dua jurnal, yaitu mencatat penjualan dan mencatat Harga Pokok Penjualan serta pengurangan persediaan" },
+            { "label": "D", "text": "Jurnal penutup untuk menghapus akun persediaan" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Laporan keuangan yang menyajikan informasi pendapatan, beban, serta laba atau rugi bersih perusahaan selama satu periode tertentu disebut...",
+          "options": [
+            { "label": "A", "text": "Laporan Posisi Keuangan (Neraca)" },
+            { "label": "B", "text": "Laporan Perubahan Ekuitas" },
+            { "label": "C", "text": "Catatan atas Laporan Keuangan" },
+            { "label": "D", "text": "Laporan Laba Rugi" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Laporan Keuangan, Nilai Waktu Uang, dan Pemeriksaan Keuangan",
+      "courseId": "6ade350c87a20a0fc0c50d5c",
+      "courseName": "Manajemen Keuangan",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f6a",
+        "6b2a7e1d9309a9a79e8e3f6b",
+        "6b2a7e1d9309a9a79e8e3f6c",
+        "6b2a7e1d9309a9a79e8e3f6d",
+        "6b2a7e1d9309a9a79e8e3f6e"
+      ],
+      "description": "Unit ini mengkaji peran manajemen keuangan dalam menyusun dan menafsirkan laporan keuangan, termasuk pendekatan berbasis syariah, konsep nilai waktu uang, serta prinsip pemeriksaan keuangan.\n\nPoin pembelajaran utama:\n1. Penyajian dan analisis laporan keuangan manajerial (rasio likuiditas, solvabilitas, dan profitabilitas).\n2. Karakteristik laporan keuangan entitas berbasis syariah dan standar pelaporan keuangan yang berlaku.\n3. Pemanfaatan sistem informasi keuangan dalam perencanaan, realisasi, dan pengendalian dana.\n4. Aplikasi konsep nilai waktu uang (present value dan future value) serta prinsip dasar pemeriksaan keuangan.",
+      "videoUrl": "https://www.youtube.com/embed/uai2aXpu0Xk",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 2,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Makna utama konsep nilai waktu uang (time value of money) dalam manajemen keuangan adalah...",
+          "options": [
+            { "label": "A", "text": "Uang yang diterima hari ini bernilai sama dengan uang dalam jumlah nominal yang sama di masa depan" },
+            { "label": "B", "text": "Uang yang diterima hari ini memiliki nilai lebih tinggi dibanding jumlah nominal yang sama di masa depan karena potensi imbal hasil dan inflasi" },
+            { "label": "C", "text": "Nilai uang hanya dipengaruhi oleh warna dan pecahan mata uang" },
+            { "label": "D", "text": "Biaya modal tidak pernah relevan dalam menilai proyek investasi" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Rasio keuangan yang digunakan untuk mengukur kemampuan perusahaan memenuhi kewajiban jangka pendek yang segera jatuh tempo adalah...",
+          "options": [
+            { "label": "A", "text": "Rasio likuiditas" },
+            { "label": "B", "text": "Rasio leverage jangka panjang" },
+            { "label": "C", "text": "Rasio perputaran aset tetap" },
+            { "label": "D", "text": "Rasio pembayaran dividen" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Prinsip utama yang harus dihindari dalam penyusunan kontrak dan pelaporan transaksi keuangan berbasis syariah adalah...",
+          "options": [
+            { "label": "A", "text": "Transparansi pencatatan" },
+            { "label": "B", "text": "Keadilan bagi hasil" },
+            { "label": "C", "text": "Riba, gharar, dan maysir" },
+            { "label": "D", "text": "Dokumentasi akad tertulis" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Tujuan utama pemeriksaan keuangan (audit) oleh pihak independen terhadap laporan keuangan perusahaan adalah...",
+          "options": [
+            { "label": "A", "text": "Menetapkan harga jual produk perusahaan di pasar" },
+            { "label": "B", "text": "Menggantikan peran manajer keuangan dalam mengambil kredit" },
+            { "label": "C", "text": "Menjamin perusahaan selalu mencetak laba setiap tahun" },
+            { "label": "D", "text": "Memberikan opini atas kewajaran penyajian laporan keuangan sesuai standar yang berlaku" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Klasifikasi Biaya, BOP, dan Sistem Harga Pokok Produksi",
+      "courseId": "6ade350c87a20a0fc0c50d62",
+      "courseName": "Akuntansi Biaya",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f8b",
+        "6b2a7e1d9309a9a79e8e3f8c",
+        "6b2a7e1d9309a9a79e8e3f8d",
+        "6b2a7e1d9309a9a79e8e3f8e",
+        "6b2a7e1d9309a9a79e8e3f8f",
+        "6b2a7e1d9309a9a79e8e3f90",
+        "6b2a7e1d9309a9a79e8e3f91"
+      ],
+      "description": "Unit ini membahas pengelolaan informasi biaya produksi secara sistematis sebagai dasar perencanaan laba, pengendalian efisiensi, dan penentuan harga jual produk.\n\nPoin pembelajaran utama:\n1. Klasifikasi biaya berdasarkan perilaku (tetap, variabel, semivariabel) dan keterlacakan terhadap objek biaya.\n2. Pemisahan komponen biaya tetap dan variabel menggunakan metode estimasi biaya seperti metode titik tertinggi–terendah.\n3. Akuntansi bahan baku, tenaga kerja langsung, serta perbandingan alokasi Biaya Overhead Pabrik (BOP) konvensional dan Activity-Based Costing (ABC).\n4. Perhitungan harga pokok produksi menggunakan metode full costing, variable costing, serta sistem harga pokok proses.",
+      "videoUrl": "https://www.youtube.com/embed/IJ_LKKABKoo",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 3,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Contoh biaya produksi yang termasuk kategori Biaya Overhead Pabrik (BOP) adalah...",
+          "options": [
+            { "label": "A", "text": "Gaji manajer pemasaran pusat" },
+            { "label": "B", "text": "Komisi tenaga penjual produk" },
+            { "label": "C", "text": "Penyusutan mesin pabrik dan listrik area produksi" },
+            { "label": "D", "text": "Biaya iklan di media sosial" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Biaya yang jumlah totalnya tetap konstan dalam rentang relevan tertentu meskipun volume produksi berubah disebut...",
+          "options": [
+            { "label": "A", "text": "Biaya tetap (fixed cost)" },
+            { "label": "B", "text": "Biaya variabel (variable cost)" },
+            { "label": "C", "text": "Biaya bahan baku langsung" },
+            { "label": "D", "text": "Biaya marjinal" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Komponen biaya yang dikenal dengan istilah biaya utama (prime cost) terdiri atas...",
+          "options": [
+            { "label": "A", "text": "Tenaga kerja langsung dan BOP" },
+            { "label": "B", "text": "Bahan baku langsung dan tenaga kerja langsung" },
+            { "label": "C", "text": "BOP tetap dan biaya pemasaran" },
+            { "label": "D", "text": "Biaya administrasi dan biaya penjualan" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Sistem harga pokok proses (process costing) paling tepat diterapkan pada perusahaan yang menghasilkan...",
+          "options": [
+            { "label": "A", "text": "Jasa konsultasi hukum khusus per klien" },
+            { "label": "B", "text": "Kapal pesiar mewah berdasarkan pesanan unik" },
+            { "label": "C", "text": "Bangunan gedung bertingkat dengan desain tunggal" },
+            { "label": "D", "text": "Produk massal yang homogen dan diproduksi secara berkesinambungan" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Ketentuan Umum Perpajakan, PPh, PPN, dan Pelaporan SPT",
+      "courseId": "6ade350d87a20a0fc0c50d68",
+      "courseName": "Perpajakan",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f95",
+        "6b2a7e1d9309a9a79e8e3f96",
+        "6b2a7e1d9309a9a79e8e3f97"
+      ],
+      "description": "Unit ini menguraikan ketentuan umum dan tata cara perpajakan di Indonesia serta teknik perhitungan dan pelaporan pajak bagi wajib pajak orang pribadi maupun badan.\n\nPoin pembelajaran utama:\n1. Asas pemungutan pajak, sistem self-assessment, NPWP, serta hak dan kewajiban wajib pajak sesuai KUP.\n2. Subjek dan objek Pajak Penghasilan (PPh Pasal 21 dan PPh Badan) serta konsep penghasilan tidak kena pajak (PTKP).\n3. Mekanisme Pajak Pertambahan Nilai (PPN): Pajak Keluaran, Pajak Masukan, dan penghitungan PPN Kurang/Lebih Bayar.\n4. Prinsip rekonsiliasi fiskal (koreksi positif dan negatif) dalam penyusunan Surat Pemberitahuan (SPT).",
+      "videoUrl": "https://www.youtube.com/embed/hRBuQQjsAwI",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 4,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Salah satu fungsi pajak dalam perekonomian nasional yang berperan sebagai sumber utama pembiayaan anggaran negara (APBN) disebut fungsi...",
+          "options": [
+            { "label": "A", "text": "Regulerend" },
+            { "label": "B", "text": "Stabilitas" },
+            { "label": "C", "text": "Redistribusi" },
+            { "label": "D", "text": "Budgetair (penerimaan)" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Surat yang digunakan Wajib Pajak untuk melaporkan penghitungan dan pembayaran pajak, objek pajak, serta harta dan kewajiban disebut...",
+          "options": [
+            { "label": "A", "text": "Faktur Pembelian" },
+            { "label": "B", "text": "Surat Pemberitahuan (SPT)" },
+            { "label": "C", "text": "Bukti Kas Keluar" },
+            { "label": "D", "text": "Surat Jalan Barang" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Pengusaha yang melakukan penyerahan Barang Kena Pajak dan/atau Jasa Kena Pajak sesuai ketentuan wajib dikukuhkan sebagai...",
+          "options": [
+            { "label": "A", "text": "Pengusaha Kena Pajak (PKP)" },
+            { "label": "B", "text": "Kantor Akuntan Publik" },
+            { "label": "C", "text": "Bendahara Desa" },
+            { "label": "D", "text": "Lembaga Kliring" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam mekanisme PPN, pajak yang dipungut oleh PKP penjual pada saat menyerahkan Barang Kena Pajak kepada pembeli disebut...",
+          "options": [
+            { "label": "A", "text": "Pajak Masukan" },
+            { "label": "B", "text": "Bea Masuk" },
+            { "label": "C", "text": "Pajak Keluaran" },
+            { "label": "D", "text": "Retribusi Daerah" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Manajemen Dana, Likuiditas, Bunga, dan Permodalan Bank",
+      "courseId": "6ade350d87a20a0fc0c50d6c",
+      "courseName": "Manajemen Perbankan",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fb1",
+        "6b2a7e1d9309a9a79e8e3fb2",
+        "6b2a7e1d9309a9a79e8e3fb3",
+        "6b2a7e1d9309a9a79e8e3fb4",
+        "6b2a7e1d9309a9a79e8e3fb5",
+        "6b2a7e1d9309a9a79e8e3fb6"
+      ],
+      "description": "Unit ini membahas pengelolaan strategis operasional perbankan sebagai lembaga intermediasi keuangan yang sehat, likuid, dan patuh terhadap regulasi.\n\nPoin pembelajaran utama:\n1. Konsep dasar, fungsi intermediasi, dan pola kebijakan manajemen bank umum.\n2. Manajemen penghimpunan dana pihak ketiga (giro, tabungan, dan deposito) serta pengelolaan biaya dana.\n3. Pengendalian likuiditas bank melalui indikator seperti Loan to Deposit Ratio (LDR) dan cadangan wajib minimum.\n4. Metode perhitungan bunga simpanan dan kredit serta peran permodalan bank melalui Capital Adequacy Ratio (CAR).",
+      "videoUrl": "https://www.youtube.com/embed/O-B4MNgCUeQ",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 5,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Aktivitas bank dalam mengumpulkan uang dari masyarakat melalui produk giro, tabungan, dan deposito dikenal dengan istilah...",
+          "options": [
+            { "label": "A", "text": "Funding (penghimpunan dana)" },
+            { "label": "B", "text": "Lending (penyaluran kredit)" },
+            { "label": "C", "text": "Underwriting saham" },
+            { "label": "D", "text": "Likuidasi aset" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Produk simpanan bank yang penarikannya dapat dilakukan sewaktu-waktu menggunakan cek atau bilyet giro adalah...",
+          "options": [
+            { "label": "A", "text": "Deposito berjangka" },
+            { "label": "B", "text": "Giro" },
+            { "label": "C", "text": "Obligasi korporasi" },
+            { "label": "D", "text": "Sertifikat reksa dana" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Kemampuan bank untuk memenuhi seluruh kewajiban jangka pendek, terutama penarikan dana oleh nasabah saat jatuh tempo, disebut...",
+          "options": [
+            { "label": "A", "text": "Rentabilitas" },
+            { "label": "B", "text": "Efisiensi biaya" },
+            { "label": "C", "text": "Likuiditas" },
+            { "label": "D", "text": "Diversifikasi kredit" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Salah satu fungsi utama modal sendiri (ekuitas) bagi sebuah bank adalah...",
+          "options": [
+            { "label": "A", "text": "Menggantikan seluruh dana pihak ketiga dari nasabah" },
+            { "label": "B", "text": "Menghapus kewajiban pelaporan kepada otoritas pengawas" },
+            { "label": "C", "text": "Menjamin suku bunga kredit selalu nol persen" },
+            { "label": "D", "text": "Menjadi penyangga (buffer) untuk menyerap potensi kerugian tak terduga" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "courseId": "6ade350c87a20a0fc0c50d59",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f49"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pada awal bulan, sebuah perusahaan jasa memiliki aset Rp85.000.000 dan liabilitas Rp30.000.000. Selama bulan berjalan diperoleh pendapatan jasa Rp20.000.000, beban operasional Rp12.000.000, dan pemilik mengambil prive Rp3.000.000. Berapakah saldo ekuitas akhir bulan?",
+      "options": [
+        { "label": "A", "text": "Rp60.000.000" },
+        { "label": "B", "text": "Rp63.000.000" },
+        { "label": "C", "text": "Rp66.000.000" },
+        { "label": "D", "text": "Rp57.000.000" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d59",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f49"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pada tanggal 1 September, perusahaan membayar premi asuransi untuk 1 tahun sebesar Rp12.000.000 dan mencatatnya sebagai aset (Asuransi Dibayar di Muka). Pada penutupan buku 31 Desember, ayat jurnal penyesuaian yang tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Debit Asuransi Dibayar di Muka Rp4.000.000; Kredit Beban Asuransi Rp4.000.000" },
+        { "label": "B", "text": "Debit Beban Asuransi Rp4.000.000; Kredit Asuransi Dibayar di Muka Rp4.000.000" },
+        { "label": "C", "text": "Debit Beban Asuransi Rp8.000.000; Kredit Kas Rp8.000.000" },
+        { "label": "D", "text": "Debit Kas Rp4.000.000; Kredit Asuransi Dibayar di Muka Rp4.000.000" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d59",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f4a"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Ketika perusahaan dagang membeli barang dagang secara kredit sebesar Rp15.000.000 menggunakan pendekatan pencatatan perpetual, akun yang didebit dan dikredit adalah...",
+      "options": [
+        { "label": "A", "text": "Debit Pembelian; Kredit Kas" },
+        { "label": "B", "text": "Debit Harga Pokok Penjualan; Kredit Utang Usaha" },
+        { "label": "C", "text": "Debit Persediaan Barang Dagang; Kredit Utang Usaha" },
+        { "label": "D", "text": "Debit Beban Angkut Pembelian; Kredit Persediaan Barang Dagang" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d59",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f4a"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Data perusahaan dagang metode periodik menunjukkan persediaan awal Rp18.000.000, pembelian Rp62.000.000, beban angkut pembelian Rp3.000.000, retur pembelian Rp5.000.000, dan persediaan akhir Rp15.000.000. Berapakah Harga Pokok Penjualan (HPP)?",
+      "options": [
+        { "label": "A", "text": "Rp60.000.000" },
+        { "label": "B", "text": "Rp73.000.000" },
+        { "label": "C", "text": "Rp78.000.000" },
+        { "label": "D", "text": "Rp63.000.000" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d59",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f4b"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam laporan laba rugi bertahap (multiple-step) perusahaan dagang, komponen Laba Kotor diperoleh dari perhitungan...",
+      "options": [
+        { "label": "A", "text": "Penjualan bersih dikurangi Harga Pokok Penjualan" },
+        { "label": "B", "text": "Penjualan kotor dikurangi beban administrasi umum" },
+        { "label": "C", "text": "Harga Pokok Penjualan dikurangi persediaan akhir" },
+        { "label": "D", "text": "Laba operasional ditambah total liabilitas jangka pendek" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5c",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f6a"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah perusahaan memiliki aset lancar Rp250.000.000 (termasuk persediaan Rp100.000.000) dan liabilitas jangka pendek Rp100.000.000. Berapakah Rasio Cepat (Quick Ratio) perusahaan tersebut?",
+      "options": [
+        { "label": "A", "text": "2,50 kali" },
+        { "label": "B", "text": "1,50 kali" },
+        { "label": "C", "text": "1,00 kali" },
+        { "label": "D", "text": "0,67 kali" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5c",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f6b"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Salah satu komponen laporan keuangan entitas berbasis syariah yang membedakannya dari laporan keuangan konvensional adalah penyajian...",
+      "options": [
+        { "label": "A", "text": "Laporan anggaran produksi mingguan" },
+        { "label": "B", "text": "Daftar piutang berbasis bunga majemuk" },
+        { "label": "C", "text": "Laporan sumber dan penyaluran dana zakat serta laporan sumber dan penggunaan dana kebajikan" },
+        { "label": "D", "text": "Proyeksi harga saham di bursa internasional" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5c",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f6c"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Peran strategis sistem informasi keuangan yang terintegrasi dalam sebuah perusahaan adalah...",
+      "options": [
+        { "label": "A", "text": "Menghapus kebutuhan penyusunan laporan arus kas" },
+        { "label": "B", "text": "Membatasi akses data historis bagi pimpinan keuangan" },
+        { "label": "C", "text": "Menentukan struktur organisasi divisi sumber daya manusia" },
+        { "label": "D", "text": "Menyediakan data arus kas, realisasi anggaran, dan rasio kinerja secara akurat serta tepat waktu untuk pengambilan keputusan" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5c",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f6d"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah perusahaan menempatkan dana kas menganggur sebesar Rp10.000.000 pada instrumen dengan bunga majemuk 10% per tahun selama 2 tahun. Berapakah nilai masa depan (Future Value) dana tersebut pada akhir tahun kedua?",
+      "options": [
+        { "label": "A", "text": "Rp12.100.000" },
+        { "label": "B", "text": "Rp12.000.000" },
+        { "label": "C", "text": "Rp11.000.000" },
+        { "label": "D", "text": "Rp13.310.000" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5c",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f6e"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam tata cara pemeriksaan keuangan secara menyeluruh, tujuan utama auditor memperoleh bukti audit yang cukup dan tepat adalah...",
+      "options": [
+        { "label": "A", "text": "Menyusun ulang seluruh jurnal harian perusahaan dari awal" },
+        { "label": "B", "text": "Memperoleh keyakinan memadai bahwa laporan keuangan disajikan secara wajar dan bebas dari salah saji material" },
+        { "label": "C", "text": "Memastikan seluruh karyawan menerima kenaikan gaji tahunan" },
+        { "label": "D", "text": "Menghilangkan seluruh risiko bisnis yang dihadapi perusahaan" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d62",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f8b", "6b2a7e1d9309a9a79e8e3f8f"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Keunggulan utama pendekatan Activity-Based Costing (ABC) dibandingkan pembebanan BOP konvensional pada perusahaan multiproduk adalah...",
+      "options": [
+        { "label": "A", "text": "Selalu menggunakan satu tarif tunggal berbasis jam tenaga kerja langsung" },
+        { "label": "B", "text": "Menghilangkan seluruh biaya tetap dari perhitungan harga pokok" },
+        { "label": "C", "text": "Membebankan BOP berdasarkan pemicu aktivitas (cost driver) sehingga mengurangi distorsi biaya antarproduk" },
+        { "label": "D", "text": "Tidak memerlukan pencatatan aktivitas produksi di pabrik" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d62",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f8c"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pada produksi 2.000 unit, tercatat bahan baku langsung Rp40.000.000, tenaga kerja langsung Rp25.000.000, BOP variabel Rp15.000.000, BOP tetap Rp20.000.000, dan biaya pemasaran tetap Rp10.000.000. Menggunakan metode Full Costing, berapakah biaya produksi per unit?",
+      "options": [
+        { "label": "A", "text": "Rp32.500" },
+        { "label": "B", "text": "Rp40.000" },
+        { "label": "C", "text": "Rp55.000" },
+        { "label": "D", "text": "Rp50.000" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d62",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f8d"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dengan metode titik tertinggi–terendah (high-low method), biaya listrik pabrik sebesar Rp14.000.000 pada 1.000 jam mesin dan Rp8.000.000 pada 400 jam mesin. Tarif biaya variabel per jam mesin dan total biaya tetap per periode adalah...",
+      "options": [
+        { "label": "A", "text": "Rp10.000/jam mesin dan biaya tetap Rp4.000.000" },
+        { "label": "B", "text": "Rp14.000/jam mesin dan biaya tetap Rp2.400.000" },
+        { "label": "C", "text": "Rp6.000/jam mesin dan biaya tetap Rp8.000.000" },
+        { "label": "D", "text": "Rp20.000/jam mesin dan biaya tetap Rp0" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d62",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f90"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Ketika bagian produksi meminta dan menggunakan bahan baku langsung serta bahan penolong dari gudang, perlakuan akun debit yang benar adalah...",
+      "options": [
+        { "label": "A", "text": "Keduanya didebit langsung ke akun Harga Pokok Penjualan" },
+        { "label": "B", "text": "Bahan baku langsung didebit ke Barang Dalam Proses, sedangkan bahan penolong didebit ke BOP Sesungguhnya" },
+        { "label": "C", "text": "Bahan baku langsung didebit ke Beban Pemasaran, sedangkan bahan penolong ke Utang Usaha" },
+        { "label": "D", "text": "Keduanya didebit ke akun Persediaan Bahan Baku" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d62",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f91"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam sistem harga pokok proses (rata-rata tertimbang), suatu departemen menyelesaikan dan mentransfer 800 unit produk, sedangkan persediaan akhir BDP berjumlah 200 unit dengan tingkat penyelesaian biaya konversi 50%. Berapakah unit ekuivalen biaya konversi?",
+      "options": [
+        { "label": "A", "text": "800 unit" },
+        { "label": "B", "text": "850 unit" },
+        { "label": "C", "text": "900 unit" },
+        { "label": "D", "text": "1.000 unit" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d68",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f95"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Karakteristik utama self-assessment system yang diterapkan dalam ketentuan umum perpajakan Indonesia untuk PPh dan PPN adalah...",
+      "options": [
+        { "label": "A", "text": "Petugas pajak menentukan seluruh jumlah pajak tanpa keterlibatan wajib pajak" },
+        { "label": "B", "text": "Pajak dipungut secara sukarela tanpa batas waktu penyetoran" },
+        { "label": "C", "text": "Besaran pajak diserahkan penuh kepada kesepakatan pihak ketiga atau pembeli" },
+        { "label": "D", "text": "Wajib Pajak diberi kepercayaan untuk menghitung, menyetor, dan melaporkan sendiri pajak terutangnya" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d68",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f96"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah PKP menjual barang kena pajak non-mewah dengan Harga Jual (DPP) Rp50.000.000. Jika tarif PPN yang berlaku sebesar 11% dan pada masa pajak tersebut terdapat Pajak Masukan yang dapat dikreditkan Rp3.500.000, berapakah PPN Kurang Bayar yang wajib disetor?",
+      "options": [
+        { "label": "A", "text": "Rp2.000.000" },
+        { "label": "B", "text": "Rp5.500.000" },
+        { "label": "C", "text": "Rp3.500.000" },
+        { "label": "D", "text": "Rp9.000.000" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d68",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f97"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Suatu perseroan terbatas dengan omzet di atas Rp50 miliar (tidak mendapat fasilitas pengurangan tarif) memiliki Penghasilan Kena Pajak hasil rekonsiliasi fiskal sebesar Rp800.000.000. Dengan tarif PPh Badan 22%, berapakah PPh Badan terutang setahun?",
+      "options": [
+        { "label": "A", "text": "Rp88.000.000" },
+        { "label": "B", "text": "Rp176.000.000" },
+        { "label": "C", "text": "Rp200.000.000" },
+        { "label": "D", "text": "Rp160.000.000" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d68",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f97"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Seorang pegawai tetap berstatus tidak kawin tanpa tanggungan (TK/0, PTKP Rp54.000.000) memperoleh penghasilan neto setahun Rp94.000.000. Dengan tarif lapisan pertama PPh Pasal 17 sebesar 5% (untuk PKP sampai Rp60.000.000), berapakah PPh terutang setahun?",
+      "options": [
+        { "label": "A", "text": "Rp4.700.000" },
+        { "label": "B", "text": "Rp2.700.000" },
+        { "label": "C", "text": "Rp2.000.000" },
+        { "label": "D", "text": "Rp6.000.000" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d68",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f97"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam rekonsiliasi fiskal untuk penyusunan SPT Tahunan PPh Badan, pos berikut yang wajib dikoreksi fiskal positif (non-deductible expense) adalah...",
+      "options": [
+        { "label": "A", "text": "Gaji pokok karyawan bagian produksi" },
+        { "label": "B", "text": "Biaya bahan baku yang didukung bukti pembelian sah" },
+        { "label": "C", "text": "Sewa gedung kantor yang digunakan untuk operasional usaha" },
+        { "label": "D", "text": "Biaya jamuan tanpa daftar nominatif serta sanksi administrasi berupa denda pajak" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6c",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb1", "6b2a7e1d9309a9a79e8e3fb2"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Peran fundamental bank umum sebagai lembaga intermediasi keuangan dalam perekonomian adalah...",
+      "options": [
+        { "label": "A", "text": "Menghimpun dana dari pihak surplus dalam bentuk simpanan dan menyalurkannya kepada pihak defisit melalui kredit atau pembiayaan" },
+        { "label": "B", "text": "Mencetak uang kartal rupiah secara langsung untuk membiayai proyek pemerintah" },
+        { "label": "C", "text": "Mengelola kebijakan tarif bea masuk perdagangan luar negeri" },
+        { "label": "D", "text": "Menetapkan pajak penghasilan atas laba perusahaan manufaktur" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6c",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb3"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam manajemen dana bank, komponen dana pihak ketiga (DPK) yang umumnya memiliki biaya dana (cost of fund) paling rendah dan dikenal sebagai dana murah (CASA) adalah...",
+      "options": [
+        { "label": "A", "text": "Deposito berjangka 12 bulan" },
+        { "label": "B", "text": "Giro dan tabungan" },
+        { "label": "C", "text": "Pinjaman subordinasi jangka panjang" },
+        { "label": "D", "text": "Obligasi ritel yang diterbitkan bank" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6c",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb4"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah bank umum menyalurkan total kredit sebesar Rp850 miliar dan menghimpun total dana pihak ketiga (DPK) sebesar Rp1.000 miliar. Berapakah rasio likuiditas Loan to Deposit Ratio (LDR) bank tersebut?",
+      "options": [
+        { "label": "A", "text": "15%" },
+        { "label": "B", "text": "117,6%" },
+        { "label": "C", "text": "85%" },
+        { "label": "D", "text": "50%" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6c",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb5"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Seorang nasabah mengambil fasilitas kredit sebesar Rp24.000.000 dengan jangka waktu 12 bulan dan suku bunga flat 1% per bulan. Berapakah total angsuran (pokok ditambah bunga) per bulan?",
+      "options": [
+        { "label": "A", "text": "Rp2.000.000" },
+        { "label": "B", "text": "Rp2.120.000" },
+        { "label": "C", "text": "Rp2.400.000" },
+        { "label": "D", "text": "Rp2.240.000" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d6c",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fb6"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Indikator utama yang digunakan regulator perbankan untuk menilai kecukupan modal bank dalam menyerap risiko kerugian dari aset tertimbang menurut risiko (ATMR) adalah...",
+      "options": [
+        { "label": "A", "text": "Capital Adequacy Ratio (CAR)" },
+        { "label": "B", "text": "Return on Sales (ROS)" },
+        { "label": "C", "text": "Inventory Turnover Ratio" },
+        { "label": "D", "text": "Price to Earnings Ratio (PER)" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    }
+  ]
+}

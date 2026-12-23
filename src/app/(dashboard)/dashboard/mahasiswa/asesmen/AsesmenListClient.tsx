@@ -10,7 +10,8 @@ type AsesmenKlaster = {
   namaKlaster: string;
   lmsDeskripsi: string;
   matkulCount: number;
-  status: "Not Started" | "Draft" | "Submitted" | "Completed";
+  status: "Not Started" | "Draft" | "NeedsRetake" | "Submitted" | "Completed";
+  attemptCount?: number;
   submittedAt: string | null;
 };
 
@@ -99,6 +100,7 @@ export function AsesmenListClient() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 16 }}>
             {klasters.map((klaster) => {
               const isCompleted = klaster.status === "Completed" || klaster.status === "Submitted";
+              const needsRetake = klaster.status === "NeedsRetake";
 
               return (
                 <div
@@ -122,13 +124,21 @@ export function AsesmenListClient() {
                           fontWeight: 700,
                           padding: "3px 8px",
                           borderRadius: 6,
-                          background: isCompleted ? "var(--md-success-container)" : "var(--md-primary-container)",
-                          color: isCompleted ? "var(--md-success)" : "var(--md-primary)",
+                          background: isCompleted
+                            ? "var(--md-success-container)"
+                            : needsRetake
+                              ? "var(--md-warning-container)"
+                              : "var(--md-primary-container)",
+                          color: isCompleted
+                            ? "var(--md-success)"
+                            : needsRetake
+                              ? "var(--md-warning)"
+                              : "var(--md-primary)",
                           textTransform: "uppercase",
                           letterSpacing: "0.04em",
                         }}
                       >
-                        {isCompleted ? "✓ Selesai" : "○ Siap Diambil"}
+                        {isCompleted ? "✓ Selesai" : needsRetake ? "↻ Perlu Mengulang" : "○ Siap Diambil"}
                       </span>
                       <span style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>
                         {klaster.matkulCount} Mata Kuliah
@@ -181,6 +191,42 @@ export function AsesmenListClient() {
                           }}
                         >
                           Lihat Rincian Hasil Asesmen
+                        </Link>
+                      </div>
+                    ) : needsRetake ? (
+                      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                        <Link
+                          href={`/dashboard/mahasiswa/asesmen/${klaster.id}/ujian`}
+                          style={{
+                            display: "block",
+                            textAlign: "center",
+                            padding: "10px 14px",
+                            background: "var(--md-warning)",
+                            color: "#fff",
+                            borderRadius: 10,
+                            fontSize: 13,
+                            fontWeight: 700,
+                            textDecoration: "none",
+                          }}
+                        >
+                          Ulangi Uji Kompetensi &rarr;
+                        </Link>
+                        <Link
+                          href={`/dashboard/mahasiswa/asesmen/${klaster.id}/hasil`}
+                          style={{
+                            display: "block",
+                            textAlign: "center",
+                            padding: "8px 14px",
+                            background: "var(--md-surface-1)",
+                            border: "1px solid var(--md-outline)",
+                            color: "var(--md-on-surface)",
+                            borderRadius: 10,
+                            fontSize: 13,
+                            fontWeight: 700,
+                            textDecoration: "none",
+                          }}
+                        >
+                          Lihat Hasil Percobaan 1
                         </Link>
                       </div>
                     ) : (

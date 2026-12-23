@@ -21,6 +21,10 @@ const assessmentQuestionSchema = new Schema(
       ref: "MataKuliah",
       required: false,
     },
+    cpmkIds: {
+      type: [{ type: Schema.Types.ObjectId, ref: "MatkulCpmk" }],
+      default: [],
+    },
     type: {
       type: String,
       enum: ["MULTIPLE_CHOICE", "ESSAY"],

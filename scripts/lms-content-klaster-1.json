@@ -1,0 +1,596 @@
+{
+  "klasterId": "6b2a8048a29b8c3fb1ea1955",
+  "namaKlaster": "Fundamental & Character Building",
+  "deskripsi": "Klaster pembentukan karakter akademik, kebangsaan, etika religius, serta keterampilan penulisan ilmiah sebagai fondasi lulusan STIMI YAPMI Makassar.",
+  "lmsDeskripsi": "Klaster Fundamental & Character Building mencakup empat mata kuliah inti: Pembangunan Karakter (Agama), Pendidikan Pancasila, Pendidikan Kewarganegaraan, dan Bahasa Indonesia Riset. Pelajari setiap materi dan video pembelajaran di bawah ini, kerjakan latihan singkat pada masing-masing unit, lalu lanjutkan ke uji kompetensi.",
+  "kkmScore": 70,
+  "maxAttempts": 2,
+  "learningMaterials": [
+    {
+      "title": "Etika Belajar, Adab Tilawah, dan Kaidah Ilmu Tajwid",
+      "courseId": "6ade350c87a20a0fc0c50d57",
+      "courseName": "Pembangunan Karakter (Agama)",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f4e",
+        "6b2a7e1d9309a9a79e8e3f4f",
+        "6b2a7e1d9309a9a79e8e3f50",
+        "6b2a7e1d9309a9a79e8e3f51"
+      ],
+      "description": "Unit ini membahas pembentukan karakter religius melalui etika menuntut ilmu sebagai wujud ketakwaan kepada Tuhan Yang Maha Esa, adab serta keutamaan tilawah al-Qur'an, dan penguasaan kaidah dasar ilmu tajwid.\n\nPoin pembelajaran utama:\n1. Etika dan nilai positif dalam proses belajar (kejujuran, keikhlasan, disiplin, dan penghormatan terhadap ilmu).\n2. Adab tilawah al-Qur'an (berwudu, niat yang lurus, tempat yang bersih, dan sikap tenang/tadabbur).\n3. Hukum bacaan nun sukun dan tanwin: izhar halqi, idgham bighunnah, idgham bilaghunnah, iqlab, dan ikhfa haqiqi.\n4. Praktik membaca al-Qur'an secara tartil sesuai makhraj dan panjang-pendek (mad).",
+      "videoUrl": "https://www.youtube.com/embed/09e0wnyYsTs",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 1,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Sikap yang paling mencerminkan etika positif seorang mahasiswa saat menempuh proses pembelajaran sebagai wujud ketakwaan adalah...",
+          "options": [
+            { "label": "A", "text": "Menyalin tugas rekan agar cepat selesai dan mendapat nilai tinggi" },
+            { "label": "B", "text": "Menjaga kejujuran akademik, menghormati dosen, dan berniat mencari ilmu yang bermanfaat" },
+            { "label": "C", "text": "Hanya mempelajari materi yang diperkirakan keluar saat ujian akhir" },
+            { "label": "D", "text": "Menolak berdiskusi dengan mahasiswa lain yang memiliki pengalaman berbeda" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Salah satu keutamaan menjaga adab sebelum tilawah al-Qur'an, seperti berwudu dan memilih tempat bersih, adalah...",
+          "options": [
+            { "label": "A", "text": "Menumbuhkan kekhusyukan, penghormatan terhadap kalam Ilahi, dan ketenangan hati" },
+            { "label": "B", "text": "Mempercepat durasi membaca agar tidak perlu memperhatikan tanda berhenti" },
+            { "label": "C", "text": "Mengganti kewajiban memahami ilmu tajwid dasar" },
+            { "label": "D", "text": "Menghindari tadabbur agar bacaan terasa lebih ringan" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Apabila nun sukun atau tanwin bertemu salah satu huruf ي, ن, م, atau و, maka dibaca melebur disertai dengung yang disebut...",
+          "options": [
+            { "label": "A", "text": "Izhar Halqi" },
+            { "label": "B", "text": "Iqlab" },
+            { "label": "C", "text": "Idgham Bighunnah" },
+            { "label": "D", "text": "Idgham Bilaghunnah" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam hukum bacaan nun sukun atau tanwin, apabila bertemu huruf ba (ب), maka bacaan tersebut disebut...",
+          "options": [
+            { "label": "A", "text": "Izhar Halqi" },
+            { "label": "B", "text": "Idgham Bilaghunnah" },
+            { "label": "C", "text": "Ikhfa Haqiqi" },
+            { "label": "D", "text": "Iqlab" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Pancasila sebagai Dasar Negara, Sistem Filsafat, dan Karakter Bangsa",
+      "courseId": "6ade350c87a20a0fc0c50d58",
+      "courseName": "Pendidikan Pancasila",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f52",
+        "6b2a7e1d9309a9a79e8e3f53",
+        "6b2a7e1d9309a9a79e8e3f54",
+        "6b2a7e1d9309a9a79e8e3f55",
+        "6b2a7e1d9309a9a79e8e3f56"
+      ],
+      "description": "Unit ini mengulas urgensi Pendidikan Pancasila di perguruan tinggi, perjalanan historis perumusan Pancasila, serta kedudukannya sebagai sistem filsafat dan sumber karakter bangsa.\n\nPoin pembelajaran utama:\n1. Pentingnya Pendidikan Pancasila dalam membangun integritas profesional dan kesadaran berbangsa.\n2. Tonggak sejarah Pancasila mulai dari sidang BPUPKI (1 Juni 1945), Piagam Jakarta, hingga pengesahan 18 Agustus 1945.\n3. Landasan ontologis, epistemologis, dan aksiologis Pancasila sebagai sistem filsafat yang utuh dan saling berkaitan.\n4. Hubungan Pembukaan UUD NRI Tahun 1945 sebagai konstitusi tertulis yang memuat dasar negara.\n5. Internalisasi nilai gotong royong, keadilan sosial, dan etika kerja berbasis Pancasila.",
+      "videoUrl": "https://www.youtube.com/embed/XtdflzLlsK4",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 2,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Alasan utama Pancasila disebut sebagai sebuah sistem filsafat adalah karena kelima silanya...",
+          "options": [
+            { "label": "A", "text": "Merupakan satu kesatuan utuh yang saling berhubungan, hierarkis, dan tidak dapat dipisahkan" },
+            { "label": "B", "text": "Hanya berlaku sebagai semboyan seremonial pada hari besar nasional" },
+            { "label": "C", "text": "Dapat dipilih salah satu saja sesuai kepentingan kelompok tertentu" },
+            { "label": "D", "text": "Mengadopsi secara utuh ideologi liberalisme dan komunisme" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Rumusan Pancasila yang sah secara konstitusional sebagai dasar negara Indonesia tercantum di dalam...",
+          "options": [
+            { "label": "A", "text": "Naskah pidato kenegaraan tahunan" },
+            { "label": "B", "text": "Pembukaan UUD NRI Tahun 1945 alinea keempat" },
+            { "label": "C", "text": "Lampiran peraturan daerah provinsi" },
+            { "label": "D", "text": "Pedoman internal organisasi kemasyarakatan" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Pengesahan resmi Pancasila sebagai dasar negara bersama UUD 1945 dilakukan oleh PPKI pada tanggal...",
+          "options": [
+            { "label": "A", "text": "29 Mei 1945" },
+            { "label": "B", "text": "1 Juni 1945" },
+            { "label": "C", "text": "18 Agustus 1945" },
+            { "label": "D", "text": "22 Juni 1945" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam lingkungan kerja, sikap gotong royong dan menghargai perbedaan rekan tim mencerminkan fungsi Pancasila sebagai...",
+          "options": [
+            { "label": "A", "text": "Instrumen persaingan tidak sehat antarpegawai" },
+            { "label": "B", "text": "Aturan teknis akuntansi perusahaan" },
+            { "label": "C", "text": "Hambatan bagi keterbukaan inovasi global" },
+            { "label": "D", "text": "Sumber nilai dan karakter bangsa dalam kehidupan sehari-hari" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "NKRI, Negara Hukum, dan Dinamika Demokrasi Pancasila",
+      "courseId": "6ade350c87a20a0fc0c50d60",
+      "courseName": "Pendidikan Kewarganegaraan",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f75",
+        "6b2a7e1d9309a9a79e8e3f76",
+        "6b2a7e1d9309a9a79e8e3f77",
+        "6b2a7e1d9309a9a79e8e3f78"
+      ],
+      "description": "Unit ini membekali peserta pemahaman tentang hakikat warga negara yang cerdas dan baik (smart and good citizen) dalam kerangka NKRI dan negara hukum yang demokratis.\n\nPoin pembelajaran utama:\n1. Hakikat Pendidikan Kewarganegaraan yang berakar pada nilai Pancasila.\n2. Makna Pasal 1 ayat (3) UUD NRI Tahun 1945 tentang Indonesia sebagai negara hukum.\n3. Ciri dan praktik Demokrasi Pancasila yang mengutamakan musyawarah mufakat, supremasi hukum, serta penghormatan hak asasi.\n4. Bentuk kontribusi nyata warga negara dan profesional dalam memperkuat nasionalisme, toleransi, dan kepatuhan hukum.",
+      "videoUrl": "https://www.youtube.com/embed/nR66I4Z2mkw",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 3,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Pasal 1 ayat (3) UUD NRI Tahun 1945 menegaskan prinsip penting bahwa...",
+          "options": [
+            { "label": "A", "text": "Kekuasaan tertinggi berada di tangan partai politik pemenang pemilu" },
+            { "label": "B", "text": "Presiden berhak membatalkan seluruh putusan pengadilan" },
+            { "label": "C", "text": "Negara Indonesia adalah negara hukum" },
+            { "label": "D", "text": "Setiap daerah bebas menetapkan konstitusi sendiri di luar NKRI" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Ciri khas utama pengambilan keputusan dalam Demokrasi Pancasila di organisasi maupun pemerintahan adalah...",
+          "options": [
+            { "label": "A", "text": "Mengutamakan musyawarah untuk mufakat dengan menghormati pendapat yang berbeda" },
+            { "label": "B", "text": "Memaksakan kehendak mayoritas tanpa ruang dialog" },
+            { "label": "C", "text": "Menyerahkan semua keputusan kepada pemilik modal terbesar" },
+            { "label": "D", "text": "Menghindari partisipasi masyarakat dalam kebijakan publik" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Keseimbangan antara hak dan kewajiban warga negara yang baik di dalam NKRI tercermin melalui sikap...",
+          "options": [
+            { "label": "A", "text": "Menuntut fasilitas publik sambil menolak membayar pajak sesuai ketentuan" },
+            { "label": "B", "text": "Menaati hukum yang berlaku sekaligus berperan aktif menjaga persatuan masyarakat" },
+            { "label": "C", "text": "Menggunakan kebebasan berpendapat untuk menyebarkan fitnah" },
+            { "label": "D", "text": "Mengabaikan peraturan ketertiban umum demi kenyamanan pribadi" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Peran serta warga negara dalam pemilihan umum yang jujur dan adil merupakan perwujudan nyata dari...",
+          "options": [
+            { "label": "A", "text": "Otoritarianisme terpusat" },
+            { "label": "B", "text": "Sistem monarki absolut" },
+            { "label": "C", "text": "Apatisme politik" },
+            { "label": "D", "text": "Partisipasi demokratis dan kedaulatan rakyat" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Ragam Bahasa Ilmiah Baku, Parafrase, dan Manajemen Referensi",
+      "courseId": "6ade350f87a20a0fc0c50d9e",
+      "courseName": "Bahasa Indonesia Riset",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fd1",
+        "6b2a7e1d9309a9a79e8e3fd2",
+        "6b2a7e1d9309a9a79e8e3fd3"
+      ],
+      "description": "Unit ini meninjau kembali keterampilan menulis akademik yang sesuai standar nasional untuk penyusunan tugas akhir, proposal penelitian, dan artikel ilmiah.\n\nPoin pembelajaran utama:\n1. Penerapan Ejaan Yang Disempurnakan (EYD V) dan kalimat efektif dalam ragam bahasa ilmiah baku (objektif, lugas, dan logis).\n2. Anatomi karya ilmiah (judul, abstrak, pendahuluan, metode, hasil dan pembahasan, simpulan, daftar pustaka).\n3. Teknik parafrase yang benar serta etika sitasi untuk mencegah plagiarisme.\n4. Pemanfaatan perangkat lunak manajemen referensi (seperti Mendeley atau Zotero) dan strategi presentasi ilmiah yang argumentatif.",
+      "videoUrl": "https://www.youtube.com/embed/Po2osr4kEf0",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 4,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Tujuan utama melakukan parafrase saat mengutip gagasan dari jurnal ilmiah adalah...",
+          "options": [
+            { "label": "A", "text": "Menghilangkan kewajiban mencantumkan nama penulis asli" },
+            { "label": "B", "text": "Memperbanyak jumlah halaman laporan secara cepat" },
+            { "label": "C", "text": "Mengubah makna hasil penelitian asli agar sesuai opini pribadi" },
+            { "label": "D", "text": "Menyampaikan ulang ide sumber dengan struktur kalimat sendiri sambil tetap mencantumkan sitasi untuk menghindari plagiarisme" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Manfaat utama menggunakan software manajemen referensi seperti Mendeley dalam penulisan karya ilmiah adalah...",
+          "options": [
+            { "label": "A", "text": "Membuat data penelitian lapangan secara otomatis" },
+            { "label": "B", "text": "Mengelola sumber bacaan serta menyusun sitasi dan daftar pustaka secara konsisten sesuai gaya selingkung" },
+            { "label": "C", "text": "Menggantikan proses bimbingan bersama dosen pembimbing" },
+            { "label": "D", "text": "Menjamin naskah otomatis lolos uji plagiasi tanpa penyuntingan" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Ciri utama ragam bahasa ilmiah yang baik pada laporan penelitian atau artikel jurnal adalah...",
+          "options": [
+            { "label": "A", "text": "Objektif, lugas, logis, dan mematuhi kaidah EYD V" },
+            { "label": "B", "text": "Menggunakan bahasa gaul agar terasa akrab bagi pembaca" },
+            { "label": "C", "text": "Dipenuhi ungkapan emosional dan pendapat tanpa bukti data" },
+            { "label": "D", "text": "Menggunakan singkatan tidak resmi di seluruh paragraf" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Penulisan gabungan kata dan awalan yang baku sesuai kaidah EYD V terdapat pada pilihan...",
+          "options": [
+            { "label": "A", "text": "di lakukan di lapangan dan di susun ulang" },
+            { "label": "B", "text": "dikumpulkan dilapangan dan disusun ulang" },
+            { "label": "C", "text": "dilakukan di lapangan dan disusun ulang" },
+            { "label": "D", "text": "di kumpulkan dilapangan dan dianalisis" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "courseId": "6ade350c87a20a0fc0c50d57",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f4e"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Seorang profesional yang menempuh jalur RPL menghadapi tugas analisis kasus dengan tenggat ketat. Sikap yang paling sesuai dengan etika pembelajaran berbasis nilai ketakwaan adalah...",
+      "options": [
+        { "label": "A", "text": "Mengerjakan secara jujur sesuai kemampuan sendiri dan melengkapi referensi yang digunakan" },
+        { "label": "B", "text": "Menggunakan pekerjaan rekan kantor sebagai tugas pribadi tanpa izin" },
+        { "label": "C", "text": "Menyampaikan data fiktif agar analisis tampak meyakinkan" },
+        { "label": "D", "text": "Menunda pengerjaan hingga batas waktu terlewati lalu menyalahkan sistem" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d57",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f4f"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Manakah kombinasi adab yang dianjurkan sebelum dan saat melaksanakan tilawah al-Qur'an?",
+      "options": [
+        { "label": "A", "text": "Membaca tergesa-gesa sambil mengerjakan beberapa percakapan di ponsel" },
+        { "label": "B", "text": "Berwudu, meluruskan niat, memilih tempat bersih, dan berusaha memahami makna ayat" },
+        { "label": "C", "text": "Mengeraskan suara di tempat kerja tanpa memperhatikan ketenangan orang sekitar" },
+        { "label": "D", "text": "Mengabaikan tanda waqaf agar satu halaman cepat selesai" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d57",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f50"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Apabila nun sukun (نْ) atau tanwin bertemu dengan salah satu huruf tenggorokan seperti ح (ha), ع (ain), atau هـ (ha), hukum bacaannya adalah...",
+      "options": [
+        { "label": "A", "text": "Idgham Bighunnah (dilebur dengan dengung)" },
+        { "label": "B", "text": "Iqlab (ditukar menjadi bunyi mim)" },
+        { "label": "C", "text": "Izhar Halqi (dibaca jelas tanpa dengung)" },
+        { "label": "D", "text": "Ikhfa Haqiqi (disamarkan dengan dengung)" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d57",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f50"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Hukum bacaan Idgham Bilaghunnah terjadi ketika nun sukun atau tanwin bertemu dengan huruf...",
+      "options": [
+        { "label": "A", "text": "ي, ن, م, و" },
+        { "label": "B", "text": "ب dan م" },
+        { "label": "C", "text": "ء, هـ, ع, ح, غ, خ" },
+        { "label": "D", "text": "ل dan ر" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d57",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f51"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Maksud utama membaca al-Qur'an secara tartil sebagaimana diajarkan dalam ilmu tajwid adalah...",
+      "options": [
+        { "label": "A", "text": "Membaca perlahan, jelas, tepat makhraj serta tajwidnya, dan memperhatikan tempat berhenti (waqaf)" },
+        { "label": "B", "text": "Membaca secepat mungkin agar target juz segera tercapai dalam sehari" },
+        { "label": "C", "text": "Menyeragamkan semua panjang huruf mad menjadi satu harakat" },
+        { "label": "D", "text": "Hanya berfokus pada irama lagu tanpa mempedulikan ketepatan huruf" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d58",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f52"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Urgensi Pendidikan Pancasila bagi mahasiswa program manajemen di perguruan tinggi terutama adalah untuk...",
+      "options": [
+        { "label": "A", "text": "Menghafalkan seluruh pasal undang-undang tanpa penerapan di dunia kerja" },
+        { "label": "B", "text": "Membentuk profesional berintegritas yang mampu mengambil keputusan bisnis selaras dengan nilai kemanusiaan dan keadilan" },
+        { "label": "C", "text": "Menggantikan seluruh mata kuliah akuntansi dan keuangan" },
+        { "label": "D", "text": "Membatasi inovasi usaha agar tidak berkembang ke pasar internasional" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d58",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f53"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Istilah 'Pancasila' pertama kali disampaikan secara terbuka dalam pidato mengenai dasar negara pada sidang BPUPKI tanggal 1 Juni 1945 oleh...",
+      "options": [
+        { "label": "A", "text": "Mohammad Hatta" },
+        { "label": "B", "text": "Soepomo" },
+        { "label": "C", "text": "Soekarno" },
+        { "label": "D", "text": "Agus Salim" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d58",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f54"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam kajian Pancasila sebagai sistem filsafat, aspek aksiologis membahas tentang...",
+      "options": [
+        { "label": "A", "text": "Asal-usul sejarah sidang perumusan konstitusi" },
+        { "label": "B", "text": "Struktur organisasi kementerian negara" },
+        { "label": "C", "text": "Jumlah pasal dan ayat dalam peraturan daerah" },
+        { "label": "D", "text": "Nilai, manfaat, dan tujuan moral penerapan sila-sila Pancasila bagi kehidupan bangsa" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d58",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f55"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Kedudukan UUD NRI Tahun 1945 dalam sistem ketatanegaraan Indonesia adalah sebagai...",
+      "options": [
+        { "label": "A", "text": "Hukum dasar tertulis tertinggi yang menjadi acuan bagi seluruh peraturan perundang-undangan di bawahnya" },
+        { "label": "B", "text": "Peraturan teknis yang setara dengan surat keputusan pimpinan instansi" },
+        { "label": "C", "text": "Pedoman opsional yang hanya berlaku bagi lembaga legislatif" },
+        { "label": "D", "text": "Dokumen sejarah yang tidak lagi memiliki daya ikat hukum" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d58",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f56"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Seorang manajer membuka kesempatan kerja yang setara bagi pelamar dari berbagai daerah dan latar belakang suku serta menjaga transparansi upah. Praktik tersebut mencerminkan nilai Pancasila terutama sila...",
+      "options": [
+        { "label": "A", "text": "Hanya mengutamakan keuntungan jangka pendek pemegang saham" },
+        { "label": "B", "text": "Persatuan Indonesia dan Keadilan Sosial bagi seluruh rakyat Indonesia" },
+        { "label": "C", "text": "Individualisme bebas tanpa tanggung jawab sosial" },
+        { "label": "D", "text": "Diskriminasi berbasis wilayah domisili" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d60",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f75"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Konsep 'smart and good citizen' sebagai tujuan Pendidikan Kewarganegaraan di Indonesia memiliki makna warga negara yang...",
+      "options": [
+        { "label": "A", "text": "Pasif mengikuti informasi media sosial tanpa verifikasi" },
+        { "label": "B", "text": "Hanya mengejar keberhasilan ekonomi pribadi tanpa kepedulian sosial" },
+        { "label": "C", "text": "Cerdas secara intelektual sekaligus berkarakter baik dan bertanggung jawab sesuai nilai Pancasila" },
+        { "label": "D", "text": "Mengabaikan peraturan hukum apabila tidak menguntungkan diri sendiri" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d60",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f76"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Salah satu prinsip utama Negara Hukum Indonesia (rechtsstaat) berdasarkan nilai Pancasila adalah...",
+      "options": [
+        { "label": "A", "text": "Pejabat publik kebal dari proses hukum selama masih menjabat" },
+        { "label": "B", "text": "Keputusan pengadilan boleh didasarkan pada tekanan opini publik semata" },
+        { "label": "C", "text": "Hukum hanya berlaku bagi masyarakat berpenghasilan rendah" },
+        { "label": "D", "text": "Persamaan kedudukan setiap warga negara di hadapan hukum serta perlindungan hak asasi manusia" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d60",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f76"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Bentuk negara Indonesia berdasarkan Pasal 1 ayat (1) UUD NRI Tahun 1945 adalah Negara Kesatuan yang berbentuk...",
+      "options": [
+        { "label": "A", "text": "Republik" },
+        { "label": "B", "text": "Federasi" },
+        { "label": "C", "text": "Monarki Konstitusional" },
+        { "label": "D", "text": "Konfederasi" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d60",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f77"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam praktik Demokrasi Pancasila, apabila sebuah forum rapat tidak mencapai mufakat setelah musyawarah yang memadai, langkah demokratis yang sesuai adalah...",
+      "options": [
+        { "label": "A", "text": "Membubarkan organisasi agar masalah tidak berlanjut" },
+        { "label": "B", "text": "Melakukan pemungutan suara secara jujur dan menghormati hasil keputusan bersama" },
+        { "label": "C", "text": "Menyerahkan keputusan secara sepihak kepada pihak luar yang tidak hadir" },
+        { "label": "D", "text": "Menolak melaksanakan keputusan bila berbeda dengan usulan pribadi" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d60",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f78"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Contoh nyata penerapan nasionalisme dan tanggung jawab warga negara bagi seorang pelaku UMKM atau karyawan di era digital adalah...",
+      "options": [
+        { "label": "A", "text": "Menyebarkan berita bohong untuk menjatuhkan pesaing lokal" },
+        { "label": "B", "text": "Menghindari kewajiban pajak usaha dengan menyembunyikan omzet" },
+        { "label": "C", "text": "Mematuhi aturan pajak dan perizinan, menjaga kualitas produk lokal, serta bijak bermedia sosial" },
+        { "label": "D", "text": "Menolak bekerja sama dengan masyarakat dari latar budaya berbeda" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d9e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd1"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Manakah penulisan kalimat berikut yang paling sesuai dengan kaidah EYD V dan ragam bahasa ilmiah baku?",
+      "options": [
+        { "label": "A", "text": "Penelitian ini di lakukan di Makassar dan sudah di analisis pake metode statistik." },
+        { "label": "B", "text": "Penelitian ini dilakukan dimakassar dan hasilnya lumayan bagus banget." },
+        { "label": "C", "text": "Berdasarkan analisa data yang saya bikin, omset toko naik pesat banget." },
+        { "label": "D", "text": "Penelitian ini dilakukan di Makassar dan data dianalisis menggunakan metode statistik deskriptif." }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d9e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd1"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Penggunaan kata depan 'di-' yang tepat sesuai EYD V terdapat pada kelompok kata...",
+      "options": [
+        { "label": "A", "text": "di kantor, di Makassar, dan dianalisis" },
+        { "label": "B", "text": "dikantor, di Makassar, dan di analisis" },
+        { "label": "C", "text": "di kantor, dimakassar, dan di kelola" },
+        { "label": "D", "text": "dikantor, dikelola, dan di terapkan" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d9e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd2"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Bagian dalam artikel ilmiah yang menyajikan ringkasan padat mengenai tujuan, metode, temuan utama, dan simpulan penelitian dalam satu paragraf disebut...",
+      "options": [
+        { "label": "A", "text": "Lampiran" },
+        { "label": "B", "text": "Abstrak" },
+        { "label": "C", "text": "Daftar Pustaka" },
+        { "label": "D", "text": "Kata Pengantar" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d9e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd2"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Seorang mahasiswa menyalin dua paragraf utuh dari artikel jurnal tanpa tanda kutip dan tanpa menyebut sumbernya. Tindakan tersebut dikategorikan sebagai...",
+      "options": [
+        { "label": "A", "text": "Parafrase ilmiah" },
+        { "label": "B", "text": "Tinjauan pustaka" },
+        { "label": "C", "text": "Plagiarisme" },
+        { "label": "D", "text": "Daftar rujukan" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350f87a20a0fc0c50d9e",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fd3"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Urutan anatomi proposal penelitian ilmiah yang logis dan lazim digunakan di perguruan tinggi adalah...",
+      "options": [
+        { "label": "A", "text": "Daftar Pustaka – Metode – Latar Belakang – Rumusan Masalah" },
+        { "label": "B", "text": "Simpulan – Tujuan Penelitian – Latar Belakang – Metode" },
+        { "label": "C", "text": "Metode – Latar Belakang – Daftar Pustaka – Tujuan" },
+        { "label": "D", "text": "Latar Belakang – Rumusan Masalah – Tujuan Penelitian – Tinjauan Pustaka – Metode Penelitian" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 5
+    }
+  ]
+}

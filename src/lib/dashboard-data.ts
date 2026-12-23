@@ -211,6 +211,18 @@ export const roleMenu: Record<Role, MenuItem[]> = {
       tone: "info"
     },
     {
+      label: "Manajemen Asesmen (LMS)",
+      href: "/dashboard/akademik/lms",
+      description: "Materi pembelajaran, video, PDF, dan bank soal per klaster.",
+      tone: "warning"
+    },
+    {
+      label: "Monitoring Skor LMS",
+      href: "/dashboard/akademik/lms/monitoring",
+      description: "Audit nilai mentah vs akhir dan progres uji kompetensi.",
+      tone: "success"
+    },
+    {
       label: "Evaluasi Pleno",
       href: "/dashboard/akademik/evaluasi",
       description: "Konfirmasi hasil dan finalisasi akademik.",

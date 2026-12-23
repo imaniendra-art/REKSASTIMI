@@ -1,0 +1,745 @@
+{
+  "klasterId": "6b2a8048a29b8c3fb1ea1956",
+  "namaKlaster": "Business Communication & Languages",
+  "deskripsi": "Klaster penguatan kompetensi komunikasi bisnis lintas bahasa dan budaya, meliputi Bahasa Inggris bisnis berjenjang, manajemen bisnis internasional, serta hubungan masyarakat internasional.",
+  "lmsDeskripsi": "Klaster Business Communication & Languages mencakup lima mata kuliah: Bahasa Inggris Bisnis I, Bahasa Inggris Bisnis Lanjutan, Bahasa Inggris Terapan, Manajemen Bisnis Internasional, dan Publik Relations Bisnis Internasional. Pelajari setiap unit materi beserta video pembelajaran yang tersedia, selesaikan latihan singkat pada masing-masing unit, lalu lanjutkan ke evaluasi kompetensi.",
+  "kkmScore": 70,
+  "maxAttempts": 2,
+  "learningMaterials": [
+    {
+      "title": "Dasar Komunikasi Bisnis Bahasa Inggris: Register Formal dan Informal",
+      "courseId": "6ade350b87a20a0fc0c50d53",
+      "courseName": "Bahasa Inggris Bisnis I",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f57",
+        "6b2a7e1d9309a9a79e8e3f58",
+        "6b2a7e1d9309a9a79e8e3f59"
+      ],
+      "description": "Unit ini membangun fondasi komunikasi lisan dan tulisan Bahasa Inggris untuk keperluan bisnis (English for Specific Purposes) setara tingkat intermediate.\n\nPoin pembelajaran utama:\n1. Penguasaan kosakata, tata bahasa dasar, dan struktur ungkapan kerja sehari-hari (self-introduction, greeting, dan small talk profesional).\n2. Pembedaan ragam bahasa (register) formal dan informal sesuai konteks rapat, klien eksternal, maupun rekan tim internal.\n3. Teknik berbicara efektif: intonasi, pengucapan (pronunciation), kejelasan pesan, serta etika menyela dan mengklarifikasi pendapat dalam diskusi bisnis.",
+      "videoUrl": "https://www.youtube.com/embed/tnwDXl9XLlw",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 1,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Ungkapan pembuka berikut yang paling tepat digunakan saat memperkenalkan diri secara formal kepada calon mitra bisnis internasional adalah...",
+          "options": [
+            { "label": "A", "text": "Good morning, I am Rina Pratama, Marketing Manager at Nusantara Foods. It is a pleasure to meet you." },
+            { "label": "B", "text": "Hey guys, just call me Rina, I do marketing stuff here." },
+            { "label": "C", "text": "What's up? I'm the boss of promos, nice to see ya." },
+            { "label": "D", "text": "Yo, I work at Nusantara, let's get this over with." }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam percakapan Bahasa Inggris bisnis, ungkapan \"Could you possibly repeat that figure?\" dibandingkan dengan \"Huh? Say that again.\" menunjukkan perbedaan pada aspek...",
+          "options": [
+            { "label": "A", "text": "Waktu kejadian (tense)" },
+            { "label": "B", "text": "Tingkat kesopanan dan ragam bahasa formal versus informal" },
+            { "label": "C", "text": "Bentuk kalimat pasif (passive voice)" },
+            { "label": "D", "text": "Penggunaan kata benda jamak" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Ciri utama teknik berbicara profesional dalam forum bisnis berbahasa Inggris adalah...",
+          "options": [
+            { "label": "A", "text": "Berbicara secepat mungkin tanpa jeda agar rapat segera berakhir" },
+            { "label": "B", "text": "Menggunakan bahasa gaul (slang) di sepanjang presentasi kepada direksi" },
+            { "label": "C", "text": "Menjaga artikulasi jelas, intonasi terukur, tempo sedang, dan kontak mata dengan audiens" },
+            { "label": "D", "text": "Membaca teks panjang kata demi kata dengan suara datar tanpa penekanan" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Pendekatan English for Specific Purposes (ESP) dalam mata kuliah Bahasa Inggris Bisnis berfokus pada...",
+          "options": [
+            { "label": "A", "text": "Analisis sastra klasik dan penulisan puisi abad pertengahan" },
+            { "label": "B", "text": "Penguasaan istilah kedokteran dan farmasi klinis" },
+            { "label": "C", "text": "Penghafalan daftar seluruh kata benda umum tanpa konteks" },
+            { "label": "D", "text": "Penggunaan bahasa Inggris sesuai kebutuhan praktis lingkungan kerja dan konteks bisnis" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Tata Bahasa Lanjutan, Korespondensi, dan Presentasi Proposal Bisnis",
+      "courseId": "6ade350c87a20a0fc0c50d5b",
+      "courseName": "Bahasa Inggris Bisnis Lanjutan",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f85",
+        "6b2a7e1d9309a9a79e8e3f86",
+        "6b2a7e1d9309a9a79e8e3f87",
+        "6b2a7e1d9309a9a79e8e3f88",
+        "6b2a7e1d9309a9a79e8e3f89",
+        "6b2a7e1d9309a9a79e8e3f8a"
+      ],
+      "description": "Unit ini memperdalam ketepatan tata bahasa Inggris lanjutan dan penerapannya pada penulisan teks bisnis serta penyampaian proposal secara meyakinkan.\n\nPoin pembelajaran utama:\n1. Pemilihan tenses yang tepat untuk melaporkan aktivitas operasional, tren kinerja, dan proyeksi kerja.\n2. Transformasi kalimat aktif ke passive voice dalam dokumen resmi dan laporan perusahaan.\n3. Penyusunan compound dan complex sentences serta penerapan subject-verb agreement yang akurat.\n4. Struktur paragraf dan esai bisnis yang koheren, teknik menguraikan teks bacaan bisnis, serta strategi presentasi proposal bisnis (opening, problem-solution, financial highlight, call to action).",
+      "videoUrl": "https://www.youtube.com/embed/BgNMZTwVdjM",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 2,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Kalimat mana yang menggunakan pola tenses yang tepat untuk melaporkan pencapaian penjualan sejak awal tahun hingga saat ini?",
+          "options": [
+            { "label": "A", "text": "Our branch increase sales by 15% since January." },
+            { "label": "B", "text": "Our branch has increased sales by 15% since January." },
+            { "label": "C", "text": "Our branch was increased sales by 15% since January." },
+            { "label": "D", "text": "Our branch will increasing sales by 15% since January." }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Bentuk passive voice yang benar dari kalimat \"The finance team submits the quarterly report on Friday\" adalah...",
+          "options": [
+            { "label": "A", "text": "The quarterly report submitted by the finance team on Friday." },
+            { "label": "B", "text": "The quarterly report is submit by the finance team on Friday." },
+            { "label": "C", "text": "The quarterly report is submitted by the finance team on Friday." },
+            { "label": "D", "text": "The quarterly report has submitting by the finance team on Friday." }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Pilih kalimat yang menunjukkan kesesuaian subjek dan kata kerja (subject-verb agreement) yang tepat:",
+          "options": [
+            { "label": "A", "text": "The list of approved vendors are ready for signature." },
+            { "label": "B", "text": "Neither the manager nor the staff were invited to the briefing yesterday." },
+            { "label": "C", "text": "Each of the regional branches submit its monthly budget." },
+            { "label": "D", "text": "The list of approved vendors is ready for signature." }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam struktur paragraf bisnis berbahasa Inggris yang baik, fungsi utama topic sentence adalah...",
+          "options": [
+            { "label": "A", "text": "Menyatakan gagasan utama paragraf sehingga pembaca memahami fokus bahasan sejak awal" },
+            { "label": "B", "text": "Menaruh daftar harga lengkap di akhir surat penawaran" },
+            { "label": "C", "text": "Mengganti salam penutup dan tanda tangan pengirim" },
+            { "label": "D", "text": "Menambahkan contoh acak yang tidak berkaitan dengan isi paragraf" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Korespondensi Email Bisnis, Diplomasi Conditional, dan Komunikasi Telepon",
+      "courseId": "6ade350c87a20a0fc0c50d63",
+      "courseName": "Bahasa Inggris Terapan",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fa1",
+        "6b2a7e1d9309a9a79e8e3fa2",
+        "6b2a7e1d9309a9a79e8e3fa3",
+        "6b2a7e1d9309a9a79e8e3fa4"
+      ],
+      "description": "Unit ini melatih penerapan Bahasa Inggris praktis di lingkungan kerja, terutama untuk korespondensi tertulis, negosiasi sopan, dan komunikasi telepon.\n\nPoin pembelajaran utama:\n1. Perkenalan profesional (professional introductions) dan etiket bahasa bisnis formal di tempat kerja.\n2. Penyusunan business e-mail dan business letters: subject line ringkas, salutation, opening line, body message, call to action, dan closing.\n3. Keterampilan inti sopan santun bisnis (politeness strategies) serta penggunaan kalimat pengandaian (conditional 'if') untuk negosiasi dan tindak lanjut.\n4. Frasa baku Business English untuk percakapan telepon: menyambungkan panggilan, meninggalkan pesan, mengonfirmasi jadwal, dan menutup panggilan secara profesional.",
+      "videoUrl": "https://www.youtube.com/embed/tq4vXsQBACM",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 3,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Contoh subject line email bisnis yang paling efektif dan profesional adalah...",
+          "options": [
+            { "label": "A", "text": "Hi please read asap" },
+            { "label": "B", "text": "Question" },
+            { "label": "C", "text": "Request for Revised Quotation – Order #INV-204" },
+            { "label": "D", "text": "URGENT!!! REPLY NOW!!!" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Jika Anda memulai surat bisnis resmi kepada penerima yang namanya belum diketahui (Dear Sir or Madam), penutup surat yang sesuai standar konvensi Inggris adalah...",
+          "options": [
+            { "label": "A", "text": "See you soon," },
+            { "label": "B", "text": "Cheers," },
+            { "label": "C", "text": "Lots of thanks," },
+            { "label": "D", "text": "Yours faithfully," }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Kalimat negosiasi bersyarat (conditional 'if') yang paling santun dan tepat secara tata bahasa untuk menawarkan diskon adalah...",
+          "options": [
+            { "label": "A", "text": "If you place the order before Friday, we will offer a 10% discount." },
+            { "label": "B", "text": "If you will place the order before Friday, we offered a 10% discount." },
+            { "label": "C", "text": "If you place the order before Friday, we would offered a 10% discount." },
+            { "label": "D", "text": "If you placed the order before Friday, we will offer a 10% discount." }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Saat menerima telepon bisnis dan pihak yang dituju sedang tidak berada di meja, ungkapan yang paling profesional adalah...",
+          "options": [
+            { "label": "A", "text": "He's out. Call again later." },
+            { "label": "B", "text": "I'm afraid Mr. Budi is currently unavailable. May I take a message?" },
+            { "label": "C", "text": "Wrong time, please hang up now." },
+            { "label": "D", "text": "Wait a second, I don't know where he went." }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Ruang Lingkup, Lingkungan, dan Strategi Bisnis Internasional",
+      "courseId": "6ade350c87a20a0fc0c50d65",
+      "courseName": "Manajemen Bisnis Internasional",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3f79",
+        "6b2a7e1d9309a9a79e8e3f7a",
+        "6b2a7e1d9309a9a79e8e3f7b",
+        "6b2a7e1d9309a9a79e8e3f7c",
+        "6b2a7e1d9309a9a79e8e3f7d",
+        "6b2a7e1d9309a9a79e8e3f7e"
+      ],
+      "description": "Unit ini menelaah dinamika perdagangan dan operasi bisnis lintas batas negara beserta implikasi strategisnya bagi perusahaan.\n\nPoin pembelajaran utama:\n1. Rasional bisnis internasional: perluasan pasar, efisiensi sumber daya, keunggulan komparatif, dan diversifikasi risiko.\n2. Jenis transaksi bisnis internasional: ekspor-impor, lisensi, waralaba (franchising), usaha patungan (joint venture), dan investasi asing langsung (FDI).\n3. Analisis faktor internal perusahaan serta faktor eksternal lintas negara (ekonomi, politik-hukum, nilai tukar, dan perbedaan budaya).\n4. Strategi pemasaran internasional: adaptasi versus standardisasi produk, penetapan harga ekspor, dan pilihan jalur distribusi global.",
+      "videoUrl": "https://www.youtube.com/embed/MYrQYHo5n-U",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 4,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Aktivitas bisnis dikategorikan sebagai bisnis internasional apabila...",
+          "options": [
+            { "label": "A", "text": "Dilakukan oleh dua cabang toko di kota yang sama" },
+            { "label": "B", "text": "Menggunakan mata uang lokal dengan pemasok dalam provinsi" },
+            { "label": "C", "text": "Melibatkan seluruh transaksi hanya dengan instansi pemerintah daerah" },
+            { "label": "D", "text": "Melibatkan transaksi komersial yang melintasi batas dua negara atau lebih" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Risiko utama yang secara khusus muncul pada transaksi perdagangan lintas negara tetapi tidak terjadi pada transaksi domestik murni adalah...",
+          "options": [
+            { "label": "A", "text": "Risiko fluktuasi nilai tukar mata uang asing (foreign exchange risk)" },
+            { "label": "B", "text": "Kebutuhan menyusun laporan stok barang gudang" },
+            { "label": "C", "text": "Kewajiban membayar gaji karyawan operasional tepat waktu" },
+            { "label": "D", "text": "Kerusakan peralatan kantor akibat pemakaian rutin" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Strategi masuk pasar luar negeri di mana perusahaan mendirikan atau membeli fasilitas produksi sendiri di negara tujuan disebut...",
+          "options": [
+            { "label": "A", "text": "Ekspor tidak langsung" },
+            { "label": "B", "text": "Investasi Asing Langsung (Foreign Direct Investment / FDI)" },
+            { "label": "C", "text": "Lisensi merek dagang" },
+            { "label": "D", "text": "Keagenan lokal" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Perbedaan tarif bea masuk, kuota impor, dan regulasi standar produk antarnegara termasuk dalam faktor eksternal lingkungan...",
+          "options": [
+            { "label": "A", "text": "Struktur organisasi internal" },
+            { "label": "B", "text": "Preferensi musik karyawan" },
+            { "label": "C", "text": "Politik, hukum, dan kebijakan perdagangan negara tujuan" },
+            { "label": "D", "text": "Kualitas tata letak ruang kerja kantor pusat" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "title": "Konsep, Etika, Komunikasi Stakeholder, dan Manajemen PR Internasional",
+      "courseId": "6ade350d87a20a0fc0c50d71",
+      "courseName": "Publik Relations Bisnis Internasional",
+      "cpmkIds": [
+        "6b2a7e1d9309a9a79e8e3fc1",
+        "6b2a7e1d9309a9a79e8e3fc2",
+        "6b2a7e1d9309a9a79e8e3fc3",
+        "6b2a7e1d9309a9a79e8e3fc4"
+      ],
+      "description": "Unit ini menguraikan peran strategis Public Relations (PR) dalam membangun saling pengertian, reputasi, dan kepercayaan lintas negara.\n\nPoin pembelajaran utama:\n1. Definisi, tujuan, fungsi manajemen, dan kualifikasi dasar praktisi PR bisnis internasional.\n2. Perkembangan historis, kode etik profesi, dan pemetaan khalayak (publics) lintas budaya.\n3. Pengelolaan komunikasi internal dan eksternal, pembentukan citra perusahaan (corporate image), serta pemantauan opini publik global.\n4. Tahapan proses manajemen PR (riset/fact-finding, perencanaan, aksi dan komunikasi, serta evaluasi efektivitas program).",
+      "videoUrl": "https://www.youtube.com/embed/ijj8ibnoSWQ",
+      "pdfUrl": "",
+      "pdfSourceType": "URL",
+      "order": 5,
+      "isActive": true,
+      "pretestQuestions": [
+        {
+          "questionText": "Fungsi inti Public Relations (PR) dalam organisasi bisnis modern adalah...",
+          "options": [
+            { "label": "A", "text": "Membangun dan memelihara komunikasi dua arah serta hubungan saling menguntungkan antara organisasi dan publiknya" },
+            { "label": "B", "text": "Menyembunyikan seluruh informasi krisis perusahaan dari pemangku kepentingan" },
+            { "label": "C", "text": "Menggantikan peran divisi akuntansi dalam penyusunan laporan pajak" },
+            { "label": "D", "text": "Hanya memasang iklan promosi potongan harga di media sosial" }
+          ],
+          "correctAnswer": "A",
+          "score": 10,
+          "order": 1,
+          "isActive": true
+        },
+        {
+          "questionText": "Pihak-pihak seperti karyawan, manajemen, dan pemegang saham dalam kajian PR diklasifikasikan sebagai...",
+          "options": [
+            { "label": "A", "text": "Publik kompetitor" },
+            { "label": "B", "text": "Publik eksternal non-komersial" },
+            { "label": "C", "text": "Publik internal organisasi" },
+            { "label": "D", "text": "Media massa internasional" }
+          ],
+          "correctAnswer": "C",
+          "score": 10,
+          "order": 2,
+          "isActive": true
+        },
+        {
+          "questionText": "Dalam praktik PR bisnis internasional, prinsip etika utama yang wajib dijaga oleh praktisi humas ketika berhadapan dengan media dan masyarakat negara lain adalah...",
+          "options": [
+            { "label": "A", "text": "Memanipulasi data lingkungan agar produk tampak ramah alam" },
+            { "label": "B", "text": "Menyesuaikan fakta sesuai pesanan tanpa verifikasi" },
+            { "label": "C", "text": "Menolak memberikan klarifikasi ketika terjadi keluhan pelanggan lintas negara" },
+            { "label": "D", "text": "Transparansi, kejujuran informasi, dan penghormatan terhadap norma budaya lokal" }
+          ],
+          "correctAnswer": "D",
+          "score": 10,
+          "order": 3,
+          "isActive": true
+        },
+        {
+          "questionText": "Urutan proses manajemen PR yang sistematis (empat langkah klasik PR) adalah...",
+          "options": [
+            { "label": "A", "text": "Evaluasi – Komunikasi – Perencanaan – Riset" },
+            { "label": "B", "text": "Riset (Fact-finding) – Perencanaan (Planning) – Aksi & Komunikasi – Evaluasi" },
+            { "label": "C", "text": "Komunikasi – Iklan – Evaluasi – Pembubaran Tim" },
+            { "label": "D", "text": "Perencanaan – Evaluasi – Aksi – Pengumpulan Fakta" }
+          ],
+          "correctAnswer": "B",
+          "score": 10,
+          "order": 4,
+          "isActive": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "courseId": "6ade350b87a20a0fc0c50d53",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f57"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam dialog berikut, ungkapan mana yang paling tepat untuk melengkapi percakapan bisnis formal?\nA: \"Good afternoon, Ms. Sari. Thank you for making time to meet us today.\"\nB: \"...\"",
+      "options": [
+        { "label": "A", "text": "\"Good afternoon. The pleasure is mine. Shall we get started with the agenda?\"" },
+        { "label": "B", "text": "\"Yeah, no worries, hurry up because I'm super busy.\"" },
+        { "label": "C", "text": "\"Hey! Chill, we got tons of time to chat.\"" },
+        { "label": "D", "text": "\"Whatever, just show me the slides right now.\"" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350b87a20a0fc0c50d53",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f58"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pasangan ungkapan berikut yang menunjukkan padanan tepat dari bahasa informal ke bahasa bisnis formal adalah...",
+      "options": [
+        { "label": "A", "text": "\"Let's meet up\" → \"Come over ASAP\"" },
+        { "label": "B", "text": "\"Get in touch\" → \"Please do not hesitate to contact us\"" },
+        { "label": "C", "text": "\"Thanks a bunch\" → \"Later, dude\"" },
+        { "label": "D", "text": "\"Sorry for the delay\" → \"My bad, whatever\"" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350b87a20a0fc0c50d53",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f58"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Saat menulis pesan singkat di grup kerja internal yang akrab dengan rekan setara, penggunaan frasa seperti \"Could you check the draft when you have a moment?\" termasuk ragam...",
+      "options": [
+        { "label": "A", "text": "Bahasa hukum (legal jargon) yang kaku" },
+        { "label": "B", "text": "Bahasa kasar yang tidak pantas di kantor" },
+        { "label": "C", "text": "Semi-formal yang sopan dan kolaboratif" },
+        { "label": "D", "text": "Bahasa slang jalanan" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350b87a20a0fc0c50d53",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f59"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam rapat berbahasa Inggris, Anda ingin menyampaikan pendapat berbeda tanpa terkesan agresif. Frasa pembuka mana yang paling profesional?",
+      "options": [
+        { "label": "A", "text": "\"You are completely wrong about the pricing.\"" },
+        { "label": "B", "text": "\"That idea makes no sense at all.\"" },
+        { "label": "C", "text": "\"Stop talking, listen to me instead.\"" },
+        { "label": "D", "text": "\"I see your point, however we might also consider a phased pricing model.\"" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350b87a20a0fc0c50d53",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f59"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Ketika menjelaskan grafik tren penjualan di depan klien, fungsi penggunaan signposting phrases seperti \"First, let's look at...\", \"Moving on to...\", dan \"To summarize...\" adalah...",
+      "options": [
+        { "label": "A", "text": "Memandu alur penyampaian agar audiens mudah mengikuti transisi antarpoin" },
+        { "label": "B", "text": "Mengurangi durasi tampil hingga setengah waktu yang disediakan" },
+        { "label": "C", "text": "Menghindari kewajiban menjawab pertanyaan audiens" },
+        { "label": "D", "text": "Menyembunyikan penurunan angka pendapatan kuartal lalu" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5b",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f85"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pilih kalimat dengan tense yang paling tepat untuk menyatakan jadwal pelaksanaan rapat mingguan rutin perusahaan:",
+      "options": [
+        { "label": "A", "text": "The board meeting was holding every Monday at 9 a.m." },
+        { "label": "B", "text": "The board meeting holds every Monday at 9 a.m." },
+        { "label": "C", "text": "The board meeting will held every Monday at 9 a.m." },
+        { "label": "D", "text": "The board meeting has holding every Monday at 9 a.m." }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5b",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f86"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perubahan kalimat aktif \"The supplier will deliver the raw materials next week\" ke bentuk passive voice yang tepat adalah...",
+      "options": [
+        { "label": "A", "text": "The raw materials delivered by the supplier next week." },
+        { "label": "B", "text": "The raw materials are deliver by the supplier next week." },
+        { "label": "C", "text": "The raw materials will be delivered by the supplier next week." },
+        { "label": "D", "text": "The raw materials will delivered by the supplier next week." }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5b",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f87"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Kalimat manakah yang tergolong complex sentence (memiliki klausa utama dan klausa terikat)?",
+      "options": [
+        { "label": "A", "text": "Sales increased significantly last quarter." },
+        { "label": "B", "text": "Sales increased, and operating costs declined." },
+        { "label": "C", "text": "The team reviewed the invoice and approved the payment." },
+        { "label": "D", "text": "Although raw material costs rose sharply, the company maintained its profit margin." }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5b",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f88", "6b2a7e1d9309a9a79e8e3f89"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Cermatilah kutipan teks bisnis berikut: \"While our domestic revenue grew by 12% in Q2, export orders remained flat due to port congestion. Therefore, management plans to diversify shipping routes in Q3.\"\nSimpulan yang paling akurat dari kutipan tersebut adalah...",
+      "options": [
+        { "label": "A", "text": "Kendala logistik pelabuhan menahan pertumbuhan ekspor sehingga perusahaan berencana mendiversifikasi rute pengiriman pada Q3" },
+        { "label": "B", "text": "Pendapatan domestik turun 12% pada Q2 akibat naiknya tarif ekspor" },
+        { "label": "C", "text": "Manajemen akan menghentikan seluruh penjualan domestik pada Q3" },
+        { "label": "D", "text": "Pesanan ekspor tumbuh melampaui target karena pelabuhan sangat lancar" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d5b",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f8a"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam mempresentasikan business proposal kepada calon investor, elemen penutup (call to action) yang paling efektif adalah...",
+      "options": [
+        { "label": "A", "text": "Menutup presentasi secara mendadak tanpa menyebut langkah selanjutnya" },
+        { "label": "B", "text": "Mengajak investor menyepakati jadwal tinjauan lanjutan atau komitmen tindak lanjut yang terukur" },
+        { "label": "C", "text": "Membacakan ulang daftar isi dari slide pertama hingga terakhir" },
+        { "label": "D", "text": "Menyampaikan permintaan maaf karena proposal belum memiliki estimasi biaya" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d63",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa1"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perhatikan mini-dialog perkenalan profesional berikut:\n\"Allow me to introduce myself. I oversee supply chain operations for our Eastern Indonesia region.\"\nMakna frasa \"oversee\" dalam kalimat tersebut adalah...",
+      "options": [
+        { "label": "A", "text": "Mengabaikan proses kerja harian" },
+        { "label": "B", "text": "Membatalkan pengiriman barang" },
+        { "label": "C", "text": "Mengawasi dan bertanggung jawab atas jalannya operasional" },
+        { "label": "D", "text": "Melakukan wawancara kerja dengan pelamar baru" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d63",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa2"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam email bisnis resmi untuk melampirkan dokumen penawaran harga, kalimat baku yang paling tepat adalah...",
+      "options": [
+        { "label": "A", "text": "\"Check out the stuff I threw in this email.\"" },
+        { "label": "B", "text": "\"Here's the price thingy, read it.\"" },
+        { "label": "C", "text": "\"Attached file maybe right, maybe not.\"" },
+        { "label": "D", "text": "\"Please find attached our official quotation for your review.\"" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d63",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa3"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Kalimat mana yang menggunakan conditional 'if' secara tepat untuk membahas situasi hipotetis dalam rapat evaluasi strategi?",
+      "options": [
+        { "label": "A", "text": "\"If we launched the digital campaign earlier, we would reach a wider audience.\"" },
+        { "label": "B", "text": "\"If we will launch earlier, we would reaching a wider audience.\"" },
+        { "label": "C", "text": "\"If we launching earlier, we reached a wider audience.\"" },
+        { "label": "D", "text": "\"If we launch earlier, we had reached a wider audience.\"" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d63",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa4"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam percakapan telepon bisnis, Anda diminta menunggu sementara staf lain menghubungkan panggilan. Ungkapan standar yang digunakan operator adalah...",
+      "options": [
+        { "label": "A", "text": "\"Don't move, I'm leaving now.\"" },
+        { "label": "B", "text": "\"Please hold the line while I transfer your call.\"" },
+        { "label": "C", "text": "\"Drop the call and text me instead.\"" },
+        { "label": "D", "text": "\"Speak louder, I can't guess who you are.\"" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d63",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fa2", "6b2a7e1d9309a9a79e8e3fa3"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Jika sebuah email bisnis diawali dengan \"Dear Mr. Hendra,\", penutup yang paling selaras dalam korespondensi formal adalah...",
+      "options": [
+        { "label": "A", "text": "\"Best buddies,\"" },
+        { "label": "B", "text": "\"Catch you later,\"" },
+        { "label": "C", "text": "\"Yours sincerely,\"" },
+        { "label": "D", "text": "\"Bye for now,\"" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d65",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f79"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Salah satu pendorong utama perusahaan domestik melakukan ekspansi ke bisnis internasional adalah...",
+      "options": [
+        { "label": "A", "text": "Menghindari kewajiban penyusunan laporan keuangan tahunan" },
+        { "label": "B", "text": "Menutup seluruh saluran pemasaran di pasar dalam negeri" },
+        { "label": "C", "text": "Menurunkan kualitas produk agar lebih murah di semua negara" },
+        { "label": "D", "text": "Memperluas basis pasar dan memperoleh efisiensi biaya atau sumber daya lintas negara" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d65",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f7a"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perjanjian di mana perusahaan pemilik merek mengizinkan mitra di negara lain menggunakan merek dagang, resep, serta sistem operasional standar dengan imbalan royalti disebut...",
+      "options": [
+        { "label": "A", "text": "Waralaba internasional (international franchising)" },
+        { "label": "B", "text": "Ekspor barang curah" },
+        { "label": "C", "text": "Merger horizontal domestik" },
+        { "label": "D", "text": "Pelepasan aset (divestasi)" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d65",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f7b"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Dalam menilai kesiapan ekspansi ekspor, manakah yang termasuk faktor internal perusahaan?",
+      "options": [
+        { "label": "A", "text": "Kebijakan tarif bea masuk negara tujuan" },
+        { "label": "B", "text": "Kapasitas produksi, kekuatan modal kerja, dan kompetensi manajerial ekspor" },
+        { "label": "C", "text": "Tingkat inflasi dan suku bunga di negara mitra" },
+        { "label": "D", "text": "Stabilitas nilai tukar dolar Amerika Serikat" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d65",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f7c", "6b2a7e1d9309a9a79e8e3f7d"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Keunggulan utama membentuk joint venture bersama mitra lokal saat memasuki pasar negara baru dibandingkan mendirikan anak perusahaan sendiri secara penuh adalah...",
+      "options": [
+        { "label": "A", "text": "Menghilangkan seluruh kewajiban pajak di negara tujuan" },
+        { "label": "B", "text": "Membuat perusahaan bebas mengabaikan aturan tenaga kerja setempat" },
+        { "label": "C", "text": "Berbagi risiko modal serta memanfaatkan pengetahuan lokal dan jaringan distribusi mitra" },
+        { "label": "D", "text": "Menjamin tidak akan pernah ada perbedaan budaya kerja" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350c87a20a0fc0c50d65",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3f7e"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Sebuah jaringan restoran cepat saji global memodifikasi menu dan memastikan sertifikasi halal saat beroperasi di Indonesia. Langkah tersebut mencerminkan strategi pemasaran internasional berupa...",
+      "options": [
+        { "label": "A", "text": "Standardisasi penuh tanpa memperhatikan pasar lokal" },
+        { "label": "B", "text": "Penarikan diri dari pasar berkembang" },
+        { "label": "C", "text": "Dumping harga di bawah biaya produksi" },
+        { "label": "D", "text": "Adaptasi produk (localization) sesuai budaya, selera, dan regulasi lokal" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 5
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d71",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc1"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Kualifikasi utama yang sangat dibutuhkan seorang praktisi Public Relations bisnis internasional adalah...",
+      "options": [
+        { "label": "A", "text": "Kemampuan komunikasi lintas budaya, kepekaan media, analisis isu strategis, dan integritas etika" },
+        { "label": "B", "text": "Kemampuan menghindari seluruh interaksi dengan jurnalis dan publik" },
+        { "label": "C", "text": "Kebiasaan menyebarkan pernyataan sepihak tanpa konfirmasi fakta" },
+        { "label": "D", "text": "Keterampilan mengoperasikan mesin produksi pabrik secara manual" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 1
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d71",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc2"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Alasan utama perusahaan multinasional perlu melakukan pemetaan khalayak (stakeholder mapping) di setiap negara operasional adalah...",
+      "options": [
+        { "label": "A", "text": "Agar seluruh pesan perusahaan dapat dicetak dalam satu brosur tanpa terjemahan" },
+        { "label": "B", "text": "Karena karakter media, norma sosial, regulator, dan ekspektasi publik berbeda antarnegara" },
+        { "label": "C", "text": "Untuk memangkas anggaran penelitian produk baru secara sepihak" },
+        { "label": "D", "text": "Supaya perusahaan tidak perlu menjalin komunikasi dengan komunitas lokal" }
+      ],
+      "correctAnswer": "B",
+      "score": 10,
+      "order": 2
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d71",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc3"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Ketika terjadi isu keluhan kualitas produk yang viral di negara mitra, langkah komunikasi eksternal PR yang paling tepat untuk menjaga citra dan opini publik adalah...",
+      "options": [
+        { "label": "A", "text": "Menghapus komentar pelanggan dan menolak merilis keterangan resmi" },
+        { "label": "B", "text": "Menyalahkan distributor lokal secara terbuka sebelum ada hasil investigasi" },
+        { "label": "C", "text": "Menyampaikan pernyataan resmi yang cepat, faktual, empatik, dan menjelaskan langkah perbaikan konkret" },
+        { "label": "D", "text": "Menunggu hingga isu mereda sendiri beberapa bulan kemudian" }
+      ],
+      "correctAnswer": "C",
+      "score": 10,
+      "order": 3
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d71",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc3"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Perbedaan mendasar antara citra perusahaan (corporate image) dan opini publik adalah...",
+      "options": [
+        { "label": "A", "text": "Citra perusahaan selalu ditentukan oleh undang-undang, sedangkan opini publik oleh laporan pajak" },
+        { "label": "B", "text": "Opini publik hanya dimiliki oleh direksi, sedangkan citra hanya oleh pelanggan baru" },
+        { "label": "C", "text": "Citra dan opini publik tidak memiliki hubungan dalam praktik komunikasi organisasi" },
+        { "label": "D", "text": "Citra adalah persepsi keseluruhan terhadap organisasi, sedangkan opini publik merupakan sikap kolektif masyarakat terhadap isu tertentu" }
+      ],
+      "correctAnswer": "D",
+      "score": 10,
+      "order": 4
+    },
+    {
+      "courseId": "6ade350d87a20a0fc0c50d71",
+      "cpmkIds": ["6b2a7e1d9309a9a79e8e3fc4"],
+      "type": "MULTIPLE_CHOICE",
+      "questionText": "Pada tahap evaluasi dalam proses manajemen PR internasional, indikator keberhasilan program yang paling relevan adalah...",
+      "options": [
+        { "label": "A", "text": "Tingkat pemahaman pesan, perubahan sikap positif stakeholder, serta sentimen pemberitaan dibanding tujuan awal" },
+        { "label": "B", "text": "Banyaknya jumlah kertas undangan yang tidak terkirim" },
+        { "label": "C", "text": "Lamanya durasi rapat internal tanpa keluaran tertulis" },
+        { "label": "D", "text": "Tingginya biaya konsumsi selama konferensi pers" }
+      ],
+      "correctAnswer": "A",
+      "score": 10,
+      "order": 5
+    }
+  ]
+}
