@@ -60,7 +60,10 @@ export function TesClient({ klasterId }: { klasterId: string }) {
         const payload = await res.json().catch(() => null);
         throw new Error(payload?.message || "access_denied");
       }
-      if (!res.ok) throw new Error("Failed to fetch tes data");
+      if (!res.ok) {
+        const payload = await res.json().catch(() => null);
+        throw new Error(payload?.message || `Gagal memuat soal (HTTP ${res.status})`);
+      }
       return res.json() as Promise<{ data: TesData }>;
     },
     retry: false,

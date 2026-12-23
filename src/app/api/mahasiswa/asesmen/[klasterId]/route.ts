@@ -5,6 +5,7 @@ import { getSession } from "@/lib/session";
 import { F02Pengajuan } from "@/models/F02Pengajuan";
 import { KlasterMatkul } from "@/models/KlasterMatkul";
 import { Klaster } from "@/models/Klaster";
+import { MataKuliah } from "@/models/MataKuliah";
 import { AssessmentQuestion } from "@/models/AssessmentQuestion";
 import { AssessmentAttempt } from "@/models/AssessmentAttempt";
 import {
@@ -49,7 +50,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       .map((claim: any) => claim.matkulId.toString());
 
     const klasterMatkuls = await KlasterMatkul.find({ klasterId: resolvedParams.klasterId })
-      .populate("matkulId")
+      .populate({ path: "matkulId", model: MataKuliah, select: "kode namaMatkul" })
       .lean();
 
     const validMatkuls = klasterMatkuls
