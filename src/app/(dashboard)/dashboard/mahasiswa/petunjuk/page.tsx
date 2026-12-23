@@ -133,10 +133,7 @@ export default function MahasiswaPetunjukPage() {
           border: "1px solid var(--md-outline-variant)",
         }}
       >
-        <p style={{ margin: 0, fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--md-primary)" }}>
-          Akses Cepat
-        </p>
-        <h2 style={{ margin: "4px 0 14px", fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
+        <h2 style={{ margin: "0 0 14px", fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
           Tindakan dan Berkas Pendukung
         </h2>
 

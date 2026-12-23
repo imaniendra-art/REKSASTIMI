@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { PageHero } from "@/components/dashboard/UIComponents";
+import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 
 type FormValue = {
@@ -172,8 +172,8 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
         rightContent={
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
             {[
-              { label: "Nomor Sertifikat", value: data.attempt?.certificateNumber || "Belum tersedia", mono: true },
-              { label: "Tes Kompetensi", value: "Selesai", mono: false },
+              { label: "Sertifikat LMS", value: data.attempt?.certificateNumber || "Belum diikuti", mono: Boolean(data.attempt?.certificateNumber) },
+              { label: "Test Kompetensi", value: data.attempt?.completed ? "Selesai" : "Opsional (+Poin)", mono: false },
               { label: "Progress F03", value: `${progress.percent}%`, mono: true },
               { label: "Status", value: progress.label, mono: false },
             ].map((info) => (
@@ -190,7 +190,28 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
         }
       />
 
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+      {!data.attempt?.completed && (
+        <div style={{ marginTop: 16 }}>
+          <AlertNotice
+            tone="info"
+            title="Saran: Tingkatkan Poin Pengakuan SKS via Test Kompetensi LMS"
+            message={
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                <span>
+                  Anda dapat langsung mengisi F-03 sekarang. Namun jika ingin menambah nilai dan bukti sertifikat
+                  pendukung untuk pertimbangan penilai, silakan ikuti{" "}
+                  <strong>Test Kompetensi RPL (LMS)</strong> untuk klaster ini.
+                </span>
+                <Link href={`/dashboard/mahasiswa/asesmen/${klasterId}`} className="reksa-btn reksa-btn-secondary" style={{ whiteSpace: "nowrap" }}>
+                  Ikuti Test Kompetensi Klaster →
+                </Link>
+              </div>
+            }
+          />
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]" style={{ marginTop: 16 }}>
         <div className="min-w-0 space-y-5">
           {data.matkuls.length === 0 ? (
             <section className="rounded-2xl px-6 py-12 text-center shadow-sm" style={{ background: "var(--md-surface-1)", border: "1px solid var(--md-outline-variant)" }}>
@@ -391,8 +412,7 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
         <aside className="exam-sidebar" style={{ display: "flex", flexDirection: "column", gap: 16, position: "sticky", top: 96 }}>
           <div className="md-card" style={{ padding: 24 }}>
             <div style={{ marginBottom: 20 }}>
-              <p style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--md-primary)", letterSpacing: "0.04em", marginBottom: 4 }}>Ringkasan Progres</p>
-              <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--md-on-surface)" }}>Kelengkapan F03</h2>
+              <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>Kelengkapan F03</h2>
             </div>
 
             <div style={{ display: "flex", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>

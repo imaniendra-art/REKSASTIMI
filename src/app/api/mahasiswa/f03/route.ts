@@ -72,12 +72,10 @@ export async function GET(request: NextRequest) {
       
       const totalCourses = klasterMatkuls.filter((km: any) => km.klasterId.toString() === klasterIdStr).length;
       
-      // Gating Logic
+      // F03 langsung terbuka setelah F02 selesai; Tes Kompetensi (LMS) opsional sebagai nilai/sertifikat tambahan
       const isAssessmentCompleted = isAttemptCompleted(attempt);
-      const canAccess = isAssessmentCompleted;
-      const reason = isAssessmentCompleted 
-        ? "" 
-        : "F03 belum dapat diakses. Selesaikan Tes Kompetensi terlebih dahulu.";
+      const canAccess = totalCourses > 0;
+      const reason = "";
 
       const isSubmitted = f03List.length > 0 && f03List.every((entry: any) => entry.isSubmitted);
 
@@ -86,6 +84,7 @@ export async function GET(request: NextRequest) {
         klasterName: k.namaKlaster,
         canAccess,
         reason,
+        assessmentCompleted: isAssessmentCompleted,
         assessmentStatus: attempt?.status || "Not Started",
         certificateNumber: attempt?.certificateNumber || null,
         totalCourses,

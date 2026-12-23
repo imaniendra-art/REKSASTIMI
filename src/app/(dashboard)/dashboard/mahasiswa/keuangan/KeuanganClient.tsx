@@ -257,21 +257,9 @@ export default function KeuanganClient({
               }}
             >
               <div>
-                <p
-                  style={{
-                    color: "var(--md-primary)",
-                    fontSize: 12,
-                    fontWeight: 700,
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
-                    margin: 0,
-                  }}
-                >
-                  {!isRegistrationAccepted ? "Form Pendaftaran" : "Form Transaksi"}
-                </p>
                 <h2
                   style={{
-                    margin: "2px 0 0",
+                    margin: 0,
                     color: "var(--md-on-surface)",
                     fontSize: 16,
                     fontWeight: 700,
@@ -792,10 +780,7 @@ export default function KeuanganClient({
       <div className="md-card" style={{ overflow: "hidden", width: "100%" }}>
         <div style={{ padding: "18px 24px", borderBottom: "1px solid var(--md-outline-variant)", background: "var(--md-surface-2)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <div>
-            <p style={{ color: "var(--md-primary)", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-              Histori
-            </p>
-            <h2 style={{ marginTop: 2, color: "var(--md-on-surface)", fontSize: 16, fontWeight: 700 }}>
+            <h2 style={{ margin: 0, color: "var(--md-on-surface)", fontSize: 16, fontWeight: 700 }}>
               Riwayat Transaksi & Status Validasi
             </h2>
           </div>

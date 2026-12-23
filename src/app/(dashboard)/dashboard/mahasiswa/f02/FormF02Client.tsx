@@ -163,11 +163,8 @@ export default function FormF02Client({
           }}
         >
           <div>
-            <p style={{ margin: 0, fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--md-primary)" }}>
-              BAGIAN 1 • DATA PEMOHON
-            </p>
-            <h2 style={{ margin: "2px 0 0", fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
-              Data Diri Mahasiswa RPL
+            <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
+              1. Data Diri Mahasiswa RPL
             </h2>
           </div>
           <div
@@ -221,11 +218,8 @@ export default function FormF02Client({
           }}
         >
           <div>
-            <p style={{ margin: 0, fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--md-primary)" }}>
-              BAGIAN 2 • APLIKASI RPL
-            </p>
-            <h2 style={{ margin: "2px 0 0", fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
-              Klaim Mata Kuliah Konversi RPL
+            <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
+              2. Klaim Mata Kuliah Konversi RPL
             </h2>
           </div>
 
@@ -577,7 +571,7 @@ export default function FormF02Client({
                 <span>FORMULIR APLIKASI F-02 BERHASIL TERSIMPAN</span>
               </div>
               <Link
-                href="/dashboard/mahasiswa/asesmen"
+                href="/dashboard/mahasiswa/f03"
                 style={{
                   background: "var(--md-primary)",
                   color: "var(--md-on-primary)",
@@ -593,7 +587,25 @@ export default function FormF02Client({
                   transition: "all 0.18s ease",
                 }}
               >
-                <span>Lanjut ke Test Kompetensi RPL →</span>
+                <span>Lanjut ke Form F-03 →</span>
+              </Link>
+              <Link
+                href="/dashboard/mahasiswa/asesmen"
+                style={{
+                  background: "var(--md-surface-2)",
+                  color: "var(--md-on-surface)",
+                  border: "1px solid var(--md-outline-variant)",
+                  borderRadius: 10,
+                  padding: "11px 18px",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  textDecoration: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                }}
+              >
+                <span>Test Kompetensi LMS (+Poin F03)</span>
               </Link>
             </>
           ) : (
@@ -619,7 +631,7 @@ export default function FormF02Client({
 
               {pilihanUser && Object.keys(pilihanUser).length > 0 && (
                 <Link
-                  href="/dashboard/mahasiswa/asesmen"
+                  href="/dashboard/mahasiswa/f03"
                   style={{
                     background: "var(--md-surface-2)",
                     color: "var(--md-on-surface)",
@@ -634,7 +646,7 @@ export default function FormF02Client({
                     gap: 6,
                   }}
                 >
-                  <span>Lanjut ke Asesmen →</span>
+                  <span>Lanjut ke Form F-03 →</span>
                 </Link>
               )}
             </>

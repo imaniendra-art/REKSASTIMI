@@ -237,7 +237,7 @@ export default function F03CetakClient({ data }: { data: any }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {mk.cpmkList?.map((cpmk: string, idx: number) => (
+                    {(mk.cpmkList && mk.cpmkList.length > 0 ? mk.cpmkList : ["Capaian pembelajaran mata kuliah sesuai deskripsi kurikulum."]).map((cpmk: string, idx: number) => (
                       <tr key={idx}>
                         <td style={{ textAlign: "justify", fontSize: "8.5pt" }}>{cpmk}</td>
 

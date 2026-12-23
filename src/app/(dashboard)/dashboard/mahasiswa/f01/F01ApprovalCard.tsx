@@ -32,6 +32,7 @@ export function F01ApprovalCard({ initialApproved, initialApprovedAt }: F01Appro
     if (result.success) {
       setApproved(true);
       setApprovedAt(result.approvedAt || new Date().toISOString());
+      router.push("/dashboard/mahasiswa/f02");
       router.refresh();
     } else {
       setError(result.error || "Gagal menyimpan persetujuan Form F-01.");
@@ -71,19 +72,7 @@ export function F01ApprovalCard({ initialApproved, initialApprovedAt }: F01Appro
         }}
       >
         <div>
-          <p
-            style={{
-              margin: 0,
-              fontSize: 12,
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              color: approved ? "var(--md-success)" : "var(--md-primary)",
-            }}
-          >
-            Pernyataan Pemohon
-          </p>
-          <h2 style={{ margin: "2px 0 0", fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
+          <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)" }}>
             Persetujuan Formulir Petunjuk Pemohon (F-01)
           </h2>
         </div>
@@ -207,7 +196,7 @@ export function F01ApprovalCard({ initialApproved, initialApprovedAt }: F01Appro
 
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
               <p style={{ margin: 0, fontSize: 13, color: "var(--md-on-surface-variant)" }}>
-                Setelah disetujui, dokumen <strong>Aplikasi RPL (F-01)</strong> otomatis terbuka di Pusat Download.
+                Setelah disetujui, dokumen <strong>Aplikasi RPL (F-01)</strong> aktif di Pusat Download dan Anda otomatis diarahkan ke Form F-02.
               </p>
               <button
                 type="button"

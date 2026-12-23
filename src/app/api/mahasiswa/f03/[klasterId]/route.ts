@@ -25,24 +25,15 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   try {
     await connectMongoDB();
 
-    // 1. Validasi Klaster dan Gating
-    const attempt = await AssessmentAttempt.findOne({ userId: session.id, klasterId }).lean() as any;
-    if (!isAttemptCompleted(attempt)) {
-      return NextResponse.json({ 
-        canAccess: false, 
-        reason: "F03 belum dapat diakses. Selesaikan Tes Kompetensi terlebih dahulu." 
-      }, { status: 403 });
-    }
-
-    // 2. Fetch User Data
+    // 1. Validasi Klaster dan klaim F02
     const user = await User.findById(session.id).lean();
     if (!user) return NextResponse.json({ message: "User tidak ditemukan" }, { status: 404 });
     const profile = await ApplicantProfile.findOne({ userId: session.id }).lean();
-    
+
     const klaster = await Klaster.findById(klasterId).lean();
     if (!klaster) return NextResponse.json({ message: "Klaster tidak ditemukan" }, { status: 404 });
 
-    // 3. Fetch MataKuliah from F02 for this klaster
+    // 2. Fetch MataKuliah from F02 for this klaster
     const f02Claims = await F02Pengajuan.find({ userId: session.id }).lean();
     const claimedMatkulIds = f02Claims.map((claim: any) => claim.matkulId.toString());
 
@@ -50,6 +41,16 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const validMatkulIds = klasterMatkuls
       .filter((km: any) => claimedMatkulIds.includes(km.matkulId.toString()))
       .map((km: any) => km.matkulId);
+
+    if (validMatkulIds.length === 0) {
+      return NextResponse.json(
+        { canAccess: false, reason: "Silakan pilih mata kuliah pada Form F02 terlebih dahulu." },
+        { status: 403 }
+      );
+    }
+
+    const attempt = await AssessmentAttempt.findOne({ userId: session.id, klasterId }).lean() as any;
+    const assessmentCompleted = isAttemptCompleted(attempt);
 
     const matkuls = await MataKuliah.find({ _id: { $in: validMatkulIds } }).lean();
 
@@ -76,8 +77,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         namaKlaster: klaster.namaKlaster,
       },
       attempt: {
-        certificateNumber: attempt.certificateNumber,
-        matkulResults: attempt.matkulResults || []
+        completed: assessmentCompleted,
+        status: attempt?.status || "Not Started",
+        certificateNumber: attempt?.certificateNumber || null,
+        matkulResults: attempt?.matkulResults || []
       },
       matkuls: matkulsWithCpmk,
       existingF03,
@@ -103,11 +106,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   try {
     await connectMongoDB();
 
-    // 1. Gating
+    // 1. Ambil attempt opsional (jika mahasiswa sudah ikut Tes Kompetensi LMS)
     const attempt = await AssessmentAttempt.findOne({ userId: session.id, klasterId }).lean() as any;
-    if (!isAttemptCompleted(attempt)) {
-      return NextResponse.json({ message: "Tes Kompetensi belum diselesaikan." }, { status: 403 });
-    }
 
     const { entries, isSubmitted } = await request.json();
 
@@ -122,6 +122,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const validMatkulIds = klasterMatkuls
       .filter((km: any) => claimedMatkulIds.includes(km.matkulId.toString()))
       .map((km: any) => km.matkulId.toString());
+
+    if (validMatkulIds.length === 0) {
+      return NextResponse.json({ message: "Silakan pilih mata kuliah pada Form F02 terlebih dahulu." }, { status: 403 });
+    }
 
     // 3. Upsert F03 entries
     for (const entry of entries) {
@@ -143,7 +147,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         { userId: session.id, klasterId, courseId: entry.courseId },
         {
           $set: {
-            assessmentAttemptId: attempt._id,
+            ...(attempt?._id ? { assessmentAttemptId: attempt._id } : {}),
             tingkatKemampuan: entry.tingkatKemampuan,
             jenisBukti: entry.jenisBukti,
             buktiFileUrl: rawUrl,

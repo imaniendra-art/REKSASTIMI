@@ -491,21 +491,9 @@ export default function BiodataForm({ initialData }: { initialData: any }) {
           }}
         >
           <div>
-            <p
-              style={{
-                color: "var(--md-primary)",
-                fontSize: 12,
-                fontWeight: 700,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                margin: 0,
-              }}
-            >
-              Standar Neo Feeder PDDIKTI
-            </p>
             <h2
               style={{
-                margin: "2px 0 0",
+                margin: 0,
                 color: "var(--md-on-surface)",
                 fontSize: 16,
                 fontWeight: 700,
@@ -719,21 +707,9 @@ export default function BiodataForm({ initialData }: { initialData: any }) {
           }}
         >
           <div>
-            <p
-              style={{
-                color: "var(--md-primary)",
-                fontSize: 12,
-                fontWeight: 700,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                margin: 0,
-              }}
-            >
-              Dokumen Persyaratan
-            </p>
             <h2
               style={{
-                margin: "2px 0 0",
+                margin: 0,
                 color: "var(--md-on-surface)",
                 fontSize: 16,
                 fontWeight: 700,

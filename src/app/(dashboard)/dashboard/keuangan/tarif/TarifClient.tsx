@@ -297,10 +297,7 @@ export function TarifClient({ initialSettings }: TarifClientProps) {
 
         {/* ── PRATINJAU KARTU INSTRUKSI MAHASISWA (5 Kolom) ── */}
         <div className="lg:col-span-5 md-card" style={{ padding: "24px 26px", position: "sticky", top: 20 }}>
-          <p style={{ margin: 0, color: "var(--md-primary)", fontSize: 11, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-            Pratinjau Live Mahasiswa
-          </p>
-          <h3 style={{ margin: "4px 0 16px", color: "var(--md-on-surface)", fontSize: 16, fontWeight: 900 }}>
+          <h3 style={{ margin: "0 0 16px", color: "var(--md-on-surface)", fontSize: 16, fontWeight: 900 }}>
             Tampilan Rekening di Portal Calon Mahasiswa
           </h3>
 

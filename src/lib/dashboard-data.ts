@@ -14,8 +14,8 @@ export const workflowSteps = [
   "PEMBAYARAN",
   "LENGKAPI CV",
   "ASESMEN F02",
-  "ASESMEN KOMPETENSI",
   "EVALUASI F03",
+  "ASESMEN KOMPETENSI",
   "EVALUASI PENILAI",
   "KONFIRMASI HASIL",
   "SIAP PLENO",
@@ -301,16 +301,16 @@ export const roleMenu: Record<Role, MenuItem[]> = {
       tone: "success"
     },
     {
-      label: "Test Kompetensi RPL",
-      href: "/dashboard/mahasiswa/asesmen",
-      description: "Ujian dan capaian pembelajaran.",
-      tone: "info"
-    },
-    {
       label: "Form F03",
       href: "/dashboard/mahasiswa/f03",
       description: "Evaluasi diri dan portofolio.",
       tone: "secondary"
+    },
+    {
+      label: "Test Kompetensi RPL",
+      href: "/dashboard/mahasiswa/asesmen",
+      description: "Ujian dan capaian pembelajaran.",
+      tone: "info"
     },
     {
       label: "Pusat Download",

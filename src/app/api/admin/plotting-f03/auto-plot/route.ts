@@ -25,32 +25,34 @@ export async function POST(req: NextRequest) {
 
     const periodId = activePeriod._id.toString();
 
-    // 1. Dapatkan semua Attempt yang Completed
+    // 1. Dapatkan Attempt yang Completed dan seluruh F03Evaluasi
     const attempts = await AssessmentAttempt.find({ status: "Completed" }).lean();
-    
-    // 2. Cek status F03 tiap attempt. Jika minimal Sebagian, maka masuk kandidat
     const allF03 = await F03Evaluasi.find().lean();
     const allKlasterMatkul = await KlasterMatkul.find().lean();
     const allF02 = await F02Pengajuan.find().lean();
     
-    // 3. Ambil semua Plotting aktif saat ini (untuk cek mana yang unassigned dan hitung load awal)
+    // 2. Ambil semua Plotting aktif saat ini (untuk cek mana yang unassigned dan hitung load awal)
     const existingPlottings = await PenilaiPlotting.find({ status: "Aktif" }).lean();
+
+    const pairMap = new Map<string, { mahasiswaId: string; klasterId: string }>();
+    for (const a of attempts) {
+      const mId = a.userId?.toString();
+      const kId = a.klasterId?.toString();
+      if (mId && kId) pairMap.set(`${mId}:${kId}`, { mahasiswaId: mId, klasterId: kId });
+    }
+    for (const f of allF03) {
+      const mId = f.userId?.toString();
+      const kId = f.klasterId?.toString();
+      if (mId && kId) pairMap.set(`${mId}:${kId}`, { mahasiswaId: mId, klasterId: kId });
+    }
 
     let candidates: Array<{mahasiswaId: string, klasterId: string}> = [];
 
-    for (const attempt of attempts) {
-      const mId = attempt.userId.toString();
-      const kId = attempt.klasterId.toString();
-
+    for (const { mahasiswaId: mId, klasterId: kId } of pairMap.values()) {
       // Skip jika sudah diplotting
       const isAlreadyAssigned = existingPlottings.some(p => p.mahasiswaId.toString() === mId && p.klasterId.toString() === kId);
       if (isAlreadyAssigned) continue;
 
-      // Cek F03 status
-      const klasterMatkulIds = allKlasterMatkul.filter(km => km.klasterId.toString() === kId).map(km => km.matkulId.toString());
-      const f02MatkulIds = allF02.filter(f => f.userId.toString() === mId && klasterMatkulIds.includes(f.matkulId.toString())).map(f => f.matkulId.toString());
-      const requiredCount = f02MatkulIds.length > 0 ? f02MatkulIds.length : klasterMatkulIds.length;
-      
       const studentF03 = allF03.filter(f => f.userId.toString() === mId && f.klasterId.toString() === kId);
 
       if (studentF03.length > 0) {

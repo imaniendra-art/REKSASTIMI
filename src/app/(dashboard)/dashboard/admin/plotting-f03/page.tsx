@@ -341,14 +341,14 @@ export default function PlottingF03Page() {
                       <span
                         style={{
                           padding: "3px 8px",
-                          background: "var(--md-success-container)",
-                          color: "var(--md-success)",
+                          background: item.assessmentStatus === "Completed" ? "var(--md-success-container)" : "var(--md-surface-2)",
+                          color: item.assessmentStatus === "Completed" ? "var(--md-success)" : "var(--md-on-surface-variant)",
                           borderRadius: 6,
                           fontSize: 11,
                           fontWeight: 700,
                         }}
                       >
-                        {item.assessmentStatus}
+                        {item.assessmentStatus === "Completed" ? "Selesai (LMS)" : "Belum Diikuti"}
                       </span>
                     </td>
                     <td style={{ padding: "14px 16px" }}>

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { PageHero } from "@/components/dashboard/UIComponents";
 import { connectMongoDB } from "@/lib/mongodb";
 import { MataKuliah } from "@/models/MataKuliah";
@@ -39,8 +40,6 @@ export default async function MatkulDetailPage({ params }: { params: Promise<{ i
   return (
     <div style={{ width: "100%", margin: "0 auto" }}>
       <PageHero
-        badgeIcon="CPMK"
-        badgeText="Data Akademik"
         title="Detail & CPMK"
         subtitle="Profil dan capaian pembelajaran mata kuliah jalur RPL."
         tone="success"
@@ -50,6 +49,9 @@ export default async function MatkulDetailPage({ params }: { params: Promise<{ i
             <span style={heroChipStyle}>{matkul.sks} SKS</span>
             <span style={heroChipStyle}>SMT {matkul.semester}</span>
             <span style={heroChipStyle}>{initialCpmkList.length} CPMK</span>
+            <Link href="/dashboard/akademik/matkul-rpl" className="reksa-btn reksa-btn-secondary">
+              ← Kembali
+            </Link>
           </div>
         }
       />
@@ -60,12 +62,16 @@ export default async function MatkulDetailPage({ params }: { params: Promise<{ i
 }
 
 const heroChipStyle: React.CSSProperties = {
-  borderRadius: 999,
-  background: "rgba(255,255,255,0.18)",
-  color: "#fff",
-  border: "1px solid rgba(255,255,255,0.28)",
-  padding: "7px 11px",
-  fontSize: 10,
-  fontWeight: 900,
+  height: 38,
+  display: "inline-flex",
+  alignItems: "center",
+  borderRadius: 10,
+  background: "rgba(255,255,255,0.12)",
+  color: "#f8fafc",
+  border: "1px solid rgba(255,255,255,0.22)",
+  padding: "0 14px",
+  fontSize: 13,
+  fontWeight: 600,
+  fontVariantNumeric: "tabular-nums",
   whiteSpace: "nowrap",
 };

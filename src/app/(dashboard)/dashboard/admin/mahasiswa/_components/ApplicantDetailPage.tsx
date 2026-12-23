@@ -429,10 +429,7 @@ function DataSection({
 function PlaceholderTab({ title }: { title: string }) {
   return (
     <div style={{ padding: "34px 18px", textAlign: "center" }}>
-      <p style={{ fontSize: 11, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--md-primary)" }}>
-        Modul Detail
-      </p>
-      <h2 style={{ marginTop: 10, fontSize: 24, fontWeight: 900, color: "var(--md-on-surface)" }}>{title}</h2>
+      <h2 style={{ margin: 0, fontSize: 24, fontWeight: 900, color: "var(--md-on-surface)" }}>{title}</h2>
       <p style={{ margin: "10px auto 0", maxWidth: 560, fontSize: 13, lineHeight: 1.7, fontWeight: 700, color: "var(--md-on-surface-variant)" }}>
         Struktur tab sudah disiapkan mengikuti alur REKSA. Konten detail modul ini akan mengikuti tahap pengembangan Manajemen Mahasiswa.
       </p>

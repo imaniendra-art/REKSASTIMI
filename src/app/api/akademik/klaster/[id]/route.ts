@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import mongoose from "mongoose";
 import { connectMongoDB } from "@/lib/mongodb";
 import { Klaster } from "@/models/Klaster";
 import { KlasterMatkul } from "@/models/KlasterMatkul";
@@ -12,11 +13,20 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   try {
     const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json({ error: "ID klaster tidak valid" }, { status: 400 });
+    }
     const body = await req.json();
 
     const updateData: any = {};
-    if (body.namaKlaster !== undefined) updateData.namaKlaster = body.namaKlaster;
-    if (body.deskripsi !== undefined) updateData.deskripsi = body.deskripsi;
+    if (body.namaKlaster !== undefined) {
+      const trimmed = String(body.namaKlaster).trim();
+      if (!trimmed) {
+        return NextResponse.json({ error: "Nama klaster tidak boleh kosong" }, { status: 400 });
+      }
+      updateData.namaKlaster = trimmed;
+    }
+    if (body.deskripsi !== undefined) updateData.deskripsi = String(body.deskripsi);
 
     if (Object.keys(updateData).length === 0) {
       return NextResponse.json({ error: "Data update tidak valid" }, { status: 400 });
@@ -43,6 +53,9 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
 
   try {
     const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json({ error: "ID klaster tidak valid" }, { status: 400 });
+    }
 
     await connectMongoDB();
     const deleted = await Klaster.findByIdAndDelete(id);

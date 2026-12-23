@@ -33,6 +33,7 @@ const defaultConfig: BadgeConfig = {
 };
 
 function formatLabel(value: string) {
+  if (value === "ASESMEN_F02") return "FORM F01 & F02";
   return value.replace(/_/g, " ").replace("ASESOR", "PENILAI");
 }
 

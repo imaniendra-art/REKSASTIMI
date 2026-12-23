@@ -96,26 +96,54 @@ export default async function CetakF01Page() {
           <div className="section-title">A. PENDAHULUAN</div>
           <p>
             Rekognisi Pembelajaran Lampau (RPL) adalah pengakuan atas capaian pembelajaran seseorang yang
-            diperoleh dari pendidikan nonformal, informal, dan/atau pengalaman kerja sebagai dasar untuk
-            melanjutkan pendidikan formal dan untuk melakukan penyetaraan dengan kualifikasi tertentu. Bagi
-            masyarakat lulusan SMA atau sederajat, atau yang pernah menempuh kuliah namun terputus, RPL
-            memberikan kesempatan emas untuk mendapatkan pengakuan atas pengalaman kerja mandiri, di perusahaan,
-            maupun lembaga pemerintahan sebagai kredit akademik.
+            diperoleh dari pendidikan formal sebelumnya, pendidikan nonformal, informal, dan/atau pengalaman kerja
+            sebagai dasar untuk melanjutkan pendidikan formal dan untuk melakukan penyetaraan dengan kualifikasi
+            tertentu. Penyelenggaraan RPL berpedoman pada peraturan pendidikan tinggi tentang Rekognisi
+            Pembelajaran Lampau yang berlaku serta peraturan akademik dan pedoman penyelenggaraan RPL yang
+            ditetapkan oleh <strong>STIMI YAPMI Makassar</strong>. Bagi masyarakat lulusan SMA/SMK/MA atau
+            sederajat, maupun yang pernah menempuh kuliah namun terputus, RPL Tipe A memberikan kesempatan untuk
+            mendapatkan pengakuan atas pengalaman kerja mandiri, di perusahaan, maupun lembaga pemerintahan sebagai
+            kredit akademik.
           </p>
           <p>
-            Melalui skema ini, kompetensi yang diperoleh dari pengalaman tersebut disetarakan dengan capaian
-            pembelajaran mata kuliah di <strong>Program Studi S1 Manajemen STIMI YAPMI Makassar</strong>.
-            Dokumen ini merincikan daftar mata kuliah, Capaian Pembelajaran Lulusan (CPL), dan jumlah SKS yang
-            harus ditempuh untuk menyelesaikan pendidikan.
+            Melalui skema RPL Tipe A pada <strong>Program Studi S1 Manajemen STIMI YAPMI Makassar</strong>,
+            kompetensi pemohon disetarakan dengan capaian pembelajaran mata kuliah melalui mekanisme{" "}
+            <strong>Transfer SKS</strong> dan/atau <strong>Perolehan SKS</strong> berdasarkan asesmen portofolio
+            yang sahih, otentik, terkini, dan memadai (VATM). Pengakuan kredit akademik diberikan paling banyak{" "}
+            <strong>70% dari total beban studi program studi</strong> (tidak termasuk Tugas Akhir/Skripsi yang tetap
+            wajib ditempuh secara reguler), dan hasilnya dilaporkan secara resmi ke sistem{" "}
+            <strong>SIERRA Kemdiktisaintek</strong> serta <strong>PDDIKTI</strong>.
+          </p>
+          <p>
+            Untuk mendukung penyelenggaraan RPL yang transparan, terstruktur, dan akuntabel,{" "}
+            <strong>STIMI YAPMI Makassar</strong> menghadirkan{" "}
+            <strong>REKSA STIMI (Rekognisi, Evaluasi, dan Konversi Akademik — Sistem Informasi RPL STIMI)</strong>{" "}
+            sebagai portal layanan digital terpadu. Melalui sistem REKSA STIMI, seluruh alur RPL dijalankan secara
+            daring mulai dari pendaftaran akun, verifikasi pembayaran dan berkas administrasi, pengisian biodata serta
+            daftar riwayat hidup (F-07), pemilihan mata kuliah konversi (F-02), pembelajaran dan uji kompetensi
+            mandiri, penyusunan evaluasi diri beserta unggah portofolio bukti VATM (F-03), hingga asesmen tim
+            penilai, penetapan konversi SKS oleh pimpinan akademik, serta penerbitan dokumen legal RPL yang
+            terintegrasi untuk pelaporan ke <strong>SIERRA Kemdiktisaintek</strong> dan <strong>PDDIKTI</strong>.
+          </p>
+          <p>
+            Dokumen Petunjuk Pemohon (F-01) ini merincikan tata cara pengajuan pada portal REKSA STIMI, daftar mata
+            kuliah kurikulum, Capaian Pembelajaran Lulusan (CPL), skema pengakuan hasil asesmen, serta jumlah SKS
+            yang dapat diajukan maupun yang harus ditempuh untuk menyelesaikan pendidikan.
           </p>
 
-          <div className="section-title">B. TATA CARA PENGAJUAN</div>
-          <p>Seluruh proses pengajuan RPL di STIMI YAPMI dilakukan secara digital melalui sistem <strong>REKSA (Sistem Informasi RPL STIMI)</strong> dengan langkah-langkah berikut:</p>
+          <div className="section-title">B. TATA CARA PENGAJUAN PADA SISTEM REKSA STIMI</div>
+          <p>
+            Seluruh proses pengajuan RPL di STIMI YAPMI Makassar dilaksanakan secara daring dan berjenjang melalui portal{" "}
+            <strong>REKSA STIMI (Rekognisi, Evaluasi, dan Konversi Akademik)</strong>. Setiap tahap akan terbuka
+            secara berurutan setelah langkah sebelumnya selesai dilengkapi atau diverifikasi:
+          </p>
           <ol className="list-petunjuk">
-            <li>Calon mahasiswa membuat akun pada portal REKSA dan melengkapi <strong>Biodata</strong> serta <strong>Unggah Dokumen Administrasi</strong> (KTP, KK, Ijazah).</li>
-            <li>Pemohon memilih Mata Kuliah yang diajukan untuk direkognisi melalui pengisian <strong>Formulir Aplikasi RPL (F-02)</strong>.</li>
-            <li>Pemohon menyusun portofolio dan mengisi <strong>Formulir Evaluasi Diri (F-03)</strong> dengan melampirkan bukti pendukung yang valid (Sertifikat, Surat Tugas, Dokumen Kerja, dll).</li>
-            <li>Tim Penilai akan melakukan verifikasi dokumen dan validasi kompetensi melalui proses asesmen.</li>
+            <li><strong>Registrasi Akun, Pembayaran &amp; Berkas Legalitas:</strong> Buat akun REKSA STIMI, lakukan pembayaran pendaftaran sesuai tarif resmi, lalu unggah bukti transfer bersama 4 berkas utama (KTP, Kartu Keluarga, Akta Kelahiran, dan Ijazah SMA/SMK/sederajat atau transkrip terakhir) untuk diverifikasi Bagian Keuangan.</li>
+            <li><strong>Biodata PDDIKTI &amp; CV Riwayat Hidup (F-07):</strong> Setelah pembayaran diterima, lengkapi biodata resmi sesuai standar Neo Feeder PDDIKTI beserta dokumen pendukung pada menu Biodata, lalu isi Curriculum Vitae (F-07) meliputi pendidikan formal, riwayat kerja, pelatihan, seminar, prestasi, dan organisasi.</li>
+            <li><strong>Persetujuan F-01 &amp; Pemilihan Mata Kuliah (F-02):</strong> Pelajari dan setujui Formulir Petunjuk Pemohon (F-01), lalu pilih mata kuliah S1 Manajemen yang diajukan untuk konversi (Transfer SKS atau Perolehan SKS) melalui Formulir Aplikasi RPL (F-02).</li>
+            <li><strong>Pembelajaran LMS &amp; Tes Kompetensi Mandiri:</strong> Ikuti pembelajaran ulang melalui modul LMS dan selesaikan uji kemampuan pada setiap klaster mata kuliah yang diajukan. Kelulusan tes akan menghasilkan sertifikat kompetensi sebagai bukti tambahan yang mendukung dan membantu meningkatkan nilai maupun poin SKS yang diakui pada tahap portofolio F-03.</li>
+            <li><strong>Evaluasi Diri &amp; Unggah Portofolio (F-03):</strong> Isi penilaian diri terhadap setiap Capaian Pembelajaran Mata Kuliah (CPMK) pada Formulir Evaluasi Diri (F-03) dan lampirkan bukti pendukung yang memenuhi prinsip VATM (Valid/Sahih, Asli/Otentik, Terkini, dan Memadai) seperti sertifikat, surat tugas, SK, atau dokumen kerja.</li>
+            <li><strong>Asesmen Penilai, Konfirmasi Hasil &amp; Registrasi:</strong> Tim penilai memverifikasi portofolio serta melakukan asesmen (dan wawancara bila diperlukan). Setelah draf konversi SKS terbit, pemohon meninjau dan mengonfirmasi hasil (atau mengajukan sanggahan resmi bila ada keberatan) hingga penetapan SK Hasil RPL dan registrasi perkuliahan untuk sisa SKS.</li>
           </ol>
 
           <div className="section-title">C. DAFTAR MATA KULIAH PROGRAM STUDI S1 MANAJEMEN</div>
@@ -137,70 +165,83 @@ export default async function CetakF01Page() {
             </tbody>
           </table>
 
-          <div className="section-title">D. TAHAPAN PENDAFTARAN RPL</div>
-          <p>STIMI YAPMI Makassar telah menggunakan sistem REKSA untuk pelaksanaan RPL yang transparan dan akuntabel. Tahapan utamanya adalah:</p>
+          <div className="section-title">D. TAHAPAN UTAMA PENDAFTARAN RPL</div>
+          <p>
+            STIMI YAPMI Makassar menyelenggarakan pendaftaran RPL melalui sistem <strong>REKSA STIMI</strong> agar
+            setiap tahapan berjalan transparan, terukur, dan akuntabel. Secara garis besar, alur pendaftaran hingga
+            perkuliahan terdiri atas lima tahapan utama berikut:
+          </p>
           <ol className="list-petunjuk">
-            <li><strong>Konsultasi & Pendaftaran:</strong> Konsultasi awal dengan pengelola RPL dan pendaftaran akun.</li>
-            <li><strong>Penyusunan Portofolio:</strong> Menyiapkan dokumen bukti pengetahuan/keterampilan yang relevan dengan mata kuliah yang diajukan.</li>
-            <li><strong>Asesmen & Wawancara:</strong> Pemeriksaan validitas dokumen oleh tim penilai dan wawancara jika diperlukan.</li>
-            <li><strong>Penetapan Hasil:</strong> Institusi menetapkan jumlah SKS yang direkognisi berdasarkan hasil asesmen.</li>
-            <li><strong>Registrasi Kuliah:</strong> Mahasiswa melakukan registrasi untuk mengikuti perkuliahan pada sisa mata kuliah yang tidak/belum diakui.</li>
+            <li><strong>Konsultasi &amp; Pendaftaran:</strong> Konsultasi awal dengan pengelola RPL untuk memetakan latar belakang pendidikan maupun pengalaman kerja, dilanjutkan dengan pembuatan akun dan registrasi pada portal REKSA STIMI.</li>
+            <li><strong>Penyusunan Portofolio:</strong> Menyiapkan dan mengunggah bukti pengetahuan, keterampilan, serta sertifikat pendukung (termasuk sertifikat dari modul LMS) yang relevan dengan mata kuliah pilihan.</li>
+            <li><strong>Asesmen &amp; Wawancara:</strong> Pemeriksaan keabsahan serta kecukupan dokumen portofolio oleh tim penilai/asesor, disertai wawancara atau uji klarifikasi apabila diperlukan.</li>
+            <li><strong>Penetapan Hasil:</strong> Pemimpin akademik dan panitia pleno menetapkan daftar mata kuliah serta jumlah SKS yang diakui berdasarkan rekomendasi hasil asesmen.</li>
+            <li><strong>Registrasi Kuliah:</strong> Mahasiswa melakukan registrasi akademik untuk menempuh perkuliahan reguler pada sisa mata kuliah dan Tugas Akhir/Skripsi yang belum atau tidak dapat direkognisi.</li>
           </ol>
 
           <div className="section-title">E. PENGAKUAN HASIL ASESMEN</div>
-          <p>Pengakuan hasil asesmen berupa <strong>Perolehan SKS</strong> (untuk rekognisi dari pendidikan nonformal, informal atau pengalaman kerja) dan/atau <strong>Transfer SKS</strong> (untuk rekognisi dari pendidikan formal di Perguruan Tinggi sebelumnya). Mahasiswa tidak perlu menempuh perkuliahan untuk mata kuliah yang telah direkognisi.</p>
+          <p>
+            Sesuai ketentuan penyelenggaraan RPL Tipe A yang berlaku serta pedoman akademik{" "}
+            <strong>STIMI YAPMI Makassar</strong>, pengakuan hasil asesmen
+            diberikan melalui skema <strong>Transfer SKS</strong> (rekognisi parsial pendidikan formal di perguruan
+            tinggi terakreditasi sebelumnya melalui asesmen ekivalensi transkrip dan silabus/CPMK) dan/atau{" "}
+            <strong>Perolehan SKS</strong> (rekognisi capaian pembelajaran dari pendidikan nonformal, informal, atau
+            pengalaman kerja melalui asesmen portofolio VATM dan sertifikat kompetensi termasuk sertifikat LMS).
+            Total pengakuan paling banyak <strong>70% dari beban studi program studi</strong> (tidak termasuk Tugas
+            Akhir/Skripsi), dan mata kuliah yang telah direkognisi tidak perlu ditempuh kembali.
+          </p>
 
-          <div className="diagram-container">
-            <div className="d-flex-center">
-              <div style={{ flex: 1 }}>
-                <div className="d-box">Capaian Pembelajaran dari Pendidikan Formal</div>
-                <div className="d-arrow">↓</div>
-                <div className="d-box">Asesmen Ekivalensi Capaian Pembelajaran</div>
-                <div className="d-arrow">↓</div>
-                <div className="d-box"><b>TRANSFER SKS</b></div>
-              </div>
-              <div style={{ flex: 1 }}>
-                <div className="d-box">Capaian Pembelajaran Nonformal/Informal/Kerja</div>
-                <div className="d-arrow">↓</div>
-                <div className="d-box">Asesmen RPL (Portofolio)</div>
-                <div className="d-arrow">↓</div>
-                <div className="d-box"><b>PEROLEHAN SKS</b></div>
-              </div>
-            </div>
-            <div className="d-arrow">↓</div>
-            <div className="d-box d-box-wide d-box-success">
-              PT menetapkan daftar mata kuliah yang direkognisi.<br />
-              (Tidak perlu menempuh kuliah untuk MK tersebut)
-            </div>
-            <div className="diagram-caption">Gambar 1: Skema rekognisi capaian pembelajaran</div>
+          <div className="diagram-container" style={{ padding: "12px", background: "#ffffff" }}>
+            <img
+              src="/images/skema-rekognisi-rpl-reksa.jpg"
+              alt="Skema Rekognisi Capaian Pembelajaran RPL Tipe A: Transfer SKS dan Perolehan SKS — STIMI YAPMI Makassar"
+              style={{ width: "100%", height: "auto", display: "block", borderRadius: "6px" }}
+            />
+            <div className="diagram-caption">Gambar 1: Skema rekognisi capaian pembelajaran (Transfer SKS &amp; Perolehan SKS)</div>
           </div>
 
           <div className="section-title">F. PERSYARATAN CALON MAHASISWA</div>
-          <p>Calon peserta RPL pada Program Studi S1 Manajemen STIMI YAPMI harus memenuhi persyaratan berikut:</p>
+          <p>
+            Sesuai ketentuan penyelenggaraan RPL Tipe A dan pedoman akademik{" "}
+            <strong>STIMI YAPMI Makassar</strong>, calon mahasiswa Program Studi S1 Manajemen wajib memenuhi
+            persyaratan berikut:
+          </p>
           <ol className="list-petunjuk">
-            <li>Lulusan SMA/SMK/MA atau sederajat, dan/atau pernah mengikuti kuliah jenjang Diploma atau Sarjana namun tidak tamat/terputus.</li>
-            <li>Memiliki pengalaman kerja yang relevan dengan Capaian Pembelajaran (CP) program studi yang menunjukkan penguasaan kompetensi secara parsial atau keseluruhan.</li>
-            <li>Memiliki bukti pendukung yang sah seperti sertifikat pelatihan, surat keterangan kerja, porto folio hasil karya, atau dokumen pendukung lainnya.</li>
-            <li>Memenuhi persyaratan administrasi yang ditentukan oleh Panitia PMB STIMI YAPMI.</li>
+            <li>Lulusan SMA/SMK/MA atau sederajat, dan/atau pernah menempuh pendidikan tinggi jenjang Diploma/Sarjana namun belum selesai (pindahan atau putus studi dari perguruan tinggi terakreditasi lain).</li>
+            <li>Memiliki pengalaman kerja, pendidikan nonformal, dan/atau pendidikan informal yang relevan dengan Capaian Pembelajaran (CP) Program Studi S1 Manajemen.</li>
+            <li>Memiliki bukti pendukung yang sahih, otentik, terkini, dan memadai (VATM) seperti ijazah/transkrip akademik, sertifikat pelatihan/kompetensi (termasuk sertifikat modul LMS), surat keterangan kerja, SK penugasan, atau portofolio hasil karya.</li>
+            <li>Melengkapi dokumen administrasi (KTP, Kartu Keluarga, Akta Kelahiran, dan Ijazah) pada portal REKSA STIMI serta memenuhi ketentuan Panitia PMB STIMI YAPMI Makassar.</li>
           </ol>
 
-          <div className="section-title">G. PENDAFTARAN KULIAH DAN BIAYA KULIAH</div>
-          <p>Setelah selesai mengikuti proses asesmen dan disepakati hasilnya, tahap selanjutnya adalah mendaftarkan diri secara resmi sebagai mahasiswa untuk menempuh sisa SKS. Biaya operasional dan administrasi mengikuti ketentuan yang ditetapkan oleh <strong>Wakil Ketua II (WK II) Bagian Keuangan STIMI YAPMI Makassar</strong> sesuai dengan tabel biaya yang berlaku pada periode berjalan.</p>
+          <div className="section-title">G. PENDAFTARAN KULIAH DAN KETENTUAN BIAYA</div>
+          <p>
+            Setelah seluruh proses asesmen selesai, draf hasil konversi SKS disepakati (atau diselesaikan melalui
+            mekanisme sanggahan), dan SK Hasil RPL ditetapkan oleh pimpinan akademik, pemohon melanjutkan tahap{" "}
+            <strong>registrasi resmi sebagai mahasiswa aktif</strong> STIMI YAPMI Makassar untuk menempuh sisa SKS
+            yang belum direkognisi serta Tugas Akhir/Skripsi melalui perkuliahan reguler.
+          </p>
+          <p>
+            Seluruh komponen biaya — meliputi biaya pendaftaran dan asesmen RPL, biaya konversi SKS, hingga biaya
+            perkuliahan sisa SKS — mengikuti ketetapan resmi{" "}
+            <strong>Wakil Ketua II (WK II) Bagian Keuangan STIMI YAPMI Makassar</strong> sesuai tarif pada periode
+            akademik berjalan yang ditampilkan pada menu Administrasi Keuangan portal REKSA STIMI. Pembayaran wajib
+            disetorkan ke rekening resmi institusi dan diunggah buktinya pada portal untuk diverifikasi oleh Bagian
+            Keuangan sehingga mahasiswa memperoleh kuitansi resmi sebagai dasar aktivasi perkuliahan serta pelaporan
+            akademik ke <strong>SIERRA Kemdiktisaintek</strong> dan <strong>PDDIKTI</strong>.
+          </p>
 
-          <div className="section-title">H. DIAGRAM ALUR TAHAPAN PROSES</div>
-          <div className="diagram-container">
-            <div className="d-box d-box-wide">PEMOHON / CALON (PERORANGAN)</div>
-            <div className="d-arrow">↓</div>
-            <div className="d-box d-box-wide">Pendaftaran & Konsultasi Online (REKSA)</div>
-            <div className="d-arrow">↓</div>
-            <div className="d-box d-box-wide">Menyiapkan Laporan Evaluasi Diri & Bukti Portofolio</div>
-            <div className="d-arrow">↓</div>
-            <div className="d-box d-box-highlight d-box-wide">Pemeriksaan Validitas & Penilaian Capaian Pembelajaran (ASESMEN)</div>
-            <div className="d-arrow">↓</div>
-            <div className="d-box d-box-wide">Penetapan Hasil Asesmen & Jumlah SKS Direkognisi</div>
-            <div className="d-arrow">↓</div>
-            <div className="d-box d-box-success d-box-wide">REGISTRASI & MENEMPUH PERKULIAHAN SISA</div>
-            <div className="diagram-caption">Gambar 2: Skema Alur Tahapan Proses RPL STIMI YAPMI</div>
+          <div className="section-title">H. ALUR TAHAPAN PROSES RPL</div>
+          <p>
+            Infografis berikut merangkum keseluruhan alur proses RPL Tipe A melalui portal <strong>REKSA STIMI</strong>
+            dari tahap persiapan pemohon hingga registrasi kuliah sisa SKS dan pelaporan akademik:
+          </p>
+          <div className="diagram-container" style={{ padding: "12px", background: "#ffffff" }}>
+            <img
+              src="/images/alur-proses-rpl-reksa.jpg"
+              alt="Infografis Alur Tahapan Proses RPL REKSA STIMI YAPMI Makassar"
+              style={{ width: "100%", height: "auto", display: "block", borderRadius: "6px" }}
+            />
+            <div className="diagram-caption">Gambar 2: Infografis Alur Tahapan Proses RPL REKSA STIMI YAPMI Makassar</div>
           </div>
 
           <div style={{ marginTop: "80px", fontSize: "8.5pt", color: "#94a3b8", textAlign: "center", fontStyle: "italic", borderTop: "1px solid #e2e8f0", paddingTop: "10px" }}>

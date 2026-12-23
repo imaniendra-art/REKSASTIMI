@@ -23,8 +23,6 @@ export default async function AkademikPlaceholderPage({ params }: { params: Prom
   return (
     <div style={{ width: "100%", margin: "0 auto" }}>
       <PageHero
-        badgeIcon="AK"
-        badgeText="Data Akademik"
         title={title}
         subtitle="Struktur route sudah mengikuti menu SIRESTI. Modul ini siap dilanjutkan pada tahap berikutnya."
         tone={tone}

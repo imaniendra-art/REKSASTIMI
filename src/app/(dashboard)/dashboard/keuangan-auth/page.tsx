@@ -43,23 +43,6 @@ export default async function KeuanganAuthPage() {
           background: "var(--md-surface-1)",
         }}
       >
-        <div
-          style={{
-            display: "inline-flex",
-            padding: "4px 10px",
-            borderRadius: 999,
-            background: "var(--md-warning-container)",
-            color: "var(--md-warning)",
-            fontSize: 11.5,
-            fontWeight: 800,
-            textTransform: "uppercase",
-            letterSpacing: "0.04em",
-            marginBottom: 12,
-          }}
-        >
-          Otorisasi Khusus Keuangan
-        </div>
-
         <h1
           style={{
             margin: "0 0 8px",

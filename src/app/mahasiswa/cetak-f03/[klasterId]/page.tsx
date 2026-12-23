@@ -58,7 +58,8 @@ export default async function F03CetakPage({ params }: { params: Promise<{ klast
     cpmkList: cpmks
       .filter((c: any) => c.matkulId.toString() === m._id.toString())
       .sort((a: any, b: any) => a.nomorUrut - b.nomorUrut)
-      .map((c: any) => c.deskripsi)
+      .map((c: any) => c.deskripsiCpmk || c.deskripsi)
+      .filter(Boolean)
   }));
 
   if (!klaster || !user) {

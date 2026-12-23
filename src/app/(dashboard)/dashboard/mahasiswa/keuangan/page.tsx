@@ -95,7 +95,6 @@ export default async function MahasiswaKeuanganPage() {
         title="Administrasi Keuangan RPL"
         subtitle="Kelola pembayaran pendaftaran atau pembayaran awal, unggah 4 berkas legalitas, dan pantau status verifikasi."
         tone={isRegistrationAccepted ? "success" : prosesCount > 0 ? "warning" : "primary"}
-        badgeText={isRegistrationAccepted ? "Terverifikasi" : prosesCount > 0 ? "Diproses" : "Wajib Bayar"}
         rightContent={
           <Link href="/dashboard/mahasiswa" className="reksa-btn reksa-btn-secondary">
             Kembali ke Dashboard

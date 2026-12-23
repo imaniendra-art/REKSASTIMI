@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { PageHero } from "@/components/dashboard/UIComponents";
+import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import Link from "next/link";
 
 export default function F03ListPage() {
@@ -30,9 +30,29 @@ export default function F03ListPage() {
 
       <PageHero
         tone="secondary"
-        title="Portofolio Capaian Pembelajaran"
-        subtitle="Lengkapi evaluasi diri, tingkat penguasaan kompetensi, dan lampiran bukti portofolio (VATM) untuk setiap mata kuliah yang Anda klaim."
+        title="Portofolio Capaian Pembelajaran (F-03)"
+        subtitle="Lengkapi evaluasi diri, tingkat penguasaan kompetensi, dan lampiran bukti portofolio (VATM) untuk setiap mata kuliah yang Anda klaim pada Form F-02."
       />
+
+      <div style={{ marginTop: 20 }}>
+        <AlertNotice
+          tone="info"
+          title="Saran Peningkatan Nilai & Poin Pengakuan SKS"
+          message={
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+              <span>
+                Form F-03 sudah terbuka untuk Anda isi sekarang. Namun, Anda sangat disarankan mengikuti{" "}
+                <strong>Test Kompetensi RPL (LMS)</strong> untuk belajar ulang, menguji kemampuan, dan memperoleh
+                sertifikat kompetensi sebagai bukti pendukung serta poin pertimbangan tambahan bagi tim penilai pada
+                Form F-03.
+              </span>
+              <Link href="/dashboard/mahasiswa/asesmen" className="reksa-btn reksa-btn-secondary" style={{ whiteSpace: "nowrap" }}>
+                Ikuti Test Kompetensi RPL →
+              </Link>
+            </div>
+          }
+        />
+      </div>
 
       <div
         style={{
@@ -40,7 +60,7 @@ export default function F03ListPage() {
           background: "var(--md-surface-1)",
           border: "1px solid var(--md-outline-variant)",
           padding: "24px 28px",
-          marginTop: 24,
+          marginTop: 16,
           boxShadow: "0 2px 10px rgba(0,0,0,0.02)",
         }}
       >
@@ -50,7 +70,7 @@ export default function F03ListPage() {
               Daftar Klaster Evaluasi Portofolio
             </h2>
             <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", marginTop: 2 }}>
-              Form F03 dapat diakses untuk klaster yang telah menyelesaikan Uji Mandiri / LMS Asesmen.
+              Klaster otomatis tersedia sesuai pilihan mata kuliah pada Form F-02 Anda.
             </p>
           </div>
           <span style={{ fontSize: 12, fontWeight: 700, color: "var(--md-secondary)" }}>
@@ -165,17 +185,27 @@ export default function F03ListPage() {
                       </div>
                     )}
 
-                    {!k.canAccess && (
-                      <div style={{ fontSize: 12, color: "var(--md-warning)", marginBottom: 16, fontWeight: 600 }}>
-                        Selesaikan Tes Mandiri & Modul LMS terlebih dahulu untuk membuka form ini.
-                      </div>
-                    )}
+                    <div
+                      style={{
+                        fontSize: 12,
+                        marginBottom: 14,
+                        padding: "8px 10px",
+                        borderRadius: 8,
+                        background: k.assessmentCompleted ? "var(--md-success-container)" : "var(--md-surface-2)",
+                        color: k.assessmentCompleted ? "var(--md-success)" : "var(--md-on-surface-variant)",
+                        fontWeight: 600,
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {k.assessmentCompleted
+                        ? `✓ Sertifikat Test Kompetensi LMS aktif${k.certificateNumber ? ` (${k.certificateNumber})` : ""} — siap menjadi poin penguat F03.`
+                        : "Disarankan ikut Test Kompetensi LMS klaster ini untuk menambah sertifikat & poin penguat F03."}
+                    </div>
                   </div>
 
-                  <div style={{ marginTop: 14 }}>
+                  <div style={{ marginTop: 6, display: "flex", flexDirection: "column", gap: 8 }}>
                     <button
                       onClick={() => router.push(`/dashboard/mahasiswa/f03/${k.klasterId}`)}
-                      disabled={!k.canAccess}
                       style={{
                         width: "100%",
                         padding: "10px",
@@ -183,15 +213,35 @@ export default function F03ListPage() {
                         fontSize: 13,
                         fontWeight: 700,
                         textAlign: "center",
-                        background: k.canAccess ? "var(--md-primary)" : "var(--md-surface-2)",
-                        color: k.canAccess ? "var(--md-on-primary)" : "var(--md-on-surface-variant)",
-                        border: k.canAccess ? "none" : "1px solid var(--md-outline-variant)",
-                        cursor: k.canAccess ? "pointer" : "not-allowed",
+                        background: "var(--md-primary)",
+                        color: "var(--md-on-primary)",
+                        border: "none",
+                        cursor: "pointer",
                         transition: "all 0.18s ease",
                       }}
                     >
-                      {k.canAccess ? (k.isSubmitted ? "Lihat / Perbarui Portofolio" : "Isi Portofolio F03 →") : "Terkunci"}
+                      {k.isSubmitted ? "Lihat / Perbarui Portofolio" : "Isi Portofolio F03 →"}
                     </button>
+                    {!k.assessmentCompleted && (
+                      <Link
+                        href={`/dashboard/mahasiswa/asesmen/${k.klasterId}`}
+                        style={{
+                          width: "100%",
+                          padding: "8px 10px",
+                          borderRadius: 10,
+                          fontSize: 12.5,
+                          fontWeight: 700,
+                          textAlign: "center",
+                          background: "var(--md-surface-2)",
+                          color: "var(--md-primary)",
+                          border: "1px solid var(--md-outline-variant)",
+                          textDecoration: "none",
+                          display: "block",
+                        }}
+                      >
+                        Ikuti Test Kompetensi LMS (+Poin F03)
+                      </Link>
+                    )}
                   </div>
                 </div>
               );

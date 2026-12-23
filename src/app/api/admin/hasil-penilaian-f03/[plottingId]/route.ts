@@ -69,7 +69,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ plot
       const mCpmks = cpmks
         .filter((c: any) => c.matkulId.toString() === m._id.toString())
         .sort((a: any, b: any) => a.nomorUrut - b.nomorUrut)
-        .map((c: any) => `- ${c.deskripsi}`)
+        .map((c: any) => `- ${c.deskripsiCpmk || c.deskripsi || ""}`.trim())
+        .filter((line: string) => line !== "-")
         .join("\n");
       
       const hasNilai = !!f03?.nilaiHuruf;

@@ -104,7 +104,7 @@ function EntryHeader({ label, canRemove, onRemove }: { label: string; canRemove:
 }
 
 /* ── Standard 2-Line Header Component (Paten Sesuai Standar) ── */
-function SectionHeader({ kicker, title, badge }: { kicker: string; title: string; badge?: string }) {
+function SectionHeader({ title, badge }: { title: string; badge?: string }) {
   return (
     <div
       style={{
@@ -118,30 +118,16 @@ function SectionHeader({ kicker, title, badge }: { kicker: string; title: string
         gap: 8,
       }}
     >
-      <div>
-        <p
-          style={{
-            color: "var(--md-primary)",
-            fontSize: 12,
-            fontWeight: 700,
-            letterSpacing: "0.06em",
-            textTransform: "uppercase",
-            margin: 0,
-          }}
-        >
-          {kicker}
-        </p>
-        <h2
-          style={{
-            margin: "2px 0 0",
-            color: "var(--md-on-surface)",
-            fontSize: 16,
-            fontWeight: 700,
-          }}
-        >
-          {title}
-        </h2>
-      </div>
+      <h2
+        style={{
+          margin: 0,
+          color: "var(--md-on-surface)",
+          fontSize: 16,
+          fontWeight: 700,
+        }}
+      >
+        {title}
+      </h2>
       {badge && (
         <div
           style={{
@@ -451,8 +437,7 @@ export default function CVForm({ initialData }: { initialData: any }) {
       {/* ── BAGIAN I: IDENTITAS PEKERJAAN SAAT INI ── */}
       <div style={sectionCard}>
         <SectionHeader
-          kicker="Bagian I • Data Pekerjaan"
-          title="Identitas Pekerjaan Saat Ini"
+          title="1. Identitas Pekerjaan Saat Ini"
           badge="Wajib Standar RPL"
         />
         <div style={{ padding: "20px 22px" }}>
@@ -536,8 +521,7 @@ export default function CVForm({ initialData }: { initialData: any }) {
       {/* ── BAGIAN II: PENDIDIKAN FORMAL (FULL WIDTH) ── */}
       <div style={sectionCard}>
         <SectionHeader
-          kicker="Bagian II • Pendidikan Formal"
-          title="Riwayat Pendidikan Formal"
+          title="2. Riwayat Pendidikan Formal"
           badge={`${formalEducation.length} Riwayat`}
         />
         <div style={{ padding: "18px 20px" }}>
@@ -612,8 +596,7 @@ export default function CVForm({ initialData }: { initialData: any }) {
       {/* ── BAGIAN III: RIWAYAT PEKERJAAN (FULL WIDTH) ── */}
       <div style={sectionCard}>
         <SectionHeader
-          kicker="Bagian III • Pengalaman Kerja"
-          title="Riwayat Pengalaman Kerja"
+          title="3. Riwayat Pengalaman Kerja"
           badge={`${workExperience.length} Riwayat`}
         />
         <div style={{ padding: "18px 20px" }}>
@@ -696,8 +679,7 @@ export default function CVForm({ initialData }: { initialData: any }) {
       {/* ── BAGIAN IV: PELATIHAN & KURSUS (FULL WIDTH) ── */}
       <div style={sectionCard}>
         <SectionHeader
-          kicker="Bagian IV • Pelatihan Profesional"
-          title="Pelatihan & Kursus Profesional"
+          title="4. Pelatihan & Kursus Profesional"
           badge={`${trainings.length} Sertifikat`}
         />
         <div style={{ padding: "18px 20px" }}>
@@ -753,8 +735,7 @@ export default function CVForm({ initialData }: { initialData: any }) {
       {/* ── BAGIAN V: KONFERENSI & SEMINAR (FULL WIDTH) ── */}
       <div style={sectionCard}>
         <SectionHeader
-          kicker="Bagian V • Seminar & Lokakarya"
-          title="Konferensi, Seminar & Lokakarya"
+          title="5. Konferensi, Seminar & Lokakarya"
           badge={`${conferences.length} Kegiatan`}
         />
         <div style={{ padding: "18px 20px" }}>
@@ -822,8 +803,7 @@ export default function CVForm({ initialData }: { initialData: any }) {
       {/* ── BAGIAN VI: PRESTASI & PENGHARGAAN (FULL WIDTH) ── */}
       <div style={sectionCard}>
         <SectionHeader
-          kicker="Bagian VI • Prestasi & Penghargaan"
-          title="Prestasi & Penghargaan"
+          title="6. Prestasi & Penghargaan"
           badge={`${achievements.length} Prestasi`}
         />
         <div style={{ padding: "18px 20px" }}>
@@ -879,8 +859,7 @@ export default function CVForm({ initialData }: { initialData: any }) {
       {/* ── BAGIAN VII: PENGALAMAN ORGANISASI (FULL WIDTH) ── */}
       <div style={sectionCard}>
         <SectionHeader
-          kicker="Bagian VII • Pengalaman Organisasi"
-          title="Pengalaman Organisasi & Komunitas"
+          title="7. Pengalaman Organisasi & Komunitas"
           badge={`${organizations.length} Organisasi`}
         />
         <div style={{ padding: "18px 20px" }}>

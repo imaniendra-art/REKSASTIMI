@@ -23,8 +23,15 @@ export default async function F02Page() {
 
   await connectMongoDB();
 
-  // 1. Fetch Profile for biodata card
-  const profileDoc = await ApplicantProfile.findOne({ userId: session.id }).lean();
+  // 1. Fetch Profile & existing F02 choices
+  const [profileDoc, existingF02] = await Promise.all([
+    ApplicantProfile.findOne({ userId: session.id }).lean(),
+    F02Pengajuan.find({ userId: session.id }).lean(),
+  ]);
+
+  if (!profileDoc?.progress?.f01Approved && existingF02.length === 0) {
+    redirect("/dashboard/mahasiswa/f01");
+  }
   const rawDob = profileDoc?.identity?.dateOfBirth;
   const dobString = rawDob instanceof Date ? rawDob.toISOString().split("T")[0] : String(rawDob || "-");
 
@@ -72,8 +79,7 @@ export default async function F02Page() {
     });
   });
 
-  // 3. Fetch existing F02 choices
-  const existingF02 = await F02Pengajuan.find({ userId: session.id }).lean();
+  // 3. Map existing F02 choices
   const pilihanUser: Record<string, string> = {};
   existingF02.forEach((f) => {
     pilihanUser[f.matkulId.toString()] = f.jenisPengajuan;

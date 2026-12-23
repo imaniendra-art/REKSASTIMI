@@ -231,7 +231,6 @@ export default function PenilaiF03DetailPage({ params }: { params: Promise<{ plo
   return (
     <div style={{ width: "100%", paddingBottom: 60 }}>
       <PageHero
-        badgeText="Evaluasi Portofolio"
         title="Penilaian F03"
         subtitle="Verifikasi bukti portofolio mahasiswa (VATM) dan berikan nilai huruf per mata kuliah."
         tone="warning"

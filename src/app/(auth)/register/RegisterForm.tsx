@@ -123,20 +123,8 @@ export function RegisterForm({
         }}
       >
         <div>
-          <p
-            style={{
-              margin: 0,
-              fontSize: 12,
-              fontWeight: 800,
-              textTransform: "uppercase",
-              letterSpacing: "0.06em",
-              color: "var(--md-success)",
-            }}
-          >
-            Pendaftaran Berhasil
-          </p>
-          <h3 style={{ margin: "4px 0 6px", fontSize: 19, fontWeight: 900, color: "var(--md-on-surface)" }}>
-            Catat Username Login Anda
+          <h3 style={{ margin: "0 0 6px", fontSize: 19, fontWeight: 900, color: "var(--md-on-surface)" }}>
+            Pendaftaran Berhasil — Catat Username Login Anda
           </h3>
           <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--md-on-surface-variant)" }}>
             Simpan username di bawah ini agar mudah masuk kembali nanti dari HP maupun laptop.

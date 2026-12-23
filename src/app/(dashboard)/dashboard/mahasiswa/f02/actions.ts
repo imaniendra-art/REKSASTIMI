@@ -62,8 +62,8 @@ export async function saveF02(data: { matkulId: string; jenisPengajuan: string }
     
     if (profile && validEntries.length > 0) {
       const currentStatus = profile.statusRpl || "PENDAFTARAN";
-      if (["PENDAFTARAN", "LENGKAPI_CV", "PEMBAYARAN", "ASESMEN_F02"].includes(currentStatus)) {
-        updateSet.statusRpl = "ASESMEN_KOMPETENSI";
+      if (["PENDAFTARAN", "LENGKAPI_CV", "PEMBAYARAN", "ASESMEN_F02", "ASESMEN_KOMPETENSI"].includes(currentStatus)) {
+        updateSet.statusRpl = "EVALUASI_F03";
         updateSet["progress.f02Status"] = "SELESAI";
       }
     }

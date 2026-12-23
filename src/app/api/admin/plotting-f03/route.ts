@@ -55,8 +55,25 @@ export async function GET(req: NextRequest) {
     }
     const plottings = await PenilaiPlotting.find(plottingQuery).lean();
 
-    // 5. Fetch all related users
-    const userIds = attempts.map(a => a.userId);
+    // 5. Bangun pasangan unik (mahasiswaId, klasterId) dari F03Evaluasi, AssessmentAttempt (Completed), atau Plotting
+    const pairMap = new Map<string, { mahasiswaId: string; klasterId: string }>();
+    for (const a of attempts) {
+      const mId = a.userId?.toString();
+      const kId = a.klasterId?.toString();
+      if (mId && kId) pairMap.set(`${mId}:${kId}`, { mahasiswaId: mId, klasterId: kId });
+    }
+    for (const f of allF03) {
+      const mId = f.userId?.toString();
+      const kId = f.klasterId?.toString();
+      if (mId && kId) pairMap.set(`${mId}:${kId}`, { mahasiswaId: mId, klasterId: kId });
+    }
+    for (const p of plottings) {
+      const mId = p.mahasiswaId?.toString();
+      const kId = p.klasterId?.toString();
+      if (mId && kId) pairMap.set(`${mId}:${kId}`, { mahasiswaId: mId, klasterId: kId });
+    }
+
+    const userIds = [...new Set(Array.from(pairMap.values()).map((x) => x.mahasiswaId))];
     const users = await User.find({ _id: { $in: userIds } }).lean();
 
     const penilaiIds = plottings.map(p => p.penilaiId);
@@ -66,8 +83,8 @@ export async function GET(req: NextRequest) {
 
     const results = [];
 
-    for (const attempt of attempts) {
-      const student = users.find(u => u._id.toString() === attempt.userId.toString());
+    for (const { mahasiswaId: mId, klasterId: kId } of pairMap.values()) {
+      const student = users.find(u => u._id.toString() === mId);
       if (!student) continue;
 
       // Apply search filter if any
@@ -77,23 +94,25 @@ export async function GET(req: NextRequest) {
         if (!nameMatch && !usernameMatch) continue;
       }
 
-      const klaster = klasters.find(k => k._id.toString() === attempt.klasterId.toString());
+      const klaster = klasters.find(k => k._id.toString() === kId);
       if (!klaster) continue;
+
+      const attempt = attempts.find(a => a.userId.toString() === mId && a.klasterId.toString() === kId);
 
       // Calculate F03 Status
       // F02 determines the matkul that the student actually requested for this klaster
       const klasterMatkulIds = allKlasterMatkul
-        .filter(km => km.klasterId.toString() === attempt.klasterId.toString())
+        .filter(km => km.klasterId.toString() === kId)
         .map(km => km.matkulId.toString());
 
       const f02MatkulIdsForStudent = allF02
-        .filter(f => f.userId.toString() === attempt.userId.toString() && klasterMatkulIds.includes(f.matkulId.toString()))
+        .filter(f => f.userId.toString() === mId && klasterMatkulIds.includes(f.matkulId.toString()))
         .map(f => f.matkulId.toString());
 
       const requiredCount = f02MatkulIdsForStudent.length > 0 ? f02MatkulIdsForStudent.length : klasterMatkulIds.length;
 
       const studentF03 = allF03.filter(
-        f => f.userId.toString() === attempt.userId.toString() && f.klasterId.toString() === attempt.klasterId.toString()
+        f => f.userId.toString() === mId && f.klasterId.toString() === kId
       );
 
       let f03Status = "Belum Diisi";
@@ -117,7 +136,7 @@ export async function GET(req: NextRequest) {
 
       // Plotting Status
       const plotting = plottings.find(
-        p => p.mahasiswaId.toString() === attempt.userId.toString() && p.klasterId.toString() === attempt.klasterId.toString() && p.status === "Aktif"
+        p => p.mahasiswaId.toString() === mId && p.klasterId.toString() === kId && p.status === "Aktif"
       );
 
       const statusPlottingText = plotting ? "Sudah Diplotting" : "Belum Diplotting";
@@ -143,8 +162,8 @@ export async function GET(req: NextRequest) {
         username: student.username,
         klasterId: klaster._id.toString(),
         klasterName: klaster.namaKlaster,
-        assessmentStatus: attempt.status,
-        certificateNumber: attempt.certificateNumber || null,
+        assessmentStatus: attempt?.status || "Belum Diikuti",
+        certificateNumber: attempt?.certificateNumber || null,
         f03Status,
         plottingStatus: statusPlottingText,
         penilaiId,
@@ -191,10 +210,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "Tidak ada periode aktif" }, { status: 400 });
     }
 
-    // 2. Verify Mahasiswa completed Assessment
-    const attempt = await AssessmentAttempt.findOne({ userId: mahasiswaId, klasterId, status: "Completed" }).lean();
-    if (!attempt) {
-      return NextResponse.json({ message: "Mahasiswa belum menyelesaikan Tes Kompetensi pada klaster ini" }, { status: 400 });
+    // 2. Verify Mahasiswa memiliki data F03 / F02 atau Assessment di klaster ini
+    const [hasF03, attempt, klasterMatkuls] = await Promise.all([
+      F03Evaluasi.exists({ userId: mahasiswaId, klasterId }),
+      AssessmentAttempt.findOne({ userId: mahasiswaId, klasterId, status: "Completed" }).lean(),
+      KlasterMatkul.find({ klasterId }).select("matkulId").lean(),
+    ]);
+    const matkulIds = klasterMatkuls.map((km: any) => km.matkulId);
+    const hasF02InKlaster = matkulIds.length > 0
+      ? await F02Pengajuan.exists({ userId: mahasiswaId, matkulId: { $in: matkulIds } })
+      : null;
+
+    if (!hasF03 && !hasF02InKlaster && !attempt) {
+      return NextResponse.json({ message: "Mahasiswa belum memiliki pengajuan F02/F03 pada klaster ini" }, { status: 400 });
     }
 
     // 3. Verify Penilai Eligibility via Shared Helper

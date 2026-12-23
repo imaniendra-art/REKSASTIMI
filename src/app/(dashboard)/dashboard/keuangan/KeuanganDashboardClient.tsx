@@ -138,10 +138,7 @@ export function KeuanganDashboardClient({
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
               <div>
-                <p style={{ margin: 0, color: "var(--md-primary)", fontSize: 10.5, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.1em" }}>
-                  Arus Kas Masuk
-                </p>
-                <h3 style={{ margin: "3px 0 0", color: "var(--md-on-surface)", fontSize: 17, fontWeight: 900 }}>
+                <h3 style={{ margin: 0, color: "var(--md-on-surface)", fontSize: 17, fontWeight: 900 }}>
                   Tren Penerimaan Kas (6 Bulan Terakhir)
                 </h3>
               </div>
@@ -192,10 +189,7 @@ export function KeuanganDashboardClient({
         {/* Breakdown Donut/Bar: Komposisi Sumber Penerimaan Dana (~40%) */}
         <div className="lg:col-span-5 xl:col-span-4 md-card" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
           <div>
-            <p style={{ margin: 0, color: "var(--md-primary)", fontSize: 10.5, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.1em" }}>
-              Sumber Pendapatan
-            </p>
-            <h3 style={{ margin: "3px 0 16px", color: "var(--md-on-surface)", fontSize: 17, fontWeight: 900 }}>
+            <h3 style={{ margin: "0 0 16px", color: "var(--md-on-surface)", fontSize: 17, fontWeight: 900 }}>
               Komposisi Pembayaran Masuk
             </h3>
 

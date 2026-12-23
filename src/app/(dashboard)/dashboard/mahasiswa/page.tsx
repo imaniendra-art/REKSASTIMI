@@ -2,7 +2,8 @@ import { getSession } from "@/lib/session";
 import { connectMongoDB } from "@/lib/mongodb";
 import { workflowSteps } from "@/lib/dashboard-data";
 import Link from "next/link";
-import { syncProfileToF03WhenAssessmentsComplete, syncProfileToEvaluasiAsesorWhenF03Complete } from "@/lib/assessment-progress";
+import { hasCompletedAllClaimedAssessments, syncProfileToEvaluasiAsesorWhenF03Complete } from "@/lib/assessment-progress";
+import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { getOrCreateApplicantProfile } from "@/lib/applicant-profile";
 import { getFinanceSettings } from "@/lib/finance-settings";
 import { redirect } from "next/navigation";
@@ -69,12 +70,14 @@ export default async function MahasiswaDashboardPage() {
 
   const hasCoreLegalDocs = ["ktp", "kk", "akta", "ijazah"].every((type) => uploadedDocTypes.includes(type));
   const isBiodataComplete = requiredIdentityFilled && requiredContactFilled && hasCoreLegalDocs;
+  const f01Approved = Boolean(profile.progress?.f01Approved);
 
-  if (["ASESMEN_KOMPETENSI", "ASESMEN_F02"].includes(currentStatus)) {
-    const advancedToF03 = await syncProfileToF03WhenAssessmentsComplete(session.id);
-    if (advancedToF03) {
-      currentStatus = "EVALUASI_F03";
-    }
+  if (currentStatus === "ASESMEN_KOMPETENSI" && !["SUBMITTED", "DINILAI", "SELESAI"].includes(String(profile.progress?.f03Status || ""))) {
+    currentStatus = "EVALUASI_F03";
+    await ApplicantProfile.updateOne(
+      { userId: session.id },
+      { $set: { statusRpl: "EVALUASI_F03" } }
+    );
   }
 
   if (currentStatus === "EVALUASI_F03") {
@@ -84,6 +87,8 @@ export default async function MahasiswaDashboardPage() {
     }
   }
 
+  const allAssessmentsCompleted = await hasCompletedAllClaimedAssessments(session.id);
+
   const normalizedStatus = currentStatus.replace(/_/g, " ").replace("ASESOR", "PENILAI");
   let currentIndex = workflowSteps.indexOf(normalizedStatus as (typeof workflowSteps)[number]);
   if (currentIndex === -1) currentIndex = hasAcceptedPayment ? 2 : 1;
@@ -91,10 +96,17 @@ export default async function MahasiswaDashboardPage() {
   if (currentIndex === 1 && hasAcceptedPayment) currentIndex = 2;
 
   const isPaymentLocked = !hasAcceptedPayment;
-  const doneCount = currentIndex;
+  const doneCount = workflowSteps.filter((step, idx) =>
+    step === "ASESMEN KOMPETENSI" ? allAssessmentsCompleted : idx < currentIndex
+  ).length;
   const totalCount = workflowSteps.length;
   const progressPct = Math.round((doneCount / totalCount) * 100);
-  const displayStatus = currentStatus === "PENDAFTARAN" ? "PENDAFTARAN AKUN" : currentStatus.replace(/_/g, " ");
+  const displayStatus =
+    currentStatus === "PENDAFTARAN"
+      ? "PENDAFTARAN AKUN"
+      : currentStatus === "ASESMEN_F02"
+        ? "FORM F01 & F02"
+        : currentStatus.replace(/_/g, " ");
 
   const menu = [
     {
@@ -126,18 +138,18 @@ export default async function MahasiswaDashboardPage() {
       icon: <IconFileText size={17} />,
     },
     {
-      title: "Test Kompetensi Mandiri",
-      desc: "Ujian modul materi dan capaian pembelajaran.",
+      title: "Evaluasi Diri Portofolio (F-03)",
+      desc: "Evaluasi diri dan unggah portofolio bukti VATM.",
+      lock: isPaymentLocked || currentIndex < 4,
+      href: "/dashboard/mahasiswa/f03",
+      icon: <IconScale size={17} />,
+    },
+    {
+      title: "Test Kompetensi Mandiri (LMS)",
+      desc: "Disarankan: belajar ulang & uji kemampuan untuk sertifikat poin tambahan F-03.",
       lock: isPaymentLocked || currentIndex < 4,
       href: "/dashboard/mahasiswa/asesmen",
       icon: <IconBarChart size={17} />,
-    },
-    {
-      title: "Evaluasi Diri Portofolio (F-03)",
-      desc: "Evaluasi diri dan unggah portofolio bukti VATM.",
-      lock: isPaymentLocked || currentIndex < 5,
-      href: "/dashboard/mahasiswa/f03",
-      icon: <IconScale size={17} />,
     },
   ];
 
@@ -145,9 +157,9 @@ export default async function MahasiswaDashboardPage() {
     PENDAFTARAN: "Pendaftaran akun awal selesai.",
     "LENGKAPI CV": "Wajib melengkapi Biodata & CV.",
     PEMBAYARAN: "Verifikasi tagihan registrasi.",
-    "ASESMEN F02": "Pilih mata kuliah untuk RPL.",
-    "ASESMEN KOMPETENSI": "Ikuti tes capaian pembelajaran.",
-    "EVALUASI F03": "Unggah portofolio asesmen.",
+    "ASESMEN F02": "Setujui F01 dan pilih mata kuliah RPL.",
+    "EVALUASI F03": "Isi evaluasi diri & unggah bukti portofolio.",
+    "ASESMEN KOMPETENSI": "Disarankan untuk tambah poin & sertifikat F-03.",
     "EVALUASI PENILAI": "Proses penilaian oleh penilai.",
     "KONFIRMASI HASIL": "Tinjau hasil asesmen penilai.",
     "SIAP PLENO": "Menunggu pengesahan akademik.",
@@ -161,12 +173,12 @@ export default async function MahasiswaDashboardPage() {
         ? "/dashboard/mahasiswa/cv"
         : "/dashboard/mahasiswa/biodata"
       : currentIndex === 3
-        ? "/dashboard/mahasiswa/f02"
-        : currentIndex === 4
-          ? "/dashboard/mahasiswa/asesmen"
-          : currentIndex === 5
-            ? "/dashboard/mahasiswa/f03"
-            : "/dashboard/mahasiswa/hasil-rpl";
+        ? f01Approved
+          ? "/dashboard/mahasiswa/f02"
+          : "/dashboard/mahasiswa/f01"
+        : currentIndex === 4 || currentIndex === 5
+          ? "/dashboard/mahasiswa/f03"
+          : "/dashboard/mahasiswa/hasil-rpl";
 
   const nextStepLabel = !hasAcceptedPayment
     ? "Buka Keuangan"
@@ -174,7 +186,13 @@ export default async function MahasiswaDashboardPage() {
       ? "Lengkapi Biodata Diri"
       : currentIndex === 2
         ? "Lanjut ke CV (F-07)"
-        : "Buka Menu Terkait";
+        : currentIndex === 3
+          ? f01Approved
+            ? "Lanjut ke Form F-02"
+            : "Buka Form F-01"
+          : currentIndex === 4 || currentIndex === 5
+            ? "Lanjut ke Form F-03"
+            : "Buka Menu Terkait";
 
   return (
     <div style={{ width: "100%", paddingBottom: 24 }}>
@@ -462,9 +480,18 @@ export default async function MahasiswaDashboardPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
             {workflowSteps.map((step, idx) => {
-              const done = idx < currentIndex;
-              const active = idx === currentIndex;
-              const stepName = step === "PENDAFTARAN" ? "Pendaftaran Akun" : step.replace(/_/g, " ");
+              const isOptionalLms = step === "ASESMEN KOMPETENSI";
+              const done = isOptionalLms ? allAssessmentsCompleted : idx < currentIndex;
+              const active = isOptionalLms ? false : idx === currentIndex;
+              const recommended = isOptionalLms && !allAssessmentsCompleted && currentIndex >= 4;
+              const stepName =
+                step === "PENDAFTARAN"
+                  ? "Pendaftaran Akun"
+                  : step === "ASESMEN F02"
+                    ? "Form F01 & F02"
+                    : step === "ASESMEN KOMPETENSI"
+                      ? "Test Kompetensi (LMS)"
+                      : step.replace(/_/g, " ");
 
               return (
                 <div
@@ -513,6 +540,16 @@ export default async function MahasiswaDashboardPage() {
                         }}
                       >
                         Aktif
+                      </span>
+                    ) : recommended ? (
+                      <span
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 700,
+                          color: "var(--md-primary)",
+                        }}
+                      >
+                        Disarankan
                       </span>
                     ) : null}
                   </div>
@@ -566,12 +603,12 @@ export default async function MahasiswaDashboardPage() {
                       ? "Biodata lengkap. Lanjutkan melengkapi CV Riwayat Hidup (F-07)."
                       : "Silakan lengkapi Biodata Resmi dan unggah berkas pendukung."
                     : currentIndex === 3
-                      ? "Pilih mata kuliah yang ingin dikonversi melalui Form F02."
-                      : currentIndex === 4
-                        ? "Ikuti modul pembelajaran dan tes capaian kompetensi klaster."
-                        : currentIndex === 5
-                          ? "Isi evaluasi diri dan unggah berkas portofolio bukti pada Form F03."
-                          : "Pantau perkembangan evaluasi penilai atau konfirmasi hasil."}
+                      ? f01Approved
+                        ? "Form F-01 telah disetujui. Pilih mata kuliah yang ingin dikonversi melalui Form F-02."
+                        : "Baca dan setujui Formulir Petunjuk Pemohon (F-01) terlebih dahulu sebelum mengisi Form F-02."
+                      : currentIndex === 4 || currentIndex === 5
+                        ? "Isi evaluasi diri dan unggah portofolio bukti pada Form F-03. Anda juga disarankan mengikuti Test Kompetensi (LMS) untuk mendapatkan sertifikat & poin tambahan."
+                        : "Pantau perkembangan evaluasi penilai atau konfirmasi hasil."}
               </p>
             </div>
 
@@ -693,10 +730,7 @@ export default async function MahasiswaDashboardPage() {
           }}
         >
           <div>
-            <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--md-primary)", letterSpacing: "0.04em" }}>
-              Penetapan Akademik
-            </span>
-            <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--md-on-surface)", margin: "2px 0 0" }}>
+            <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
               Draf & Hasil Konversi RPL
             </h3>
             <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)", margin: "4px 0 0" }}>
@@ -724,10 +758,7 @@ export default async function MahasiswaDashboardPage() {
           }}
         >
           <div>
-            <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", color: "var(--md-primary)", letterSpacing: "0.04em" }}>
-              Arsip & Dokumen
-            </span>
-            <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--md-on-surface)", margin: "2px 0 0" }}>
+            <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
               Pusat Unduh Dokumen
             </h3>
             <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)", margin: "4px 0 0" }}>

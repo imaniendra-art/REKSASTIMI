@@ -5,6 +5,8 @@ import { MataKuliah } from "@/models/MataKuliah";
 import Link from "next/link";
 import DataKlasterClient from "./DataKlasterClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function DataKlasterPage() {
   await connectMongoDB();
 
