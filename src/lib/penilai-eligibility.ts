@@ -5,6 +5,7 @@ import { User } from "@/models/User";
 import { PenilaiPlotting } from "@/models/PenilaiPlotting";
 import { PenilaiProfile } from "@/models/PenilaiProfile";
 import { PenilaiKlaster } from "@/models/PenilaiKlaster";
+import { Klaster } from "@/models/Klaster";
 import mongoose from "mongoose";
 
 export function normalizeObjectId(value: unknown): string {
@@ -22,137 +23,289 @@ function toObjectId(value: string) {
 }
 
 /**
- * Mendapatkan daftar penilai yang legal/eligible untuk klaster tertentu di periode tertentu.
+ * Ambil seluruh master penilai aktif beserta klaster keahliannya (PenilaiKlaster)
+ * dan status pemilihannya pada periode tertentu (RplPeriodPenilai).
+ */
+export async function getPeriodPenilaiPool(periodId: string) {
+  await connectMongoDB();
+  const normalizedPeriodId = normalizeObjectId(periodId);
+  const periodObjId = toObjectId(normalizedPeriodId);
+
+  const [users, profiles, mappings, klasters, periodEntries] = await Promise.all([
+    User.find({ role: "penilai", status: "aktif" }).select("name username email").sort({ name: 1 }).lean(),
+    PenilaiProfile.find({ isActive: { $ne: false } })
+      .select("userId nidn jenisPenilai bidangKeahlian prodiKeilmuan instansi scanTtdUrl")
+      .lean(),
+    PenilaiKlaster.find({ isActive: { $ne: false } }).select("penilaiId klasterId").lean(),
+    Klaster.find({ isActive: { $ne: false } }).select("namaKlaster").sort({ namaKlaster: 1 }).lean(),
+    RplPeriodPenilai.find({ periodId: periodObjId }).lean(),
+  ]);
+
+  const profileMap = new Map<string, any>();
+  for (const p of profiles as any[]) {
+    profileMap.set(normalizeObjectId(p.userId), p);
+  }
+
+  const klasterNameMap = new Map<string, string>();
+  for (const k of klasters as any[]) {
+    klasterNameMap.set(normalizeObjectId(k._id), k.namaKlaster);
+  }
+
+  const mappingByPenilai = new Map<string, Array<{ _id: string; namaKlaster: string }>>();
+  for (const m of mappings as any[]) {
+    const pId = normalizeObjectId(m.penilaiId);
+    const kId = normalizeObjectId(m.klasterId);
+    const namaKlaster = klasterNameMap.get(kId);
+    if (!pId || !kId || !namaKlaster) continue;
+    const arr = mappingByPenilai.get(pId) ?? [];
+    if (!arr.some((x) => x._id === kId)) {
+      arr.push({ _id: kId, namaKlaster });
+    }
+    mappingByPenilai.set(pId, arr);
+  }
+
+  const entryMap = new Map<string, any>();
+  for (const e of periodEntries as any[]) {
+    entryMap.set(normalizeObjectId(e.penilaiId), e);
+  }
+
+  return (users as any[])
+    .filter((u) => profileMap.has(normalizeObjectId(u._id)))
+    .map((u) => {
+      const id = normalizeObjectId(u._id);
+      const profile = profileMap.get(id);
+      const entry = entryMap.get(id);
+      const mappedKlasters = mappingByPenilai.get(id) ?? [];
+
+      return {
+        penilaiId: id,
+        name: u.name,
+        username: u.username,
+        email: u.email,
+        nidn: profile?.nidn || "",
+        jenisPenilai: entry?.jenisPenilai || profile?.jenisPenilai || "Internal",
+        bidangKeahlian: profile?.bidangKeahlian || profile?.prodiKeilmuan || "",
+        instansi: profile?.instansi || "STIMI YAPMI Makassar",
+        scanTtdUrl: profile?.scanTtdUrl || "",
+        klasters: mappedKlasters,
+        isSelectedInPeriod: Boolean(entry?.isActive),
+        peranDalamTim: entry?.notes || "Anggota",
+        isEligibleForPlotting: Boolean(entry?.isEligibleForPlotting),
+        periodEntryId: entry?._id ? normalizeObjectId(entry._id) : null,
+      };
+    });
+}
+
+/**
+ * Sinkronkan klasterIds pada entri RplPeriodPenilai dari sumber kebenaran PenilaiKlaster.
+ * - Jika periode belum punya pilihan penilai sama sekali, hanya lakukan sync saat `initializeIfEmpty = true`.
+ * - Pilihan `isActive` per periode yang sudah ditentukan admin TIDAK ditimpa.
+ */
+export async function syncPeriodPenilaiFromMappings(
+  periodId: string,
+  options?: { initializeIfEmpty?: boolean }
+) {
+  await connectMongoDB();
+  const normalizedPeriodId = normalizeObjectId(periodId);
+  if (!normalizedPeriodId) return { synced: 0, initialized: false };
+
+  const periodObjId = toObjectId(normalizedPeriodId);
+
+  const [activeUsers, activeProfiles, activeMappings, existingEntries] = await Promise.all([
+    User.find({ role: "penilai", status: "aktif" }).select("_id").lean(),
+    PenilaiProfile.find({ isActive: { $ne: false } }).select("userId jenisPenilai").lean(),
+    PenilaiKlaster.find({ isActive: { $ne: false } }).select("penilaiId klasterId").lean(),
+    RplPeriodPenilai.find({ periodId: periodObjId }).select("penilaiId isActive").lean(),
+  ]);
+
+  const activeUserSet = new Set(activeUsers.map((u: any) => normalizeObjectId(u._id)));
+  const profileMap = new Map<string, any>();
+  for (const p of activeProfiles as any[]) {
+    profileMap.set(normalizeObjectId(p.userId), p);
+  }
+
+  const klasterMap = new Map<string, string[]>();
+  for (const m of activeMappings as any[]) {
+    const pId = normalizeObjectId(m.penilaiId);
+    const kId = normalizeObjectId(m.klasterId);
+    if (!pId || !kId || !activeUserSet.has(pId) || !profileMap.has(pId)) continue;
+    const list = klasterMap.get(pId) ?? [];
+    if (!list.includes(kId)) list.push(kId);
+    klasterMap.set(pId, list);
+  }
+
+  const bulkOps: any[] = [];
+  let synced = 0;
+
+  if (existingEntries.length > 0) {
+    // Hanya perbarui klasterIds & jenisPenilai tanpa mengubah isActive pilihan admin
+    for (const entry of existingEntries as any[]) {
+      const pId = normalizeObjectId(entry.penilaiId);
+      const klasterIds = klasterMap.get(pId) ?? [];
+      const profile = profileMap.get(pId);
+      bulkOps.push({
+        updateOne: {
+          filter: { periodId: periodObjId, penilaiId: toObjectId(pId) },
+          update: {
+            $set: {
+              klasterIds: klasterIds.map((kId) => toObjectId(kId)),
+              ...(profile?.jenisPenilai ? { jenisPenilai: profile.jenisPenilai } : {}),
+            },
+          },
+        },
+      });
+      synced++;
+    }
+  } else if (options?.initializeIfEmpty) {
+    for (const [pId, klasterIds] of klasterMap.entries()) {
+      const profile = profileMap.get(pId);
+      bulkOps.push({
+        updateOne: {
+          filter: { periodId: periodObjId, penilaiId: toObjectId(pId) },
+          update: {
+            $set: {
+              klasterIds: klasterIds.map((kId) => toObjectId(kId)),
+              jenisPenilai: profile?.jenisPenilai || "Internal",
+              isActive: true,
+              notes: "Anggota",
+            },
+            $setOnInsert: { isEligibleForPlotting: false },
+          },
+          upsert: true,
+        },
+      });
+      synced++;
+    }
+  }
+
+  if (bulkOps.length > 0) {
+    await RplPeriodPenilai.bulkWrite(bulkOps);
+  }
+
+  return { synced, initialized: existingEntries.length === 0 && Boolean(options?.initializeIfEmpty) };
+}
+
+/**
+ * Cek kelengkapan legal SK awal untuk plotting/penugasan pada periode tertentu.
+ */
+export async function getPeriodSkLegalStatus(periodId: string) {
+  await connectMongoDB();
+  const periodObjId = toObjectId(normalizeObjectId(periodId));
+
+  const sks = await RplSkDocument.find({
+    periodId: periodObjId,
+    skType: { $in: ["SK_PENGELOLA_RPL", "SK_KEAHLIAN_PENILAI", "SK_PENILAI_RPL"] },
+    status: "FINAL",
+  })
+    .select("skType")
+    .lean();
+
+  const finalTypes = new Set(sks.map((s: any) => s.skType));
+  const isPengelolaFinal = finalTypes.has("SK_PENGELOLA_RPL");
+  const isKeahlianFinal = finalTypes.has("SK_KEAHLIAN_PENILAI") || finalTypes.has("SK_PENILAI_RPL");
+
+  return {
+    isPengelolaFinal,
+    isKeahlianFinal,
+    isSkFinal: isPengelolaFinal && isKeahlianFinal,
+  };
+}
+
+/**
+ * Mendapatkan daftar penilai aktif yang ter-mapping pada klaster bidang ilmu tertentu.
+ * Jika admin sudah memilih penilai khusus di periode ini (RplPeriodPenilai), maka hanya
+ * penilai yang dicentang aktif untuk periode tersebut yang ditawarkan.
  */
 export async function getEligiblePenilaiForKlaster(periodId: string, klasterId: string) {
   await connectMongoDB();
   const normalizedPeriodId = normalizeObjectId(periodId);
   const normalizedKlasterId = normalizeObjectId(klasterId);
+  const periodObjId = toObjectId(normalizedPeriodId);
+  const klasterObjId = toObjectId(normalizedKlasterId);
 
-  // 1. Cek apakah SK Penilai RPL untuk periode ini sudah FINAL
-  const skPenilai = await RplSkDocument.findOne({
-    periodId: toObjectId(normalizedPeriodId),
-    skType: "SK_PENILAI_RPL",
-    status: "FINAL"
-  }).lean();
-  if (!skPenilai) {
-    return { isSkFinal: false, eligiblePenilai: [] };
-  }
+  const [skStatus, activeMappings, periodEntries] = await Promise.all([
+    getPeriodSkLegalStatus(normalizedPeriodId),
+    PenilaiKlaster.find({
+      klasterId: klasterObjId,
+      isActive: { $ne: false },
+    }).select("penilaiId").lean(),
+    RplPeriodPenilai.find({ periodId: periodObjId }).select("penilaiId isActive").lean(),
+  ]);
 
-  // 2. Ambil RplPeriodPenilai aktif dan eligible, lalu filter klaster secara eksplisit
-  // agar aman terhadap variasi ObjectId/string dan registry model saat UAT.
-  const periodPenilaiList = await RplPeriodPenilai.find({
-    periodId: toObjectId(normalizedPeriodId),
-    isActive: true,
-    isEligibleForPlotting: true,
-  }).lean();
-
-  const matchingPeriodPenilai = periodPenilaiList.filter((pp: any) =>
-    Array.isArray(pp.klasterIds) &&
-    pp.klasterIds.some((id: unknown) => normalizeObjectId(id) === normalizedKlasterId)
+  const hasPeriodSelection = periodEntries.length > 0;
+  const activeInPeriodSet = new Set(
+    (periodEntries as any[])
+      .filter((e) => e.isActive)
+      .map((e) => normalizeObjectId(e.penilaiId))
   );
 
-  const penilaiIds = matchingPeriodPenilai.map((pp: any) => toObjectId(normalizeObjectId(pp.penilaiId)));
-  const users = await User.find({
-    _id: { $in: penilaiIds },
-    role: "penilai",
-    status: "aktif"
-  }).lean();
-  const activeProfiles = await PenilaiProfile.find({
-    userId: { $in: penilaiIds },
-    isActive: { $ne: false }
-  }).lean();
-  const activeMappings = await PenilaiKlaster.find({
-    penilaiId: { $in: penilaiIds },
-    klasterId: toObjectId(normalizedKlasterId),
-    isActive: { $ne: false }
-  }).lean();
+  let mappedIds = activeMappings.map((m: any) => normalizeObjectId(m.penilaiId));
+  if (hasPeriodSelection) {
+    mappedIds = mappedIds.filter((id) => activeInPeriodSet.has(id));
+  }
+
+  if (mappedIds.length === 0) {
+    return { ...skStatus, eligiblePenilai: [] };
+  }
+
+  const mappedObjIds = mappedIds.map((id) => toObjectId(id));
+  const [users, activeProfiles] = await Promise.all([
+    User.find({
+      _id: { $in: mappedObjIds },
+      role: "penilai",
+      status: "aktif",
+    }).select("name username email").lean(),
+    PenilaiProfile.find({
+      userId: { $in: mappedObjIds },
+      isActive: { $ne: false },
+    }).select("userId jenisPenilai bidangKeahlian").lean(),
+  ]);
+
+  const profileMap = new Map<string, any>();
+  for (const p of activeProfiles as any[]) {
+    profileMap.set(normalizeObjectId(p.userId), p);
+  }
 
   const eligiblePenilai = [];
-  for (const pp of matchingPeriodPenilai as any[]) {
-    const userId = normalizeObjectId(pp.penilaiId);
-    const user = users.find((u: any) => normalizeObjectId(u._id) === userId);
-    const profile = activeProfiles.find((p: any) => normalizeObjectId(p.userId) === userId);
-    const mapping = activeMappings.find((m: any) => normalizeObjectId(m.penilaiId) === userId);
-    if (!user || !profile || !mapping) continue;
-    
+  for (const user of users as any[]) {
+    const userId = normalizeObjectId(user._id);
+    const profile = profileMap.get(userId);
+    if (!profile) continue;
+
     eligiblePenilai.push({
       _id: user._id,
       name: user.name,
+      username: user.username,
       email: user.email,
-      jenisPenilai: pp.jenisPenilai,
+      jenisPenilai: profile.jenisPenilai || "Internal",
+      bidangKeahlian: profile.bidangKeahlian || "",
     });
   }
 
-  return { isSkFinal: true, eligiblePenilai };
+  return { ...skStatus, eligiblePenilai };
 }
 
 /**
- * Validasi backend untuk memastikan plotting yang di-request valid secara hukum SK.
+ * Validasi backend untuk memastikan penilai aktif di periode tersebut dan ter-mapping ke klaster yang dipilih.
  */
-export async function assertPenilaiEligible({ periodId, klasterId, penilaiId }: { periodId: string, klasterId: string, penilaiId: string }) {
+export async function assertPenilaiEligible({ periodId, klasterId, penilaiId }: { periodId: string; klasterId: string; penilaiId: string }) {
   await connectMongoDB();
-  const normalizedPeriodId = normalizeObjectId(periodId);
-  const normalizedKlasterId = normalizeObjectId(klasterId);
-  const normalizedPenilaiId = normalizeObjectId(penilaiId);
-  const { isSkFinal, eligiblePenilai } = await getEligiblePenilaiForKlaster(normalizedPeriodId, normalizedKlasterId);
-  
-  if (!isSkFinal) {
-    console.error("Penilai eligibility failed: SK Penilai FINAL tidak ditemukan", {
-      periodId: normalizedPeriodId,
-      klasterId: normalizedKlasterId,
-      penilaiId: normalizedPenilaiId,
-      isSkFinal
-    });
-    throw new Error("SK Penilai RPL periode aktif belum FINAL. Plotting belum dapat dilakukan.");
-  }
+  const { isSkFinal, isPengelolaFinal, isKeahlianFinal, eligiblePenilai } = await getEligiblePenilaiForKlaster(
+    normalizeObjectId(periodId),
+    normalizeObjectId(klasterId)
+  );
 
-  const isEligible = eligiblePenilai.some((p: any) => normalizeObjectId(p._id) === normalizedPenilaiId);
+  const isEligible = eligiblePenilai.some((p: any) => normalizeObjectId(p._id) === normalizeObjectId(penilaiId));
   if (!isEligible) {
-    const periodEntry = await RplPeriodPenilai.findOne({
-      periodId: toObjectId(normalizedPeriodId),
-      penilaiId: toObjectId(normalizedPenilaiId),
-      isActive: true
-    }).lean();
-    const profile = await PenilaiProfile.findOne({
-      userId: toObjectId(normalizedPenilaiId),
-      isActive: { $ne: false }
-    }).lean();
-    const klasterMapping = await PenilaiKlaster.findOne({
-      penilaiId: toObjectId(normalizedPenilaiId),
-      klasterId: toObjectId(normalizedKlasterId),
-      isActive: { $ne: false }
-    }).lean();
-    console.error("Penilai eligibility failed: penilai tidak eligible untuk plotting", {
-      periodId: normalizedPeriodId,
-      klasterId: normalizedKlasterId,
-      penilaiId: normalizedPenilaiId,
-      isSkFinal,
-      periodEntryFound: !!periodEntry,
-      periodEntryEligible: !!(periodEntry as any)?.isEligibleForPlotting,
-      periodEntryActive: !!(periodEntry as any)?.isActive,
-      periodEntryKlasterMatch: Array.isArray((periodEntry as any)?.klasterIds)
-        ? (periodEntry as any).klasterIds.some((id: unknown) => normalizeObjectId(id) === normalizedKlasterId)
-        : false,
-      penilaiProfileActive: !!profile,
-      penilaiKlasterMatch: !!klasterMapping,
-      eligibleIds: eligiblePenilai.map((p: any) => normalizeObjectId(p._id))
-    });
-    throw new Error("Penilai belum memenuhi syarat legal plotting. Pastikan Penilai aktif, memiliki klaster keahlian, dan sudah masuk SK Penilai RPL periode aktif.");
+    throw new Error("Penilai tidak memenuhi syarat untuk klaster/periode ini. Pastikan penilai aktif, dipilih pada periode berjalan di SK Pengelola RPL, dan dipetakan ke klaster bidang ilmu tersebut.");
   }
-  return true;
+  return { isSkFinal, isPengelolaFinal, isKeahlianFinal };
 }
 
 /**
- * Menghitung beban (load) seorang penilai pada suatu periode.
- * Beban dihitung dari jumlah plotting status Aktif.
+ * Menghitung beban (load) seorang penilai dari jumlah plotting status Aktif.
  */
 export async function getPenilaiLoad(penilaiId: string): Promise<number> {
   await connectMongoDB();
-  // Untuk saat ini, asumsikan beban adalah plotting aktif secara global, 
-  // atau bisa difilter per periode jika kita join dengan attempt/periode.
-  // Tapi PenilaiPlotting tidak menyimpan periodId langsung, jadi hitung global active saja atau join attempt.
-  // Untuk MVP beban dihitung dari global active.
-  const load = await PenilaiPlotting.countDocuments({ penilaiId, status: "Aktif" });
-  return load;
+  return PenilaiPlotting.countDocuments({ penilaiId, status: "Aktif" });
 }

@@ -14,6 +14,8 @@ const rplSkDocumentSchema = new Schema(
         "SK_PEDOMAN_INSTITUSI",
         "SK_PEDOMAN_PRODI",
         "SK_PENGELOLA_RPL",
+        "SK_PENETAPAN_KLASTER_MATKUL",
+        "SK_KEAHLIAN_PENILAI",
         "SK_PENILAI_RPL",
         "SK_PENUGASAN_PENILAI",
         "BA_PLENO",
@@ -64,6 +66,21 @@ const rplSkDocumentSchema = new Schema(
     },
     effectiveDate: {
       type: Date
+    },
+    signerName: {
+      type: String,
+      trim: true,
+      default: ""
+    },
+    signerTitle: {
+      type: String,
+      trim: true,
+      default: "Ketua STIMI YAPMI Makassar"
+    },
+    signerNidn: {
+      type: String,
+      trim: true,
+      default: ""
     },
     finalizedBy: {
       type: Schema.Types.ObjectId,

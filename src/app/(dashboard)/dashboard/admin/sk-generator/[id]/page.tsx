@@ -24,6 +24,10 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
   const [menimbang, setMenimbang] = useState("");
   const [mengingat, setMengingat] = useState("");
   const [menetapkan, setMenetapkan] = useState("");
+  const [effectiveDate, setEffectiveDate] = useState("");
+  const [signerTitle, setSignerTitle] = useState("Ketua STIMI YAPMI Makassar");
+  const [signerName, setSignerName] = useState("");
+  const [signerNidn, setSignerNidn] = useState("");
 
   const fetchData = async () => {
     try {
@@ -36,9 +40,13 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
       const sk = json.data.sk;
       setTitle(sk.title || "");
       setSkNumber(sk.skNumber || "");
-      setMenimbang(sk.konsideranMenimbang.join("\n"));
-      setMengingat(sk.dasarHukum.join("\n"));
-      setMenetapkan(sk.diktumMenetapkan.join("\n"));
+      setMenimbang((sk.konsideranMenimbang || []).join("\n"));
+      setMengingat((sk.dasarHukum || []).join("\n"));
+      setMenetapkan((sk.diktumMenetapkan || []).join("\n"));
+      setEffectiveDate(sk.effectiveDate ? new Date(sk.effectiveDate).toISOString().split("T")[0] : "");
+      setSignerTitle(sk.signerTitle || "Ketua STIMI YAPMI Makassar");
+      setSignerName(sk.signerName || "");
+      setSignerNidn(sk.signerNidn || "");
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -60,6 +68,10 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
         konsideranMenimbang: menimbang.split("\n").filter((t) => t.trim() !== ""),
         dasarHukum: mengingat.split("\n").filter((t) => t.trim() !== ""),
         diktumMenetapkan: menetapkan.split("\n").filter((t) => t.trim() !== ""),
+        effectiveDate: effectiveDate || undefined,
+        signerTitle,
+        signerName,
+        signerNidn,
       };
 
       const res = await fetch(`/api/admin/sk-generator/${id}`, {
@@ -82,7 +94,7 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
   const handleFinalize = async () => {
     const ok = await confirm({
       title: "Finalisasi SK?",
-      message: "Status SK akan dikunci menjadi FINAL dan tidak dapat diedit langsung tanpa revisi baru.",
+      message: "Setelah berstatus Final, isi SK tidak dapat diubah langsung. Perubahan berikutnya dilakukan melalui revisi baru.",
       confirmLabel: "Finalisasi SK",
       tone: "warning",
     });
@@ -104,8 +116,8 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
 
   const handleRevision = async () => {
     const ok = await confirm({
-      title: "Buat Revisi Baru?",
-      message: "Sistem akan membuat versi draft revisi baru dari SK ini.",
+      title: "Buat Revisi SK?",
+      message: "Akan dibuat draf revisi baru berdasarkan isi SK ini.",
       confirmLabel: "Buat Revisi",
     });
     if (!ok) return;
@@ -165,9 +177,9 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
       </div>
 
       <PageHero
-        badgeText={`SK v${sk.version}`}
+        badgeText={sk.version > 1 ? `Revisi ${sk.version}` : undefined}
         title={SK_LABELS[sk.skType as SkType] || sk.skType}
-        subtitle="Editor Draf Surat Keputusan."
+        subtitle="Lengkapi nomor, isi keputusan, pejabat penandatangan, dan lampiran."
         tone={isFinal ? "success" : "info"}
       />
 
@@ -195,7 +207,13 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
                     : "var(--md-warning)",
               }}
             >
-              STATUS: {sk.status}
+              {sk.status === "FINAL"
+                ? "Final"
+                : sk.status === "DRAFT"
+                ? "Draft"
+                : sk.status === "REVISI"
+                ? "Revisi"
+                : "Dibatalkan"}
             </span>
           </div>
 
@@ -259,11 +277,64 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
                 style={{ resize: "vertical" }}
               />
             </div>
+
+            <div
+              style={{
+                borderTop: "1px solid var(--md-outline-variant)",
+                paddingTop: 14,
+                display: "grid",
+                gap: 12,
+                gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+              }}
+            >
+              <div>
+                <label style={labelStyle}>Tanggal Penetapan</label>
+                <input
+                  type="date"
+                  value={effectiveDate}
+                  onChange={(e) => setEffectiveDate(e.target.value)}
+                  disabled={isFinal}
+                  className="reksa-input"
+                />
+              </div>
+              <div>
+                <label style={labelStyle}>Jabatan Penandatangan</label>
+                <input
+                  type="text"
+                  value={signerTitle}
+                  onChange={(e) => setSignerTitle(e.target.value)}
+                  disabled={isFinal}
+                  className="reksa-input"
+                />
+              </div>
+              <div>
+                <label style={labelStyle}>Nama Pejabat Penandatangan</label>
+                <input
+                  type="text"
+                  value={signerName}
+                  onChange={(e) => setSignerName(e.target.value)}
+                  disabled={isFinal}
+                  placeholder="Nama lengkap & gelar"
+                  className="reksa-input"
+                />
+              </div>
+              <div>
+                <label style={labelStyle}>NIDN / NIP Penandatangan</label>
+                <input
+                  type="text"
+                  value={signerNidn}
+                  onChange={(e) => setSignerNidn(e.target.value)}
+                  disabled={isFinal}
+                  placeholder="Opsional"
+                  className="reksa-input"
+                />
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Sidebar Aksi & Lampiran */}
-        <div style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ flex: "1 1 380px", display: "flex", flexDirection: "column", gap: 16 }}>
           <div className="md-card" style={{ padding: 20, borderRadius: 14 }}>
             <h3 style={{ fontSize: 14.5, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 14 }}>
               Aksi Dokumen
@@ -314,7 +385,7 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
                     color: "var(--md-warning)",
                   }}
                 >
-                  Buat Draf Revisi Baru
+                  Buat Revisi SK
                 </button>
               )}
             </div>

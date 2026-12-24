@@ -45,8 +45,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ plo
       // Validate VATM
       const validVatm = Array.isArray(vatm) ? vatm.filter((v: string) => ["V", "A", "T", "M"].includes(v)) : [];
 
-      // Validasi Grade
-      const validGrades = ["A", "A-", "B+", "B", "B-", "C", "D", "E"];
+      // Validasi Grade (sesuai skala resmi STIMI)
+      const validGrades = ["A", "A-", "B+", "B", "B-", "C+", "C", "D", "E"];
       const finalGrade = validGrades.includes(nilaiHuruf) ? nilaiHuruf : null;
 
       // Update

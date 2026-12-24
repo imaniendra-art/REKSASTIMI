@@ -1,412 +1,782 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useFeedback } from "@/components/dashboard/FeedbackProvider";
+import { TEAM_KATEGORI_LABELS, type TeamKategori } from "@/lib/rpl-sk";
 
-export function SkLampiranManager({ sk, isFinal, onRefresh }: { sk: any, isFinal: boolean, onRefresh: () => void }) {
+export function SkLampiranManager({
+  sk,
+  isFinal,
+  onRefresh,
+}: {
+  sk: any;
+  isFinal: boolean;
+  onRefresh: () => void;
+}) {
   if (!sk) return null;
 
   if (sk.skType === "SK_PEDOMAN_INSTITUSI" || sk.skType === "SK_PEDOMAN_PRODI") {
-    return <LampiranPedoman sk={sk} isFinal={isFinal} onRefresh={onRefresh} />;
+    return <LampiranPedoman sk={sk} isFinal={isFinal} />;
   }
 
   if (sk.skType === "SK_PENGELOLA_RPL") {
     return <LampiranTimPengelola sk={sk} isFinal={isFinal} onRefresh={onRefresh} />;
   }
 
-  if (sk.skType === "SK_PENILAI_RPL") {
-    return <LampiranPenilai sk={sk} isFinal={isFinal} onRefresh={onRefresh} />;
+  if (sk.skType === "SK_PENETAPAN_KLASTER_MATKUL") {
+    return <LampiranKlasterMatkul sk={sk} />;
+  }
+
+  if (sk.skType === "SK_KEAHLIAN_PENILAI" || sk.skType === "SK_PENILAI_RPL") {
+    return <LampiranPenilaiSelector sk={sk} isFinal={isFinal} onRefresh={onRefresh} />;
   }
 
   if (sk.skType === "SK_PENUGASAN_PENILAI") {
-    return <LampiranPenugasan sk={sk} />;
+    return <LampiranPenugasan />;
   }
 
   return (
-    <div style={{ fontSize: 13, color: "#64748b" }}>
-      Tidak ada manajemen lampiran khusus untuk tipe SK ini.
+    <div style={{ fontSize: 13, color: "var(--md-on-surface-variant)" }}>
+      Lampiran untuk tipe SK ini disusun otomatis saat proses finalisasi / preview cetak.
     </div>
   );
 }
 
-function LampiranPedoman({ sk, isFinal, onRefresh }: { sk: any, isFinal: boolean, onRefresh: () => void }) {
+function LampiranPedoman({ sk, isFinal }: { sk: any; isFinal: boolean }) {
+  const { toast, confirm } = useFeedback();
   const [lampiran, setLampiran] = useState<any[]>([]);
   const [title, setTitle] = useState("");
   const [url, setUrl] = useState("");
   const [saving, setSaving] = useState(false);
 
+  const fetchLampiran = async () => {
+    const res = await fetch(`/api/admin/sk-generator/${sk._id}`);
+    if (res.ok) {
+      const json = await res.json();
+      setLampiran(json.data.lampiran || []);
+    }
+  };
+
   useEffect(() => {
     fetchLampiran();
   }, [sk._id]);
 
-  const fetchLampiran = async () => {
-    try {
-      const res = await fetch(`/api/admin/sk-generator/${sk._id}`);
-      const json = await res.json();
-      if (res.ok) setLampiran(json.data.lampiran || []);
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
   const handleAdd = async () => {
-    if (!title || !url) return alert("Judul dan URL wajib diisi");
-    if (!url.startsWith("http://") && !url.startsWith("https://")) {
-      return alert("URL harus diawali dengan http:// atau https://");
+    if (!title.trim() || !url.trim()) {
+      toast.warning("Judul dan URL wajib diisi.");
+      return;
     }
-
+    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+      toast.warning("URL harus diawali http:// atau https://");
+      return;
+    }
     try {
       setSaving(true);
       const res = await fetch(`/api/admin/sk-generator/${sk._id}/lampiran`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, fileUrl: url, lampiranType: "PEDOMAN_FILE" })
+        body: JSON.stringify({ title: title.trim(), fileUrl: url.trim(), lampiranType: "PEDOMAN_FILE" }),
       });
       if (!res.ok) throw new Error(await res.text());
       setTitle("");
       setUrl("");
+      toast.success("Lampiran pedoman ditambahkan.");
       fetchLampiran();
     } catch (e: any) {
-      alert("Gagal: " + e.message);
+      toast.error("Gagal menambah lampiran: " + e.message);
     } finally {
       setSaving(false);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Hapus lampiran ini?")) return;
-    try {
-      const res = await fetch(`/api/admin/sk-generator/${sk._id}/lampiran?lampiranId=${id}`, {
-        method: "DELETE"
-      });
-      if (!res.ok) throw new Error(await res.text());
+    const ok = await confirm({
+      title: "Hapus Lampiran?",
+      message: "Tautan dokumen pedoman ini akan dihapus dari SK.",
+      confirmLabel: "Hapus",
+      tone: "danger",
+    });
+    if (!ok) return;
+    const res = await fetch(`/api/admin/sk-generator/${sk._id}/lampiran?lampiranId=${id}`, { method: "DELETE" });
+    if (res.ok) {
+      toast.success("Lampiran dihapus.");
       fetchLampiran();
-    } catch (e: any) {
-      alert("Gagal: " + e.message);
     }
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {!isFinal && (
-        <div style={{ padding: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
-          <p style={{ fontSize: 12, color: "#64748b", marginBottom: 12 }}>
-            Gunakan link dokumen pedoman yang dapat diakses oleh admin/pengelola RPL (Contoh: Google Drive).
+        <div
+          style={{
+            padding: 14,
+            background: "var(--md-surface-2)",
+            borderRadius: 10,
+            border: "1px solid var(--md-outline-variant)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+          }}
+        >
+          <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", margin: 0 }}>
+            Tautkan dokumen pedoman resmi yang berlaku pada periode ini (misal Google Drive PDF).
           </p>
-          <input 
-            type="text" placeholder="Judul Lampiran" value={title} onChange={e=>setTitle(e.target.value)}
-            style={{ width: "100%", padding: 8, marginBottom: 8, borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }}
+          <input
+            type="text"
+            placeholder="Judul Dokumen Pedoman"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className="reksa-input"
           />
-          <input 
-            type="text" placeholder="https://..." value={url} onChange={e=>setUrl(e.target.value)}
-            style={{ width: "100%", padding: 8, marginBottom: 12, borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }}
+          <input
+            type="url"
+            placeholder="https://drive.google.com/..."
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            className="reksa-input"
           />
-          <button onClick={handleAdd} disabled={saving} style={{ padding: "8px 12px", background: "var(--md-primary)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, cursor: "pointer", fontWeight: 700 }}>
+          <button type="button" onClick={handleAdd} disabled={saving} className="reksa-btn reksa-btn-primary">
             {saving ? "Menyimpan..." : "Tambah Lampiran Pedoman"}
           </button>
         </div>
       )}
 
       {lampiran.length > 0 ? (
-        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-          {lampiran.map(l => (
-            <li key={l._id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: 12, border: "1px solid #e2e8f0", borderRadius: 6 }}>
-              <div>
-                <div style={{ fontSize: 13, fontWeight: 700 }}>{l.title}</div>
-                <a href={l.fileUrl} target="_blank" rel="noreferrer" style={{ fontSize: 11, color: "var(--md-primary)" }}>Buka Link Dokumen &nearr;</a>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {lampiran.map((l) => (
+            <div
+              key={l._id}
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 10,
+                padding: "10px 12px",
+                border: "1px solid var(--md-outline-variant)",
+                borderRadius: 10,
+                background: "var(--md-surface-1)",
+              }}
+            >
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: "var(--md-on-surface)" }}>{l.title}</div>
+                <a
+                  href={l.fileUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ fontSize: 12, color: "var(--md-primary)", textDecoration: "underline" }}
+                >
+                  Buka Dokumen &nearr;
+                </a>
               </div>
               {!isFinal && (
-                <button onClick={() => handleDelete(l._id)} style={{ padding: "4px 8px", background: "#fee2e2", color: "#991b1b", border: "none", borderRadius: 4, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(l._id)}
+                  className="reksa-btn"
+                  style={{
+                    minHeight: 30,
+                    padding: "0 10px",
+                    fontSize: 11.5,
+                    background: "var(--md-error-container)",
+                    color: "var(--md-error)",
+                  }}
+                >
                   Hapus
                 </button>
               )}
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       ) : (
-        <div style={{ fontSize: 13, color: "#64748b", textAlign: "center", padding: 16 }}>Belum ada lampiran.</div>
+        <div style={{ fontSize: 13, color: "var(--md-on-surface-variant)", textAlign: "center", padding: 14 }}>
+          Belum ada tautan pedoman.
+        </div>
       )}
     </div>
   );
 }
 
-function LampiranTimPengelola({ sk, isFinal, onRefresh }: { sk: any, isFinal: boolean, onRefresh: () => void }) {
+function LampiranTimPengelola({
+  sk,
+  isFinal,
+  onRefresh,
+}: {
+  sk: any;
+  isFinal: boolean;
+  onRefresh: () => void;
+}) {
+  const { toast, confirm } = useFeedback();
+  const [activeTab, setActiveTab] = useState<"TIM_RPL" | "TIM_PENILAI" | "KOMITE_RPL">("TIM_RPL");
   const [team, setTeam] = useState<any[]>([]);
+  const [kategori, setKategori] = useState<TeamKategori>("TIM_RPL");
   const [nama, setNama] = useState("");
+  const [nidnNip, setNidnNip] = useState("");
   const [jabatan, setJabatan] = useState("");
   const [unsur, setUnsur] = useState("");
   const [saving, setSaving] = useState(false);
+
+  const fetchTeam = async () => {
+    const res = await fetch(`/api/admin/rpl-period-team?periodId=${sk.periodId}`);
+    if (res.ok) {
+      const json = await res.json();
+      setTeam(json.data || []);
+    }
+  };
 
   useEffect(() => {
     fetchTeam();
   }, [sk.periodId]);
 
-  const fetchTeam = async () => {
-    try {
-      const res = await fetch(`/api/admin/rpl-period-team?periodId=${sk.periodId}`);
-      const json = await res.json();
-      if (res.ok) setTeam(json.data || []);
-    } catch (e) {
-      console.error(e);
-    }
+  const handleTabChange = (tab: "TIM_RPL" | "TIM_PENILAI" | "KOMITE_RPL") => {
+    setActiveTab(tab);
+    if (tab === "KOMITE_RPL") setKategori("KOMITE_RPL");
+    if (tab === "TIM_RPL") setKategori("TIM_RPL");
   };
 
   const handleAdd = async () => {
-    if (!nama || !jabatan) return alert("Nama dan Jabatan wajib diisi");
+    if (!nama.trim() || !jabatan.trim()) {
+      toast.warning("Nama dan jabatan dalam tim wajib diisi.");
+      return;
+    }
     try {
       setSaving(true);
       const res = await fetch(`/api/admin/rpl-period-team`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ periodId: sk.periodId, nama, jabatanDalamTim: jabatan, unsur })
-      });
-      if (!res.ok) throw new Error(await res.text());
-      setNama(""); setJabatan(""); setUnsur("");
-      fetchTeam();
-    } catch (e: any) {
-      alert("Gagal: " + e.message);
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleDelete = async (id: string) => {
-    if (!confirm("Hapus anggota ini?")) return;
-    try {
-      await fetch(`/api/admin/rpl-period-team/${id}`, { method: "DELETE" });
-      fetchTeam();
-    } catch (e: any) {
-      alert("Gagal: " + e.message);
-    }
-  };
-
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      {!isFinal && (
-        <div style={{ padding: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
-          <input type="text" placeholder="Nama Lengkap & Gelar" value={nama} onChange={e=>setNama(e.target.value)} style={{ width: "100%", padding: 8, marginBottom: 8, borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }} />
-          <input type="text" placeholder="Jabatan dalam Tim (Misal: Ketua, Anggota)" value={jabatan} onChange={e=>setJabatan(e.target.value)} style={{ width: "100%", padding: 8, marginBottom: 8, borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }} />
-          <input type="text" placeholder="Unsur (Misal: Prodi, BAAK, dll)" value={unsur} onChange={e=>setUnsur(e.target.value)} style={{ width: "100%", padding: 8, marginBottom: 12, borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }} />
-          <button onClick={handleAdd} disabled={saving} style={{ padding: "8px 12px", background: "var(--md-primary)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, cursor: "pointer", fontWeight: 700 }}>Tambah Anggota</button>
-        </div>
-      )}
-
-      {team.length > 0 ? (
-        <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
-          <thead>
-            <tr style={{ borderBottom: "2px solid #e2e8f0", textAlign: "left" }}>
-              <th style={{ padding: 8 }}>Nama</th>
-              <th style={{ padding: 8 }}>Jabatan</th>
-              {!isFinal && <th style={{ padding: 8 }}>Aksi</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {team.map(t => (
-              <tr key={t._id} style={{ borderBottom: "1px solid #f1f5f9" }}>
-                <td style={{ padding: 8 }}>
-                  <div style={{ fontWeight: 700 }}>{t.nama}</div>
-                  <div style={{ color: "#64748b" }}>{t.unsur}</div>
-                </td>
-                <td style={{ padding: 8 }}>{t.jabatanDalamTim}</td>
-                {!isFinal && (
-                  <td style={{ padding: 8 }}>
-                    <button onClick={() => handleDelete(t._id)} style={{ padding: "4px 8px", background: "#fee2e2", color: "#991b1b", border: "none", borderRadius: 4, cursor: "pointer", fontSize: 11, fontWeight: 700 }}>Hapus</button>
-                  </td>
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ) : (
-        <div style={{ fontSize: 13, color: "#991b1b", textAlign: "center", padding: 16, background: "#fee2e2", borderRadius: 8 }}>Tim Pengelola periode ini belum diisi. Lengkapi data sebelum finalisasi SK Pengelola.</div>
-      )}
-    </div>
-  );
-}
-
-function LampiranPenilai({ sk, isFinal, onRefresh }: { sk: any, isFinal: boolean, onRefresh: () => void }) {
-  const [penilaiList, setPenilaiList] = useState<any[]>([]);
-  const [users, setUsers] = useState<any[]>([]);
-  const [klasters, setKlasters] = useState<any[]>([]);
-  
-  const [selectedUser, setSelectedUser] = useState("");
-  const [selectedKlaster, setSelectedKlaster] = useState("");
-  const [jenis, setJenis] = useState("Internal");
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    fetchData();
-  }, [sk.periodId]);
-
-  const fetchData = async () => {
-    try {
-      const res = await fetch(`/api/admin/rpl-period-penilai?periodId=${sk.periodId}`);
-      if (res.ok) {
-        const json = await res.json();
-        setPenilaiList(json.data || []);
-      }
-      
-      const resUser = await fetch(`/api/admin/penilai`);
-      if (resUser.ok) setUsers((await resUser.json()).data || []);
-
-      const resKlas = await fetch(`/api/akademik/klaster`);
-      if (resKlas.ok) setKlasters((await resKlas.json()).data || []);
-      
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
-  const handleAdd = async () => {
-    if (!selectedUser || !selectedKlaster) return alert("Pilih Penilai dan Klaster");
-    try {
-      setSaving(true);
-      const res = await fetch(`/api/admin/rpl-period-penilai`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          periodId: sk.periodId, 
-          penilaiId: selectedUser, 
-          jenisPenilai: jenis,
-          klasterIds: [selectedKlaster]
-        })
+        body: JSON.stringify({
+          periodId: sk.periodId,
+          kategori,
+          nama: nama.trim(),
+          nidnNip: nidnNip.trim(),
+          jabatanDalamTim: jabatan.trim(),
+          unsur: unsur.trim(),
+        }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message);
-      
-      setSelectedUser("");
-      setSelectedKlaster("");
-      fetchData();
+      setNama("");
+      setNidnNip("");
+      setJabatan("");
+      setUnsur("");
+      toast.success("Anggota berhasil ditambahkan.");
+      fetchTeam();
     } catch (e: any) {
-      alert("Gagal: " + e.message);
+      toast.error("Gagal: " + e.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleCopyPrevious = async () => {
+    try {
+      setSaving(true);
+      const res = await fetch(`/api/admin/rpl-period-team`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ periodId: sk.periodId }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.message);
+      toast.success(json.message);
+      fetchTeam();
+    } catch (e: any) {
+      toast.error(e.message || "Gagal menyalin tim.");
     } finally {
       setSaving(false);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Hapus penilai ini dari periode?")) return;
-    try {
-      await fetch(`/api/admin/rpl-period-penilai/${id}`, { method: "DELETE" });
-      fetchData();
-    } catch (e: any) {
-      alert("Gagal: " + e.message);
+    const ok = await confirm({
+      title: "Hapus Anggota?",
+      message: "Hapus anggota ini dari susunan SK Pengelola RPL periode berjalan?",
+      confirmLabel: "Hapus",
+      tone: "danger",
+    });
+    if (!ok) return;
+    const res = await fetch(`/api/admin/rpl-period-team/${id}`, { method: "DELETE" });
+    if (res.ok) {
+      toast.success("Anggota dihapus.");
+      fetchTeam();
     }
   };
 
+  const filteredTeam =
+    activeTab === "KOMITE_RPL"
+      ? team.filter((t) => t.kategori === "KOMITE_RPL")
+      : team.filter((t) => t.kategori !== "KOMITE_RPL");
+
+  const tabBtnStyle = (active: boolean): React.CSSProperties => ({
+    padding: "7px 12px",
+    borderRadius: 8,
+    fontSize: 12,
+    fontWeight: 700,
+    cursor: "pointer",
+    border: active ? "1px solid var(--md-primary)" : "1px solid var(--md-outline-variant)",
+    background: active ? "var(--md-primary)" : "var(--md-surface-2)",
+    color: active ? "var(--md-on-primary)" : "var(--md-on-surface-variant)",
+    flex: "1 1 auto",
+  });
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      {!isFinal && (
-        <div style={{ padding: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
-          <select value={selectedUser} onChange={e=>setSelectedUser(e.target.value)} style={{ width: "100%", padding: 8, marginBottom: 8, borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }}>
-            <option value="">-- Pilih Penilai --</option>
-            {users.map(u => <option key={u._id} value={u._id}>{u.name} ({u.email})</option>)}
-          </select>
-          
-          <select value={selectedKlaster} onChange={e=>setSelectedKlaster(e.target.value)} style={{ width: "100%", padding: 8, marginBottom: 8, borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }}>
-            <option value="">-- Pilih Klaster Keahlian --</option>
-            {klasters.map(k => <option key={k._id} value={k._id}>{k.kode} - {k.nama}</option>)}
-          </select>
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", margin: 0, lineHeight: 1.5 }}>
+        Susunan Pengelola RPL terdiri atas Tim RPL, Tim Penilai (dipilih dari daftar penilai), dan Komite RPL.
+      </p>
 
-          <select value={jenis} onChange={e=>setJenis(e.target.value)} style={{ width: "100%", padding: 8, marginBottom: 12, borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }}>
-            <option value="Internal">Internal</option>
-            <option value="Eksternal">Eksternal</option>
-            <option value="Praktisi">Praktisi</option>
-            <option value="Akademisi">Akademisi</option>
-          </select>
-          
-          <button onClick={handleAdd} disabled={saving} style={{ padding: "8px 12px", background: "var(--md-primary)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, cursor: "pointer", fontWeight: 700 }}>Tambah Penilai Periode</button>
-        </div>
-      )}
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+        <button type="button" style={tabBtnStyle(activeTab === "TIM_RPL")} onClick={() => handleTabChange("TIM_RPL")}>
+          I. Tim RPL ({team.filter((t) => t.kategori !== "KOMITE_RPL").length})
+        </button>
+        <button
+          type="button"
+          style={tabBtnStyle(activeTab === "TIM_PENILAI")}
+          onClick={() => handleTabChange("TIM_PENILAI")}
+        >
+          II. Tim Penilai
+        </button>
+        <button
+          type="button"
+          style={tabBtnStyle(activeTab === "KOMITE_RPL")}
+          onClick={() => handleTabChange("KOMITE_RPL")}
+        >
+          III. Komite RPL ({team.filter((t) => t.kategori === "KOMITE_RPL").length})
+        </button>
+      </div>
 
-      {penilaiList.length > 0 ? (
-        <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
-          <thead>
-            <tr style={{ borderBottom: "2px solid #e2e8f0", textAlign: "left" }}>
-              <th style={{ padding: 8 }}>Penilai</th>
-              <th style={{ padding: 8 }}>Klaster</th>
-              <th style={{ padding: 8 }}>Status</th>
-              {!isFinal && <th style={{ padding: 8 }}>Aksi</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {penilaiList.map(p => (
-              <tr key={p._id} style={{ borderBottom: "1px solid #f1f5f9" }}>
-                <td style={{ padding: 8 }}>
-                  <div style={{ fontWeight: 700 }}>{p.penilaiId?.name}</div>
-                  <div style={{ color: "#64748b" }}>{p.jenisPenilai}</div>
-                </td>
-                <td style={{ padding: 8 }}>
-                  {p.klasterIds?.map((k:any) => <div key={k._id}>{k.nama}</div>)}
-                </td>
-                <td style={{ padding: 8 }}>
-                  {p.isEligibleForPlotting ? 
-                    <span style={{ color: "#166534", background: "#dcfce7", padding: "2px 6px", borderRadius: 4, fontWeight: 700 }}>Eligible</span> : 
-                    <span style={{ color: "#991b1b", background: "#fee2e2", padding: "2px 6px", borderRadius: 4, fontWeight: 700 }}>Draf</span>
-                  }
-                </td>
-                {!isFinal && (
-                  <td style={{ padding: 8 }}>
-                    <button onClick={() => handleDelete(p._id)} style={{ padding: "4px 8px", background: "#fee2e2", color: "#991b1b", border: "none", borderRadius: 4, cursor: "pointer", fontSize: 11, fontWeight: 700 }}>Hapus</button>
-                  </td>
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      {activeTab === "TIM_PENILAI" ? (
+        <LampiranPenilaiSelector sk={sk} isFinal={isFinal} onRefresh={onRefresh} />
       ) : (
-        <div style={{ fontSize: 13, color: "#991b1b", textAlign: "center", padding: 16, background: "#fee2e2", borderRadius: 8 }}>Daftar Penilai periode ini belum diisi. Lengkapi data sebelum finalisasi SK Penilai.</div>
+        <>
+          {!isFinal && (
+            <div
+              style={{
+                padding: 14,
+                background: "var(--md-surface-2)",
+                borderRadius: 10,
+                border: "1px solid var(--md-outline-variant)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 8,
+              }}
+            >
+              {activeTab === "TIM_RPL" && (
+                <select
+                  value={kategori}
+                  onChange={(e) => setKategori(e.target.value as TeamKategori)}
+                  className="reksa-input"
+                >
+                  <option value="PENGARAH">Pengarah</option>
+                  <option value="KOORDINATOR_RPL">Koordinator RPL</option>
+                  <option value="SEKRETARIS">Sekretaris</option>
+                  <option value="TIM_RPL">Anggota Tim RPL (Fasilitator / SIERRA / PDDikti)</option>
+                </select>
+              )}
+              <input
+                type="text"
+                placeholder="Nama Lengkap & Gelar"
+                value={nama}
+                onChange={(e) => setNama(e.target.value)}
+                className="reksa-input"
+              />
+              <input
+                type="text"
+                placeholder="NIDN / NIP / NUPTK (opsional)"
+                value={nidnNip}
+                onChange={(e) => setNidnNip(e.target.value)}
+                className="reksa-input"
+              />
+              <input
+                type="text"
+                placeholder={
+                  activeTab === "KOMITE_RPL"
+                    ? "Jabatan dalam Komite (misal: Ketua / Anggota)"
+                    : "Jabatan dalam Tim (misal: Ketua / Admin SIERRA)"
+                }
+                value={jabatan}
+                onChange={(e) => setJabatan(e.target.value)}
+                className="reksa-input"
+              />
+              <input
+                type="text"
+                placeholder="Jabatan Struktural / Unsur (misal: Wakil Ketua I, Kaprodi)"
+                value={unsur}
+                onChange={(e) => setUnsur(e.target.value)}
+                className="reksa-input"
+              />
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  onClick={handleAdd}
+                  disabled={saving}
+                  className="reksa-btn reksa-btn-primary"
+                  style={{ flex: 1 }}
+                >
+                  {saving ? "Menyimpan..." : "Tambah Anggota"}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyPrevious}
+                  disabled={saving}
+                  className="reksa-btn reksa-btn-secondary"
+                >
+                  Salin Periode Lalu
+                </button>
+              </div>
+            </div>
+          )}
+
+          {filteredTeam.length > 0 ? (
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
+                <thead>
+                  <tr style={{ borderBottom: "1px solid var(--md-outline-variant)", textAlign: "left" }}>
+                    <th style={{ padding: 8 }}>Nama & Kategori</th>
+                    <th style={{ padding: 8 }}>Jabatan</th>
+                    {!isFinal && <th style={{ padding: 8, textAlign: "right" }}>Aksi</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredTeam.map((t) => (
+                    <tr key={t._id} style={{ borderBottom: "1px solid var(--md-outline-variant)" }}>
+                      <td style={{ padding: 8 }}>
+                        <div style={{ fontWeight: 700, color: "var(--md-on-surface)" }}>{t.nama}</div>
+                        <div style={{ fontSize: 11, color: "var(--md-on-surface-variant)" }}>
+                          {TEAM_KATEGORI_LABELS[(t.kategori as TeamKategori) || "TIM_RPL"] || "Tim RPL"}
+                          {t.nidnNip ? ` · ${t.nidnNip}` : ""}
+                        </div>
+                      </td>
+                      <td style={{ padding: 8 }}>
+                        <div style={{ fontWeight: 600 }}>{t.jabatanDalamTim}</div>
+                        {t.unsur && (
+                          <div style={{ fontSize: 11, color: "var(--md-on-surface-variant)" }}>{t.unsur}</div>
+                        )}
+                      </td>
+                      {!isFinal && (
+                        <td style={{ padding: 8, textAlign: "right" }}>
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(t._id)}
+                            className="reksa-btn"
+                            style={{
+                              minHeight: 28,
+                              padding: "0 8px",
+                              fontSize: 11,
+                              background: "var(--md-error-container)",
+                              color: "var(--md-error)",
+                            }}
+                          >
+                            Hapus
+                          </button>
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div
+              style={{
+                fontSize: 12.5,
+                color: "var(--md-warning)",
+                textAlign: "center",
+                padding: 14,
+                background: "var(--md-warning-container)",
+                borderRadius: 10,
+              }}
+            >
+              Belum ada anggota pada unsur ini. Tambahkan manual atau salin dari periode sebelumnya.
+            </div>
+          )}
+        </>
       )}
     </div>
   );
 }
 
-function LampiranPenugasan({ sk }: { sk: any }) {
-  const [plotting, setPlotting] = useState<any[]>([]);
+function LampiranPenilaiSelector({
+  sk,
+  isFinal,
+  onRefresh,
+}: {
+  sk: any;
+  isFinal: boolean;
+  onRefresh: () => void;
+}) {
+  const { toast } = useFeedback();
+  const [pool, setPool] = useState<any[]>([]);
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [roles, setRoles] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    fetchPlotting();
-  }, []);
-
-  const fetchPlotting = async () => {
+  const loadPool = async () => {
     try {
-      const res = await fetch(`/api/admin/plotting-f03?statusPlotting=Sudah Diplotting`);
+      setLoading(true);
+      const res = await fetch(`/api/admin/rpl-period-penilai?periodId=${sk.periodId}&includeMaster=1`);
       if (res.ok) {
         const json = await res.json();
-        const activeOnly = json.data.filter((d: any) => d.plottingStatus === "Sudah Diplotting" && d.penilaiId);
-        setPlotting(activeOnly);
+        const items = json.pool || [];
+        setPool(items);
+        const nextChecked: Record<string, boolean> = {};
+        const nextRoles: Record<string, string> = {};
+        for (const p of items) {
+          nextChecked[p.penilaiId] = Boolean(p.isSelectedInPeriod);
+          nextRoles[p.penilaiId] = p.peranDalamTim || "Anggota";
+        }
+        setChecked(nextChecked);
+        setRoles(nextRoles);
       }
-    } catch (e) {
-      console.error(e);
+    } finally {
+      setLoading(false);
     }
   };
 
+  useEffect(() => {
+    loadPool();
+  }, [sk.periodId]);
+
+  const handleSave = async () => {
+    const selected = pool
+      .filter((p) => checked[p.penilaiId])
+      .map((p) => ({
+        penilaiId: p.penilaiId,
+        peranDalamTim: roles[p.penilaiId] || "Anggota",
+        jenisPenilai: p.jenisPenilai,
+      }));
+
+    try {
+      setSaving(true);
+      const res = await fetch(`/api/admin/rpl-period-penilai`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ periodId: sk.periodId, selected }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.message);
+      toast.success(json.message);
+      await loadPool();
+      onRefresh();
+    } catch (e: any) {
+      toast.error(e.message || "Gagal menyimpan pilihan penilai periode.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const selectedCount = pool.filter((p) => checked[p.penilaiId]).length;
+
+  if (loading) {
+    return <div style={{ fontSize: 12.5, color: "var(--md-on-surface-variant)" }}>Memuat daftar penilai...</div>;
+  }
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      {plotting.length > 0 ? (
-        <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
-          <thead>
-            <tr style={{ borderBottom: "2px solid #e2e8f0", textAlign: "left" }}>
-              <th style={{ padding: 8 }}>Mahasiswa</th>
-              <th style={{ padding: 8 }}>Klaster</th>
-              <th style={{ padding: 8 }}>Penilai</th>
-            </tr>
-          </thead>
-          <tbody>
-            {plotting.map((p, idx) => (
-              <tr key={idx} style={{ borderBottom: "1px solid #f1f5f9" }}>
-                <td style={{ padding: 8 }}>
-                  <div style={{ fontWeight: 700 }}>{p.mahasiswaNama}</div>
-                  <div style={{ color: "#64748b" }}>{p.username}</div>
-                </td>
-                <td style={{ padding: 8 }}>{p.klasterName}</td>
-                <td style={{ padding: 8, fontWeight: 700 }}>{p.penilaiNama}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ fontSize: 12, color: "var(--md-on-surface-variant)", lineHeight: 1.5 }}>
+        Centang penilai yang <strong>bertugas pada periode berjalan</strong>. Data dan pemetaan bidang ilmu penilai
+        diatur di menu{" "}
+        <Link href="/dashboard/admin/penilai/data-penilai" style={{ color: "var(--md-primary)", fontWeight: 700 }}>
+          Data Penilai
+        </Link>
+        .
+      </div>
+
+      {pool.length === 0 ? (
+        <div
+          style={{
+            padding: 14,
+            borderRadius: 10,
+            background: "var(--md-warning-container)",
+            color: "var(--md-warning)",
+            fontSize: 12.5,
+          }}
+        >
+          Belum ada akun penilai aktif di sistem.
+        </div>
       ) : (
-        <div style={{ fontSize: 13, color: "#64748b", textAlign: "center", padding: 16 }}>Belum ada penugasan aktif (Plotting kosong).</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {pool.map((p) => {
+            const isChecked = Boolean(checked[p.penilaiId]);
+            const missingKlaster = !p.klasters || p.klasters.length === 0;
+            return (
+              <div
+                key={p.penilaiId}
+                style={{
+                  padding: "10px 12px",
+                  borderRadius: 10,
+                  border: isChecked ? "1.5px solid var(--md-primary)" : "1px solid var(--md-outline-variant)",
+                  background: isChecked ? "var(--md-primary-container)" : "var(--md-surface-2)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
+                  <label
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: 8,
+                      cursor: isFinal ? "default" : "pointer",
+                      flex: 1,
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isChecked}
+                      disabled={isFinal}
+                      onChange={(e) => setChecked((prev) => ({ ...prev, [p.penilaiId]: e.target.checked }))}
+                      style={{ marginTop: 3 }}
+                    />
+                    <div>
+                      <div style={{ fontSize: 13, fontWeight: 700, color: "var(--md-on-surface)" }}>{p.name}</div>
+                      <div style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)" }}>
+                        {p.nidn ? `NIDN: ${p.nidn} · ` : ""}
+                        {p.jenisPenilai}
+                      </div>
+                    </div>
+                  </label>
+
+                  {isChecked && !isFinal && (
+                    <select
+                      value={roles[p.penilaiId] || "Anggota"}
+                      onChange={(e) => setRoles((prev) => ({ ...prev, [p.penilaiId]: e.target.value }))}
+                      className="reksa-input"
+                      style={{ width: "auto", minHeight: 30, padding: "2px 8px", fontSize: 11.5 }}
+                    >
+                      <option value="Ketua">Ketua</option>
+                      <option value="Sekretaris">Sekretaris</option>
+                      <option value="Anggota">Anggota</option>
+                    </select>
+                  )}
+                </div>
+
+                <div style={{ fontSize: 11.5, paddingLeft: 22 }}>
+                  {missingKlaster ? (
+                    <span style={{ color: "var(--md-error)", fontWeight: 600 }}>
+                      Belum dipetakan ke klaster bidang ilmu (atur di Data Penilai).
+                    </span>
+                  ) : (
+                    <span style={{ color: "var(--md-on-surface-variant)" }}>
+                      <strong>Klaster:</strong> {p.klasters.map((k: any) => k.namaKlaster).join(", ")}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       )}
+
+      {!isFinal && pool.length > 0 && (
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={saving}
+          className="reksa-btn reksa-btn-primary"
+          style={{ width: "100%" }}
+        >
+          {saving ? "Menyimpan..." : `Simpan Pilihan Penilai Periode (${selectedCount} Dipilih)`}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function LampiranKlasterMatkul({ sk }: { sk: any }) {
+  const [klasters, setKlasters] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch(`/api/admin/sk-generator/${sk._id}/preview-data`)
+      .then((r) => r.json())
+      .then((j) => setKlasters(j.data?.klastersWithMatkul || []))
+      .finally(() => setLoading(false));
+  }, [sk._id]);
+
+  if (loading) {
+    return <div style={{ fontSize: 12.5, color: "var(--md-on-surface-variant)" }}>Memuat daftar klaster...</div>;
+  }
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", margin: 0 }}>
+        Daftar ini diambil otomatis dari menu{" "}
+        <Link href="/dashboard/akademik/klaster" style={{ color: "var(--md-primary)", fontWeight: 700 }}>
+          Data Klaster
+        </Link>{" "}
+        ({klasters.length} klaster aktif).
+      </p>
+      <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 280, overflowY: "auto" }}>
+        {klasters.map((k, idx) => (
+          <div
+            key={k._id}
+            style={{
+              padding: "8px 10px",
+              borderRadius: 8,
+              border: "1px solid var(--md-outline-variant)",
+              background: "var(--md-surface-2)",
+              fontSize: 12,
+              display: "flex",
+              justifyContent: "space-between",
+              gap: 8,
+            }}
+          >
+            <span style={{ fontWeight: 600, color: "var(--md-on-surface)" }}>
+              {idx + 1}. {k.namaKlaster}
+            </span>
+            <span style={{ color: "var(--md-on-surface-variant)", whiteSpace: "nowrap" }}>
+              {k.courses.length} MK · {k.totalSks} SKS
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function LampiranPenugasan() {
+  const [plotting, setPlotting] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch(`/api/admin/plotting-f03?statusPlotting=Sudah Diplotting`)
+      .then((r) => (r.ok ? r.json() : { data: [] }))
+      .then((j) => setPlotting((j.data || []).filter((d: any) => d.plottingStatus === "Sudah Diplotting" && d.penilaiId)));
+  }, []);
+
+  if (plotting.length === 0) {
+    return (
+      <div style={{ fontSize: 12.5, color: "var(--md-on-surface-variant)", textAlign: "center", padding: 14 }}>
+        Belum ada penugasan aktif (Plotting F03 kosong).
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ overflowX: "auto" }}>
+      <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
+        <thead>
+          <tr style={{ borderBottom: "1px solid var(--md-outline-variant)", textAlign: "left" }}>
+            <th style={{ padding: 8 }}>Mahasiswa</th>
+            <th style={{ padding: 8 }}>Klaster</th>
+            <th style={{ padding: 8 }}>Penilai</th>
+          </tr>
+        </thead>
+        <tbody>
+          {plotting.map((p, idx) => (
+            <tr key={idx} style={{ borderBottom: "1px solid var(--md-outline-variant)" }}>
+              <td style={{ padding: 8 }}>
+                <div style={{ fontWeight: 700 }}>{p.mahasiswaNama}</div>
+                <div style={{ fontSize: 11, color: "var(--md-on-surface-variant)" }}>{p.username}</div>
+              </td>
+              <td style={{ padding: 8 }}>{p.klasterName}</td>
+              <td style={{ padding: 8, fontWeight: 700 }}>{p.penilaiNama}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

@@ -32,12 +32,8 @@ export async function GET(req: NextRequest) {
     }
 
     const { isSkFinal, eligiblePenilai } = await getEligiblePenilaiForKlaster(periodId, klasterId);
-    
-    if (!isSkFinal) {
-      return NextResponse.json({ data: [], isSkFinal: false });
-    }
 
-    return NextResponse.json({ data: eligiblePenilai, isSkFinal: true });
+    return NextResponse.json({ data: eligiblePenilai, isSkFinal });
   } catch (error: any) {
     console.error("Error fetching penilai by klaster:", error);
     return NextResponse.json({ message: "Internal server error" }, { status: 500 });

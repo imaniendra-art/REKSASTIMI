@@ -76,6 +76,7 @@ export async function POST(req: NextRequest) {
     let totalCandidate = candidates.length;
     let totalAssigned = 0;
     let totalSkipped = 0;
+    let hasSkWarning = false;
     let skippedDetails: Array<{mahasiswaId: string, klasterId: string, reason: string}> = [];
     const autoBatchId = new mongoose.Types.ObjectId().toString();
     const assignedAt = new Date();
@@ -84,20 +85,18 @@ export async function POST(req: NextRequest) {
       const profile = candidateProfiles.find((p: any) => p.userId.toString() === cand.mahasiswaId);
       const candidatePeriodId = profile?.periodId?.toString() || periodId;
       const cacheKey = `${candidatePeriodId}:${cand.klasterId}`;
-      // 1. Fetch Eligible Penilai untuk Klaster
+      // 1. Fetch Eligible Penilai untuk Klaster (fleksibel berbasis PenilaiKlaster)
       if (!klasterCache[cacheKey]) {
         klasterCache[cacheKey] = await getEligiblePenilaiForKlaster(candidatePeriodId, cand.klasterId);
       }
-      
+
       const klasterInfo = klasterCache[cacheKey];
       if (!klasterInfo.isSkFinal) {
-        totalSkipped++;
-        skippedDetails.push({ ...cand, reason: "SK Penilai belum final" });
-        continue;
+        hasSkWarning = true;
       }
       if (klasterInfo.eligiblePenilai.length === 0) {
         totalSkipped++;
-        skippedDetails.push({ ...cand, reason: "Tidak ada Penilai eligible" });
+        skippedDetails.push({ ...cand, reason: "Belum ada penilai yang dipetakan ke klaster ini" });
         continue;
       }
 
@@ -141,11 +140,14 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({
-      message: "Auto Plotting selesai",
+      message: hasSkWarning && totalAssigned > 0
+        ? "Auto Plotting selesai. Catatan: SK Penilai RPL belum FINAL — selesaikan sebelum menerbitkan SK Penugasan / BA Pleno."
+        : "Auto Plotting selesai",
       data: {
         totalCandidate,
         totalAssigned,
         totalSkipped,
+        hasSkWarning,
         skippedDetails
       }
     });

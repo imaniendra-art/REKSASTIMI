@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
@@ -96,7 +97,7 @@ export default function PlottingF03Page() {
     setAvailablePenilai([]);
     setLoadingPenilai(true);
     try {
-      const res = await fetch(`/api/admin/plotting-f03/penilai?klasterId=${item.klasterId}`);
+      const res = await fetch(`/api/admin/plotting-f03/penilai?klasterId=${item.klasterId}&mahasiswaId=${item.mahasiswaId}`);
       if (!res.ok) throw new Error("Gagal load penilai");
       const json = await res.json();
       setAvailablePenilai(json.data || []);
@@ -137,7 +138,7 @@ export default function PlottingF03Page() {
       if (!res.ok) throw new Error(json.message || "Gagal menyimpan plotting");
 
       setShowModal(null);
-      showSuccess("Plotting berhasil disimpan.");
+      showSuccess(json.message || "Plotting berhasil disimpan.");
     } catch (err: any) {
       toast.error(err.message);
     }
@@ -145,9 +146,9 @@ export default function PlottingF03Page() {
 
   const handleAutoPlotting = async () => {
     const ok = await confirm({
-      title: "Jalankan Auto Plotting?",
-      message: "Sistem akan membagi rata sisa mahasiswa yang belum diplotting ke penilai yang eligible.",
-      confirmLabel: "Jalankan Auto Plotting",
+      title: "Jalankan Plotting Otomatis?",
+      message: "Sistem akan membagi rata mahasiswa yang belum diplotting ke penilai sesuai bidang ilmunya.",
+      confirmLabel: "Plotting Otomatis",
     });
     if (!ok) return;
 
@@ -204,21 +205,29 @@ export default function PlottingF03Page() {
 
       {!isSkFinal && !loading && (
         <AlertNotice
-          tone="error"
-          title="SK Penilai RPL Belum Final"
-          message="Plotting manual dan auto plotting belum dapat dilakukan. Lengkapi dan finalisasi SK Penilai RPL di menu SK Generator terlebih dahulu."
+          tone="warning"
+          title="SK Pengelola & Keahlian Penilai Belum Final"
+          message={
+            <span>
+              Plotting tetap dapat dilakukan berdasarkan pemetaan klaster. Namun,{" "}
+              <Link href="/dashboard/admin/sk-generator" style={{ fontWeight: 700, textDecoration: "underline", color: "inherit" }}>
+                SK Tim Pengelola RPL dan SK Keahlian Penilai
+              </Link>{" "}
+              wajib difinalisasi sebelum menerbitkan SK Penugasan Penilai, BA Pleno, atau SK Hasil RPL.
+            </span>
+          }
         />
       )}
 
-      {/* Auto Plotting Bar */}
+      {/* Plotting Bar */}
       <div style={{ marginBottom: 18, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
         <button
           type="button"
           onClick={handleAutoPlotting}
-          disabled={!isSkFinal || loadingAuto}
+          disabled={loadingAuto}
           className="reksa-btn reksa-btn-primary"
         >
-          {loadingAuto ? "Memproses Auto Plotting..." : "Jalankan Auto Plotting"}
+          {loadingAuto ? "Memproses..." : "Plotting Otomatis"}
         </button>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <span
@@ -226,12 +235,12 @@ export default function PlottingF03Page() {
               fontSize: 12,
               fontWeight: 700,
               padding: "6px 10px",
-              background: isSkFinal ? "var(--md-success-container)" : "var(--md-error-container)",
-              color: isSkFinal ? "var(--md-success)" : "var(--md-error)",
+              background: isSkFinal ? "var(--md-success-container)" : "var(--md-warning-container)",
+              color: isSkFinal ? "var(--md-success)" : "var(--md-warning)",
               borderRadius: 6,
             }}
           >
-            Status SK Penilai: {isSkFinal ? "FINAL" : "Belum Final"}
+            SK Periode: {isSkFinal ? "Final" : "Belum Final"}
           </span>
           <span
             style={{
@@ -403,7 +412,6 @@ export default function PlottingF03Page() {
                       <button
                         type="button"
                         onClick={() => openPlottingModal(item)}
-                        disabled={!isSkFinal}
                         className={item.plottingStatus === "Sudah Diplotting" ? "reksa-btn reksa-btn-secondary" : "reksa-btn reksa-btn-primary"}
                         style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }}
                       >
@@ -448,6 +456,22 @@ export default function PlottingF03Page() {
                 <strong style={{ color: "var(--md-on-surface)" }}>Klaster:</strong> {showModal.klasterName}
               </p>
             </div>
+
+            {!isSkFinal && (
+              <div
+                style={{
+                  padding: "10px 12px",
+                  background: "var(--md-warning-container)",
+                  color: "var(--md-warning)",
+                  borderRadius: 8,
+                  fontSize: 12,
+                  fontWeight: 600,
+                  marginBottom: 14,
+                }}
+              >
+                Catatan: SK Tim Pengelola / SK Keahlian Penilai belum FINAL. Selesaikan di SK Generator sebelum menerbitkan SK Penugasan atau BA Pleno.
+              </div>
+            )}
 
             <form onSubmit={handlePlottingSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div>
@@ -496,11 +520,11 @@ export default function PlottingF03Page() {
       {autoResult && (
         <div style={modalOverlayStyle} onClick={() => setAutoResult(null)}>
           <div style={modalContentStyle} onClick={(e) => e.stopPropagation()}>
-            <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 10 }}>Laporan Auto Plotting</h3>
+            <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 10 }}>Hasil Plotting Otomatis</h3>
             <ul style={{ fontSize: 13.5, marginBottom: 16, lineHeight: 1.7, paddingLeft: 18, color: "var(--md-on-surface)" }}>
-              <li><strong>Total Kandidat:</strong> {autoResult.totalCandidate} klaster</li>
-              <li><strong>Berhasil Di-Assign:</strong> {autoResult.totalAssigned} klaster</li>
-              <li><strong>Gagal / Skipped:</strong> {autoResult.totalSkipped} klaster</li>
+              <li><strong>Total Data:</strong> {autoResult.totalCandidate} klaster</li>
+              <li><strong>Berhasil Ditugaskan:</strong> {autoResult.totalAssigned} klaster</li>
+              <li><strong>Belum Terplotting:</strong> {autoResult.totalSkipped} klaster</li>
             </ul>
 
             {autoResult.skippedDetails.length > 0 && (
@@ -516,7 +540,7 @@ export default function PlottingF03Page() {
                   color: "var(--md-error)",
                 }}
               >
-                <p style={{ fontWeight: 700, margin: "0 0 6px 0" }}>Rincian Gagal (Skipped):</p>
+                <p style={{ fontWeight: 700, margin: "0 0 6px 0" }}>Daftar yang Belum Terplotting:</p>
                 <ul style={{ margin: 0, paddingLeft: 16 }}>
                   {autoResult.skippedDetails.map((s: any, idx: number) => (
                     <li key={idx}>Klaster {s.klasterId} - {s.reason}</li>

@@ -11,9 +11,19 @@ const rplPeriodTeamSchema = new Schema(
       type: Schema.Types.ObjectId,
       ref: "User"
     },
+    kategori: {
+      type: String,
+      enum: ["PENGARAH", "KOORDINATOR_RPL", "SEKRETARIS", "TIM_RPL", "KOMITE_RPL"],
+      default: "TIM_RPL"
+    },
     nama: {
       type: String,
       required: true
+    },
+    nidnNip: {
+      type: String,
+      trim: true,
+      default: ""
     },
     jabatanDalamTim: {
       type: String,

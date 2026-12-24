@@ -481,7 +481,7 @@ export default function PenilaiF03DetailPage({ params }: { params: Promise<{ plo
                           onChange={(e) => handleNilaiChange(course.matkulId, e.target.value)}
                         >
                           <option value="">-- Pilih Nilai --</option>
-                          {["A", "A-", "B+", "B", "B-", "C", "D", "E"].map(g => (
+                          {["A", "A-", "B+", "B", "B-", "C+", "C", "D", "E"].map(g => (
                             <option key={g} value={g}>{g}</option>
                           ))}
                         </select>

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectMongoDB } from "@/lib/mongodb";
 import { User } from "@/models/User";
 import { PenilaiKlaster } from "@/models/PenilaiKlaster";
+import { Period } from "@/models/Period";
+import { syncPeriodPenilaiFromMappings } from "@/lib/penilai-eligibility";
 import { getSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
@@ -64,6 +66,12 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         isActive: true
       }));
       await PenilaiKlaster.insertMany(newMappings);
+    }
+
+    // Sinkronkan otomatis ke RplPeriodPenilai periode aktif (single source of truth)
+    const activePeriod = await Period.findOne({ isActive: true }).select("_id").lean() as any;
+    if (activePeriod?._id) {
+      await syncPeriodPenilaiFromMappings(activePeriod._id.toString());
     }
 
     return NextResponse.json({ message: "Mapping klaster berhasil diperbarui" });

@@ -85,18 +85,36 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ plo
             { upsert: true, new: true }
         );
 
-        // Update ApplicantProfile
-        await ApplicantProfile.findOneAndUpdate(
-            { userId: mId },
-            {
-                $set: {
-                    statusRpl: "KONFIRMASI_HASIL",
-                    "progress.resultStatus": "KONFIRMASI"
-                }
-            }
-        );
+        // Naikkan status mahasiswa ke KONFIRMASI_HASIL hanya setelah seluruh klaster yang diklaim terkonfirmasi
+        const { getClaimedActiveKlasterIds } = await import("@/lib/assessment-progress");
+        const claimedKlasterIds = await getClaimedActiveKlasterIds(mId.toString());
+        const confirmedKlasterIds = await HasilPenilaianKonfirmasi.distinct("klasterId", {
+            mahasiswaId: mId,
+            status: "Dikonfirmasi",
+        });
+        const confirmedSet = new Set(confirmedKlasterIds.map((id: any) => id.toString()));
+        const allClustersConfirmed =
+            claimedKlasterIds.length > 0 &&
+            claimedKlasterIds.every((id) => confirmedSet.has(id));
 
-        return NextResponse.json({ message: "Konfirmasi hasil penilaian berhasil disimpan." });
+        if (allClustersConfirmed) {
+            await ApplicantProfile.findOneAndUpdate(
+                { userId: mId },
+                {
+                    $set: {
+                        statusRpl: "KONFIRMASI_HASIL",
+                        "progress.resultStatus": "KONFIRMASI"
+                    }
+                }
+            );
+        }
+
+        return NextResponse.json({
+            message: allClustersConfirmed
+                ? "Konfirmasi berhasil. Seluruh klaster mahasiswa telah dikonfirmasi dan berlanjut ke tahap Konfirmasi Hasil."
+                : "Konfirmasi klaster berhasil disimpan. Menunggu klaster lain selesai dikonfirmasi.",
+            allClustersConfirmed,
+        });
     }
 
     if (action === "kembalikan") {

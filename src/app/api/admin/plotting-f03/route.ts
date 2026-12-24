@@ -172,12 +172,13 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // Check SK Penilai
+    // Cek kelengkapan SK Pengelola & SK Keahlian Penilai periode aktif
     const activePeriod = await Period.findOne({ isActive: true }).lean();
     let isSkFinal = false;
     if (activePeriod) {
-      const sk = await RplSkDocument.findOne({ periodId: activePeriod._id, skType: "SK_PENILAI_RPL", status: "FINAL" }).lean();
-      if (sk) isSkFinal = true;
+      const { getPeriodSkLegalStatus } = await import("@/lib/penilai-eligibility");
+      const legal = await getPeriodSkLegalStatus(activePeriod._id.toString());
+      isSkFinal = legal.isSkFinal;
     }
 
     return NextResponse.json({ data: results, isSkFinal });
@@ -225,20 +226,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "Mahasiswa belum memiliki pengajuan F02/F03 pada klaster ini" }, { status: 400 });
     }
 
-    // 3. Verify Penilai Eligibility via Shared Helper
+    // 3. Verify Penilai Eligibility via Shared Helper (fleksibel berbasis klaster)
+    let isSkFinal = false;
     try {
-      await assertPenilaiEligible({
+      const eligibility = await assertPenilaiEligible({
         periodId: periodIdForPlotting,
         klasterId: klasterId,
         penilaiId: penilaiId
       });
+      isSkFinal = eligibility.isSkFinal;
     } catch (err: any) {
       return NextResponse.json({ message: err.message }, { status: 400 });
     }
 
-    // 3. Upsert Plotting
-    // We update existing or insert new.
-    // However, since we might have cancelled ones, we just search for the unique compound index.
+    // 4. Upsert Plotting
     const plotting = await PenilaiPlotting.findOneAndUpdate(
       { mahasiswaId, klasterId },
       {
@@ -255,7 +256,13 @@ export async function POST(req: NextRequest) {
       { new: true, upsert: true }
     );
 
-    return NextResponse.json({ message: "Plotting berhasil disimpan", data: plotting });
+    return NextResponse.json({
+      message: isSkFinal
+        ? "Plotting berhasil disimpan"
+        : "Plotting berhasil disimpan. Catatan: SK Penilai RPL periode ini masih perlu difinalisasi sebelum menerbitkan SK Penugasan / BA Pleno.",
+      data: plotting,
+      isSkFinal,
+    });
   } catch (error: any) {
     console.error("Error saving plotting:", error);
     if (error.code === 11000) {

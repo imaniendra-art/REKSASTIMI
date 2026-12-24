@@ -1,456 +1,689 @@
 "use client";
 
 import { useEffect, useState, use } from "react";
+import { DocumentPreviewBar } from "@/components/document/DocumentPreviewBar";
+import { RINCIAN_TUGAS_112_2025, SK_LABELS, TEAM_KATEGORI_LABELS, type SkType, type TeamKategori } from "@/lib/rpl-sk";
+
+function formatDateIndo(dateValue?: string | Date | null) {
+  const d = dateValue ? new Date(dateValue) : new Date();
+  if (Number.isNaN(d.getTime())) return "-";
+  return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function KopSurat() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 16,
+        borderBottom: "3px solid #062B66",
+        paddingBottom: 12,
+        marginBottom: 4,
+      }}
+    >
+      <img
+        src="/logo_stimi.png"
+        alt="Logo STIMI YAPMI Makassar"
+        style={{ width: 68, height: 68, objectFit: "contain", flexShrink: 0 }}
+      />
+      <div style={{ flex: 1, textAlign: "center", paddingRight: 40 }}>
+        <div style={{ fontSize: "9.5pt", fontWeight: 700, color: "#062B66", letterSpacing: "0.06em" }}>
+          YAYASAN PENDIDIKAN MANAJEMEN INDONESIA (YAPMI)
+        </div>
+        <div style={{ fontSize: "13.5pt", fontWeight: 900, color: "#062B66", marginTop: 2, letterSpacing: "0.02em" }}>
+          SEKOLAH TINGGI ILMU MANAJEMEN INDONESIA (STIMI) YAPMI MAKASSAR
+        </div>
+        <div style={{ fontSize: "8.5pt", color: "#334155", marginTop: 3 }}>
+          Program Studi S1 Manajemen · Jl. Perintis Kemerdekaan Km. 9 No. 17 Makassar
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LampiranHeader({ sk }: { sk: any }) {
+  return (
+    <div
+      style={{
+        background: "linear-gradient(90deg, #EAF1FB 0%, #F5F7FB 100%)",
+        borderLeft: "5px solid #062B66",
+        borderBottom: "2px solid #C59B27",
+        padding: "10px 14px",
+        marginBottom: 16,
+        fontSize: "9.5pt",
+      }}
+    >
+      <div style={{ fontWeight: 800, color: "#062B66", marginBottom: 4 }}>
+        LAMPIRAN KEPUTUSAN KETUA STIMI YAPMI MAKASSAR
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "90px 12px 1fr", rowGap: 2, color: "#1e293b" }}>
+        <span>Nomor</span>
+        <span>:</span>
+        <b>{sk.skNumber}</b>
+        <span>Tentang</span>
+        <span>:</span>
+        <b>{sk.title}</b>
+      </div>
+    </div>
+  );
+}
+
+function SignBlock({ sk }: { sk: any }) {
+  return (
+    <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 34, pageBreakInside: "avoid" }}>
+      <div style={{ width: 260, fontSize: "10pt", lineHeight: 1.5 }}>
+        <div>Ditetapkan di: Makassar</div>
+        <div>Pada tanggal: {formatDateIndo(sk.effectiveDate)}</div>
+        <div style={{ marginTop: 4, fontWeight: 700 }}>{sk.signerTitle || "Ketua STIMI YAPMI Makassar"},</div>
+        <div style={{ height: 64 }} />
+        <div style={{ fontWeight: 800, textDecoration: "underline" }}>
+          {sk.signerName || "(................................................)"}
+        </div>
+        {sk.signerNidn && <div style={{ fontSize: "9pt" }}>NIDN/NIP. {sk.signerNidn}</div>}
+      </div>
+    </div>
+  );
+}
+
+function SectionBanner({ title }: { title: string }) {
+  return (
+    <div
+      style={{
+        background: "linear-gradient(90deg, #EAF1FB 0%, #F5F7FB 100%)",
+        borderLeft: "4px solid #062B66",
+        borderBottom: "1.5px solid #C59B27",
+        padding: "6px 12px",
+        fontSize: "10pt",
+        fontWeight: 800,
+        color: "#062B66",
+        textTransform: "uppercase",
+        marginTop: 18,
+        marginBottom: 8,
+        letterSpacing: "0.02em",
+      }}
+    >
+      {title}
+    </div>
+  );
+}
 
 export default function PreviewSkPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const [data, setData] = useState<any>(null);
-  const [team, setTeam] = useState<any[]>([]);
-  const [penilai, setPenilai] = useState<any[]>([]);
-  const [plotting, setPlotting] = useState<any[]>([]);
-  const [finalResults, setFinalResults] = useState<any[]>([]);
+  const [payload, setPayload] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetchData();
+    fetch(`/api/admin/sk-generator/${id}/preview-data`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error("Gagal memuat pratinjau SK.");
+        return r.json();
+      })
+      .then((json) => setPayload(json.data))
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false));
   }, [id]);
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const res = await fetch(`/api/admin/sk-generator/${id}`);
-      if (!res.ok) throw new Error("Gagal load SK");
-      const json = await res.json();
-      setData(json.data);
+  if (loading) {
+    return <div style={{ padding: 48, textAlign: "center", fontFamily: "sans-serif" }}>Menyiapkan dokumen SK...</div>;
+  }
+  if (error || !payload?.sk) {
+    return (
+      <div style={{ padding: 48, textAlign: "center", color: "#b91c1c", fontFamily: "sans-serif" }}>
+        {error || "Data SK tidak ditemukan."}
+      </div>
+    );
+  }
 
-      const skType = json.data.sk.skType;
-      const periodId = json.data.sk.periodId;
-
-      if (skType === "SK_PENGELOLA_RPL") {
-        const tr = await fetch(`/api/admin/rpl-period-team?periodId=${periodId}`);
-        if (tr.ok) setTeam((await tr.json()).data);
-      }
-      if (skType === "SK_PENILAI_RPL") {
-        const pr = await fetch(`/api/admin/rpl-period-penilai?periodId=${periodId}`);
-        if (pr.ok) setPenilai((await pr.json()).data);
-      }
-      if (skType === "SK_PENUGASAN_PENILAI") {
-        const pl = await fetch(`/api/admin/plotting-f03?statusPlotting=Sudah Diplotting`);
-        if (pl.ok) {
-          const jsonPl = await pl.json();
-          setPlotting(jsonPl.data.filter((d: any) => d.plottingStatus === "Sudah Diplotting" && d.penilaiId));
-        }
-      }
-      if (skType === "BA_PLENO" || skType === "SK_HASIL_RPL") {
-        const fr = await fetch(`/api/admin/finalisasi-rpl?periodId=${periodId}&statusFinalisasi=FINAL`);
-        if (fr.ok) {
-          const jsonFr = await fr.json();
-          // Filter yg sudah pleno atau siap pleno
-          const target = jsonFr.data.filter((d:any) => d.plenoStatus === "SIAP_PLENO" || d.plenoStatus === "SUDAH_PLENO");
-          // But we need detailed course data, so let's fetch detail for each if needed? 
-          // For SK_HASIL_RPL we need course list, so let's fetch each detail
-          if (skType === "SK_HASIL_RPL") {
-            const detailed = await Promise.all(target.map(async (t:any) => {
-               const detReq = await fetch(`/api/admin/finalisasi-rpl/${t._id}`);
-               if (detReq.ok) return (await detReq.json()).data;
-               return t;
-            }));
-            setFinalResults(detailed);
-          } else {
-            setFinalResults(target);
-          }
-        }
-      }
-
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  if (loading) return <div style={{ padding: 40, textAlign: "center" }}>Menyiapkan dokumen...</div>;
-  if (!data) return <div style={{ padding: 40, color: "red" }}>Data tidak ditemukan</div>;
-
-  const sk = data.sk;
-  const lampiran = data.lampiran;
-
-  const handlePrint = () => {
-    window.print();
-  };
+  const { sk, period, lampiran, team, selectedPenilai, klastersWithMatkul, plotting, finalResults } = payload;
+  const timRpl = (team || []).filter((t: any) => t.kategori !== "KOMITE_RPL");
+  const komiteRpl = (team || []).filter((t: any) => t.kategori === "KOMITE_RPL");
+  const topRoles = timRpl.filter((t: any) =>
+    ["PENGARAH", "KOORDINATOR_RPL", "SEKRETARIS"].includes(t.kategori)
+  );
+  const anggotaTimRpl = timRpl.filter(
+    (t: any) => !["PENGARAH", "KOORDINATOR_RPL", "SEKRETARIS"].includes(t.kategori)
+  );
 
   return (
-    <>
-      <style dangerouslySetInnerHTML={{__html: `
-        body { background: #f1f5f9; margin: 0; padding: 20px; font-family: "Times New Roman", Times, serif; color: #000; }
-        .page-container {
-          background: #fff;
-          width: 210mm;
-          min-height: 297mm;
-          margin: 0 auto 20px auto;
-          padding: 20mm;
-          box-sizing: border-box;
-          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .table-print th { background: #f8fafc; font-weight: bold; text-align: center; }
-        
-        .watermark {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%) rotate(-45deg);
-          font-size: 80px;
-          color: rgba(200, 200, 200, 0.2);
-          white-space: nowrap;
-          pointer-events: none;
-          z-index: 0;
-          font-weight: bold;
-          text-transform: uppercase;
-        }
+    <div style={{ background: "#E2E8F0", minHeight: "100vh", paddingBottom: 40 }}>
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            @page { size: A4 portrait; margin: 16mm 16mm 18mm 16mm; }
+            .sk-sheet {
+              background: #fff;
+              width: 210mm;
+              min-height: 297mm;
+              margin: 20px auto;
+              padding: 18mm 18mm 20mm 18mm;
+              box-sizing: border-box;
+              box-shadow: 0 10px 30px rgba(6, 43, 102, 0.14);
+              position: relative;
+              font-family: "Times New Roman", Times, Georgia, serif;
+              color: #0f172a;
+              line-height: 1.45;
+              font-size: 10.5pt;
+            }
+            .sk-watermark {
+              position: absolute;
+              top: 48%;
+              left: 50%;
+              transform: translate(-50%, -50%) rotate(-38deg);
+              font-size: 56px;
+              font-weight: 900;
+              color: rgba(6, 43, 102, 0.06);
+              white-space: nowrap;
+              pointer-events: none;
+              z-index: 0;
+              font-family: sans-serif;
+            }
+            .sk-row {
+              display: grid;
+              grid-template-columns: 112px 14px 1fr;
+              margin-bottom: 10px;
+              text-align: justify;
+            }
+            .sk-table {
+              width: 100%;
+              border-collapse: collapse;
+              margin-top: 8px;
+              margin-bottom: 12px;
+              font-family: Arial, Helvetica, sans-serif;
+              font-size: 8.8pt;
+            }
+            .sk-table th {
+              background: #062B66 !important;
+              color: #fff !important;
+              border: 1px solid #062B66;
+              padding: 6px 8px;
+              text-align: left;
+              font-weight: 700;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+            .sk-table td {
+              border: 1px solid #cbd5e1;
+              padding: 6px 8px;
+              vertical-align: top;
+            }
+            .sk-table tr:nth-child(even) td { background: #F8FAFC; }
+            .sk-page-break { page-break-before: always; break-before: page; }
+            @media print {
+              body { background: #fff !important; }
+              .sk-sheet {
+                width: 100% !important;
+                min-height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+              }
+              .no-print { display: none !important; }
+            }
+          `,
+        }}
+      />
 
-        .header-print {
-          text-align: center;
-          border-bottom: 3px double #000;
-          padding-bottom: 10px;
-          margin-bottom: 20px;
-          position: relative;
-          zIndex: 1;
-        }
-        
-        .print-btn {
-          position: fixed; top: 20px; right: 20px;
-          padding: 12px 24px; background: #1d4ed8; color: #fff;
-          border: none; border-radius: 8px; font-weight: bold; cursor: pointer;
-          box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
-        @media print {
-          body { background: #fff; padding: 0; }
-          .page-container { box-shadow: none; margin: 0; padding: 0; }
-          .print-btn { display: none; }
-        }
-      `}} />
+      <DocumentPreviewBar
+        title={SK_LABELS[sk.skType as SkType] || sk.skType}
+        code={sk.status}
+        studentName={period?.namaPeriode || "Periode RPL"}
+        backHref={`/dashboard/admin/sk-generator/${sk._id}`}
+      />
 
-      <button className="print-btn" onClick={handlePrint}>🖨️ Cetak Dokumen</button>
+      {/* HALAMAN 1: SURAT KEPUTUSAN UTAMA */}
+      <div className="sk-sheet">
+        {sk.status !== "FINAL" && <div className="sk-watermark">DRAFT</div>}
+        <div style={{ position: "relative", zIndex: 1 }}>
+          <KopSurat />
+          <div style={{ borderBottom: "1px solid #C59B27", marginBottom: 20 }} />
 
-      {/* HALAMAN UTAMA SK */}
-      <div className="page-container" style={{ position: "relative" }}>
-        {sk.status !== "FINAL" && <div className="watermark">DRAFT - BELUM FINAL</div>}
-        <div className="header-print">
-          <h1>SEKOLAH TINGGI ILMU MANAJEMEN INDONESIA (STIMI) YAPMI MAKASSAR</h1>
-          <h2>Panitia Penyelenggara Rekognisi Pembelajaran Lampau (RPL)</h2>
-        </div>
-
-        <div className="content-print">
-          <div className="title-sk">
-            SURAT KEPUTUSAN KETUA STIMI YAPMI MAKASSAR<br/>
-            NOMOR: {sk.skNumber}<br/><br/>
-            TENTANG<br/>
-            {sk.title}
+          <div style={{ textAlign: "center", marginBottom: 22 }}>
+            <div style={{ fontSize: "12pt", fontWeight: 800, color: "#062B66" }}>
+              KEPUTUSAN KETUA STIMI YAPMI MAKASSAR
+            </div>
+            <div style={{ fontSize: "10.5pt", fontWeight: 700, marginTop: 2 }}>
+              NOMOR: {sk.skNumber === "-" ? ".................................." : sk.skNumber}
+            </div>
+            <div style={{ fontSize: "10.5pt", fontWeight: 700, marginTop: 14 }}>TENTANG</div>
+            <div style={{ fontSize: "11pt", fontWeight: 800, textTransform: "uppercase", marginTop: 4 }}>
+              {sk.title}
+            </div>
+            {period?.namaPeriode && (
+              <div style={{ fontSize: "9.5pt", color: "#475569", marginTop: 3 }}>
+                Periode Akademik: {period.namaPeriode}
+              </div>
+            )}
           </div>
 
-          <div style={{ marginTop: 30 }}>
-            <div className="section-row">
-              <div className="section-label">Menimbang :</div>
-              <div className="section-content">
-                <ol style={{ margin: 0, paddingLeft: 20 }}>
-                  {sk.konsideranMenimbang.map((item: string, idx: number) => <li key={idx} style={{ marginBottom: 5 }}>{item}</li>)}
-                </ol>
-              </div>
-            </div>
+          <div className="sk-row">
+            <b>Menimbang</b>
+            <b>:</b>
+            <ol style={{ margin: 0, paddingLeft: 18 }}>
+              {(sk.konsideranMenimbang || []).map((item: string, idx: number) => (
+                <li key={idx} style={{ marginBottom: 4 }}>
+                  {item}
+                </li>
+              ))}
+            </ol>
+          </div>
 
-            <div className="section-row" style={{ marginTop: 15 }}>
-              <div className="section-label">Mengingat :</div>
-              <div className="section-content">
-                <ol style={{ margin: 0, paddingLeft: 20 }}>
-                  {sk.dasarHukum.map((item: string, idx: number) => <li key={idx} style={{ marginBottom: 5 }}>{item}</li>)}
-                </ol>
-              </div>
-            </div>
+          <div className="sk-row" style={{ marginTop: 12 }}>
+            <b>Mengingat</b>
+            <b>:</b>
+            <ol style={{ margin: 0, paddingLeft: 18 }}>
+              {(sk.dasarHukum || []).map((item: string, idx: number) => (
+                <li key={idx} style={{ marginBottom: 4 }}>
+                  {item}
+                </li>
+              ))}
+            </ol>
+          </div>
 
-            <div style={{ textAlign: "center", fontWeight: "bold", margin: "20px 0" }}>MEMUTUSKAN</div>
+          <div style={{ textAlign: "center", fontWeight: 800, letterSpacing: "0.08em", margin: "18px 0 12px" }}>
+            MEMUTUSKAN
+          </div>
 
-            <div className="section-row">
-              <div className="section-label">Menetapkan :</div>
-              <div className="section-content">
-                <div style={{ fontWeight: "bold", marginBottom: 10, textTransform: "uppercase" }}>{sk.title}</div>
-                <ul style={{ listStyleType: "none", margin: 0, padding: 0 }}>
-                  {sk.diktumMenetapkan.map((item: string, idx: number) => (
-                    <li key={idx} style={{ marginBottom: 5, display: "flex" }}>
-                      {item.startsWith("KESATU:") || item.startsWith("KEDUA:") || item.startsWith("KETIGA:") ? (
-                        <>
-                          <span style={{ width: 80, fontWeight: "bold" }}>{item.split(":")[0]}:</span>
-                          <span style={{ flex: 1 }}>{item.substring(item.indexOf(":") + 1).trim()}</span>
-                        </>
-                      ) : (
-                        item
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <div className="sk-row">
+            <b>Menetapkan</b>
+            <b>:</b>
+            <div>
+              <div style={{ fontWeight: 800, textTransform: "uppercase", marginBottom: 8 }}>{sk.title}</div>
+              {(sk.diktumMenetapkan || []).map((item: string, idx: number) => {
+                const colonIdx = item.indexOf(":");
+                const hasPrefix =
+                  colonIdx > 0 && /^(KESATU|KEDUA|KETIGA|KEEMPAT|KELIMA)$/i.test(item.slice(0, colonIdx).trim());
+                return (
+                  <div key={idx} style={{ display: "flex", gap: 8, marginBottom: 6 }}>
+                    {hasPrefix ? (
+                      <>
+                        <b style={{ minWidth: 74 }}>{item.slice(0, colonIdx + 1)}</b>
+                        <span style={{ flex: 1 }}>{item.slice(colonIdx + 1).trim()}</span>
+                      </>
+                    ) : (
+                      <span>{item}</span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          <div className="sign-area">
-            <div className="sign-box">
-              Ditetapkan di: Makassar<br/>
-              Pada tanggal: {sk.effectiveDate ? new Date(sk.effectiveDate).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
-              <br/><br/><br/><br/><br/>
-              <b>Ketua STIMI YAPMI Makassar</b>
-            </div>
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 80, fontSize: "9pt", textAlign: "center", color: "#666" }}>
-          Dokumen ini di-generate melalui REKSA STIMI (Rekognisi Cerdas Sistem Akademik)
+          <SignBlock sk={sk} />
         </div>
       </div>
 
-      {/* LAMPIRAN PENGELOLA */}
-      {sk.skType === "SK_PENGELOLA_RPL" && team.length > 0 && (
-        <div className="page-container page-break" style={{ position: "relative" }}>
-          {sk.status !== "FINAL" && <div className="watermark">DRAFT - BELUM FINAL</div>}
-          <div className="content-print" style={{ position: "relative", zIndex: 1 }}>
-            <div style={{ marginBottom: 20 }}>
-              <b>LAMPIRAN SURAT KEPUTUSAN</b><br/>
-              Nomor: {sk.skNumber}<br/>
-              Tentang: {sk.title}
+      {/* LAMPIRAN: SK_PENGELOLA_RPL (3 PILAR SESUAI 112/B/KPT/2025) */}
+      {sk.skType === "SK_PENGELOLA_RPL" && (
+        <div className="sk-sheet sk-page-break">
+          {sk.status !== "FINAL" && <div className="sk-watermark">DRAFT</div>}
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <LampiranHeader sk={sk} />
+            <div style={{ textAlign: "center", fontWeight: 800, fontSize: "11pt", color: "#062B66", marginBottom: 14 }}>
+              SUSUNAN PERSONALIA &amp; RINCIAN TUGAS PENGELOLA RPL
             </div>
 
-            <table className="table-print">
-              <thead>
-                <tr>
-                  <th style={{ width: 40 }}>No</th>
-                  <th>Nama Lengkap</th>
-                  <th>Jabatan dalam Tim</th>
-                  <th>Unsur Perwakilan</th>
-                </tr>
-              </thead>
-              <tbody>
-                {team.map((t, idx) => (
-                  <tr key={t._id}>
-                    <td style={{ textAlign: "center" }}>{idx + 1}</td>
-                    <td>{t.nama}</td>
-                    <td style={{ textAlign: "center" }}>{t.jabatanDalamTim}</td>
-                    <td style={{ textAlign: "center" }}>{t.unsur || "-"}</td>
-                  </tr>
+            {topRoles.length > 0 && (
+              <div style={{ marginBottom: 10, fontSize: "9.8pt" }}>
+                {topRoles.map((r: any) => (
+                  <div key={r._id} style={{ display: "grid", gridTemplateColumns: "145px 12px 1fr", marginBottom: 3 }}>
+                    <b>{TEAM_KATEGORI_LABELS[r.kategori as TeamKategori] || r.kategori}</b>
+                    <span>:</span>
+                    <span>
+                      <b>{r.nama}</b>
+                      {r.unsur ? ` (${r.unsur})` : ""}
+                    </span>
+                  </div>
                 ))}
-              </tbody>
-            </table>
-
-            <div className="sign-area">
-              <div className="sign-box">
-                <b>Ketua STIMI YAPMI Makassar</b>
-                <br/><br/><br/><br/><br/>
-                <b>(...)</b>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+            )}
 
-      {/* LAMPIRAN PENILAI */}
-      {sk.skType === "SK_PENILAI_RPL" && penilai.length > 0 && (
-        <div className="page-container page-break" style={{ position: "relative" }}>
-          {sk.status !== "FINAL" && <div className="watermark">DRAFT - BELUM FINAL</div>}
-          <div className="content-print" style={{ position: "relative", zIndex: 1 }}>
-            <div style={{ marginBottom: 20 }}>
-              <b>LAMPIRAN SURAT KEPUTUSAN</b><br/>
-              Nomor: {sk.skNumber}<br/>
-              Tentang: {sk.title}
-            </div>
-
-            <table className="table-print">
+            <SectionBanner title="I. Tim RPL (Unit Fasilitator dan Administrasi)" />
+            <table className="sk-table">
               <thead>
                 <tr>
-                  <th style={{ width: 40 }}>No</th>
-                  <th>Nama Penilai</th>
-                  <th>Jenis Penilai</th>
-                  <th>Klaster Keahlian (Plotting)</th>
+                  <th style={{ width: 32, textAlign: "center" }}>No</th>
+                  <th>Nama Lengkap / NIDN / NIP</th>
+                  <th>Jabatan dalam Tim</th>
+                  <th>Jabatan Struktural / Unsur</th>
                 </tr>
               </thead>
               <tbody>
-                {penilai.map((p, idx) => (
-                  <tr key={p._id}>
-                    <td style={{ textAlign: "center" }}>{idx + 1}</td>
-                    <td>{p.penilaiId?.name}</td>
-                    <td style={{ textAlign: "center" }}>{p.jenisPenilai}</td>
-                    <td>
-                      {p.klasterIds?.map((k:any, i:number) => (
-                        <div key={k._id}>{i+1}. {k.nama}</div>
-                      ))}
+                {anggotaTimRpl.length === 0 && topRoles.length === 0 ? (
+                  <tr>
+                    <td colSpan={4} style={{ textAlign: "center", color: "#64748b" }}>
+                      Belum ada anggota Tim RPL.
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  (anggotaTimRpl.length > 0 ? anggotaTimRpl : topRoles).map((t: any, idx: number) => (
+                    <tr key={t._id}>
+                      <td style={{ textAlign: "center" }}>{idx + 1}</td>
+                      <td>
+                        <b>{t.nama}</b>
+                        {t.nidnNip ? <div style={{ fontSize: "8pt", color: "#475569" }}>{t.nidnNip}</div> : null}
+                      </td>
+                      <td>{t.jabatanDalamTim}</td>
+                      <td>{t.unsur || "-"}</td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
-
-            <div className="sign-area">
-              <div className="sign-box">
-                <b>Ketua STIMI YAPMI Makassar</b>
-                <br/><br/><br/><br/><br/>
-                <b>(...)</b>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* LAMPIRAN PEDOMAN - LISTING ONLY FOR PREVIEW */}
-      {(sk.skType === "SK_PEDOMAN_INSTITUSI" || sk.skType === "SK_PEDOMAN_PRODI") && lampiran.length > 0 && (
-        <div className="page-container page-break">
-          <div className="content-print">
-            <div style={{ marginBottom: 20 }}>
-              <b>LAMPIRAN DOKUMEN PEDOMAN (TAUTAN/REFERENSI)</b><br/>
-              Nomor: {sk.skNumber}<br/>
-              Tentang: {sk.title}
-            </div>
-
-            <ul>
-              {lampiran.map((l:any, idx:number) => (
-                <li key={idx} style={{ marginBottom: 10 }}>
-                  <b>{l.title}</b><br/>
-                  <a href={l.fileUrl} target="_blank" rel="noreferrer" style={{ color: "blue", textDecoration: "underline" }}>{l.fileUrl}</a>
+            <ol style={{ fontSize: "8.8pt", margin: "4px 0 10px", paddingLeft: 18 }}>
+              {RINCIAN_TUGAS_112_2025.TIM_RPL.map((d, i) => (
+                <li key={i} style={{ marginBottom: 2 }}>
+                  {d}
                 </li>
               ))}
-            </ul>
+            </ol>
+
+            <SectionBanner title="II. Tim Penilai / Asesor RPL" />
+            <table className="sk-table">
+              <thead>
+                <tr>
+                  <th style={{ width: 32, textAlign: "center" }}>No</th>
+                  <th>Nama Lengkap / NIDN</th>
+                  <th style={{ width: 90 }}>Peran</th>
+                  <th>Jenis / Bidang Keahlian</th>
+                  <th>Klaster Pengampuan</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(selectedPenilai || []).length === 0 ? (
+                  <tr>
+                    <td colSpan={5} style={{ textAlign: "center", color: "#64748b" }}>
+                      Belum ada penilai yang dipilih untuk periode ini.
+                    </td>
+                  </tr>
+                ) : (
+                  selectedPenilai.map((p: any, idx: number) => (
+                    <tr key={p.penilaiId}>
+                      <td style={{ textAlign: "center" }}>{idx + 1}</td>
+                      <td>
+                        <b>{p.name}</b>
+                        {p.nidn ? <div style={{ fontSize: "8pt", color: "#475569" }}>NIDN: {p.nidn}</div> : null}
+                      </td>
+                      <td>{p.peranDalamTim || "Anggota"}</td>
+                      <td>
+                        {p.jenisPenilai}
+                        {p.bidangKeahlian ? ` · ${p.bidangKeahlian}` : ""}
+                      </td>
+                      <td>
+                        {p.klasters?.length > 0
+                          ? p.klasters.map((k: any) => k.namaKlaster).join(", ")
+                          : "-"}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+            <ol style={{ fontSize: "8.8pt", margin: "4px 0 10px", paddingLeft: 18 }}>
+              {RINCIAN_TUGAS_112_2025.TIM_PENILAI.map((d, i) => (
+                <li key={i} style={{ marginBottom: 2 }}>
+                  {d}
+                </li>
+              ))}
+            </ol>
+
+            <SectionBanner title="III. Komite RPL (Penjaminan Mutu)" />
+            <table className="sk-table">
+              <thead>
+                <tr>
+                  <th style={{ width: 32, textAlign: "center" }}>No</th>
+                  <th>Nama Lengkap / NIDN / NIP</th>
+                  <th>Jabatan dalam Komite</th>
+                  <th>Jabatan Struktural / Unsur</th>
+                </tr>
+              </thead>
+              <tbody>
+                {komiteRpl.length === 0 ? (
+                  <tr>
+                    <td colSpan={4} style={{ textAlign: "center", color: "#64748b" }}>
+                      Belum ada anggota Komite RPL.
+                    </td>
+                  </tr>
+                ) : (
+                  komiteRpl.map((t: any, idx: number) => (
+                    <tr key={t._id}>
+                      <td style={{ textAlign: "center" }}>{idx + 1}</td>
+                      <td>
+                        <b>{t.nama}</b>
+                        {t.nidnNip ? <div style={{ fontSize: "8pt", color: "#475569" }}>{t.nidnNip}</div> : null}
+                      </td>
+                      <td>{t.jabatanDalamTim}</td>
+                      <td>{t.unsur || "-"}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+            <ol style={{ fontSize: "8.8pt", margin: "4px 0 10px", paddingLeft: 18 }}>
+              {RINCIAN_TUGAS_112_2025.KOMITE_RPL.map((d, i) => (
+                <li key={i} style={{ marginBottom: 2 }}>
+                  {d}
+                </li>
+              ))}
+            </ol>
+
+            <SignBlock sk={sk} />
           </div>
         </div>
       )}
 
-      {/* LAMPIRAN PENUGASAN PENILAI */}
-      {sk.skType === "SK_PENUGASAN_PENILAI" && plotting.length > 0 && (
-        <div className="page-container page-break">
-          <div className="content-print">
-            <div style={{ marginBottom: 20 }}>
-              <b>LAMPIRAN SURAT KEPUTUSAN</b><br/>
-              Nomor: {sk.skNumber}<br/>
-              Tentang: {sk.title}
+      {/* LAMPIRAN: SK_PENETAPAN_KLASTER_MATKUL */}
+      {sk.skType === "SK_PENETAPAN_KLASTER_MATKUL" && (
+        <div className="sk-sheet sk-page-break">
+          {sk.status !== "FINAL" && <div className="sk-watermark">DRAFT</div>}
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <LampiranHeader sk={sk} />
+            <div style={{ textAlign: "center", fontWeight: 800, fontSize: "11pt", color: "#062B66", marginBottom: 14 }}>
+              DAFTAR KLASTER &amp; MATA KULIAH JALUR RPL TIPE A
             </div>
+            {(klastersWithMatkul || []).map((k: any, kIdx: number) => (
+              <div key={k._id} style={{ pageBreakInside: "avoid", marginBottom: 14 }}>
+                <SectionBanner title={`${kIdx + 1}. ${k.namaKlaster} (${k.courses.length} MK · ${k.totalSks} SKS)`} />
+                <table className="sk-table">
+                  <thead>
+                    <tr>
+                      <th style={{ width: 32, textAlign: "center" }}>No</th>
+                      <th style={{ width: 90 }}>Kode MK</th>
+                      <th>Nama Mata Kuliah</th>
+                      <th style={{ width: 55, textAlign: "center" }}>SKS</th>
+                      <th style={{ width: 70, textAlign: "center" }}>Semester</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {k.courses.map((c: any, cIdx: number) => (
+                      <tr key={c._id}>
+                        <td style={{ textAlign: "center" }}>{cIdx + 1}</td>
+                        <td style={{ fontFamily: "monospace" }}>{c.kode}</td>
+                        <td>{c.nama}</td>
+                        <td style={{ textAlign: "center" }}>{c.sks}</td>
+                        <td style={{ textAlign: "center" }}>{c.semester || "-"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+            <SignBlock sk={sk} />
+          </div>
+        </div>
+      )}
 
-            <table className="table-print">
+      {/* LAMPIRAN: SK_KEAHLIAN_PENILAI & LEGACY SK_PENILAI_RPL */}
+      {(sk.skType === "SK_KEAHLIAN_PENILAI" || sk.skType === "SK_PENILAI_RPL") && (
+        <div className="sk-sheet sk-page-break">
+          {sk.status !== "FINAL" && <div className="sk-watermark">DRAFT</div>}
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <LampiranHeader sk={sk} />
+            <div style={{ textAlign: "center", fontWeight: 800, fontSize: "11pt", color: "#062B66", marginBottom: 14 }}>
+              PEMETAAN BIDANG KEAHLIAN &amp; KLASTER TIM PENILAI RPL
+            </div>
+            <table className="sk-table">
               <thead>
                 <tr>
-                  <th style={{ width: 40 }}>No</th>
-                  <th>Nama Mahasiswa</th>
-                  <th>Klaster yang Diujikan</th>
-                  <th>Nama Penilai Ditugaskan</th>
+                  <th style={{ width: 32, textAlign: "center" }}>No</th>
+                  <th>Nama Penilai / NIDN</th>
+                  <th style={{ width: 95 }}>Jenis</th>
+                  <th style={{ width: 90 }}>Peran</th>
+                  <th>Klaster Bidang Ilmu yang Diampu</th>
                 </tr>
               </thead>
               <tbody>
-                {plotting.map((p, idx) => (
+                {(selectedPenilai || []).length === 0 ? (
+                  <tr>
+                    <td colSpan={5} style={{ textAlign: "center", color: "#64748b" }}>
+                      Belum ada penilai aktif periode ini.
+                    </td>
+                  </tr>
+                ) : (
+                  selectedPenilai.map((p: any, idx: number) => (
+                    <tr key={p.penilaiId}>
+                      <td style={{ textAlign: "center" }}>{idx + 1}</td>
+                      <td>
+                        <b>{p.name}</b>
+                        {p.nidn ? <div style={{ fontSize: "8pt", color: "#475569" }}>NIDN: {p.nidn}</div> : null}
+                        {p.bidangKeahlian ? (
+                          <div style={{ fontSize: "8pt", color: "#475569" }}>{p.bidangKeahlian}</div>
+                        ) : null}
+                      </td>
+                      <td>{p.jenisPenilai}</td>
+                      <td>{p.peranDalamTim || "Anggota"}</td>
+                      <td>
+                        {p.klasters?.length > 0 ? (
+                          <ol style={{ margin: 0, paddingLeft: 16 }}>
+                            {p.klasters.map((k: any) => (
+                              <li key={k._id}>{k.namaKlaster}</li>
+                            ))}
+                          </ol>
+                        ) : (
+                          "-"
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+            <SignBlock sk={sk} />
+          </div>
+        </div>
+      )}
+
+      {/* LAMPIRAN: PEDOMAN */}
+      {(sk.skType === "SK_PEDOMAN_INSTITUSI" || sk.skType === "SK_PEDOMAN_PRODI") && (lampiran || []).length > 0 && (
+        <div className="sk-sheet sk-page-break">
+          <LampiranHeader sk={sk} />
+          <SectionBanner title="Daftar Dokumen Pedoman Terlampir" />
+          <ol style={{ fontSize: "10pt", paddingLeft: 20 }}>
+            {lampiran.map((l: any, idx: number) => (
+              <li key={idx} style={{ marginBottom: 10 }}>
+                <b>{l.title}</b>
+                <div style={{ fontSize: "9pt", color: "#062B66", wordBreak: "break-all" }}>{l.fileUrl}</div>
+              </li>
+            ))}
+          </ol>
+          <SignBlock sk={sk} />
+        </div>
+      )}
+
+      {/* LAMPIRAN: SK_PENUGASAN_PENILAI */}
+      {sk.skType === "SK_PENUGASAN_PENILAI" && (
+        <div className="sk-sheet sk-page-break">
+          {sk.status !== "FINAL" && <div className="sk-watermark">DRAFT</div>}
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <LampiranHeader sk={sk} />
+            <table className="sk-table">
+              <thead>
+                <tr>
+                  <th style={{ width: 32, textAlign: "center" }}>No</th>
+                  <th>Mahasiswa</th>
+                  <th>Klaster yang Dinilai</th>
+                  <th>Penilai Ditugaskan</th>
+                  <th style={{ width: 75, textAlign: "center" }}>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(plotting || []).map((p: any, idx: number) => (
+                  <tr key={p._id}>
+                    <td style={{ textAlign: "center" }}>{idx + 1}</td>
+                    <td>
+                      <b>{p.mahasiswaNama}</b>
+                      <div style={{ fontSize: "8pt", color: "#475569" }}>{p.username}</div>
+                    </td>
+                    <td>{p.klasterName}</td>
+                    <td>
+                      <b>{p.penilaiNama}</b>
+                    </td>
+                    <td style={{ textAlign: "center" }}>{p.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <SignBlock sk={sk} />
+          </div>
+        </div>
+      )}
+
+      {/* LAMPIRAN: BA_PLENO */}
+      {sk.skType === "BA_PLENO" && (
+        <div className="sk-sheet sk-page-break">
+          {sk.status !== "FINAL" && <div className="sk-watermark">DRAFT</div>}
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <LampiranHeader sk={sk} />
+            <table className="sk-table">
+              <thead>
+                <tr>
+                  <th style={{ width: 32, textAlign: "center" }}>No</th>
+                  <th>Nama Mahasiswa</th>
+                  <th>Username / NIM</th>
+                  <th style={{ textAlign: "center" }}>SKS Transfer</th>
+                  <th style={{ textAlign: "center" }}>SKS Perolehan</th>
+                  <th style={{ textAlign: "center" }}>Total SKS</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(finalResults || []).map((r: any, idx: number) => (
                   <tr key={idx}>
                     <td style={{ textAlign: "center" }}>{idx + 1}</td>
                     <td>
-                      <div><b>{p.mahasiswaNama}</b></div>
-                      <div style={{ fontSize: "10pt", color: "#666" }}>NIM/User: {p.username}</div>
+                      <b>{r.mahasiswa?.name}</b>
                     </td>
-                    <td style={{ textAlign: "center" }}>{p.klasterName}</td>
-                    <td style={{ textAlign: "center", fontWeight: "bold" }}>{p.penilaiNama}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-
-            <div className="sign-area">
-              <div className="sign-box">
-                <b>Ketua STIMI YAPMI Makassar</b>
-                <br/><br/><br/><br/><br/>
-                <b>(...)</b>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* LAMPIRAN BA PLENO */}
-      {sk.skType === "BA_PLENO" && finalResults.length > 0 && (
-        <div className="page-container page-break" style={{ position: "relative" }}>
-          {sk.status !== "FINAL" && <div className="watermark">DRAFT - BELUM FINAL</div>}
-          <div className="content-print" style={{ position: "relative", zIndex: 1 }}>
-            <div style={{ marginBottom: 20 }}>
-              <b>LAMPIRAN BERITA ACARA PLENO</b><br/>
-              Nomor: {sk.skNumber}<br/>
-              Tentang: {sk.title}
-            </div>
-
-            <table className="table-print">
-              <thead>
-                <tr>
-                  <th style={{ width: 40 }}>No</th>
-                  <th>Nama Mahasiswa</th>
-                  <th>NIM / No. Reg</th>
-                  <th>SKS Transfer</th>
-                  <th>SKS Perolehan</th>
-                  <th>Total SKS Diakui</th>
-                </tr>
-              </thead>
-              <tbody>
-                {finalResults.map((r, idx) => (
-                  <tr key={idx}>
-                    <td style={{ textAlign: "center" }}>{idx + 1}</td>
-                    <td><b>{r.mahasiswa?.name}</b></td>
-                    <td style={{ textAlign: "center" }}>{r.mahasiswa?.username}</td>
+                    <td>{r.mahasiswa?.username}</td>
                     <td style={{ textAlign: "center" }}>{r.totalSksTransfer}</td>
                     <td style={{ textAlign: "center" }}>{r.totalSksPerolehan}</td>
-                    <td style={{ textAlign: "center", fontWeight: "bold" }}>{r.totalSksDiakui}</td>
+                    <td style={{ textAlign: "center", fontWeight: 700 }}>{r.totalSksDiakui}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-
-            <div className="sign-area" style={{ display: "flex", justifyContent: "space-between", marginTop: 40 }}>
-              <div className="sign-box" style={{ width: "200px" }}>
-                <b>Anggota Pleno (Penilai)</b>
-                <br/><br/><br/><br/><br/>
-                <b>(...)</b>
-              </div>
-              <div className="sign-box" style={{ width: "200px" }}>
-                <b>Ketua STIMI YAPMI Makassar</b>
-                <br/><br/><br/><br/><br/>
-                <b>(...)</b>
-              </div>
-            </div>
+            <SignBlock sk={sk} />
           </div>
         </div>
       )}
 
-      {/* LAMPIRAN SK HASIL RPL */}
-      {sk.skType === "SK_HASIL_RPL" && finalResults.length > 0 && (
-        <div className="page-container page-break" style={{ position: "relative" }}>
-          {sk.status !== "FINAL" && <div className="watermark">DRAFT - BELUM FINAL</div>}
-          <div className="content-print" style={{ position: "relative", zIndex: 1 }}>
-            <div style={{ marginBottom: 20 }}>
-              <b>LAMPIRAN SURAT KEPUTUSAN</b><br/>
-              Nomor: {sk.skNumber}<br/>
-              Tentang: {sk.title}
-            </div>
-
-            {finalResults.map((r, idx) => (
-              <div key={idx} style={{ marginBottom: 30, pageBreakInside: "avoid" }}>
-                <table style={{ width: "100%", marginBottom: 10, fontSize: "11pt", border: "none" }}>
-                  <tbody>
-                    <tr>
-                      <td style={{ width: 150 }}>Nama Mahasiswa</td>
-                      <td>: <b>{r.mahasiswa?.name}</b></td>
-                    </tr>
-                    <tr>
-                      <td>No Registrasi / NIM</td>
-                      <td>: {r.mahasiswa?.username}</td>
-                    </tr>
-                    <tr>
-                      <td>Total SKS Diakui</td>
-                      <td>: {r.totalSksDiakui} SKS</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <table className="table-print" style={{ marginTop: 0 }}>
+      {/* LAMPIRAN: SK_HASIL_RPL */}
+      {sk.skType === "SK_HASIL_RPL" && (
+        <div className="sk-sheet sk-page-break">
+          {sk.status !== "FINAL" && <div className="sk-watermark">DRAFT</div>}
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <LampiranHeader sk={sk} />
+            {(finalResults || []).map((r: any, idx: number) => (
+              <div key={idx} style={{ marginBottom: 20, pageBreakInside: "avoid" }}>
+                <SectionBanner
+                  title={`${idx + 1}. ${r.mahasiswa?.name} (${r.mahasiswa?.username}) — Total ${r.totalSksDiakui} SKS`}
+                />
+                <table className="sk-table">
                   <thead>
                     <tr>
-                      <th style={{ width: 40 }}>No</th>
+                      <th style={{ width: 32, textAlign: "center" }}>No</th>
                       <th>Mata Kuliah</th>
-                      <th style={{ width: 60 }}>SKS</th>
-                      <th style={{ width: 80 }}>Nilai Huruf</th>
+                      <th style={{ width: 55, textAlign: "center" }}>SKS</th>
+                      <th style={{ width: 70, textAlign: "center" }}>Nilai</th>
                       <th style={{ width: 120 }}>Jenis Rekognisi</th>
                     </tr>
                   </thead>
@@ -460,25 +693,18 @@ export default function PreviewSkPage({ params }: { params: Promise<{ id: string
                         <td style={{ textAlign: "center" }}>{cidx + 1}</td>
                         <td>{c.nama}</td>
                         <td style={{ textAlign: "center" }}>{c.sks}</td>
-                        <td style={{ textAlign: "center", fontWeight: "bold" }}>{c.nilaiHuruf}</td>
-                        <td style={{ textAlign: "center" }}>{c.jenisRekognisi}</td>
+                        <td style={{ textAlign: "center", fontWeight: 700 }}>{c.nilaiHuruf}</td>
+                        <td>{c.jenisRekognisi}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             ))}
-
-            <div className="sign-area">
-              <div className="sign-box">
-                <b>Ketua STIMI YAPMI Makassar</b>
-                <br/><br/><br/><br/><br/>
-                <b>(...)</b>
-              </div>
-            </div>
+            <SignBlock sk={sk} />
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

@@ -58,6 +58,9 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     if (Array.isArray(body.diktumMenetapkan)) allowedUpdate.diktumMenetapkan = body.diktumMenetapkan;
     if (Array.isArray(body.signers)) allowedUpdate.signers = body.signers;
     if (body.effectiveDate !== undefined) allowedUpdate.effectiveDate = body.effectiveDate;
+    if (body.signerName !== undefined) allowedUpdate.signerName = body.signerName;
+    if (body.signerTitle !== undefined) allowedUpdate.signerTitle = body.signerTitle;
+    if (body.signerNidn !== undefined) allowedUpdate.signerNidn = body.signerNidn;
     if (body.notes !== undefined) allowedUpdate.notes = body.notes;
 
     const updated = await RplSkDocument.findByIdAndUpdate(id, { $set: allowedUpdate }, { new: true });
