@@ -18,8 +18,19 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ fina
     if (!result) return NextResponse.json({ message: "Data tidak ditemukan" }, { status: 404 });
 
     const sanggahans = await RplSanggahan.find({ finalResultId }).sort({ createdAt: -1 }).lean();
+    const mhs: any = (result as any).mahasiswaId;
 
-    return NextResponse.json({ data: { ...result, sanggahans } });
+    return NextResponse.json({
+      data: {
+        ...result,
+        mahasiswa: {
+          _id: mhs?._id || mhs,
+          name: mhs?.name || "-",
+          username: mhs?.username || "-",
+        },
+        sanggahans,
+      },
+    });
   } catch (error: any) {
     console.error("Error fetching finalisasi detail:", error);
     return NextResponse.json({ message: "Internal server error" }, { status: 500 });

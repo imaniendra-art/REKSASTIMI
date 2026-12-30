@@ -68,7 +68,7 @@ export default async function F03CetakPage({ params }: { params: Promise<{ klast
 
   const student = {
     namaLengkap: user.name,
-    nim: profile?.nim || profile?.registrationNumber || user.username,
+    nim: profile?.registrationNumber || profile?.nim || user.username,
     tempatLahir: profile?.identity?.placeOfBirth,
     tanggalLahir: profile?.identity?.dateOfBirth,
     alamat: profile?.contact?.address || profile?.alamat,

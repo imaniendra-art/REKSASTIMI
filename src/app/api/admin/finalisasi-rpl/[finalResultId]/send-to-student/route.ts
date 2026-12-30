@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectMongoDB } from "@/lib/mongodb";
 import { getSession } from "@/lib/session";
 import { RplFinalResult } from "@/models/RplFinalResult";
+import { ApplicantProfile } from "@/models/ApplicantProfile";
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ finalResultId: string }> }) {
   try {
@@ -21,6 +22,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fin
     result.mahasiswaDecisionStatus = "MENUNGGU_RESPON";
     result.sentToStudentAt = new Date();
     await result.save();
+
+    await ApplicantProfile.updateOne(
+      { userId: result.mahasiswaId },
+      { $set: { statusRpl: "KONFIRMASI_HASIL", "progress.resultStatus": "KONFIRMASI" } }
+    );
 
     return NextResponse.json({ message: "Draf berhasil dikirim ke mahasiswa" });
   } catch (error: any) {

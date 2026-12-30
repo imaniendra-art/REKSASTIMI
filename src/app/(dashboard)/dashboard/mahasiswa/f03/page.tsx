@@ -22,6 +22,9 @@ export default function F03ListPage() {
     },
   });
   const error = isError ? "Gagal mengambil data klaster portofolio." : "";
+  const allF03Submitted = data.length > 0 && data.every((k) => Boolean(k.isSubmitted));
+  const totalRevisions = data.reduce((sum, k) => sum + Number(k.revisionCount || 0), 0);
+  const allAssessmentsDone = data.length > 0 && data.every((k) => Boolean(k.assessmentCompleted));
 
   return (
     <div style={{ width: "100%", paddingBottom: 40 }}>
@@ -32,25 +35,63 @@ export default function F03ListPage() {
         subtitle="Lengkapi evaluasi diri, tingkat penguasaan kompetensi, dan lampiran bukti portofolio (VATM) untuk setiap mata kuliah yang Anda klaim pada Form F-02."
       />
 
-      <div style={{ marginTop: 20 }}>
-        <AlertNotice
-          tone="info"
-          title="Saran Peningkatan Nilai & Poin Pengakuan SKS"
-          message={
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+      {!loading && totalRevisions > 0 && (
+        <div style={{ marginTop: 20 }}>
+          <AlertNotice
+            tone="error"
+            title={`Perlu Perbaikan Bukti Portofolio (${totalRevisions} Mata Kuliah)`}
+            message={
               <span>
-                Form F-03 sudah terbuka untuk Anda isi sekarang. Namun, Anda sangat disarankan mengikuti{" "}
-                <strong>Test Kompetensi RPL (LMS)</strong> untuk belajar ulang, menguji kemampuan, dan memperoleh
-                sertifikat kompetensi sebagai bukti pendukung serta poin pertimbangan tambahan bagi tim penilai pada
-                Form F-03.
+                Tim Penilai mengembalikan beberapa link bukti portofolio karena tidak dapat dibuka atau belum sesuai.
+                Silakan buka klaster bertanda <strong>Perlu Perbaikan</strong> di bawah, perbarui link (pastikan akses Google Drive diset ke{" "}
+                <strong>Siapa saja yang memiliki link — Pelihat</strong>), lalu simpan ulang Form F-03.
               </span>
-              <Link href="/dashboard/mahasiswa/asesmen" className="reksa-btn reksa-btn-secondary" style={{ whiteSpace: "nowrap" }}>
-                Ikuti Test Kompetensi RPL →
-              </Link>
-            </div>
-          }
-        />
-      </div>
+            }
+          />
+        </div>
+      )}
+
+      {!loading && allF03Submitted && totalRevisions === 0 && (
+        <div style={{ marginTop: 20 }}>
+          <AlertNotice
+            tone="success"
+            title="Seluruh Portofolio Form F-03 Telah Lengkap & Terkirim"
+            message={
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                <span>
+                  Seluruh <strong>{data.length} klaster</strong> telah terkirim dan saat ini menunggu proses penugasan
+                  / penilaian oleh Tim Penilai RPL. Anda tidak perlu melakukan tindakan apa pun saat ini.
+                </span>
+                <Link href="/dashboard/mahasiswa" className="reksa-btn reksa-btn-secondary" style={{ whiteSpace: "nowrap" }}>
+                  Kembali ke Dashboard
+                </Link>
+              </div>
+            }
+          />
+        </div>
+      )}
+
+      {!loading && !allF03Submitted && !allAssessmentsDone && (
+        <div style={{ marginTop: 20 }}>
+          <AlertNotice
+            tone="info"
+            title="Saran Peningkatan Nilai & Poin Pengakuan SKS"
+            message={
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                <span>
+                  Form F-03 sudah terbuka untuk Anda isi sekarang. Namun, Anda sangat disarankan mengikuti{" "}
+                  <strong>Test Kompetensi RPL (LMS)</strong> untuk belajar ulang, menguji kemampuan, dan memperoleh
+                  sertifikat kompetensi sebagai bukti pendukung serta poin pertimbangan tambahan bagi tim penilai pada
+                  Form F-03.
+                </span>
+                <Link href="/dashboard/mahasiswa/asesmen" className="reksa-btn reksa-btn-secondary" style={{ whiteSpace: "nowrap" }}>
+                  Ikuti Test Kompetensi RPL →
+                </Link>
+              </div>
+            }
+          />
+        </div>
+      )}
 
       <div
         style={{
@@ -145,12 +186,16 @@ export default function F03ListPage() {
                           padding: "3px 8px",
                           borderRadius: 6,
                           background: k.canAccess
-                            ? k.isSubmitted
+                            ? (k.revisionCount || 0) > 0
+                              ? "var(--md-error-container)"
+                              : k.isSubmitted
                               ? "var(--md-success-container)"
                               : "var(--md-primary-container)"
                             : "var(--md-surface-2)",
                           color: k.canAccess
-                            ? k.isSubmitted
+                            ? (k.revisionCount || 0) > 0
+                              ? "var(--md-error)"
+                              : k.isSubmitted
                               ? "var(--md-success)"
                               : "var(--md-primary)"
                             : "var(--md-on-surface-variant)",
@@ -158,7 +203,13 @@ export default function F03ListPage() {
                           letterSpacing: "0.04em",
                         }}
                       >
-                        {k.canAccess ? (k.isSubmitted ? "✓ Terkirim" : "Terbuka") : "Terkunci"}
+                        {k.canAccess
+                          ? (k.revisionCount || 0) > 0
+                            ? `Perlu Perbaikan (${k.revisionCount})`
+                            : k.isSubmitted
+                            ? "✓ Terkirim"
+                            : "Terbuka"
+                          : "Terkunci"}
                       </span>
                       <span style={{ fontSize: 12, fontWeight: 600, color: "var(--md-on-surface-variant)" }}>
                         {k.completedEntries} / {k.totalEntries} Mata Kuliah
@@ -182,23 +233,6 @@ export default function F03ListPage() {
                         />
                       </div>
                     )}
-
-                    <div
-                      style={{
-                        fontSize: 12,
-                        marginBottom: 14,
-                        padding: "8px 10px",
-                        borderRadius: 8,
-                        background: k.assessmentCompleted ? "var(--md-success-container)" : "var(--md-surface-2)",
-                        color: k.assessmentCompleted ? "var(--md-success)" : "var(--md-on-surface-variant)",
-                        fontWeight: 600,
-                        lineHeight: 1.4,
-                      }}
-                    >
-                      {k.assessmentCompleted
-                        ? `✓ Sertifikat Test Kompetensi LMS aktif${k.certificateNumber ? ` (${k.certificateNumber})` : ""} — siap menjadi poin penguat F03.`
-                        : "Disarankan ikut Test Kompetensi LMS klaster ini untuk menambah sertifikat & poin penguat F03."}
-                    </div>
                   </div>
 
                   <div style={{ marginTop: 6, display: "flex", flexDirection: "column", gap: 8 }}>

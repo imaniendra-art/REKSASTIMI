@@ -32,6 +32,7 @@ type PenilaiData = {
   _id: string;
   name: string;
   username: string;
+  jenisPenilai?: string;
 };
 
 export default function PlottingF03Page() {
@@ -205,16 +206,22 @@ export default function PlottingF03Page() {
 
       {!isSkFinal && !loading && (
         <AlertNotice
-          tone="warning"
-          title="SK Pengelola & Keahlian Penilai Belum Final"
+          tone="error"
+          title="Plotting Terkunci — Finalisasi SK Terlebih Dahulu"
           message={
-            <span>
-              Plotting tetap dapat dilakukan berdasarkan pemetaan klaster. Namun,{" "}
-              <Link href="/dashboard/admin/sk-generator" style={{ fontWeight: 700, textDecoration: "underline", color: "inherit" }}>
-                SK Tim Pengelola RPL dan SK Keahlian Penilai
-              </Link>{" "}
-              wajib difinalisasi sebelum menerbitkan SK Penugasan Penilai, BA Pleno, atau SK Hasil RPL.
-            </span>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+              <span>
+                <strong>SK Tim Pengelola RPL</strong> dan <strong>SK Keahlian Penilai</strong> periode aktif wajib
+                dibuat dan berstatus <strong>Final</strong> sebelum plotting penilai dapat dilakukan.
+              </span>
+              <Link
+                href="/dashboard/admin/sk-generator"
+                className="reksa-btn reksa-btn-primary"
+                style={{ whiteSpace: "nowrap", flexShrink: 0 }}
+              >
+                Buka SK Generator →
+              </Link>
+            </div>
           }
         />
       )}
@@ -224,7 +231,7 @@ export default function PlottingF03Page() {
         <button
           type="button"
           onClick={handleAutoPlotting}
-          disabled={loadingAuto}
+          disabled={!isSkFinal || loadingAuto}
           className="reksa-btn reksa-btn-primary"
         >
           {loadingAuto ? "Memproses..." : "Plotting Otomatis"}
@@ -235,8 +242,8 @@ export default function PlottingF03Page() {
               fontSize: 12,
               fontWeight: 700,
               padding: "6px 10px",
-              background: isSkFinal ? "var(--md-success-container)" : "var(--md-warning-container)",
-              color: isSkFinal ? "var(--md-success)" : "var(--md-warning)",
+              background: isSkFinal ? "var(--md-success-container)" : "var(--md-error-container)",
+              color: isSkFinal ? "var(--md-success)" : "var(--md-error)",
               borderRadius: 6,
             }}
           >
@@ -412,6 +419,7 @@ export default function PlottingF03Page() {
                       <button
                         type="button"
                         onClick={() => openPlottingModal(item)}
+                        disabled={!isSkFinal}
                         className={item.plottingStatus === "Sudah Diplotting" ? "reksa-btn reksa-btn-secondary" : "reksa-btn reksa-btn-primary"}
                         style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }}
                       >
@@ -485,7 +493,7 @@ export default function PlottingF03Page() {
                     <option value="" disabled>Pilih Penilai Sesuai Klaster</option>
                     {availablePenilai.map((p) => (
                       <option key={p._id} value={p._id}>
-                        {p.name} ({p.username})
+                        {p.jenisPenilai ? `${p.name} · ${p.jenisPenilai}` : p.name}
                       </option>
                     ))}
                   </select>

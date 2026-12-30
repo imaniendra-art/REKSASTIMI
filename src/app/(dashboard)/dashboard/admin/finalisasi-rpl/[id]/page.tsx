@@ -1,18 +1,25 @@
 "use client";
 
 import { useEffect, useState, use } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
-import { IconCheckCircle, IconPrinter } from "@/components/dashboard/DashboardIcons";
+import { IconCheckCircle, IconChevronLeft, IconPrinter } from "@/components/dashboard/DashboardIcons";
 import Link from "next/link";
 
 export default function FinalisasiDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const queryClient = useQueryClient();
   const { toast, confirm, prompt } = useFeedback();
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [message, setMessage] = useState("");
   const [courses, setCourses] = useState<any[]>([]);
+
+  const invalidateQueues = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["admin_finalisasi_rpl"] }),
+      queryClient.invalidateQueries({ queryKey: ["admin_notifications"] }),
+    ]);
 
   useEffect(() => {
     fetchData();
@@ -35,9 +42,7 @@ export default function FinalisasiDetailPage({ params }: { params: Promise<{ id:
   };
 
   const showMsg = (msg: string) => {
-    setMessage(msg);
     toast.success(msg);
-    setTimeout(() => setMessage(""), 4000);
   };
 
   const handleSaveDraft = async () => {
@@ -49,7 +54,7 @@ export default function FinalisasiDetailPage({ params }: { params: Promise<{ id:
       });
       if (!res.ok) throw new Error((await res.json()).message);
       showMsg("Draf berhasil disimpan.");
-      fetchData();
+      await Promise.all([fetchData(), invalidateQueues()]);
     } catch (e: any) {
       toast.error(e.message || "Gagal menyimpan draf.");
     }
@@ -66,7 +71,7 @@ export default function FinalisasiDetailPage({ params }: { params: Promise<{ id:
       const res = await fetch(`/api/admin/finalisasi-rpl/${id}/send-to-student`, { method: "POST" });
       if (!res.ok) throw new Error((await res.json()).message);
       showMsg("Berhasil dikirim ke mahasiswa.");
-      fetchData();
+      await Promise.all([fetchData(), invalidateQueues()]);
     } catch (e: any) {
       toast.error(e.message || "Gagal mengirim draf.");
     }
@@ -88,7 +93,7 @@ export default function FinalisasiDetailPage({ params }: { params: Promise<{ id:
       });
       if (!res.ok) throw new Error((await res.json()).message);
       showMsg("Sanggahan berhasil diselesaikan.");
-      fetchData();
+      await Promise.all([fetchData(), invalidateQueues()]);
     } catch (e: any) {
       toast.error(e.message || "Gagal menyelesaikan sanggahan.");
     }
@@ -106,7 +111,7 @@ export default function FinalisasiDetailPage({ params }: { params: Promise<{ id:
       const res = await fetch(`/api/admin/finalisasi-rpl/${id}/finalize`, { method: "POST" });
       if (!res.ok) throw new Error((await res.json()).message);
       showMsg("Hasil berhasil difinalisasi.");
-      fetchData();
+      await Promise.all([fetchData(), invalidateQueues()]);
     } catch (e: any) {
       toast.error(e.message || "Gagal memfinalisasi hasil.");
     }
@@ -128,7 +133,7 @@ export default function FinalisasiDetailPage({ params }: { params: Promise<{ id:
   const canFinalize =
     !isFinal &&
     !activeSanggahan &&
-    (data.mahasiswaDecisionStatus === "DITERIMA" || data.mahasiswaDecisionStatus === "SANGGAHAN_SELESAI");
+    data.mahasiswaDecisionStatus === "DITERIMA";
 
   return (
     <div style={{ width: "100%", paddingBottom: 40 }}>
@@ -137,16 +142,32 @@ export default function FinalisasiDetailPage({ params }: { params: Promise<{ id:
         title={`Konversi: ${data.mahasiswa.name}`}
         subtitle={`NIM / Username: ${data.mahasiswa.username}`}
         tone={isFinal ? "success" : "warning"}
+        rightContent={
+          <Link
+            href="/dashboard/admin/finalisasi-rpl"
+            className="reksa-btn reksa-btn-secondary"
+            style={{ minHeight: 36, padding: "0 14px", fontSize: 12.5, display: "inline-flex", alignItems: "center", gap: 6 }}
+          >
+            <IconChevronLeft size={14} />
+            <span>Kembali ke Daftar Finalisasi</span>
+          </Link>
+        }
       />
 
-      {message && <AlertNotice tone="success" message={message} />}
+      {data.mahasiswaDecisionStatus === "SANGGAHAN_SELESAI" && !isFinal && (
+        <AlertNotice
+          tone="info"
+          title="Menunggu Persetujuan Ulang Mahasiswa"
+          message="Sanggahan telah dijawab. Tombol Finalisasi Hasil akan terbuka otomatis setelah mahasiswa meninjau rincian terbaru dan menekan Terima & Setujui Hasil."
+        />
+      )}
 
       {/* Status Summary */}
       <div
         className="md-card"
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
           gap: 16,
           marginBottom: 20,
           padding: 18,
@@ -157,16 +178,32 @@ export default function FinalisasiDetailPage({ params }: { params: Promise<{ id:
           <div style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.04em" }}>
             Status Respon Mahasiswa
           </div>
-          <div style={{ fontSize: 16, fontWeight: 800, color: "var(--md-on-surface)", marginTop: 4 }}>
-            {data.mahasiswaDecisionStatus.replace("_", " ")}
+          <div style={{ fontSize: 15, fontWeight: 800, color: "var(--md-on-surface)", marginTop: 4 }}>
+            {data.mahasiswaDecisionStatus.replace(/_/g, " ")}
           </div>
         </div>
         <div>
           <div style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.04em" }}>
             Status Pleno
           </div>
-          <div style={{ fontSize: 16, fontWeight: 800, color: "var(--md-on-surface)", marginTop: 4 }}>
-            {data.plenoStatus.replace("_", " ")}
+          <div style={{ fontSize: 15, fontWeight: 800, color: "var(--md-on-surface)", marginTop: 4 }}>
+            {data.plenoStatus.replace(/_/g, " ")}
+          </div>
+        </div>
+        <div>
+          <div style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.04em" }}>
+            Transfer SKS
+          </div>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "var(--md-primary)", marginTop: 4, fontVariantNumeric: "tabular-nums" }}>
+            {data.totalSksTransfer || 0} SKS
+          </div>
+        </div>
+        <div>
+          <div style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.04em" }}>
+            Perolehan SKS
+          </div>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "var(--md-on-surface)", marginTop: 4, fontVariantNumeric: "tabular-nums" }}>
+            {data.totalSksPerolehan || 0} SKS
           </div>
         </div>
         <div>

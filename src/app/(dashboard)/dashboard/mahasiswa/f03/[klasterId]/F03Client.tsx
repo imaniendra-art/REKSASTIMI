@@ -104,8 +104,15 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
       const json = await res.json();
       if (!res.ok) throw new Error(json.message);
 
-      toast.success(isSubmitted ? "F03 berhasil diajukan permanen!" : "F03 berhasil disimpan sebagai draft!");
-      if (isSubmitted) router.push("/dashboard/mahasiswa/f03");
+      toast.success(isSubmitted ? "F03 berhasil diajukan ulang!" : "F03 berhasil disimpan sebagai draft!");
+      if (isSubmitted) {
+        router.push("/dashboard/mahasiswa/f03");
+      } else {
+        const refreshRes = await fetch(`/api/mahasiswa/f03/${klasterId}?t=${Date.now()}`);
+        if (refreshRes.ok) {
+          setData(await refreshRes.json());
+        }
+      }
     } catch (err: any) {
       toast.error("Gagal menyimpan: " + err.message);
     } finally {
@@ -222,11 +229,21 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
             data.matkuls.map((m: any, index: number) => {
               const courseId = m._id.toString();
               const value = formValues[courseId];
+              const existingEntry = (data.existingF03 || []).find((entry: any) => entry.courseId === courseId);
+              const needsRevision = existingEntry?.revisionStatus === "NEED_REVISION";
               const complete = isFilled(value);
               const evidenceUrl = safeUrl(value?.buktiFileUrl);
 
               return (
-                <section key={courseId} className="md-card" style={{ overflow: "hidden", marginBottom: 24 }}>
+                <section
+                  key={courseId}
+                  className="md-card"
+                  style={{
+                    overflow: "hidden",
+                    marginBottom: 24,
+                    border: needsRevision ? "1.5px solid var(--md-error)" : undefined,
+                  }}
+                >
                   {/* Header Card */}
                   <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--md-outline-variant)", background: "var(--md-surface-2)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
@@ -242,6 +259,17 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                       }}>
                         {complete ? "✓ Lengkap" : "Belum Lengkap"}
                       </span>
+                      {needsRevision && (
+                        <span style={{
+                          display: "inline-flex", alignItems: "center", gap: 4,
+                          padding: "4px 10px", borderRadius: 6, fontSize: 12, fontWeight: 700, letterSpacing: "0.03em", textTransform: "uppercase",
+                          background: "var(--md-error-container)",
+                          color: "var(--md-error)",
+                          border: "1px solid var(--md-error)",
+                        }}>
+                          Perlu Perbaikan Bukti
+                        </span>
+                      )}
                     </div>
                     <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                       {(() => {
@@ -274,6 +302,19 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
 
                   {/* Body Card */}
                   <div style={{ padding: "20px 24px 28px" }}>
+                    {needsRevision && (
+                      <div style={{ marginBottom: 16 }}>
+                        <AlertNotice
+                          tone="error"
+                          title="Permintaan Perbaikan dari Tim Penilai"
+                          message={
+                            <span>
+                              {existingEntry?.revisionReason || "Link bukti portofolio perlu diperbaiki agar dapat diakses oleh penilai."}
+                            </span>
+                          }
+                        />
+                      </div>
+                    )}
                     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: 16, marginBottom: 20 }}>
                       <div style={{ flex: "1 1 500px" }}>
                         <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--md-on-surface)", marginBottom: 2, lineHeight: 1.3 }}>{m.namaMatkul}</h2>
@@ -334,13 +375,16 @@ export default function F03Client({ klasterId }: { klasterId: string }) {
                             onChange={(e) => handleInputChange(courseId, "buktiFileUrl", e.target.value)}
                             style={{
                               width: "100%", height: 40, padding: "0 12px", borderRadius: "var(--md-radius-sm)",
-                              border: "1px solid var(--md-outline)", background: "var(--md-surface-1)",
+                              border: `1px solid ${needsRevision ? "var(--md-error)" : "var(--md-outline)"}`, background: "var(--md-surface-1)",
                               fontSize: 13, fontWeight: 600, color: "var(--md-on-surface)", outline: "none",
                               transition: "border-color 180ms, box-shadow 180ms",
                             }}
                             onFocus={e => { e.target.style.borderColor = "var(--md-primary)"; e.target.style.boxShadow = "0 0 0 2px rgba(26,86,219,0.12)"; }}
-                            onBlur={e => { e.target.style.borderColor = "var(--md-outline)"; e.target.style.boxShadow = "none"; }}
+                            onBlur={e => { e.target.style.borderColor = needsRevision ? "var(--md-error)" : "var(--md-outline)"; e.target.style.boxShadow = "none"; }}
                           />
+                          <p style={{ fontSize: 11, color: "var(--md-on-surface-variant)", marginTop: 6, lineHeight: 1.45, marginBottom: 0 }}>
+                            Pastikan akses Google Drive diatur ke <strong>Siapa saja yang memiliki link (Pelihat)</strong>.
+                          </p>
                         </div>
                       </div>
                     </div>

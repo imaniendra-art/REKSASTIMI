@@ -12,12 +12,27 @@ import { MataKuliah } from "@/models/MataKuliah";
 import { Period } from "@/models/Period";
 import mongoose from "mongoose";
 
+const GRADE_TO_SCORE: Record<string, number> = {
+  A: 90,
+  "A-": 85,
+  "B+": 80,
+  B: 75,
+  "B-": 70,
+  "C+": 65,
+  C: 60,
+  D: 50,
+  E: 40,
+};
+
 export async function POST(req: NextRequest, { params }: { params: Promise<{ finalResultId: string }> }) {
   try {
     const session = await getSession();
     if (session?.role !== "admin") return NextResponse.json({ message: "Akses ditolak" }, { status: 403 });
 
     const { finalResultId: mahasiswaId } = await params;
+    if (!mongoose.Types.ObjectId.isValid(mahasiswaId)) {
+      return NextResponse.json({ message: "ID mahasiswa tidak valid" }, { status: 400 });
+    }
     await connectMongoDB();
 
     const activePeriod = await Period.findOne({ isActive: true }).lean();
@@ -80,34 +95,40 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fin
       if (!mk) continue;
       const plotting = plottings.find((p: any) => p.klasterId.toString() === f03.klasterId.toString());
 
-      // Logika deteksi "Transfer SKS" vs "Perolehan SKS"
+      // Logika deteksi "Transfer SKS" vs "Perolehan SKS" (kode 1 = Ijazah/Transkrip di JENIS_BUKTI_F03)
       let suggestedJenis = "Perolehan SKS";
       let needsValidation = false;
       let sourceNote = "";
 
-      const buktiText = Array.isArray(f03.jenisBukti) ? f03.jenisBukti.join(" ").toLowerCase() : (f03.jenisBukti || "").toLowerCase();
-      const isFormalSource = buktiText.includes("ijazah") || buktiText.includes("transkrip") || buktiText.includes("formal");
+      const isFormalSource =
+        Array.isArray(f03.jenisBukti) &&
+        f03.jenisBukti.some((v: any) => Number(v) === 1 || String(v).toLowerCase().includes("ijazah") || String(v).toLowerCase().includes("transkrip"));
 
       if (isFormalSource) {
         suggestedJenis = "Transfer SKS";
         needsValidation = true;
-        sourceNote = "Terdeteksi kata Ijazah/Transkrip pada bukti. Mohon verifikasi apakah ini Transfer SKS.";
+        sourceNote = "Mahasiswa melampirkan bukti Ijazah/Transkrip (kode 1). Mohon verifikasi apakah ini Transfer SKS.";
       }
+
+      const mappedScore =
+        typeof f03.nilaiAngka === "number" && f03.nilaiAngka > 0
+          ? f03.nilaiAngka
+          : (GRADE_TO_SCORE[String(f03.nilaiHuruf || "")] ?? 0);
 
       recognizedCourses.push({
         courseId: mk._id,
         kode: mk.kode,
         nama: mk.namaMatkul,
         sks: mk.sks,
-        jenisRekognisi: "Perolehan SKS", // Default as requested
+        jenisRekognisi: "Perolehan SKS",
         suggestedJenisRekognisi: suggestedJenis,
         needsRekognisiValidation: needsValidation,
         rekognisiSourceNote: sourceNote,
         nilaiHuruf: f03.nilaiHuruf,
-        nilaiAngka: f03.nilaiAngka || 0,
-        sumber: "", // Admin can fill later
+        nilaiAngka: mappedScore,
+        sumber: "",
         klasterId: f03.klasterId,
-        penilaiId: plotting?.penilaiId || null
+        penilaiId: plotting?.penilaiId || null,
       });
 
       totalSksPerolehan += (mk.sks || 0); // Default all to Perolehan initially

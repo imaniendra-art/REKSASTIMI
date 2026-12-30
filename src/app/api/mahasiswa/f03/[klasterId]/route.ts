@@ -70,7 +70,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       canAccess: true,
       student: {
         fullName: user.name,
-        nim: profile?.nim || user.username,
+        nim: profile?.registrationNumber || profile?.nim || user.username,
       },
       klaster: {
         id: klaster._id,
@@ -128,6 +128,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     }
 
     // 3. Upsert F03 entries
+    const existingList = await F03Evaluasi.find({ userId: session.id, klasterId }).lean();
+    const existingMap = new Map(existingList.map((e: any) => [e.courseId.toString(), e]));
+
     for (const entry of entries) {
       if (!validMatkulIds.includes(entry.courseId)) continue;
       
@@ -143,6 +146,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         );
       }
 
+      const prev: any = existingMap.get(entry.courseId);
+      const urlChanged = Boolean(prev && (prev.buktiFileUrl || "").trim() !== rawUrl);
+      const shouldClearRevision = prev?.revisionStatus === "NEED_REVISION" && (Boolean(isSubmitted) || urlChanged);
+
       await F03Evaluasi.findOneAndUpdate(
         { userId: session.id, klasterId, courseId: entry.courseId },
         {
@@ -152,7 +159,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
             jenisBukti: entry.jenisBukti,
             buktiFileUrl: rawUrl,
             isSubmitted: isSubmitted || false,
-            submittedAt: isSubmitted ? new Date() : undefined
+            submittedAt: isSubmitted ? new Date() : undefined,
+            ...(shouldClearRevision
+              ? { revisionStatus: "NONE", revisionReason: "" }
+              : {}),
           }
         },
         { upsert: true, new: true }

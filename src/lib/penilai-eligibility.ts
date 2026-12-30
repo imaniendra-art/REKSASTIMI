@@ -286,7 +286,8 @@ export async function getEligiblePenilaiForKlaster(periodId: string, klasterId: 
 }
 
 /**
- * Validasi backend untuk memastikan penilai aktif di periode tersebut dan ter-mapping ke klaster yang dipilih.
+ * Validasi backend untuk memastikan SK Tim Pengelola RPL dan SK Keahlian Penilai
+ * sudah berstatus FINAL serta penilai aktif dan ter-mapping ke klaster yang dipilih.
  */
 export async function assertPenilaiEligible({ periodId, klasterId, penilaiId }: { periodId: string; klasterId: string; penilaiId: string }) {
   await connectMongoDB();
@@ -294,6 +295,14 @@ export async function assertPenilaiEligible({ periodId, klasterId, penilaiId }: 
     normalizeObjectId(periodId),
     normalizeObjectId(klasterId)
   );
+
+  if (!isSkFinal) {
+    const missing = [
+      !isPengelolaFinal ? "SK Tim Pengelola RPL" : "",
+      !isKeahlianFinal ? "SK Keahlian & Pemetaan Klaster Penilai RPL" : "",
+    ].filter(Boolean);
+    throw new Error(`Plotting terkunci: ${missing.join(" dan ")} periode aktif wajib difinalisasi terlebih dahulu di SK Generator.`);
+  }
 
   const isEligible = eligiblePenilai.some((p: any) => normalizeObjectId(p._id) === normalizeObjectId(penilaiId));
   if (!isEligible) {

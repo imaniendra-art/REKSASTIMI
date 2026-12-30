@@ -211,15 +211,15 @@ export function AlertNotice({ title, message, tone = "info" }: AlertNoticeProps)
       }}
     >
       <div style={{ color, display: "flex", marginTop: 1, flexShrink: 0 }}>{icon}</div>
-      <div style={{ minWidth: 0 }}>
+      <div style={{ minWidth: 0, flex: 1 }}>
         {title && (
           <h3 style={{ fontWeight: 600, fontSize: 13.5, color: "var(--md-on-surface)", margin: 0, marginBottom: 2 }}>
             {title}
           </h3>
         )}
-        <p style={{ fontSize: 13, color: "var(--md-on-surface-variant)", lineHeight: 1.5, margin: 0 }}>
+        <div style={{ fontSize: 13, color: "var(--md-on-surface-variant)", lineHeight: 1.5, margin: 0 }}>
           {message}
-        </p>
+        </div>
       </div>
     </div>
   );

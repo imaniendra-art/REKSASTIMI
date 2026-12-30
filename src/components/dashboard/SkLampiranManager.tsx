@@ -33,7 +33,7 @@ export function SkLampiranManager({
   }
 
   if (sk.skType === "SK_PENUGASAN_PENILAI") {
-    return <LampiranPenugasan />;
+    return <LampiranPenugasan sk={sk} />;
   }
 
   return (
@@ -166,7 +166,7 @@ function LampiranPedoman({ sk, isFinal }: { sk: any; isFinal: boolean }) {
                   rel="noreferrer"
                   style={{ fontSize: 12, color: "var(--md-primary)", textDecoration: "underline" }}
                 >
-                  Buka Dokumen &nearr;
+                  Buka Dokumen ↗
                 </a>
               </div>
               {!isFinal && (
@@ -737,16 +737,33 @@ function LampiranKlasterMatkul({ sk }: { sk: any }) {
   );
 }
 
-function LampiranPenugasan() {
-  const [plotting, setPlotting] = useState<any[]>([]);
+function LampiranPenugasan({ sk }: { sk: any }) {
+  const [grouped, setGrouped] = useState<any[]>([]);
+  const [students, setStudents] = useState<Array<{ id: string; name: string }>>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`/api/admin/plotting-f03?statusPlotting=Sudah Diplotting`)
-      .then((r) => (r.ok ? r.json() : { data: [] }))
-      .then((j) => setPlotting((j.data || []).filter((d: any) => d.plottingStatus === "Sudah Diplotting" && d.penilaiId)));
-  }, []);
+    fetch(`/api/admin/sk-generator/${sk._id}/preview-data`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        const groups = j?.data?.groupedByPenilai || [];
+        setGrouped(groups);
+        const sMap = new Map<string, string>();
+        for (const g of groups) {
+          for (const item of g.items || []) {
+            if (item.mahasiswaId) sMap.set(item.mahasiswaId, item.mahasiswaNama);
+          }
+        }
+        setStudents([...sMap.entries()].map(([id, name]) => ({ id, name })));
+      })
+      .finally(() => setLoading(false));
+  }, [sk._id]);
 
-  if (plotting.length === 0) {
+  if (loading) {
+    return <div style={{ fontSize: 12.5, color: "var(--md-on-surface-variant)" }}>Memuat daftar penugasan...</div>;
+  }
+
+  if (grouped.length === 0) {
     return (
       <div style={{ fontSize: 12.5, color: "var(--md-on-surface-variant)", textAlign: "center", padding: 14 }}>
         Belum ada penugasan aktif (Plotting F03 kosong).
@@ -755,28 +772,77 @@ function LampiranPenugasan() {
   }
 
   return (
-    <div style={{ overflowX: "auto" }}>
-      <table style={{ width: "100%", fontSize: 12, borderCollapse: "collapse" }}>
-        <thead>
-          <tr style={{ borderBottom: "1px solid var(--md-outline-variant)", textAlign: "left" }}>
-            <th style={{ padding: 8 }}>Mahasiswa</th>
-            <th style={{ padding: 8 }}>Klaster</th>
-            <th style={{ padding: 8 }}>Penilai</th>
-          </tr>
-        </thead>
-        <tbody>
-          {plotting.map((p, idx) => (
-            <tr key={idx} style={{ borderBottom: "1px solid var(--md-outline-variant)" }}>
-              <td style={{ padding: 8 }}>
-                <div style={{ fontWeight: 700 }}>{p.mahasiswaNama}</div>
-                <div style={{ fontSize: 11, color: "var(--md-on-surface-variant)" }}>{p.username}</div>
-              </td>
-              <td style={{ padding: 8 }}>{p.klasterName}</td>
-              <td style={{ padding: 8, fontWeight: 700 }}>{p.penilaiNama}</td>
-            </tr>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ fontSize: 12, color: "var(--md-on-surface-variant)", lineHeight: 1.5 }}>
+        Lampiran disusun kolektif per <strong>Tim Penilai</strong> ({grouped.length} penilai). Anda juga dapat mencetak
+        potongan lampiran khusus per asesi di bawah.
+      </div>
+
+      {students.length > 0 && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          {students.map((s) => (
+            <div
+              key={s.id}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 8,
+                padding: "7px 10px",
+                borderRadius: 8,
+                background: "var(--md-surface-2)",
+                border: "1px solid var(--md-outline-variant)",
+                fontSize: 12,
+              }}
+            >
+              <span style={{ fontWeight: 600, color: "var(--md-on-surface)" }}>{s.name}</span>
+              <Link
+                href={`/dashboard/admin/sk-generator/${sk._id}/preview?mahasiswaId=${s.id}`}
+                target="_blank"
+                style={{ fontSize: 11.5, fontWeight: 700, color: "var(--md-primary)", textDecoration: "none" }}
+              >
+                Cetak per Asesi ↗
+              </Link>
+            </div>
           ))}
-        </tbody>
-      </table>
+        </div>
+      )}
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, maxHeight: 300, overflowY: "auto" }}>
+        {grouped.map((g) => (
+          <div
+            key={g.penilaiId}
+            style={{
+              border: "1px solid var(--md-outline-variant)",
+              borderRadius: 10,
+              overflow: "hidden",
+            }}
+          >
+            <div
+              style={{
+                padding: "7px 10px",
+                background: "var(--md-surface-2)",
+                borderBottom: "1px solid var(--md-outline-variant)",
+                fontSize: 12,
+                fontWeight: 700,
+                color: "var(--md-on-surface)",
+                display: "flex",
+                justifyContent: "space-between",
+              }}
+            >
+              <span>{g.penilaiNama}</span>
+              <span style={{ color: "var(--md-on-surface-variant)", fontWeight: 600 }}>{g.items.length} klaster</span>
+            </div>
+            <div style={{ padding: "6px 10px", display: "flex", flexDirection: "column", gap: 4 }}>
+              {g.items.map((item: any) => (
+                <div key={item._id} style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)" }}>
+                  <strong style={{ color: "var(--md-on-surface)" }}>{item.mahasiswaNama}</strong> · {item.klasterName}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

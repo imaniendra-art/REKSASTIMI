@@ -2,9 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectMongoDB } from "@/lib/mongodb";
 import { getSession } from "@/lib/session";
 import { PenilaiPlotting } from "@/models/PenilaiPlotting";
-import { User } from "@/models/User";
-import { Klaster } from "@/models/Klaster";
-import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { KlasterMatkul } from "@/models/KlasterMatkul";
 import { F02Pengajuan } from "@/models/F02Pengajuan";
 import { F03Evaluasi } from "@/models/F03Evaluasi";
@@ -21,12 +18,12 @@ export async function GET(req: NextRequest) {
 
     await connectMongoDB();
 
-    // Ambil parameter filter
     const url = new URL(req.url);
-    const filterKlasterId = url.searchParams.get("klasterId");
-    const filterStatusPenilaian = url.searchParams.get("statusPenilaian");
-    const filterStatusKonfirmasi = url.searchParams.get("statusKonfirmasi");
-    const search = url.searchParams.get("search")?.toLowerCase() || "";
+    const filterKlasterId = url.searchParams.get("klasterId") || "";
+    const filterPenilaiId = url.searchParams.get("penilaiId") || "";
+    const filterStatusPenilaian = url.searchParams.get("statusPenilaian") || "";
+    const filterStatusKonfirmasi = url.searchParams.get("statusKonfirmasi") || "";
+    const search = (url.searchParams.get("search") || "").toLowerCase().trim();
 
     const plottings = await PenilaiPlotting.find({ status: { $ne: "Dibatalkan" } })
       .populate("mahasiswaId", "name username")
@@ -35,54 +32,116 @@ export async function GET(req: NextRequest) {
       .sort({ createdAt: -1 })
       .lean();
 
+    const validPlottings = (plottings as any[]).filter(
+      (p) => p.mahasiswaId && p.klasterId && p.penilaiId
+    );
+
+    // Kumpulkan opsi dropdown klaster & penilai dari data plotting
+    const klasterOptionMap = new Map<string, string>();
+    const penilaiOptionMap = new Map<string, string>();
+    for (const p of validPlottings) {
+      klasterOptionMap.set(p.klasterId._id.toString(), p.klasterId.namaKlaster);
+      penilaiOptionMap.set(p.penilaiId._id.toString(), p.penilaiId.name);
+    }
+
+    if (validPlottings.length === 0) {
+      return NextResponse.json({
+        data: [],
+        filters: { klasters: [], penilais: [] },
+      });
+    }
+
+    const klasterIds = [...klasterOptionMap.keys()];
+    const studentIds = [...new Set(validPlottings.map((p) => p.mahasiswaId._id.toString()))];
+    const plottingIds = validPlottings.map((p) => p._id);
+
+    // Batch semua query pendukung secara paralel (hindari N+1 loop)
+    const [allKlasterMatkul, allF02, allF03, allKonfirmasi] = await Promise.all([
+      KlasterMatkul.find({ klasterId: { $in: klasterIds } }).select("klasterId matkulId").lean(),
+      F02Pengajuan.find({ userId: { $in: studentIds } }).select("userId matkulId").lean(),
+      F03Evaluasi.find({ userId: { $in: studentIds }, klasterId: { $in: klasterIds } })
+        .select("userId klasterId courseId nilaiHuruf statusValidasi catatanAsesor")
+        .lean(),
+      HasilPenilaianKonfirmasi.find({ plottingId: { $in: plottingIds } })
+        .select("plottingId status")
+        .lean(),
+    ]);
+
+    const matkulsByKlaster = new Map<string, string[]>();
+    for (const km of allKlasterMatkul as any[]) {
+      const kId = km.klasterId?.toString();
+      const mId = km.matkulId?.toString();
+      if (!kId || !mId) continue;
+      const arr = matkulsByKlaster.get(kId) ?? [];
+      arr.push(mId);
+      matkulsByKlaster.set(kId, arr);
+    }
+
+    const f02ByStudent = new Map<string, Set<string>>();
+    for (const f of allF02 as any[]) {
+      const uId = f.userId?.toString();
+      const mId = f.matkulId?.toString();
+      if (!uId || !mId) continue;
+      let set = f02ByStudent.get(uId);
+      if (!set) {
+        set = new Set();
+        f02ByStudent.set(uId, set);
+      }
+      set.add(mId);
+    }
+
+    const f03ByKey = new Map<string, any>();
+    for (const f of allF03 as any[]) {
+      const uId = f.userId?.toString();
+      const kId = f.klasterId?.toString();
+      const cId = f.courseId?.toString();
+      if (uId && kId && cId) {
+        f03ByKey.set(`${uId}:${kId}:${cId}`, f);
+      }
+    }
+
+    const konfirmasiByPlotting = new Map<string, string>();
+    for (const k of allKonfirmasi as any[]) {
+      if (k.plottingId) {
+        konfirmasiByPlotting.set(k.plottingId.toString(), k.status);
+      }
+    }
+
     const result = [];
 
-    // Gunakan map dengan Promise.all untuk fetch data pendukung
-    for (const plot of plottings as any[]) {
-      if (!plot.mahasiswaId || !plot.klasterId || !plot.penilaiId) continue;
-
+    for (const plot of validPlottings) {
       const mId = plot.mahasiswaId._id.toString();
       const kId = plot.klasterId._id.toString();
+      const pId = plot.penilaiId._id.toString();
 
-      // Filter by klaster if requested
       if (filterKlasterId && kId !== filterKlasterId) continue;
+      if (filterPenilaiId && pId !== filterPenilaiId) continue;
 
-      // Filter by search
       if (search) {
         const studentName = plot.mahasiswaId.name?.toLowerCase() || "";
         const studentNim = plot.mahasiswaId.username?.toLowerCase() || "";
-        if (!studentName.includes(search) && !studentNim.includes(search)) {
+        const penilaiName = plot.penilaiId.name?.toLowerCase() || "";
+        if (!studentName.includes(search) && !studentNim.includes(search) && !penilaiName.includes(search)) {
           continue;
         }
       }
 
-      // Hitung progress penilaian
-      // 1. Dapatkan semua matkul klaster ini
-      const klasterMatkuls = await KlasterMatkul.find({ klasterId: kId }).lean();
-      const allMatkulIds = klasterMatkuls.map((km: any) => km.matkulId.toString());
-
-      // 2. Filter dari F02 (jika ada F02)
-      const f02List = await F02Pengajuan.find({ userId: mId, matkulId: { $in: allMatkulIds } }).lean();
-      const activeMatkulIds = f02List.length > 0 ? f02List.map((f: any) => f.matkulId.toString()) : allMatkulIds;
-
+      const allMatkulIds = matkulsByKlaster.get(kId) ?? [];
+      const claimedSet = f02ByStudent.get(mId);
+      const claimedInKlaster = claimedSet
+        ? allMatkulIds.filter((id) => claimedSet.has(id))
+        : [];
+      const activeMatkulIds = claimedInKlaster.length > 0 ? claimedInKlaster : allMatkulIds;
       const totalMatkul = activeMatkulIds.length;
-
-      // 3. Ambil F03
-      const f03List = await F03Evaluasi.find({
-        userId: mId,
-        klasterId: kId,
-        courseId: { $in: activeMatkulIds }
-      }).lean();
 
       let totalSudahDinilai = 0;
       let totalSebagian = 0;
 
       for (const mIdStr of activeMatkulIds) {
-        const f03 = f03List.find((f: any) => f.courseId.toString() === mIdStr);
+        const f03 = f03ByKey.get(`${mId}:${kId}:${mIdStr}`);
         if (f03) {
-          const hasNilai = !!f03.nilaiHuruf;
-          const hasVatm = f03.statusValidasi && f03.statusValidasi.length > 0;
-          
+          const hasNilai = Boolean(f03.nilaiHuruf);
+          const hasVatm = Array.isArray(f03.statusValidasi) && f03.statusValidasi.length > 0;
           if (hasNilai && hasVatm) {
             totalSudahDinilai++;
           } else if (hasVatm || f03.catatanAsesor) {
@@ -98,19 +157,9 @@ export async function GET(req: NextRequest) {
         statusPenilaian = "Sebagian";
       }
 
-      // Filter by status penilaian
       if (filterStatusPenilaian && filterStatusPenilaian !== statusPenilaian) continue;
 
-      // Cek konfirmasi
-      const konfirmasi = await HasilPenilaianKonfirmasi.findOne({
-        mahasiswaId: mId,
-        klasterId: kId,
-        plottingId: plot._id
-      }).lean() as any;
-
-      const statusKonfirmasi = konfirmasi ? konfirmasi.status : "Belum Dikonfirmasi";
-
-      // Filter by status konfirmasi
+      const statusKonfirmasi = konfirmasiByPlotting.get(plot._id.toString()) || "Belum Dikonfirmasi";
       if (filterStatusKonfirmasi && filterStatusKonfirmasi !== statusKonfirmasi) continue;
 
       result.push({
@@ -120,7 +169,7 @@ export async function GET(req: NextRequest) {
         username: plot.mahasiswaId.username,
         klasterId: kId,
         klasterName: plot.klasterId.namaKlaster,
-        penilaiId: plot.penilaiId._id.toString(),
+        penilaiId: pId,
         penilaiNama: plot.penilaiId.name,
         statusPlotting: plot.status,
         totalMatkul,
@@ -130,11 +179,21 @@ export async function GET(req: NextRequest) {
         statusPenilaian,
         statusKonfirmasi,
         assignedAt: plot.assignedAt,
-        updatedAt: plot.updatedAt
+        updatedAt: plot.updatedAt,
       });
     }
 
-    return NextResponse.json({ data: result });
+    const klasters = [...klasterOptionMap.entries()]
+      .map(([id, nama]) => ({ id, nama }))
+      .sort((a, b) => a.nama.localeCompare(b.nama));
+    const penilais = [...penilaiOptionMap.entries()]
+      .map(([id, nama]) => ({ id, nama }))
+      .sort((a, b) => a.nama.localeCompare(b.nama));
+
+    return NextResponse.json({
+      data: result,
+      filters: { klasters, penilais },
+    });
   } catch (error: any) {
     console.error("Error fetching hasil penilaian f03:", error);
     return NextResponse.json({ message: "Internal server error" }, { status: 500 });

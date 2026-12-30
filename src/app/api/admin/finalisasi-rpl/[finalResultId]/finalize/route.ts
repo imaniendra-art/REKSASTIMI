@@ -19,8 +19,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fin
       return NextResponse.json({ message: "Hasil sudah FINAL" }, { status: 400 });
     }
 
-    if (result.mahasiswaDecisionStatus !== "DITERIMA" && result.mahasiswaDecisionStatus !== "SANGGAHAN_SELESAI") {
-      return NextResponse.json({ message: "Mahasiswa belum menerima hasil atau sanggahan belum selesai" }, { status: 400 });
+    if (result.mahasiswaDecisionStatus !== "DITERIMA") {
+      return NextResponse.json(
+        { message: "Mahasiswa harus menekan Terima & Setujui Hasil terlebih dahulu sebelum hasil dapat dikunci final." },
+        { status: 400 }
+      );
     }
 
     const activeSanggahan = await RplSanggahan.findOne({

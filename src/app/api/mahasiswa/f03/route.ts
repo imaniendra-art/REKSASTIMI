@@ -78,6 +78,7 @@ export async function GET(request: NextRequest) {
       const reason = "";
 
       const isSubmitted = f03List.length > 0 && f03List.every((entry: any) => entry.isSubmitted);
+      const revisionCount = f03List.filter((entry: any) => entry.revisionStatus === "NEED_REVISION").length;
 
       return {
         klasterId: klasterIdStr,
@@ -90,7 +91,8 @@ export async function GET(request: NextRequest) {
         totalCourses,
         completedEntries: f03List.length,
         totalEntries: totalCourses,
-        isSubmitted
+        isSubmitted,
+        revisionCount,
       };
     });
 

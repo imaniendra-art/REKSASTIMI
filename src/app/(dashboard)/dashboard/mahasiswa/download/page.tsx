@@ -6,6 +6,9 @@ import { getSession } from "@/lib/session";
 import { ApplicantProfile } from "@/models/ApplicantProfile";
 import { F02Pengajuan } from "@/models/F02Pengajuan";
 import { Payment } from "@/models/Payment";
+import { PenilaiPlotting } from "@/models/PenilaiPlotting";
+import { PenilaiProfile } from "@/models/PenilaiProfile";
+import { User } from "@/models/User";
 import { PageHero } from "@/components/dashboard/UIComponents";
 import { IconCheckCircle, IconInfo, IconLock } from "@/components/dashboard/DashboardIcons";
 
@@ -32,11 +35,45 @@ export default async function MahasiswaDownloadPage() {
 
   await connectMongoDB();
 
-  const [profile, f02Count, payments] = await Promise.all([
+  const [profile, f02Count, payments, plottings] = await Promise.all([
     ApplicantProfile.findOne({ userId: session.id }).lean(),
     F02Pengajuan.countDocuments({ userId: session.id }),
     Payment.find({ userId: session.id }).sort({ tanggalBayar: -1 }).lean(),
+    PenilaiPlotting.find({ mahasiswaId: session.id, status: { $ne: "Dibatalkan" } })
+      .select("penilaiId")
+      .lean(),
   ]);
+
+  const penilaiIds = [...new Set((plottings as any[]).map((p) => p.penilaiId?.toString()).filter(Boolean))];
+  const [penilaiUsers, penilaiProfiles] =
+    penilaiIds.length > 0
+      ? await Promise.all([
+          User.find({ _id: { $in: penilaiIds } }).select("name").lean(),
+          PenilaiProfile.find({ userId: { $in: penilaiIds } }).select("userId jenisPenilai namaLengkap").lean(),
+        ])
+      : [[], []];
+
+  const penilaiProfileMap = new Map(
+    (penilaiProfiles as any[]).map((pp) => [pp.userId.toString(), pp])
+  );
+  const penilaiItems: DownloadItem[] = (penilaiUsers as any[]).map((u) => {
+    const uid = u._id.toString();
+    const pp = penilaiProfileMap.get(uid);
+    const isPraktisi = String(pp?.jenisPenilai || "").toLowerCase() === "praktisi";
+    const code = isPraktisi ? "F-05" : "F-04";
+    const displayName = pp?.namaLengkap || u.name || "Penilai";
+    return {
+      title: `Biodata Penilai (${code})`,
+      desc: isPraktisi
+        ? "Curriculum Vitae resmi Tim Penilai Praktisi / Industri."
+        : "Curriculum Vitae resmi Tim Penilai Akademisi.",
+      status: "available" as const,
+      actionLabel: `Buka ${code}`,
+      href: isPraktisi ? `/mahasiswa/cetak-f05/${uid}` : `/mahasiswa/cetak-f04/${uid}`,
+      tone: "var(--md-primary)",
+      meta: `${displayName} • ${isPraktisi ? "Praktisi" : "Akademisi"}`,
+    };
+  });
 
   const acceptedPayments = payments.filter((payment) => payment.statusVerifikasi === "Diterima");
   const latestPayment = payments[0];
@@ -83,10 +120,11 @@ export default async function MahasiswaDownloadPage() {
       desc: "Format resmi konfirmasi atau sanggahan hasil asesmen konversi.",
       status: canViewResult ? "available" : "locked",
       actionLabel: canViewResult ? "Buka Surat" : "Terkunci",
-      href: canViewResult ? "/dashboard/mahasiswa/hasil-rpl/surat-sanggahan" : undefined,
+      href: canViewResult ? "/mahasiswa/cetak-sanggahan" : undefined,
       tone: "var(--md-warning)",
       meta: canViewResult ? "Siap dicetak setelah hasil terbit" : "Tersedia saat pengumuman hasil",
     },
+    ...penilaiItems,
   ];
 
   const existingF03Klasters = await import("@/models/F03Evaluasi").then((m) =>
@@ -191,7 +229,7 @@ export default async function MahasiswaDownloadPage() {
     <div style={{ width: "100%", paddingBottom: 36 }}>
       <PageHero
         title="Pusat Unduhan Dokumen RPL"
-        subtitle="Akses seluruh formulir resmi (F-01, F-02, F-03, F-07), sertifikat kompetensi, dan kwitansi pembayaran terverifikasi."
+        subtitle="Akses seluruh formulir resmi (F-01, F-02, F-03, F-04/F-05, F-07), surat pernyataan, sertifikat kompetensi, dan kwitansi pembayaran terverifikasi."
         tone="primary"
         rightContent={
           <Link href="/dashboard/mahasiswa" className="reksa-btn reksa-btn-secondary">

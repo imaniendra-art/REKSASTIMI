@@ -1,9 +1,16 @@
 import { getSession } from "@/lib/session";
-import { connectMongoDB } from "@/lib/mongodb";
 import { workflowSteps } from "@/lib/dashboard-data";
 import Link from "next/link";
-import { hasCompletedAllClaimedAssessments, syncProfileToEvaluasiAsesorWhenF03Complete } from "@/lib/assessment-progress";
+import {
+  getClaimedActiveKlasterIds,
+  hasCompletedAllClaimedAssessments,
+  syncProfileToEvaluasiAsesorWhenF03Complete,
+} from "@/lib/assessment-progress";
 import { ApplicantProfile } from "@/models/ApplicantProfile";
+import { F02Pengajuan } from "@/models/F02Pengajuan";
+import { F03Evaluasi } from "@/models/F03Evaluasi";
+import { PenilaiPlotting } from "@/models/PenilaiPlotting";
+import { RplFinalResult } from "@/models/RplFinalResult";
 import { getOrCreateApplicantProfile } from "@/lib/applicant-profile";
 import { getFinanceSettings } from "@/lib/finance-settings";
 import { redirect } from "next/navigation";
@@ -79,14 +86,49 @@ export default async function MahasiswaDashboardPage() {
     );
   }
 
-  const [advancedToAsesor, allAssessmentsCompleted] = await Promise.all([
+  const [advancedToAsesor, allAssessmentsCompleted, f03RevisionCount, latestFinalResult] = await Promise.all([
     currentStatus === "EVALUASI_F03"
       ? syncProfileToEvaluasiAsesorWhenF03Complete(session.id)
       : Promise.resolve(false),
     hasCompletedAllClaimedAssessments(session.id),
+    F03Evaluasi.countDocuments({ userId: session.id, revisionStatus: "NEED_REVISION" }),
+    RplFinalResult.findOne({
+      mahasiswaId: session.id,
+      mahasiswaDecisionStatus: { $ne: "BELUM_DIKIRIM" },
+    })
+      .sort({ createdAt: -1 })
+      .select("mahasiswaDecisionStatus totalSksDiakui statusFinalisasi")
+      .lean(),
   ]);
   if (advancedToAsesor) {
     currentStatus = "EVALUASI_ASESOR";
+  }
+
+  let f03ReviewSummary: {
+    f03SubmittedCount: number;
+    f02TotalCount: number;
+    totalKlasters: number;
+    assignedCount: number;
+    finishedCount: number;
+  } | null = null;
+
+  if (currentStatus === "EVALUASI_ASESOR") {
+    const [claimedKlasterIds, plottings, f03SubmittedCount, f02TotalCount] = await Promise.all([
+      getClaimedActiveKlasterIds(session.id),
+      PenilaiPlotting.find({ mahasiswaId: session.id, status: { $ne: "Dibatalkan" } })
+        .select("status klasterId")
+        .lean(),
+      F03Evaluasi.countDocuments({ userId: session.id, isSubmitted: true }),
+      F02Pengajuan.countDocuments({ userId: session.id }),
+    ]);
+
+    f03ReviewSummary = {
+      f03SubmittedCount,
+      f02TotalCount,
+      totalKlasters: claimedKlasterIds.length,
+      assignedCount: plottings.length,
+      finishedCount: (plottings as Array<{ status?: string }>).filter((p) => p.status === "Selesai").length,
+    };
   }
 
   const normalizedStatus = currentStatus.replace(/_/g, " ").replace("ASESOR", "PENILAI");
@@ -106,7 +148,9 @@ export default async function MahasiswaDashboardPage() {
       ? "PENDAFTARAN AKUN"
       : currentStatus === "ASESMEN_F02"
         ? "FORM F01 & F02"
-        : currentStatus.replace(/_/g, " ");
+        : currentStatus === "EVALUASI_ASESOR"
+          ? "MENUNGGU PENILAIAN"
+          : currentStatus.replace(/_/g, " ");
 
   const menu = [
     {
@@ -176,7 +220,7 @@ export default async function MahasiswaDashboardPage() {
         ? f01Approved
           ? "/dashboard/mahasiswa/f02"
           : "/dashboard/mahasiswa/f01"
-        : currentIndex === 4 || currentIndex === 5
+        : currentIndex === 4 || currentIndex === 5 || currentStatus === "EVALUASI_ASESOR"
           ? "/dashboard/mahasiswa/f03"
           : "/dashboard/mahasiswa/hasil-rpl";
 
@@ -192,7 +236,11 @@ export default async function MahasiswaDashboardPage() {
             : "Buka Form F-01"
           : currentIndex === 4 || currentIndex === 5
             ? "Lanjut ke Form F-03"
-            : "Buka Menu Terkait";
+            : currentStatus === "EVALUASI_ASESOR"
+              ? "Lihat Portofolio F-03"
+              : currentStatus === "KONFIRMASI_HASIL"
+                ? "Tinjau Hasil RPL"
+                : "Buka Hasil RPL";
 
   return (
     <div style={{ width: "100%", paddingBottom: 24 }}>
@@ -246,6 +294,194 @@ export default async function MahasiswaDashboardPage() {
       </div>
 
       {/* 3. Priority Action Banner */}
+      {hasAcceptedPayment && isBiodataComplete && f03RevisionCount > 0 && (
+        <section
+          style={{
+            borderRadius: 12,
+            background: "var(--md-error-container)",
+            border: "1px solid color-mix(in srgb, var(--md-error) 38%, transparent)",
+            padding: "20px 24px",
+            marginBottom: 24,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 16,
+          }}
+        >
+          <div style={{ flex: 1, minWidth: 260 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6, color: "var(--md-error)" }}>
+              <IconAlertTriangle size={16} />
+              <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                Perlu Perbaikan Portofolio F-03
+              </span>
+            </div>
+            <h2 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
+              {f03RevisionCount} Mata Kuliah Memerlukan Perbaikan Link / Bukti
+            </h2>
+            <p style={{ fontSize: 14, color: "var(--md-on-surface-variant)", margin: "6px 0 0", lineHeight: 1.55 }}>
+              Tim Penilai tidak dapat membuka atau memvalidasi beberapa bukti portofolio Anda (misalnya akses Google Drive masih terkunci). Silakan perbaiki link dan pastikan akses diset ke <strong>Siapa saja yang memiliki link (Pelihat)</strong>.
+            </p>
+          </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <Link href="/dashboard/mahasiswa/f03" className="reksa-btn reksa-btn-danger" style={{ whiteSpace: "nowrap" }}>
+              <span>Perbaiki Portofolio →</span>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {hasAcceptedPayment && isBiodataComplete && f03RevisionCount === 0 && latestFinalResult && (
+        (() => {
+          const decision = (latestFinalResult as any).mahasiswaDecisionStatus;
+          const totalSks = (latestFinalResult as any).totalSksDiakui || 0;
+          const banner =
+            decision === "MENUNGGU_RESPON"
+              ? {
+                  bg: "var(--md-warning-container)",
+                  border: "color-mix(in srgb, var(--md-warning) 38%, transparent)",
+                  accent: "var(--md-warning)",
+                  eyebrow: "Menunggu Konfirmasi Anda",
+                  title: `Draf Hasil Konversi RPL Telah Terbit (${totalSks} SKS)`,
+                  desc: "Tim Penilai dan Admin telah menyelesaikan evaluasi portofolio Anda. Silakan tinjau rincian mata kuliah yang diakui, lalu pilih Terima Hasil atau Ajukan Sanggahan sebelum sidang pleno.",
+                  cta: "Tinjau Hasil Konversi →",
+                  href: "/dashboard/mahasiswa/hasil-rpl",
+                  btnClass: "reksa-btn reksa-btn-primary",
+                }
+              : decision === "SANGGAHAN_SELESAI"
+              ? {
+                  bg: "var(--md-primary-container)",
+                  border: "color-mix(in srgb, var(--md-primary) 38%, transparent)",
+                  accent: "var(--md-primary)",
+                  eyebrow: "Tindak Lanjut Sanggahan",
+                  title: "Sanggahan Anda Telah Dijawab Tim Akademik",
+                  desc: "Silakan baca catatan keputusan admin pada halaman Hasil Konversi RPL, lalu tekan Terima & Setujui Hasil agar pengajuan Anda dapat diproses ke tahap finalisasi & pleno.",
+                  cta: "Tinjau & Setujui Hasil →",
+                  href: "/dashboard/mahasiswa/hasil-rpl",
+                  btnClass: "reksa-btn reksa-btn-primary",
+                }
+              : decision === "DISANGGAH"
+              ? {
+                  bg: "var(--md-info-container)",
+                  border: "color-mix(in srgb, var(--md-info) 38%, transparent)",
+                  accent: "var(--md-info)",
+                  eyebrow: "Sanggahan Sedang Ditinjau",
+                  title: "Pengajuan Sanggahan Anda Sedang Diproses",
+                  desc: "Tim akademik sedang meninjau catatan sanggahan Anda. Anda akan melihat balasan admin di halaman Hasil Konversi RPL setelah selesai diperiksa.",
+                  cta: "Lihat Status Sanggahan →",
+                  href: "/dashboard/mahasiswa/hasil-rpl",
+                  btnClass: "reksa-btn reksa-btn-secondary",
+                }
+              : decision === "DITERIMA"
+              ? {
+                  bg: "var(--md-success-container)",
+                  border: "color-mix(in srgb, var(--md-success) 38%, transparent)",
+                  accent: "var(--md-success)",
+                  eyebrow: "Konfirmasi Selesai",
+                  title: `Hasil Konversi RPL Diterima (${totalSks} SKS)`,
+                  desc: "Terima kasih telah menyetujui hasil konversi SKS Anda. Pengajuan saat ini masuk tahap finalisasi dan sidang pleno institusi.",
+                  cta: "Cetak Surat Pernyataan →",
+                  href: "/dashboard/mahasiswa/hasil-rpl",
+                  btnClass: "reksa-btn reksa-btn-primary",
+                }
+              : null;
+
+          if (!banner) return null;
+          return (
+            <section
+              style={{
+                borderRadius: 12,
+                background: banner.bg,
+                border: `1px solid ${banner.border}`,
+                padding: "20px 24px",
+                marginBottom: 24,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 16,
+              }}
+            >
+              <div style={{ flex: 1, minWidth: 260 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6, color: banner.accent }}>
+                  {decision === "DITERIMA" ? <IconCheckCircle size={16} /> : <IconInfo size={16} />}
+                  <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                    {banner.eyebrow}
+                  </span>
+                </div>
+                <h2 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
+                  {banner.title}
+                </h2>
+                <p style={{ fontSize: 14, color: "var(--md-on-surface-variant)", margin: "6px 0 0", lineHeight: 1.55 }}>
+                  {banner.desc}
+                </p>
+              </div>
+              <Link href={banner.href} className={banner.btnClass} style={{ whiteSpace: "nowrap" }}>
+                <span>{banner.cta}</span>
+              </Link>
+            </section>
+          );
+        })()
+      )}
+
+      {hasAcceptedPayment && isBiodataComplete && f03RevisionCount === 0 && !latestFinalResult && currentStatus === "EVALUASI_ASESOR" && f03ReviewSummary && (
+        <section
+          style={{
+            borderRadius: 12,
+            background: f03ReviewSummary.assignedCount > 0 ? "var(--md-primary-container)" : "var(--md-success-container)",
+            border:
+              f03ReviewSummary.assignedCount > 0
+                ? "1px solid color-mix(in srgb, var(--md-primary) 35%, transparent)"
+                : "1px solid color-mix(in srgb, var(--md-success) 35%, transparent)",
+            padding: "20px 24px",
+            marginBottom: 24,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 16,
+          }}
+        >
+          <div style={{ flex: 1, minWidth: 260 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+                marginBottom: 6,
+                color: f03ReviewSummary.assignedCount > 0 ? "var(--md-primary)" : "var(--md-success)",
+              }}
+            >
+              {f03ReviewSummary.assignedCount > 0 ? <IconInfo size={16} /> : <IconCheckCircle size={16} />}
+              <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                {f03ReviewSummary.assignedCount > 0
+                  ? "Sedang Dinilai Tim Penilai"
+                  : "Portofolio F-03 Lengkap"}
+              </span>
+            </div>
+            <h2 style={{ fontSize: 16, fontWeight: 700, color: "var(--md-on-surface)", margin: 0 }}>
+              {f03ReviewSummary.assignedCount > 0
+                ? `Portofolio Sedang Diperiksa (${f03ReviewSummary.assignedCount}/${f03ReviewSummary.totalKlasters} Klaster Ditugaskan)`
+                : "Pengajuan Form F-03 Selesai — Menunggu Tim Penilai"}
+            </h2>
+            <p style={{ fontSize: 14, color: "var(--md-on-surface-variant)", margin: "6px 0 0", lineHeight: 1.55 }}>
+              {f03ReviewSummary.assignedCount > 0
+                ? `${f03ReviewSummary.finishedCount} dari ${f03ReviewSummary.totalKlasters} klaster telah selesai dinilai. Anda tidak perlu melakukan tindakan apa pun saat ini; hasil akan tampil pada menu Draf & Hasil Konversi RPL setelah selesai diperiksa dan dikonfirmasi.`
+                : `Seluruh ${f03ReviewSummary.f03SubmittedCount} dari ${f03ReviewSummary.f02TotalCount} mata kuliah pada Form F-03 telah terkirim. Saat ini pengajuan Anda menunggu penugasan dan evaluasi oleh Tim Penilai RPL. Anda tidak perlu melakukan tindakan apa pun saat ini.`}
+            </p>
+          </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <Link href="/dashboard/mahasiswa/f03" className="reksa-btn reksa-btn-secondary" style={{ whiteSpace: "nowrap" }}>
+              Lihat Portofolio F-03
+            </Link>
+            <Link href="/dashboard/mahasiswa/download" className="reksa-btn reksa-btn-primary" style={{ whiteSpace: "nowrap" }}>
+              <span>Pusat Download</span>
+              <IconArrowRight size={15} />
+            </Link>
+          </div>
+        </section>
+      )}
+
       {hasAcceptedPayment && !isBiodataComplete && (
         <section
           style={{
@@ -608,14 +844,38 @@ export default async function MahasiswaDashboardPage() {
                         : "Baca dan setujui Formulir Petunjuk Pemohon (F-01) terlebih dahulu sebelum mengisi Form F-02."
                       : currentIndex === 4 || currentIndex === 5
                         ? "Isi evaluasi diri dan unggah portofolio bukti pada Form F-03. Anda juga disarankan mengikuti Test Kompetensi (LMS) untuk mendapatkan sertifikat & poin tambahan."
-                        : "Pantau perkembangan evaluasi penilai atau konfirmasi hasil."}
+                        : currentStatus === "EVALUASI_ASESOR" && f03ReviewSummary
+                          ? f03ReviewSummary.assignedCount > 0
+                            ? `Portofolio Anda sedang diperiksa oleh Tim Penilai (${f03ReviewSummary.finishedCount}/${f03ReviewSummary.totalKlasters} klaster selesai dinilai). Anda tidak perlu melakukan tindakan apa pun saat ini.`
+                            : `Form F-03 telah lengkap (${f03ReviewSummary.f03SubmittedCount}/${f03ReviewSummary.f02TotalCount} mata kuliah terkirim) dan sedang menunggu penugasan Tim Penilai RPL.`
+                          : "Pantau hasil asesmen dan lakukan konfirmasi pada menu Hasil Konversi RPL."}
               </p>
             </div>
 
-            <Link href={nextStepHref} className="reksa-btn reksa-btn-primary" style={{ whiteSpace: "nowrap" }}>
-              <span>{nextStepLabel}</span>
-              <IconArrowRight size={15} />
-            </Link>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+              {currentStatus === "EVALUASI_ASESOR" && (
+                <a
+                  href={`https://wa.me/628998701617?text=${encodeURIComponent(
+                    `Halo Pengelola RPL STIMI YAPMI, saya ${studentName} (${registrationNumber}) telah menyelesaikan pengisian Form F-03 (${f03ReviewSummary?.f03SubmittedCount ?? 0}/${f03ReviewSummary?.f02TotalCount ?? 0} mata kuliah). Mohon informasi tahap penilaian selanjutnya.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="reksa-btn"
+                  style={{
+                    background: "#15803d",
+                    color: "#ffffff",
+                    borderColor: "#15803d",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Hubungi Pengelola RPL (WA)
+                </a>
+              )}
+              <Link href={nextStepHref} className="reksa-btn reksa-btn-primary" style={{ whiteSpace: "nowrap" }}>
+                <span>{nextStepLabel}</span>
+                <IconArrowRight size={15} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

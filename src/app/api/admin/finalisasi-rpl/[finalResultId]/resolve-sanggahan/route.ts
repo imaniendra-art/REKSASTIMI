@@ -3,6 +3,7 @@ import { connectMongoDB } from "@/lib/mongodb";
 import { getSession } from "@/lib/session";
 import { RplFinalResult } from "@/models/RplFinalResult";
 import { RplSanggahan } from "@/models/RplSanggahan";
+import { ApplicantProfile } from "@/models/ApplicantProfile";
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ finalResultId: string }> }) {
   try {
@@ -13,7 +14,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fin
     await connectMongoDB();
 
     const body = await req.json();
-    const { action, catatanAdmin } = body;
+    const action = body?.action;
+    const catatanAdmin = typeof body?.catatanAdmin === "string" ? body.catatanAdmin.trim() : "";
+
+    if (!catatanAdmin) {
+      return NextResponse.json({ message: "Catatan balasan admin wajib diisi." }, { status: 400 });
+    }
 
     const result = await RplFinalResult.findById(finalResultId);
     if (!result) return NextResponse.json({ message: "Data tidak ditemukan" }, { status: 404 });
@@ -34,13 +40,18 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fin
       activeSanggahan.resolvedAt = new Date();
       await activeSanggahan.save();
 
-      // If finished resolving, set final result status
       result.mahasiswaDecisionStatus = "SANGGAHAN_SELESAI";
-      // We don't automatically set SIAP_PLENO here. Admin may need to re-send to student if changes are big.
-      // But for simplicity, we let the frontend or another step decide.
+      result.sanggahanId = activeSanggahan._id;
       await result.save();
-      
-      return NextResponse.json({ message: "Sanggahan berhasil diselesaikan" });
+
+      await ApplicantProfile.updateOne(
+        { userId: result.mahasiswaId },
+        { $set: { "progress.resultStatus": "SANGGAHAN_SELESAI" } }
+      );
+
+      return NextResponse.json({
+        message: "Sanggahan berhasil diselesaikan. Mahasiswa perlu meninjau hasil terbaru dan menyetujuinya sebelum dikunci final.",
+      });
     }
 
     return NextResponse.json({ message: "Aksi tidak valid" }, { status: 400 });

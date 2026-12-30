@@ -39,6 +39,15 @@ const F03EvaluasiSchema = new mongoose.Schema(
     
     isSubmitted: { type: Boolean, default: false },
     submittedAt: { type: Date },
+
+    revisionStatus: {
+      type: String,
+      enum: ["NONE", "NEED_REVISION"],
+      default: "NONE",
+    },
+    revisionReason: { type: String, default: "" },
+    revisionRequestedAt: { type: Date },
+    revisionRequestedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true }
 );

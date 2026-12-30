@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, use } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 import { IconChevronLeft, IconPrinter } from "@/components/dashboard/DashboardIcons";
@@ -11,6 +12,7 @@ import { SkLampiranManager } from "@/components/dashboard/SkLampiranManager";
 
 export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const { id } = use(params);
   const { toast, confirm } = useFeedback();
 
@@ -58,31 +60,32 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
     fetchData();
   }, [id]);
 
+  const buildPayload = () => ({
+    title: title.trim(),
+    skNumber: skNumber.trim(),
+    manualNumberOverride: skNumber.trim() !== "-" && skNumber.trim() !== "",
+    konsideranMenimbang: menimbang.split("\n").filter((t) => t.trim() !== ""),
+    dasarHukum: mengingat.split("\n").filter((t) => t.trim() !== ""),
+    diktumMenetapkan: menetapkan.split("\n").filter((t) => t.trim() !== ""),
+    effectiveDate: effectiveDate || undefined,
+    signerTitle: signerTitle.trim(),
+    signerName: signerName.trim(),
+    signerNidn: signerNidn.trim(),
+  });
+
   const handleSave = async () => {
     try {
       setSaving(true);
-      const payload = {
-        title,
-        skNumber,
-        manualNumberOverride: skNumber !== "-",
-        konsideranMenimbang: menimbang.split("\n").filter((t) => t.trim() !== ""),
-        dasarHukum: mengingat.split("\n").filter((t) => t.trim() !== ""),
-        diktumMenetapkan: menetapkan.split("\n").filter((t) => t.trim() !== ""),
-        effectiveDate: effectiveDate || undefined,
-        signerTitle,
-        signerName,
-        signerNidn,
-      };
-
       const res = await fetch(`/api/admin/sk-generator/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(buildPayload()),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message);
 
       toast.success("Draft SK berhasil disimpan.");
+      queryClient.invalidateQueries({ queryKey: ["admin_sk_generator"] });
       fetchData();
     } catch (err: any) {
       toast.error(err.message || "Gagal menyimpan draft SK.");
@@ -92,6 +95,10 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
   };
 
   const handleFinalize = async () => {
+    if (!skNumber.trim() || skNumber.trim() === "-") {
+      toast.warning("Isi Nomor SK terlebih dahulu sebelum memfinalisasi.");
+      return;
+    }
     const ok = await confirm({
       title: "Finalisasi SK?",
       message: "Setelah berstatus Final, isi SK tidak dapat diubah langsung. Perubahan berikutnya dilakukan melalui revisi baru.",
@@ -101,11 +108,21 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
     if (!ok) return;
     try {
       setSaving(true);
+      // Simpan perubahan form terlebih dahulu agar Nomor SK dan isi terbaru ikut difinalisasi
+      const saveRes = await fetch(`/api/admin/sk-generator/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildPayload()),
+      });
+      const saveJson = await saveRes.json();
+      if (!saveRes.ok) throw new Error(saveJson.message || "Gagal menyimpan perubahan sebelum finalisasi.");
+
       const res = await fetch(`/api/admin/sk-generator/${id}/finalize`, { method: "POST" });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message);
 
       toast.success("SK berhasil difinalisasi.");
+      queryClient.invalidateQueries({ queryKey: ["admin_sk_generator"] });
       fetchData();
     } catch (err: any) {
       toast.error(err.message || "Gagal memfinalisasi SK.");
@@ -159,28 +176,17 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
 
   return (
     <div style={{ width: "100%", paddingBottom: 40 }}>
-      <div style={{ marginBottom: 14 }}>
-        <Link
-          href="/dashboard/admin/sk-generator"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            fontSize: 13,
-            fontWeight: 600,
-            color: "var(--md-on-surface-variant)",
-            textDecoration: "none",
-          }}
-        >
-          <IconChevronLeft size={15} /> Kembali ke SK Generator
-        </Link>
-      </div>
-
       <PageHero
         badgeText={sk.version > 1 ? `Revisi ${sk.version}` : undefined}
         title={SK_LABELS[sk.skType as SkType] || sk.skType}
         subtitle="Lengkapi nomor, isi keputusan, pejabat penandatangan, dan lampiran."
         tone={isFinal ? "success" : "info"}
+        rightContent={
+          <Link href="/dashboard/admin/sk-generator" className="reksa-btn reksa-btn-secondary">
+            <IconChevronLeft size={15} />
+            <span>Kembali ke SK Generator</span>
+          </Link>
+        }
       />
 
       <div style={{ display: "flex", gap: 20, flexWrap: "wrap", alignItems: "flex-start" }}>
@@ -374,19 +380,24 @@ export default function SkGeneratorDetailPage({ params }: { params: Promise<{ id
               )}
 
               {isFinal && (
-                <button
-                  type="button"
-                  onClick={handleRevision}
-                  disabled={saving}
-                  className="reksa-btn"
-                  style={{
-                    width: "100%",
-                    background: "var(--md-warning-container)",
-                    color: "var(--md-warning)",
-                  }}
-                >
-                  Buat Revisi SK
-                </button>
+                <>
+                  <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", margin: 0, lineHeight: 1.5 }}>
+                    SK ini sudah <strong>Final</strong> dan terkunci. Untuk mengubah isi atau lampiran, buat revisi baru.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleRevision}
+                    disabled={saving}
+                    className="reksa-btn"
+                    style={{
+                      width: "100%",
+                      background: "var(--md-warning-container)",
+                      color: "var(--md-warning)",
+                    }}
+                  >
+                    Buat Revisi SK
+                  </button>
+                </>
               )}
             </div>
           </div>

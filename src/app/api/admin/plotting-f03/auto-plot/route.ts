@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectMongoDB } from "@/lib/mongodb";
 import { getSession } from "@/lib/session";
 import { Period } from "@/models/Period";
-import { getEligiblePenilaiForKlaster, getPenilaiLoad } from "@/lib/penilai-eligibility";
+import { getEligiblePenilaiForKlaster, getPenilaiLoad, getPeriodSkLegalStatus } from "@/lib/penilai-eligibility";
 import { AssessmentAttempt } from "@/models/AssessmentAttempt";
 import { F03Evaluasi } from "@/models/F03Evaluasi";
 import { PenilaiPlotting } from "@/models/PenilaiPlotting";
@@ -24,6 +24,18 @@ export async function POST(req: NextRequest) {
     if (!activePeriod) return NextResponse.json({ message: "Tidak ada periode aktif" }, { status: 400 });
 
     const periodId = activePeriod._id.toString();
+
+    const legal = await getPeriodSkLegalStatus(periodId);
+    if (!legal.isSkFinal) {
+      const missing = [
+        !legal.isPengelolaFinal ? "SK Tim Pengelola RPL" : "",
+        !legal.isKeahlianFinal ? "SK Keahlian & Pemetaan Klaster Penilai RPL" : "",
+      ].filter(Boolean);
+      return NextResponse.json(
+        { message: `Plotting otomatis terkunci: ${missing.join(" dan ")} periode aktif wajib difinalisasi terlebih dahulu di SK Generator.` },
+        { status: 400 }
+      );
+    }
 
     // 1. Dapatkan Attempt yang Completed dan seluruh F03Evaluasi
     const attempts = await AssessmentAttempt.find({ status: "Completed" }).lean();

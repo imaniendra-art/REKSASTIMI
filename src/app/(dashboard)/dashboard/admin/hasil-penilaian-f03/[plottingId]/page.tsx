@@ -1,22 +1,36 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useTransition } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { AlertNotice, PageHero } from "@/components/dashboard/UIComponents";
 import { useFeedback } from "@/components/dashboard/FeedbackProvider";
 import { IconAlertTriangle, IconCheckCircle, IconChevronLeft, IconFileText } from "@/components/dashboard/DashboardIcons";
+import { switchToPenilaiAction } from "../actions";
 
 export default function AdminDetailHasilPenilaianPage() {
   const { plottingId } = useParams();
+  const queryClient = useQueryClient();
   const { toast } = useFeedback();
 
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [isSwitching, startSwitch] = useTransition();
   const [catatanAdmin, setCatatanAdmin] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+
+  const handleEnterAsPenilai = () => {
+    if (!plottingId) return;
+    startSwitch(async () => {
+      const res = await switchToPenilaiAction(String(plottingId));
+      if (res?.error) {
+        toast.error(res.error);
+      }
+    });
+  };
 
   useEffect(() => {
     fetchData();
@@ -62,7 +76,11 @@ export default function AdminDetailHasilPenilaianPage() {
       } else {
         setSuccessMsg(json.message);
         toast.success(json.message);
-        await fetchData();
+        await Promise.all([
+          fetchData(),
+          queryClient.invalidateQueries({ queryKey: ["admin_hasil_penilaian_f03"] }),
+          queryClient.invalidateQueries({ queryKey: ["admin_notifications"] }),
+        ]);
       }
     } catch (error) {
       console.error("Error:", error);
@@ -98,28 +116,17 @@ export default function AdminDetailHasilPenilaianPage() {
 
   return (
     <div style={{ width: "100%", paddingBottom: 48 }}>
-      <div style={{ marginBottom: 14 }}>
-        <Link
-          href="/dashboard/admin/hasil-penilaian-f03"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            fontSize: 13,
-            fontWeight: 600,
-            color: "var(--md-on-surface-variant)",
-            textDecoration: "none",
-          }}
-        >
-          <IconChevronLeft size={15} /> Kembali ke Daftar Hasil F03
-        </Link>
-      </div>
-
       <PageHero
         badgeText={isDikonfirmasi ? "Telah Dikonfirmasi" : konfirmasi?.status === "Dikembalikan" ? "Dikembalikan ke Penilai" : "Menunggu Konfirmasi"}
         title="Detail Hasil Penilaian F03"
         subtitle="Review hasil evaluasi VATM dan nilai huruf yang telah diinput oleh penilai."
         tone={isDikonfirmasi ? "success" : konfirmasi?.status === "Dikembalikan" ? "danger" : "primary"}
+        rightContent={
+          <Link href="/dashboard/admin/hasil-penilaian-f03" className="reksa-btn reksa-btn-secondary">
+            <IconChevronLeft size={15} />
+            <span>Kembali ke Daftar Hasil F03</span>
+          </Link>
+        }
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5" style={{ marginBottom: 24 }}>
@@ -164,6 +171,19 @@ export default function AdminDetailHasilPenilaianPage() {
               <p style={{ fontSize: 12, color: "var(--md-on-surface-variant)", margin: "8px 0 0 0" }}>
                 Sejak {new Date(plotting.assignedAt).toLocaleDateString("id-ID")}
               </p>
+              <button
+                type="button"
+                onClick={handleEnterAsPenilai}
+                disabled={isSwitching}
+                className="reksa-btn reksa-btn-secondary"
+                style={{ minHeight: 34, padding: "0 12px", fontSize: 12, marginTop: 10 }}
+              >
+                {isSwitching
+                  ? "Masuk ke akun penilai..."
+                  : isDikonfirmasi
+                  ? "Perbaiki sebagai Penilai"
+                  : "Masuk sebagai Penilai"}
+              </button>
             </div>
           </div>
 

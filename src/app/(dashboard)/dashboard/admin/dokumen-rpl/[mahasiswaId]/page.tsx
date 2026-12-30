@@ -111,26 +111,15 @@ export default function DetailPusatDokumenPage({ params }: { params: Promise<{ m
 
   return (
     <div style={{ width: "100%", paddingBottom: 40 }}>
-      <div style={{ marginBottom: 14 }}>
-        <Link
-          href="/dashboard/admin/dokumen-rpl"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            fontSize: 13,
-            fontWeight: 600,
-            color: "var(--md-on-surface-variant)",
-            textDecoration: "none",
-          }}
-        >
-          <IconChevronLeft size={15} /> Kembali ke Daftar Dokumen
-        </Link>
-      </div>
-
       <PageHero
         title="Manajemen Dokumen RPL"
         subtitle={`Atur metadata, nomor dokumen, dan kesiapan cetak untuk mahasiswa ${data.student.name}.`}
+        rightContent={
+          <Link href="/dashboard/admin/dokumen-rpl" className="reksa-btn reksa-btn-secondary">
+            <IconChevronLeft size={15} />
+            <span>Kembali ke Daftar Dokumen</span>
+          </Link>
+        }
       />
 
       {message && <AlertNotice tone="success" message={message} />}
@@ -182,6 +171,39 @@ export default function DetailPusatDokumenPage({ params }: { params: Promise<{ m
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+
+      {/* Cetak Cepat Dokumen SIERRA */}
+      <div className="md-card" style={{ padding: 18, marginBottom: 20, borderRadius: 14 }}>
+        <h3 style={{ fontSize: 12, fontWeight: 700, color: "var(--md-on-surface-variant)", textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 12px" }}>
+          Cetak Cepat Berkas Pertanggungjawaban SIERRA
+        </h3>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <Link
+            href={`/dashboard/admin/dokumen-rpl/${mahasiswaId}/bundle`}
+            target="_blank"
+            className="reksa-btn reksa-btn-primary"
+            style={{ minHeight: 36, padding: "0 14px", fontSize: 12.5 }}
+          >
+            Bundle Lengkap (Urutan 1–11) ↗
+          </Link>
+          <Link
+            href={`/admin/cetak-nilai-asesmen/${mahasiswaId}`}
+            target="_blank"
+            className="reksa-btn reksa-btn-secondary"
+            style={{ minHeight: 36, padding: "0 14px", fontSize: 12.5 }}
+          >
+            Daftar Nilai Asesmen (Landscape) ↗
+          </Link>
+          <Link
+            href={`/admin/cetak-ba-asesmen/${mahasiswaId}`}
+            target="_blank"
+            className="reksa-btn reksa-btn-secondary"
+            style={{ minHeight: 36, padding: "0 14px", fontSize: 12.5 }}
+          >
+            BA Asesmen (Per Klaster) ↗
+          </Link>
         </div>
       </div>
 

@@ -115,7 +115,11 @@ export default function PreviewSkPage({ params }: { params: Promise<{ id: string
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`/api/admin/sk-generator/${id}/preview-data`)
+    const params = new URLSearchParams(window.location.search);
+    const mahasiswaId = params.get("mahasiswaId");
+    const qs = mahasiswaId ? `?mahasiswaId=${encodeURIComponent(mahasiswaId)}` : "";
+
+    fetch(`/api/admin/sk-generator/${id}/preview-data${qs}`)
       .then(async (r) => {
         if (!r.ok) throw new Error("Gagal memuat pratinjau SK.");
         return r.json();
@@ -136,7 +140,17 @@ export default function PreviewSkPage({ params }: { params: Promise<{ id: string
     );
   }
 
-  const { sk, period, lampiran, team, selectedPenilai, klastersWithMatkul, plotting, finalResults } = payload;
+  const {
+    sk,
+    period,
+    lampiran,
+    team,
+    selectedPenilai,
+    klastersWithMatkul,
+    groupedByPenilai,
+    filterMahasiswaName,
+    finalResults,
+  } = payload;
   const timRpl = (team || []).filter((t: any) => t.kategori !== "KOMITE_RPL");
   const komiteRpl = (team || []).filter((t: any) => t.kategori === "KOMITE_RPL");
   const topRoles = timRpl.filter((t: any) =>
@@ -591,39 +605,60 @@ export default function PreviewSkPage({ params }: { params: Promise<{ id: string
         </div>
       )}
 
-      {/* LAMPIRAN: SK_PENUGASAN_PENILAI */}
+      {/* LAMPIRAN: SK_PENUGASAN_PENILAI (GROUPED PER PENILAI + FILTER ASESI) */}
       {sk.skType === "SK_PENUGASAN_PENILAI" && (
         <div className="sk-sheet sk-page-break">
           {sk.status !== "FINAL" && <div className="sk-watermark">DRAFT</div>}
           <div style={{ position: "relative", zIndex: 1 }}>
             <LampiranHeader sk={sk} />
-            <table className="sk-table">
-              <thead>
-                <tr>
-                  <th style={{ width: 32, textAlign: "center" }}>No</th>
-                  <th>Mahasiswa</th>
-                  <th>Klaster yang Dinilai</th>
-                  <th>Penilai Ditugaskan</th>
-                  <th style={{ width: 75, textAlign: "center" }}>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(plotting || []).map((p: any, idx: number) => (
-                  <tr key={p._id}>
-                    <td style={{ textAlign: "center" }}>{idx + 1}</td>
-                    <td>
-                      <b>{p.mahasiswaNama}</b>
-                      <div style={{ fontSize: "8pt", color: "#475569" }}>{p.username}</div>
-                    </td>
-                    <td>{p.klasterName}</td>
-                    <td>
-                      <b>{p.penilaiNama}</b>
-                    </td>
-                    <td style={{ textAlign: "center" }}>{p.status}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div style={{ textAlign: "center", fontWeight: 800, fontSize: "11pt", color: "#062B66", marginBottom: 12 }}>
+              DAFTAR PENUGASAN TIM PENILAI RPL TERHADAP ASESI
+              {filterMahasiswaName && (
+                <div style={{ fontSize: "9.5pt", fontWeight: 600, color: "#475569", marginTop: 3 }}>
+                  Lampiran Khusus Asesi: {filterMahasiswaName}
+                </div>
+              )}
+            </div>
+
+            {(groupedByPenilai || []).length === 0 ? (
+              <div style={{ textAlign: "center", color: "#64748b", padding: 24, fontSize: "10pt" }}>
+                Belum ada penugasan penilai aktif pada periode ini.
+              </div>
+            ) : (
+              (groupedByPenilai || []).map((g: any, gIdx: number) => (
+                <div key={g.penilaiId} style={{ pageBreakInside: "avoid", marginBottom: 16 }}>
+                  <SectionBanner
+                    title={`${gIdx + 1}. ${g.penilaiNama}${g.penilaiNidn ? ` (NIDN: ${g.penilaiNidn})` : ""}${g.jenisPenilai ? ` · ${g.jenisPenilai}` : ""}`}
+                  />
+                  <table className="sk-table">
+                    <thead>
+                      <tr>
+                        <th style={{ width: 32, textAlign: "center" }}>No</th>
+                        <th>Nama Asesi (Mahasiswa)</th>
+                        <th style={{ width: 135 }}>No. Registrasi / NIM</th>
+                        <th>Klaster yang Dinilai</th>
+                        <th style={{ width: 75, textAlign: "center" }}>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(g.items || []).map((p: any, idx: number) => (
+                        <tr key={p._id}>
+                          <td style={{ textAlign: "center" }}>{idx + 1}</td>
+                          <td>
+                            <b>{p.mahasiswaNama}</b>
+                          </td>
+                          <td style={{ fontFamily: "monospace", fontSize: "8.2pt" }}>
+                            {p.registrationNumber || p.username}
+                          </td>
+                          <td>{p.klasterName}</td>
+                          <td style={{ textAlign: "center" }}>{p.status}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ))
+            )}
             <SignBlock sk={sk} />
           </div>
         </div>

@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
     }
 
     await connectMongoDB();
-    const user = await User.findById(session.id).lean();
+    const user = await User.findById(session.id).select("-password").lean();
     if (!user) return NextResponse.json({ message: "User not found" }, { status: 404 });
 
     const profile = await PenilaiProfile.findOne({ userId: session.id }).lean();

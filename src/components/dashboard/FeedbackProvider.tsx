@@ -140,7 +140,7 @@ export function FeedbackProvider({ children }: { children: React.ReactNode }) {
           style={{
             position: "fixed",
             right: 20,
-            bottom: 20,
+            top: 76,
             zIndex: 1200,
             display: "flex",
             flexDirection: "column",

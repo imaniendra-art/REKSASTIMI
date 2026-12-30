@@ -4,6 +4,7 @@ import { connectMongoDB } from "@/lib/mongodb";
 import { getSession } from "@/lib/session";
 import { RplFinalResult } from "@/models/RplFinalResult";
 import { RplSanggahan } from "@/models/RplSanggahan";
+import { ApplicantProfile } from "@/models/ApplicantProfile";
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ finalResultId: string }> }) {
   try {
@@ -17,9 +18,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fin
     await connectMongoDB();
 
     const body = await req.json();
-    const { catatanMahasiswa } = body;
+    const catatanMahasiswa = typeof body?.catatanMahasiswa === "string" ? body.catatanMahasiswa.trim() : "";
 
-    if (!catatanMahasiswa || catatanMahasiswa.trim() === "") {
+    if (!catatanMahasiswa) {
       return NextResponse.json({ message: "Catatan sanggahan wajib diisi" }, { status: 400 });
     }
 
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fin
       return NextResponse.json({ message: "Hasil sudah FINAL" }, { status: 400 });
     }
 
-    if (result.mahasiswaDecisionStatus !== "MENUNGGU_RESPON") {
+    if (!["MENUNGGU_RESPON", "SANGGAHAN_SELESAI"].includes(result.mahasiswaDecisionStatus)) {
       return NextResponse.json({ message: "Tidak dapat mengajukan sanggahan pada status ini" }, { status: 400 });
     }
 
@@ -40,13 +41,19 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fin
       finalResultId: result._id,
       decision: "AJUKAN_SANGGAHAN",
       status: "SUBMITTED",
-      catatanMahasiswa
+      catatanMahasiswa,
     });
     await sanggahan.save();
 
     result.mahasiswaDecisionStatus = "DISANGGAH";
+    result.sanggahanId = sanggahan._id;
     result.plenoStatus = "BELUM_PLENO";
     await result.save();
+
+    await ApplicantProfile.updateOne(
+      { userId: session.id },
+      { $set: { "progress.resultStatus": "DISANGGAH" } }
+    );
 
     return NextResponse.json({ message: "Sanggahan berhasil diajukan" });
   } catch (error: any) {

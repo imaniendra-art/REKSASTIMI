@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
 import type { Role } from "@/types/roles";
 import { roleMenu } from "@/lib/dashboard-data";
 import { roleLabels } from "@/lib/roles";
 import { ThemeSelector } from "@/components/theme/ThemeSelector";
 import { FeedbackProvider } from "@/components/dashboard/FeedbackProvider";
+import type { AdminQueueSummary } from "@/lib/admin-queue";
 import {
   IconChevronDown,
   IconChevronLeft,
@@ -48,11 +50,72 @@ function IconLogout() {
   );
 }
 
+function IconBell() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+    </svg>
+  );
+}
+
 export function DashboardShell({ children, user }: DashboardShellProps) {
   const pathname = usePathname();
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [expandedMenus, setExpandedMenus] = useState<Record<string, boolean>>({});
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const notifRef = useRef<HTMLDivElement>(null);
+
+  const { data: adminNotif } = useQuery({
+    queryKey: ["admin_notifications"],
+    enabled: user.role === "admin",
+    staleTime: 60_000,
+    refetchInterval: 120_000,
+    queryFn: async () => {
+      const res = await fetch("/api/admin/notifications");
+      if (!res.ok) return null;
+      const json = await res.json();
+      return (json.data || null) as AdminQueueSummary | null;
+    },
+  });
+
+  const getBadgeCount = (href: string): number => {
+    if (user.role !== "admin" || !adminNotif) return 0;
+    if (href === "/dashboard/admin/plotting-f03") return adminNotif.siapPlottingKlaster;
+    if (href === "/dashboard/admin/hasil-penilaian-f03") return adminNotif.butuhKonfirmasi;
+    if (href === "/dashboard/admin/finalisasi-rpl") return adminNotif.siapPleno;
+    if (href === "/dashboard/keuangan") return adminNotif.pembayaranMenunggu;
+    if (href === "/dashboard/admin/penilai") {
+      return adminNotif.siapPlottingKlaster + adminNotif.butuhKonfirmasi + adminNotif.siapPleno;
+    }
+    return 0;
+  };
+
+  useEffect(() => {
+    setIsNotifOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isNotifOpen) return;
+    const onClickOutside = (e: MouseEvent) => {
+      if (notifRef.current && !notifRef.current.contains(e.target as Node)) {
+        setIsNotifOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
+  }, [isNotifOpen]);
 
   useEffect(() => {
     setIsMobileDrawerOpen(false);
@@ -311,6 +374,27 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
                           Wajib
                         </span>
                       )}
+                      {!isKeuanganPending && !collapsed && getBadgeCount(item.href) > 0 && (
+                        <span
+                          style={{
+                            fontSize: 10.5,
+                            fontWeight: 800,
+                            minWidth: 20,
+                            height: 20,
+                            padding: "0 6px",
+                            borderRadius: 999,
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            background: isItemActive ? "rgba(255,255,255,0.22)" : "var(--md-warning)",
+                            color: "#ffffff",
+                            fontVariantNumeric: "tabular-nums",
+                            flexShrink: 0,
+                          }}
+                        >
+                          {getBadgeCount(item.href)}
+                        </span>
+                      )}
                     </Link>
                   )}
 
@@ -363,6 +447,7 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
                   >
                     {item.children!.map((child) => {
                       const childActive = pathname === child.href || pathname.startsWith(`${child.href}/`);
+                      const childBadge = getBadgeCount(child.href);
                       return (
                         <Link
                           key={child.label}
@@ -379,12 +464,36 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
                             fontWeight: childActive ? 700 : 500,
                             color: childActive ? "var(--md-primary)" : "var(--md-on-surface-variant)",
                             background: childActive ? "var(--md-primary-container)" : "transparent",
-                            whiteSpace: "nowrap",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            gap: 8,
                           }}
                         >
-                          {child.label}
+                          <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                            {child.label}
+                          </span>
+                          {childBadge > 0 && (
+                            <span
+                              style={{
+                                fontSize: 10,
+                                fontWeight: 800,
+                                minWidth: 18,
+                                height: 18,
+                                padding: "0 5px",
+                                borderRadius: 999,
+                                display: "inline-flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                background: "var(--md-warning)",
+                                color: "#ffffff",
+                                fontVariantNumeric: "tabular-nums",
+                                flexShrink: 0,
+                              }}
+                            >
+                              {childBadge}
+                            </span>
+                          )}
                         </Link>
                       );
                     })}
@@ -664,8 +773,141 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
               </nav>
             </div>
 
-            {/* Right: Web Publik + Theme Toggle */}
+            {/* Right: Notifications (Admin) + Web Publik + Theme Toggle */}
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+              {user.role === "admin" && (
+                <div ref={notifRef} style={{ position: "relative" }}>
+                  <button
+                    type="button"
+                    onClick={() => setIsNotifOpen((prev) => !prev)}
+                    aria-label="Notifikasi antrean admin"
+                    title="Antrean & Notifikasi Admin"
+                    style={{
+                      height: 40,
+                      width: 40,
+                      borderRadius: 10,
+                      border: "1px solid var(--md-outline-variant)",
+                      background: isNotifOpen ? "var(--md-primary-container)" : "var(--md-surface-1)",
+                      color: isNotifOpen ? "var(--md-primary)" : "var(--md-on-surface)",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: "pointer",
+                      position: "relative",
+                    }}
+                  >
+                    <IconBell />
+                    {(adminNotif?.total ?? 0) > 0 && (
+                      <span
+                        style={{
+                          position: "absolute",
+                          top: -4,
+                          right: -4,
+                          minWidth: 18,
+                          height: 18,
+                          padding: "0 4px",
+                          borderRadius: 999,
+                          background: "var(--md-error)",
+                          color: "#ffffff",
+                          fontSize: 10,
+                          fontWeight: 800,
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontVariantNumeric: "tabular-nums",
+                        }}
+                      >
+                        {adminNotif!.total > 99 ? "99+" : adminNotif!.total}
+                      </span>
+                    )}
+                  </button>
+
+                  {isNotifOpen && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: 46,
+                        right: 0,
+                        width: 310,
+                        maxWidth: "calc(100vw - 32px)",
+                        background: "var(--md-surface-1)",
+                        border: "1px solid var(--md-outline-variant)",
+                        borderRadius: 12,
+                        boxShadow: "var(--md-shadow-3)",
+                        overflow: "hidden",
+                        zIndex: 60,
+                      }}
+                    >
+                      <div
+                        style={{
+                          padding: "12px 14px",
+                          borderBottom: "1px solid var(--md-outline-variant)",
+                          background: "var(--md-surface-2)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}
+                      >
+                        <span style={{ fontSize: 13, fontWeight: 700, color: "var(--md-on-surface)" }}>
+                          Antrean Tindak Lanjut
+                        </span>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: "var(--md-on-surface-variant)" }}>
+                          {adminNotif?.total ?? 0} item
+                        </span>
+                      </div>
+
+                      {!adminNotif || adminNotif.items.length === 0 ? (
+                        <div style={{ padding: 18, textAlign: "center", fontSize: 12.5, color: "var(--md-on-surface-variant)" }}>
+                          Tidak ada antrean yang menunggu saat ini.
+                        </div>
+                      ) : (
+                        <div style={{ display: "flex", flexDirection: "column" }}>
+                          {adminNotif.items.map((item, idx) => (
+                            <Link
+                              key={item.key}
+                              href={item.href}
+                              onClick={() => setIsNotifOpen(false)}
+                              style={{
+                                padding: "11px 14px",
+                                borderTop: idx > 0 ? "1px solid var(--md-outline-variant)" : "none",
+                                textDecoration: "none",
+                                display: "flex",
+                                alignItems: "flex-start",
+                                justifyContent: "space-between",
+                                gap: 10,
+                              }}
+                            >
+                              <div style={{ minWidth: 0 }}>
+                                <div style={{ fontSize: 12.5, fontWeight: 700, color: "var(--md-on-surface)" }}>
+                                  {item.label}
+                                </div>
+                                <div style={{ fontSize: 11.5, color: "var(--md-on-surface-variant)", marginTop: 2, lineHeight: 1.4 }}>
+                                  {item.detail}
+                                </div>
+                              </div>
+                              <span
+                                style={{
+                                  fontSize: 11,
+                                  fontWeight: 800,
+                                  padding: "2px 7px",
+                                  borderRadius: 999,
+                                  background: "var(--md-warning-container)",
+                                  color: "var(--md-warning)",
+                                  fontVariantNumeric: "tabular-nums",
+                                  flexShrink: 0,
+                                }}
+                              >
+                                {item.count}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
               <Link
                 href="/"
                 target="_blank"
